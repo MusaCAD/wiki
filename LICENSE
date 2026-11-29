@@ -22,6 +22,14 @@ render settings) and the code samples shown on the pages are, in addition, dedic
 public domain under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), so you can
 use them in your own work without credit.
 
+SHF08 exception
+---------------
+The SHF08 model is from the FreeCAD Parts Library, under CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). The derived shf08_shaft_holder
+drawings, PDF and previews retain that credit and are excluded from the CC0
+dedication above. The generator in examples/provenance/shf08/ is
+LGPL-3.0-or-later, also excluded from CC0. See that folder for the source link.
+
 Screenshots and logo
 --------------------
 The screenshots under src/assets/screenshots/ come from the Musa CAD repository and are under

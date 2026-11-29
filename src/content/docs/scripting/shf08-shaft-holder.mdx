@@ -1,0 +1,80 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: SHF08 shaft holder drawing
+description: Turn a FreeCAD model into a checked drawing with sections, dimensions, fits, geometric tolerances and machining notes.
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
+status: complete
+kind: guide
+sidebar:
+  order: 3
+---
+
+import { Code } from '@astrojs/starlight/components';
+import Figure from '../../../components/Figure.astro';
+import source from '../../../../examples/provenance/shf08/make_drawing.py?raw';
+
+This example starts with an SHF08 shaft holder from the FreeCAD Parts Library. A Python program records the drafting decisions, then the fabrication pipeline reads the model, builds the views and annotations, and checks the finished drawing. Musa CAD opens and plots the resulting `.musa` file.
+
+<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view and hatched section A-A, three hole callouts, six dimensions, datum A, perpendicularity and position frames, and seven machining notes." caption="MC-SHF08-01, plotted by Musa CAD 0.10.0 at 2:1. The title block and parts row are outside this view." eager />
+
+[Download the drawing](/examples/shf08_shaft_holder.musa) · [Open the drawing-only PDF](/examples/shf08_shaft_holder.pdf) · [Open the full sheet](/examples/shf08_shaft_holder_sheet.pdf)
+
+## What the drawing shows
+
+- **Front view:** looking along the bore, with both mounting holes, the clamp slot, cutting plane and solid sight arrows.
+- **Section A-A:** a hatched cut through the bore axis, placed below the front view.
+- **Hole callouts:** Ø8 H7 (+0.015/0), 2X Ø5.5 THRU and Ø4 THRU. Each leader approaches its feature from the side nearest its callout.
+- **Location dimensions:** 32.5 BASIC hole pitch, 24 overall height, 14, 3, 20 and 1.2.
+- **Geometric tolerances:** datum A on the mounting face, perpendicularity 0.05 to A on the bore, and position 0.2 to A on the mounting holes. Each frame is attached to its feature's size annotation.
+- **Fabrication notes:** chamfers, edge treatment, Ra surface finishes and the model credit. The stated material is aluminium 6061-T6.
+
+The full sheet is A4 portrait at 2:1. The drawing-only PDF uses an A4 landscape page at the same scale, with a window that excludes the title block and parts row. Print at actual size to keep the scale.
+
+There is no pictorial because the pipeline's raster image would not be included by `musacad --plot`. There is no overall width dimension: the ends are full radii, so the drawing locates the features and states the end radii instead.
+
+## Plot it with Musa CAD
+
+The committed drawing is native format v14 and opens in Musa CAD 0.10.0. Plotting it needs only Musa CAD, not FreeCAD or the pipeline:
+
+```sh
+musacad --plot shf08_shaft_holder.musa shf08_shaft_holder.pdf --paper A4 --landscape --scale 2:1 --window 8.454,39.253,91.766,118.185
+```
+
+To plot the full sheet, use:
+
+```sh
+musacad --plot shf08_shaft_holder.musa shf08_shaft_holder_sheet.pdf --paper A4 --portrait --scale 2:1 --window 0.000,0.000,95.919,144.949
+```
+
+On a Mac, use `/Applications/MusaCAD.app/Contents/MacOS/musacad_app` in place of `musacad`. On Windows, run `musacad.exe` from the install folder.
+
+## The code behind it
+
+The program separates drafting decisions from drawing generation. `PART` records the views, section, scale, callouts, dimensions, geometric tolerances and notes. `DECISIONS` adds the project and template settings.
+
+<Code code={'PART = ' + source.split('PART = ')[1].split('\n\ndef drawing_window')[0]} lang="python" title="Drafting decisions from make_drawing.py" />
+
+The rest of the program runs five stages: analyse the model, judge whether it is ready to draft, finalise the decisions, draw the sheet, and export it. The model has no material assigned, so the decisions supply aluminium 6061-T6 and record that choice.
+
+[Read the full program](/examples/shf08-source/make_drawing.py) · [Generator setup and model source](/examples/shf08-source/README.md) · [Download the template](/examples/shf08-source/template/template_musacad.musa)
+
+Regenerating the drawing needs headless FreeCAD 1.1.1 and fabrication_pipeline v0.17.2. The wiki builds from the committed `.musa`; it does not run this generator.
+
+## What the audits check
+
+The pipeline reads the finished drawing back. Its value audit compares the printed values with the manifest. Its layout audit checks leader crossings, ink on text, annotation spacing and sheet bounds. Both audits pass for this example with no findings or audit waivers.
+
+The drawing went through four iterations. The audits found an unplaced dimension, leaders crossing their own view, crowded annotations and a leader crossing a dimension line. Each was fixed by changing the drafting decisions and regenerating the sheet.
+
+The fits, finishes and notes are illustrative. This is a drafting example, not a released part.
+
+## Model credit
+
+The SHF08 model comes from the [FreeCAD Parts Library](https://github.com/FreeCAD/FreeCAD-library/tree/master/Mechanical%20Parts/Mountings/SHF08), under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). This example adds drawing views, dimensions, tolerances and notes. The model and derived drawings are excluded from the wiki's CC0 dedication; the generator is LGPL-3.0-or-later.
+
+Model SHA-256: `73354b227dcb51427df83e169306b465f171e9c48e9f34be39f33732bd902a13`.
+
+For a smaller example that runs with Python alone, see [Drawings from code](/scripting/drawings-from-code/).

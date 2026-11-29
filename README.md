@@ -81,18 +81,10 @@ fails the build (`scripts/check-staleness.mjs`).
 has a page), colour contrast in both themes, staleness, the build, links and anchors, and
 the accessibility, keyboard, layout and Lighthouse gates.
 
-The bearing housing has a separate drawing audit. With a local checkout of
-`fabrication_pipeline` and its built `tools/bin/musa_plot`, run:
-
-```sh
-npm run render
-python3 scripts/audit-bearing-housing.py ../fabrication_pipeline
-```
-
-It checks the stated values, measured dimensions, native datum and flatness frame,
-annotation spacing, A3 paper size and 1:1 scale. It also runs MusaCAD's text and line
-check. Results go in `.cache/bearing-housing-audit/`. This is a plain-sheet drawing
-check, not a check of a 3D model or manufacturing process.
+The SHF08 example uses a committed drawing from `fabrication_pipeline` v0.17.2.
+Its generator is in `examples/provenance/shf08/`, outside the build's generator list.
+The wiki plots the drawing with Musa CAD alone. The supplied value and layout
+reports have no findings or audit waivers.
 
 ## For AI tools and search engines
 
@@ -102,5 +94,5 @@ structured data on every page.
 
 ## Licence
 
-LGPL-3.0-or-later, the same as Musa CAD. The example drawings and code samples are also
-CC0, so they can be used without credit. See `LICENSE`.
+LGPL-3.0-or-later, the same as Musa CAD. Most example drawings and code samples are also
+CC0. The SHF08 model and derived drawings use CC BY 3.0; its generator uses LGPL-3.0-or-later. See `LICENSE`.
