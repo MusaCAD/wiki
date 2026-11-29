@@ -81,6 +81,19 @@ fails the build (`scripts/check-staleness.mjs`).
 has a page), colour contrast in both themes, staleness, the build, links and anchors, and
 the accessibility, keyboard, layout and Lighthouse gates.
 
+The bearing housing has a separate drawing audit. With a local checkout of
+`fabrication_pipeline` and its built `tools/bin/musa_plot`, run:
+
+```sh
+npm run render
+python3 scripts/audit-bearing-housing.py ../fabrication_pipeline
+```
+
+It checks the stated values, measured dimensions, native datum and flatness frame,
+annotation spacing, A3 paper size and 1:1 scale. It also runs MusaCAD's text and line
+check. Results go in `.cache/bearing-housing-audit/`. This is a plain-sheet drawing
+check, not a check of a 3D model or manufacturing process.
+
 ## For AI tools and search engines
 
 The site publishes `/llms.txt` (every page with a summary), `/llms-full.txt` (the text of

@@ -31,7 +31,7 @@ This example draws a machined bearing housing on a plain A3 sheet. It has more d
 
 The file uses separate layers for outlines, annotation, centre lines, hidden lines and section hatching. Dimensions are native dimension objects. The leaders, hatch, datum and tolerance frame are also editable objects in Musa CAD.
 
-The views are drawn in millimetres. The PDF is fitted to the sheet, so use the dimensions rather than measuring the print. This is a drafting example; check the design and tolerances before making a part.
+The views are drawn in millimetres. The A3 PDF is plotted at 1:1. Print at actual size to keep that scale. Use the stated dimensions when making the part. This is a drafting example; check the design and tolerances before making a part.
 
 ## Generate and plot it
 
@@ -40,7 +40,7 @@ The program uses only Python's standard library. Download it, then run:
 ```sh
 python3 bearing-housing.py bearing-housing.musa
 musacad --check bearing-housing.musa --window 0,0,400,270
-musacad --plot bearing-housing.musa bearing-housing.pdf --paper A3 --landscape --window 0,0,400,270
+musacad --plot bearing-housing.musa bearing-housing.pdf --paper A3 --landscape --window 0,0,400,270 --scale 1:1
 ```
 
 On a Mac, use `/Applications/MusaCAD.app/Contents/MacOS/musacad_app` in place of `musacad`. On Windows, run `musacad.exe` from the install folder.

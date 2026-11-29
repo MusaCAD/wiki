@@ -7,7 +7,7 @@
 python3 bearing-housing.py bearing-housing.musa
 musacad --check bearing-housing.musa --window 0,0,400,270
 musacad --plot bearing-housing.musa bearing-housing.pdf --paper A3 --landscape \
-    --window 0,0,400,270
+    --window 0,0,400,270 --scale 1:1
 
 The views are drawn in millimetres at full size. Section A-A passes through the
 central bore, not the mounting holes. Change the dimensions here to make a variant.
@@ -61,9 +61,9 @@ def drawing():
         records.append(f'DIM {kind} {coords} 0 {props(1)} {overrides} {tol} {upper:g} {lower:g} 0 0 {angle:g}\n\n{suffix}\n')
         records.append('')  # no text override: display the measured value
 
-    def hatch(points):
+    def hatch(points, pattern="ANSI31", layer=4):
         coords = ' '.join(f'{x:g} {y:g}' for x, y in points)
-        records.append(f'HATCH 1 {len(points)} {coords} 25 0 0 0 {props(4)}\nANSI31')
+        records.append(f'HATCH 1 {len(points)} {coords} 25 0 0 0 {props(layer)}\n{pattern}')
 
     def rounded_rectangle(x, y, w, h, r):
         line((x+r,y),(x+w-r,y)); line((x+w,y+r),(x+w,y+h-r))
@@ -95,8 +95,8 @@ def drawing():
     text(207,234,f'COUNTERBORE %%c{COUNTERBORE:g} X {COUNTERBORE_DEPTH:g} DEEP')
     text(207,228,'FROM TOP FACE')
     for ax in (x-9,x+WIDTH+9):
-        line((ax,cy+10),(ax,cy-10),1)
-        poly([(ax,cy-10),(ax-1.3,cy-6),(ax+1.3,cy-6)],1)
+        line((ax,cy+10),(ax,cy-10))
+        hatch([(ax,cy+10),(ax-1.3,cy+6),(ax+1.3,cy+6)], "SOLID", 0)
         text(ax-1,cy+13,'A',4)
     text(80,118,'TOP VIEW',3.5)
 
@@ -137,7 +137,7 @@ def drawing():
     line((ex+DEPTH/2,ey-7),(ex+DEPTH/2,ey+THICKNESS+7),2)
     text(273,151,'END VIEW',3.5)
     text(220,123,'BEARING HOUSING',5)
-    text(220,113,'All dimensions in mm. Do not scale the print.')
+    text(220,113,'All dimensions in mm. Scale 1:1 on A3.')
     text(220,102,'Material: aluminium 6061-T6.')
     text(220,94,'General tolerance: +/-0.1 mm; angles +/-0.5 deg.')
     text(220,86,'Bore: %%c40 H7, 40.000 to 40.025 mm.')
