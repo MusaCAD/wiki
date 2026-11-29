@@ -81,6 +81,11 @@ fails the build (`scripts/check-staleness.mjs`).
 has a page), colour contrast in both themes, staleness, the build, links and anchors, and
 the accessibility, keyboard, layout and Lighthouse gates.
 
+The SHF08 example uses a committed drawing from `fabrication_pipeline` v0.17.2.
+Its generator is in `examples/provenance/shf08/`, outside the build's generator list.
+The wiki plots the drawing with Musa CAD alone. The supplied value and layout
+reports have no findings or audit waivers.
+
 ## For AI tools and search engines
 
 The site publishes `/llms.txt` (every page with a summary), `/llms-full.txt` (the text of
@@ -89,5 +94,5 @@ structured data on every page.
 
 ## Licence
 
-LGPL-3.0-or-later, the same as Musa CAD. The example drawings and code samples are also
-CC0, so they can be used without credit. See `LICENSE`.
+LGPL-3.0-or-later, the same as Musa CAD. Most example drawings and code samples are also
+CC0. The SHF08 model and derived drawings use CC BY 3.0; its generator uses LGPL-3.0-or-later. See `LICENSE`.

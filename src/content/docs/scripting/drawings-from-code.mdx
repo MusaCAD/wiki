@@ -4,8 +4,8 @@
 title: Drawings from code
 description: Write a Musa CAD drawing from a short Python program, check it and print it to PDF. The picture on this page is made by exactly the code shown.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: guide
 sidebar:
@@ -21,6 +21,12 @@ import flangeMusa from '../../../../public/examples/flange.musa?raw';
 A Musa CAD drawing is a plain text file. That means any program can write one: a Python script, a spreadsheet macro, a web service, or an AI agent. This page walks through a short Python program that draws a flange. Change a number at the top, run it again, and you get a new drawing.
 
 <Figure id="flange" alt="A round flange drawn in outline: an outer circle 120 across, a central bore, six bolt holes evenly spaced on a circle, horizontal and vertical centre lines, a dimension under it reading 120.00, and the title FLANGE, 6 HOLES ON PCD 90 above it." caption="This drawing was written by the program below and printed by Musa CAD when this page was built." />
+
+## A more detailed drawing
+
+The [SHF08 shaft holder example](/scripting/shf08-shaft-holder/) takes a FreeCAD model through the fabrication pipeline to an annotated drawing, with a hatched section, fits, geometric tolerances and machining notes.
+
+<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view, section A-A, hole callouts, six dimensions, datum A and machining notes." caption="A drawing from a 3D model, plotted by Musa CAD 0.10.0 without the title block." />
 
 ## The program
 

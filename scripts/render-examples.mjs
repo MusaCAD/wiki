@@ -3,18 +3,20 @@
 
 // Plot every drawing in examples/ with the pinned engine release and convert the PDF to SVG.
 //
-//   examples/<id>.musa        the drawing (CC0)
+//   examples/<id>.musa        the drawing (see examples/README.md for licences)
 //   examples/<id>.py          or a program that writes it: run as `python3 -I <id>.py <out.musa>`,
 //                             so the code a page shows is the code that made the picture
 //   examples/<id>.plotargs    optional: the `--plot` options on one line (default: --paper A4
 //                             --landscape); lines starting with # are comments
 //   public/rendered/<id>.svg  the illustration the pages embed
-//   public/examples/<id>.musa the download
+//   public/examples/<id>.musa the editable drawing download
+//   public/examples/<id>.pdf  the plotted sheet download
+//   public/examples/<id>.py   the generator download, when present
 //   src/data/rendered.json    the manifest <Figure> reads: engine version, args, size, hash
 //
 // A drawing that fails to plot fails the build, so a change in Musa CAD that breaks an example is
 // caught here, before a reader sees it.
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, basename } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -33,6 +35,8 @@ mkdirSync(OUT_SVG, { recursive: true });
 mkdirSync(OUT_FILES, { recursive: true });
 mkdirSync(WORK, { recursive: true });
 
+cpSync(join(EXAMPLES, 'provenance/shf08'), join(OUT_FILES, 'shf08-source'), { recursive: true });
+
 const previous = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
 const manifest = {};
 // Programs that write drawings run first; their output joins the hand-written drawings.
@@ -47,6 +51,7 @@ for (const g of generators) {
     process.exit(1);
   }
   generated.set(`${id}.musa`, out);
+  copyFileSync(join(EXAMPLES, g), join(OUT_FILES, g));
 }
 const files = [
   ...(existsSync(EXAMPLES) ? readdirSync(EXAMPLES).filter((f) => f.endsWith('.musa')) : []),
@@ -69,7 +74,7 @@ for (const file of files) {
   const hash = sha(readFileSync(src));
   const svgPath = join(OUT_SVG, `${id}.svg`);
   const prev = previous[id];
-  if (prev && prev.engine === engine.version && prev.args === args && prev.hash === hash && existsSync(svgPath)) {
+  if (prev && prev.engine === engine.version && prev.args === args && prev.hash === hash && existsSync(svgPath) && existsSync(join(OUT_FILES, `${id}.pdf`))) {
     manifest[id] = prev;
     copyFileSync(src, join(OUT_FILES, file));
     continue;
@@ -81,6 +86,7 @@ for (const file of files) {
     console.error(`render: ${file} failed (exit ${r.status}):\n${r.stderr || r.stdout}`);
     continue;
   }
+  copyFileSync(pdf, join(OUT_FILES, `${id}.pdf`));
   const c = spawnSync('pdftocairo', ['-svg', pdf, svgPath], { encoding: 'utf8' });
   if (c.status !== 0) {
     failed++;

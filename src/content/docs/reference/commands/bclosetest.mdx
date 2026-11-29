@@ -1,0 +1,16 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: BCLOSETEST
+description: Close a temporary block test, discard its edits and return to the Block Editor with its geometry, selection and undo history preserved.
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
+status: complete
+kind: command
+command: BCLOSETEST
+---
+
+BCLOSETEST closes the temporary [Test Block](/reference/commands/btestblock/) session and returns to the Block Editor. You can also choose **Close Test Block** on the test ribbon.
+
+Changes made during the test are discarded. The editor keeps the geometry, selection and undo history it had before the test. Save the block from the editor when you are ready.

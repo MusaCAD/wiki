@@ -1,0 +1,20 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: BTESTBLOCK
+description: Test a temporary block reference from the current Block Editor contents, including unsaved changes, then return to the editor.
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
+status: complete
+kind: command
+command: BTESTBLOCK
+---
+
+Run BTESTBLOCK from the [Block Editor](/reference/commands/bedit/), or choose **Test Block** on its ribbon. It opens a temporary reference using the editor's current contents, including unsaved changes.
+
+Use the test to check a static block before saving it. Edits made in the test are temporary. Running BTESTBLOCK again starts a fresh test from the editor's contents.
+
+Choose **Close Test Block** on the contextual ribbon, or run [BCLOSETEST](/reference/commands/bclosetest/), to return to the editor. Its unsaved geometry, selection and undo history are kept. Close the test before saving or switching drawings.
+
+Test Block supports static blocks. Dynamic-block parameters, actions and AutoCAD dynamic-block interchange are not supported.

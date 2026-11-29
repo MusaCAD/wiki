@@ -26,7 +26,7 @@ const downloads = [
 	r.assets.includes('exe') && { label: 'Windows installer', href: dl(`MusaCAD-${r.version}-x86_64-setup.exe`) },
 	r.assets.includes('appimage') && { label: 'Linux AppImage', href: dl(`MusaCAD-${r.version}-x86_64.AppImage`) },
 	r.assets.includes('flatpak') && { label: 'Linux Flatpak file', href: dl(`MusaCAD-${r.version}.flatpak`) },
-	r.assets.includes('dmg') && { label: 'macOS disk image (preview)', href: dl(`MusaCAD-${r.version}-arm64.dmg`) },
+	r.assets.includes('dmg') && { label: compareVersions(r.version, '0.10.0') >= 0 ? 'macOS disk image' : 'macOS disk image (preview)', href: dl(`MusaCAD-${r.version}-arm64.dmg`) },
 ].filter(Boolean) as { label: string; href: string }[];
 const date = new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---

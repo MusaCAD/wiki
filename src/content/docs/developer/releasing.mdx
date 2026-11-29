@@ -4,8 +4,8 @@
 title: Releasing
 description: How a Musa CAD release is made. The version number, the checks before tagging, what the tag builds, verifying each package, publishing, Flathub, and the wiki's sync.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: developer
 sidebar:
@@ -24,7 +24,7 @@ A stable release uses a git tag, `vX.Y.Z`. The release workflows build and attac
 | Linux | `MusaCAD-<version>-x86_64.AppImage` | `packaging/linux/build_appimage.sh`, locally and in CI |
 | Linux | `MusaCAD-<version>.flatpak` | `packaging/flatpak/build_flatpak.sh`, locally |
 | Windows | `MusaCAD-<version>-x86_64-setup.exe` and its `.sha256` | the Windows workflow |
-| macOS | `MusaCAD-<version>-arm64.dmg` | the macOS workflow; 0.9.0 uses a separate experimental release |
+| macOS | `MusaCAD-<version>-arm64.dmg` | the macOS workflow |
 
 The version number lives in one place: `project(MusaCAD VERSION X.Y.Z ...)` in the top `CMakeLists.txt`.
 
@@ -57,7 +57,7 @@ The version number lives in one place: `project(MusaCAD VERSION X.Y.Z ...)` in t
 
 </Steps>
 
-Record the checks actually completed for each package. Version 0.9.0 includes the Windows installer built by CI, with physical Windows runtime testing marked as pending. Test both the Start menu app and `musacad.exe --check` and `--plot` on Windows, and report those results separately from a successful build.
+Record the checks actually completed for each package. Test both the Start menu app and `musacad.exe --check` and `--plot` on Windows, and report those results separately from a successful build.
 
 ### The installer's checksum
 

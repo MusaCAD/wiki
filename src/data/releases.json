@@ -1,5 +1,19 @@
 [
   {
+    "id": "0.10.0",
+    "version": "0.10.0",
+    "tag": "v0.10.0",
+    "date": "2026-11-29",
+    "formatVersion": 50,
+    "assets": [
+      "exe",
+      "appimage",
+      "flatpak",
+      "dmg"
+    ],
+    "summary": "Mac support, Test Block, a floating multiline text editor, Zoom Object and fixes for saving, plotting and everyday drafting."
+  },
+  {
     "id": "0.9.0",
     "version": "0.9.0",
     "tag": "v0.9.0",
