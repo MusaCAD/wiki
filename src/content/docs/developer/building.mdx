@@ -4,8 +4,8 @@
 title: Building Musa CAD
 description: Build Musa CAD from source on Linux, Windows and macOS. Prerequisites, the CMake presets, where the programs land, DWG support, sanitizer builds and the headless smoke test.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: developer
 sidebar:
@@ -38,13 +38,13 @@ On Debian or Ubuntu:
 
 ```sh
 sudo apt-get install -y build-essential cmake ninja-build qt6-base-dev libqt6opengl6-dev qt6-svg-dev
-git clone --branch v0.9.0 https://github.com/MusaCAD/MusaCAD.git
+git clone --branch v0.10.0 https://github.com/MusaCAD/MusaCAD.git
 cd MusaCAD
 cmake --preset release
 cmake --build --preset release
 ```
 
-The program is `build/release/bin/musacad_app`. To draw, it needs a graphics driver with OpenGL 4.5 (Mesa for Intel and AMD, or NVIDIA's driver).
+The program is `build/release/bin/musacad_app`. To draw, it needs a graphics driver with OpenGL 4.1 (Mesa for Intel and AMD, or NVIDIA's driver).
 
 </TabItem>
 <TabItem label="Windows">
@@ -68,17 +68,17 @@ The build tree has no Qt DLLs next to the programs. To run one from there, put `
 </TabItem>
 <TabItem label="macOS">
 
-Use the experimental Mac tag rather than the stable `v0.9.0` tag. With Qt 6, Ninja and `rsvg-convert` installed:
+Use the regular release tag. With Qt 6, Ninja and `rsvg-convert` installed:
 
 ```sh
 brew install qt ninja librsvg
-git clone --branch macos-experimental-0.9.0-1 https://github.com/MusaCAD/MusaCAD.git
+git clone --branch v0.10.0 https://github.com/MusaCAD/MusaCAD.git
 cd MusaCAD
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_SANITIZERS=OFF -DENABLE_TSAN=OFF
 cmake --build build --target musacad_app
 ```
 
-This experimental tag adds an OpenGL 4.1 drawing window for Apple silicon Macs. The stable v0.9.0 tag predates that work. See [Install on macOS](/get-started/install-macos/) for requirements and testing status. Making the app bundle and disk image is described in [Packaging](/developer/packaging/#macos-disk-image).
+The Mac app uses OpenGL 4.1. See [Install on macOS](/get-started/install-macos/) for requirements. Making the app bundle and disk image is described in [Packaging](/developer/packaging/#macos-disk-image).
 
 </TabItem>
 </Tabs>

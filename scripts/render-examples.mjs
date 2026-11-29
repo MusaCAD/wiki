@@ -9,7 +9,9 @@
 //   examples/<id>.plotargs    optional: the `--plot` options on one line (default: --paper A4
 //                             --landscape); lines starting with # are comments
 //   public/rendered/<id>.svg  the illustration the pages embed
-//   public/examples/<id>.musa the download
+//   public/examples/<id>.musa the editable drawing download
+//   public/examples/<id>.pdf  the plotted sheet download
+//   public/examples/<id>.py   the generator download, when present
 //   src/data/rendered.json    the manifest <Figure> reads: engine version, args, size, hash
 //
 // A drawing that fails to plot fails the build, so a change in Musa CAD that breaks an example is
@@ -47,6 +49,7 @@ for (const g of generators) {
     process.exit(1);
   }
   generated.set(`${id}.musa`, out);
+  copyFileSync(join(EXAMPLES, g), join(OUT_FILES, g));
 }
 const files = [
   ...(existsSync(EXAMPLES) ? readdirSync(EXAMPLES).filter((f) => f.endsWith('.musa')) : []),
@@ -69,7 +72,7 @@ for (const file of files) {
   const hash = sha(readFileSync(src));
   const svgPath = join(OUT_SVG, `${id}.svg`);
   const prev = previous[id];
-  if (prev && prev.engine === engine.version && prev.args === args && prev.hash === hash && existsSync(svgPath)) {
+  if (prev && prev.engine === engine.version && prev.args === args && prev.hash === hash && existsSync(svgPath) && existsSync(join(OUT_FILES, `${id}.pdf`))) {
     manifest[id] = prev;
     copyFileSync(src, join(OUT_FILES, file));
     continue;
@@ -81,6 +84,7 @@ for (const file of files) {
     console.error(`render: ${file} failed (exit ${r.status}):\n${r.stderr || r.stdout}`);
     continue;
   }
+  copyFileSync(pdf, join(OUT_FILES, `${id}.pdf`));
   const c = spawnSync('pdftocairo', ['-svg', pdf, svgPath], { encoding: 'utf8' });
   if (c.status !== 0) {
     failed++;

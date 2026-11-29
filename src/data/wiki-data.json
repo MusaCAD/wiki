@@ -1,7 +1,7 @@
 {
   "cli": {
     "help": "Musa CAD -- 2D CAD engine\n\nUsage:\n  musacad [<drawing>]              open a drawing in the GUI\n  musacad --check <drawing> [check options]\n                                   read a drawing, check its text, report, exit\n  musacad --plot <drawing> <out.pdf> [plot options]\n                                   plot to PDF headlessly (no display needed)\n  musacad --dump-wiki-data <out.json>\n                                   write the commands, ribbon and keyboard\n                                   shortcuts as JSON, for the documentation\n  musacad --help                   show this help\n  musacad --version                show the version\n\n<drawing> is a .musa file, or a .dxf file (loaded through the DXF importer).\n\nPlot options:\n  --paper <name>    sheet: A4 A3 A2 A1 A0 Letter Tabloid   (default A4)\n  --landscape       sheet orientation                      (default)\n  --portrait        sheet orientation\n  --extents         plot the drawing's extents             (default)\n  --window x0,y0,x1,y1   plot an explicit world rectangle\n  --fit             scale the area to fill the sheet       (default)\n  --scale <n:m>     plot n mm per m drawing units, e.g. 1:5\n  --monochrome      plot everything black (the mono CTB style)\n\nCheck options:\n  --window x0,y0,x1,y1   the frame text must stay inside (default: the\n                    drawing's largest rectangle)\n  --lines           also report text that a line crosses\n  --json            print the report as JSON\n\nExit codes:\n  0  success\n  1  usage error (bad command line)\n  2  the drawing could not be read or parsed\n  3  the output could not be written\n  4  --check: text overlaps text, leaves the frame, crosses a line (--lines)\n     or uses a character the font has no glyph for\n\nSingle-dash options are passed through to Qt (e.g. -platform offscreen).\n",
-    "version": "Musa CAD 0.9.0"
+    "version": "Musa CAD 0.10.0"
   },
   "commands": [
     {
@@ -843,6 +843,7 @@
       ],
       "description": "Close the Block Editor, saving the block or not.",
       "dimvar": false,
+      "icon": "assets/ribbon/block-close.svg",
       "name": "BCLOSE",
       "opening": {
         "echo": [
@@ -851,6 +852,23 @@
         "prompt": "Save changes to block? [Yes/No] <Yes>: "
       },
       "primaryAlias": "BCLOSE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "BCLOSETEST"
+      ],
+      "description": "Discard test changes and return to the Block Editor.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-close.svg",
+      "name": "BCLOSETEST",
+      "opening": {
+        "echo": [
+          "Command: BCLOSETEST"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BCLOSETEST",
       "setvar": false
     },
     {
@@ -1001,6 +1019,7 @@
       ],
       "description": "Save the block in the Block Editor, which stays open.",
       "dimvar": false,
+      "icon": "assets/ribbon/save.svg",
       "name": "BSAVE",
       "opening": {
         "echo": [
@@ -1009,6 +1028,23 @@
         "finished": true
       },
       "primaryAlias": "BSAVE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "BTESTBLOCK"
+      ],
+      "description": "Try the current block in a temporary session without changing its definition.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-test.svg",
+      "name": "BTESTBLOCK",
+      "opening": {
+        "echo": [
+          "Command: BTESTBLOCK"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BTESTBLOCK",
       "setvar": false
     },
     {
@@ -6958,7 +6994,7 @@
     "DIMTXTDIRECTION",
     "DIMTFAC"
   ],
-  "formatVersion": 49,
+  "formatVersion": 50,
   "generator": "musacad --dump-wiki-data",
   "schema": 1,
   "setvarNames": [
@@ -8536,6 +8572,27 @@
                   },
                   {
                     "command": "Z",
+                    "label": "Zoom Window",
+                    "macro": [
+                      "W"
+                    ]
+                  },
+                  {
+                    "command": "Z",
+                    "label": "Zoom Object",
+                    "macro": [
+                      "O"
+                    ]
+                  },
+                  {
+                    "command": "Z",
+                    "label": "Zoom Previous",
+                    "macro": [
+                      "P"
+                    ]
+                  },
+                  {
+                    "command": "Z",
                     "label": "Zoom All",
                     "macro": [
                       "A"
@@ -8557,7 +8614,10 @@
                   },
                   {
                     "command": "Z",
-                    "label": "Zoom Scale"
+                    "label": "Zoom Scale",
+                    "macro": [
+                      "S"
+                    ]
                   }
                 ],
                 "split": true
@@ -8898,6 +8958,10 @@
               {
                 "command": "BSAVE",
                 "label": "Save Block"
+              },
+              {
+                "command": "BTESTBLOCK",
+                "label": "Test Block"
               }
             ]
           },
@@ -8912,6 +8976,21 @@
           }
         ],
         "title": "Block Editor"
+      },
+      {
+        "contextual": true,
+        "panels": [
+          {
+            "title": "Close",
+            "tools": [
+              {
+                "command": "BCLOSETEST",
+                "label": "Close Test Block"
+              }
+            ]
+          }
+        ],
+        "title": "Test Block"
       }
     ],
     "shortcuts": [
@@ -9159,10 +9238,10 @@
       }
     ]
   },
-  "version": "0.9.0",
+  "version": "0.10.0",
   "generatedFrom": {
-    "engine": "the v0.9.0 release AppImage",
-    "reports": "Musa CAD 0.9.0",
-    "source": "v0.9.0-4-g1697cfc"
+    "engine": "the v0.10.0 release AppImage",
+    "reports": "Musa CAD 0.10.0",
+    "source": "v0.10.0-2-gc41d4b4"
   }
 }

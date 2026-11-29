@@ -14,3 +14,5 @@ plotting fails the build.
 The files use the native text format. Older format versions load in every newer release, so an
 example written in a simple early version keeps rendering across releases; the version the
 file declares is the version it was written in, not the version it was last rendered with.
+
+`bearing-housing.py` adds a three-view machining drawing with a hatched section, dimensions, bore limits, a datum and a flatness frame on a plain A3 sheet. The build also publishes PDFs and the Python programs alongside the drawings.

@@ -1,6 +1,6 @@
 {
-  "current": 49,
-  "from": "v0.9.0",
+  "current": 50,
+  "from": "v0.10.0",
   "history": [
     {
       "version": 1,
@@ -146,7 +146,7 @@
       "release": "0.2.0",
       "notes": [
         "dimension text override + text offset -- two trailing fields on the DIM record (the offset) plus a third content line (the raw override, which may contain spaces). Detected by token count; v1-v18 dimensions load with no override and a zero offset, i.e. exactly today's derived placement",
-        "the label displacement inline, the raw override on its own line (it may"
+        "the label displacement inline, the override on its own line (it may"
       ]
     },
     {
@@ -373,12 +373,12 @@
     },
     {
       "version": 46,
-      "release": null,
+      "release": "0.9.0",
       "notes": []
     },
     {
       "version": 47,
-      "release": null,
+      "release": "0.9.0",
       "notes": [
         "block content -- how collected blocks are laid out, the name",
         "Multileader type Block, its source block"
@@ -386,15 +386,22 @@
     },
     {
       "version": 48,
-      "release": null,
+      "release": "0.9.0",
       "notes": [
         "LTTEXT after scale rotation flags x y style text -- the text the linetype just"
       ]
     },
     {
       "version": 49,
-      "release": null,
+      "release": "0.9.0",
       "notes": []
+    },
+    {
+      "version": 50,
+      "release": "0.10.0",
+      "notes": [
+        "DIM prefix/suffix, text override and inspection label/rate escape backslashes and newlines. Versions through v49 retain their literal string interpretation"
+      ]
     }
   ]
 }

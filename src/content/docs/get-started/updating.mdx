@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: Updating Musa CAD
-description: Update Musa CAD to 0.9.0, check which copy is running and understand Flatpak updates, version numbers and drawing compatibility.
+description: Update Musa CAD to 0.10.0, check which copy is running and understand Flatpak updates, version numbers and drawing compatibility.
 tier: assisted
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: guide
 sidebar:
   order: 9
 ---
 
-The latest stable release is **0.9.0**. Save your drawings and close Musa CAD before replacing an installed package.
+The latest stable release is **0.10.0**. Save your drawings and close Musa CAD before replacing an installed package.
 
 ## Check the version you are running
 
@@ -25,12 +25,12 @@ flatpak run org.musacad.MusaCAD --version
 For an AppImage, use its full path:
 
 ```sh
-./MusaCAD-0.9.0-x86_64.AppImage --version
+./MusaCAD-0.10.0-x86_64.AppImage --version
 ```
 
-Both 0.9.0 packages print `Musa CAD 0.9.0`. On Windows, use `musacad.exe --version` from the install folder.
+Both 0.10.0 packages print `Musa CAD 0.10.0`. On Windows, use `musacad.exe --version` from the install folder.
 
-The **Built** date in About is not a reliable way to identify the 0.9.0 package. Reproducible package builds can replace compiler timestamps with a fixed date. Use the version and the package source instead.
+About also shows the source revision. Include the version, revision and package source when reporting a problem.
 
 ## Flathub
 
@@ -75,18 +75,18 @@ Flathub builds and publishes separately from GitHub. A release appearing on GitH
 
 ## AppImage or Flatpak bundle
 
-Download the new package and its `.sha256` file from the [0.9.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.9.0). Keep both files in the same folder and verify the AppImage with:
+Download the new package and its `.sha256` file from the [0.10.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.10.0). Keep both files in the same folder and verify the AppImage with:
 
 ```sh
-sha256sum -c MusaCAD-0.9.0-x86_64.AppImage.sha256
-chmod +x MusaCAD-0.9.0-x86_64.AppImage
-./MusaCAD-0.9.0-x86_64.AppImage
+sha256sum -c MusaCAD-0.10.0-x86_64.AppImage.sha256
+chmod +x MusaCAD-0.10.0-x86_64.AppImage
+./MusaCAD-0.10.0-x86_64.AppImage
 ```
 
 Update any shortcut that still points to the old AppImage. For a bundle, verify its matching checksum and install it with:
 
 ```sh
-flatpak install --user MusaCAD-0.9.0.flatpak
+flatpak install --user MusaCAD-0.10.0.flatpak
 ```
 
 ## Windows
@@ -95,12 +95,12 @@ Download and run the new installer over the existing installation. Musa CAD's **
 
 ## macOS
 
-Use the separate [experimental Mac release](/get-started/install-macos/). Its app version is 0.9.0, but its release name is `macos-experimental-0.9.0-1`. Stable release notifications do not identify every experimental build.
+Download the new DMG from the regular release, close Musa CAD and replace the app in Applications. See [Install on macOS](/get-started/install-macos/).
 
 ## Update notifications
 
-In **0.9.0**, the daily update check shows a notice in the **status bar** when a newer stable version is available. Click it for details, or use **Check for Updates** in the application menu. Automatic checks can be turned off in Options.
+In **0.10.0**, the daily update check shows a small icon **beside command search** when a newer stable version is available. Click it for details, or use **Check for Updates** in the application menu. Automatic checks can be turned off in Options.
 
 ## Keep drawings compatible
 
-Version 0.9.0 opens older drawings and saves **format 49**. A drawing saved by it needs 0.9.0 or newer. Keep a backup if someone still needs the older native file. You can send a DXF exchange copy, but check the exported drawing for any changes. See [The .musa format](/file-formats/musa-format/) and [DXF files](/file-formats/dxf/).
+Version 0.10.0 opens older drawings and saves **format 50**. A drawing saved by it needs 0.10.0 or newer. Keep a backup if someone still needs the older native file. You can send a DXF exchange copy, but check the exported drawing for any changes. See [The .musa format](/file-formats/musa-format/) and [DXF files](/file-formats/dxf/).

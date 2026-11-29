@@ -4,8 +4,8 @@
 title: "MTEXT"
 description: "The MTEXT (MT, T) command in Musa CAD places a paragraph of text that wraps inside a box you draw. How to set its height, justification, line spacing and width, type symbols, and edit the text afterwards."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: command
 command: "MTEXT"
@@ -15,7 +15,7 @@ MTEXT writes a paragraph of text, such as a general note on a drawing. You draw 
 
 ## How it works
 
-Type `MT` (or `T`) and press <kbd>Enter</kbd>. Musa CAD shows the current text style and height. Click the first corner of the box, then the opposite corner. Then type the text and press <kbd>Enter</kbd>.
+Type `MT` (or `T`) and press <kbd>Enter</kbd>. Musa CAD shows the current text style and height. Click the first corner of the box, then the opposite corner. The floating text editor opens. Type the text, then press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save it.
 
 ```musacad
 Command: MT
@@ -24,8 +24,6 @@ Specify first corner: (click a point)
 Specify opposite corner or [Height/Justify/Line spacing/Rotation/Style/Width/Columns]: H
 Specify height <2.5000>: 3.5
 Specify opposite corner or [Height/Justify/Line spacing/Rotation/Style/Width/Columns]: (click the opposite corner)
-Enter text: ALL DIMENSIONS IN MM. REMOVE ALL SHARP EDGES.
-MText placed.
 ```
 
 While you choose the opposite corner, a rectangle follows the cursor. An arrow inside it shows which way the text will grow: down from a top justification, up from a bottom one, and both ways from the middle.
@@ -48,15 +46,13 @@ After each option, Musa CAD asks for the opposite corner again, so you can set s
 
 ## Typing the text
 
-At `Enter text:` type the whole paragraph on one line. Musa CAD wraps it to the width of the box. Press <kbd>Enter</kbd> to place it.
+The floating editor lets you choose a font, set the height, and apply bold, italic, underline, overline, strikethrough, colour and symbols to selected characters. Press <kbd>Enter</kbd> for a new paragraph, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save, or <kbd>Esc</kbd> to cancel.
 
-The same text codes work as in single-line text: `%%d` for °, `%%p` for ±, `%%c` for ⌀, `\U+XXXX` for any character by its Unicode number, and the rest listed under [Text codes](/reference/commands/text/#text-codes) on the TEXT page. In MTEXT, `%%o` and `%%u` are taken out, but no overline or underline is drawn yet.
-
-Text that comes from an AutoCAD drawing keeps its MTEXT formatting codes, such as `\H` for height, `\C` for colour and `\S` for stacked fractions, and Musa CAD draws them.
+Text codes such as `%%d` for °, `%%p` for ± and `%%c` for ⌀ also work. Imported text keeps its formatting codes. If the editor cannot represent a formatting code, it offers source editing so the code is kept.
 
 ## Editing the text afterwards
 
-Double-click the text when no command is running. The **Edit MText** window opens with the text in a box, codes and all. Here <kbd>Enter</kbd> starts a new line, so this is where you split the text into separate paragraphs. Click **OK** to save the change, or **Cancel** to leave the text as it was. The change is one undo step, and the text keeps its layer, position and other properties.
+Double-click the text when no command is running to open the same floating editor. Select the words you want to format, or edit the whole paragraph. Saving is one undo step; the text keeps its position and layer.
 
 You can also:
 
@@ -75,7 +71,7 @@ You can also:
 
 ## Compared with AutoCAD
 
-MTEXT uses the prompts AutoCAD users know, with AutoCAD's single line spacing of 5/3 of the text height. Columns are not available yet, and formatting only some of the words (another height or colour) cannot be done from MTEXT's prompts; the developers list it as planned, and text from AutoCAD drawings keeps such formatting.
+MTEXT uses the prompts AutoCAD users know, with AutoCAD's single line spacing of 5/3 of the text height. Columns are not available yet. Use the floating editor to format selected words. Unsupported imported formatting stays available through source editing.
 
 ## Next
 

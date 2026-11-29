@@ -1,0 +1,55 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: Musa CAD 0.10.0 is out
+description: Musa CAD now runs on Mac, with Test Block, a floating multiline text editor, Zoom Object and fixes for everyday drafting.
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
+status: complete
+kind: blog
+date: 2026-11-29
+authors: pranay
+tags: [release]
+excerpt: Now on Mac, with better block testing, text editing and navigation.
+---
+
+Musa CAD 0.10.0 is available for **Windows, Linux and Mac**. This release adds tools for checking blocks, formatting text and finding your way around a drawing.
+
+## Draw on your Mac
+
+The regular release now includes a Mac app for **Apple silicon and macOS 12 or later**. Draw, edit, save and print to PDF with the same drafting tools available on Windows and Linux. The viewport uses OpenGL 4.1.
+
+Download the DMG and drag the app into Applications. The package is not Apple-notarized; the [Mac installation guide](/get-started/install-macos/) explains how to verify it and open it through macOS security settings. Intel Macs are not supported by this package.
+
+## Check a block before saving
+
+[Test Block](/reference/commands/btestblock/) opens a temporary reference from the Block Editor, including unsaved changes. Try it, then choose **Close Test Block** to return. Test edits are discarded, and the editor keeps its geometry, selection and undo history.
+
+Blocks with a nonzero base point now insert and plot in the right place, including nested, rotated and scaled references. Saving through BEDIT or REFEDIT keeps the block's insertion units.
+
+Test Block works with static definitions. Dynamic-block parameters and actions are not supported.
+
+## Format text in place
+
+[MTEXT](/reference/commands/mtext/) now opens a floating editor. Select words to change their font, height, colour or formatting, and insert symbols from the editor. Ctrl+Enter saves; Esc cancels. Unsupported imported formatting stays available as source.
+
+## Move around a drawing
+
+[Zoom Object](/reference/commands/zoom/) fits selected objects, or asks for a selection. Object, Window and Previous are available on the ribbon and navigation bar. Zoom All includes drawing limits and visible geometry.
+
+The viewport also stops redrawing while idle and resumes when you move the mouse, type or change the drawing.
+
+## Saving and updates
+
+- Save dialogs start with the drawing's name and extension. Open Drawing also offers **All files** for drawings saved without an extension.
+- An available update appears as an icon beside command search. Hover over it for the version or click for details.
+- About and diagnostics show the source revision.
+- Windows laptops prefer the dedicated GPU. Existing graphics preferences are kept, and the installer selects the `.musa` file association by default.
+- Dimension text with line breaks or backslashes survives saving and reopening. Rotated linear dimensions imported from DXF use the horizontal angle when the file leaves it out.
+
+## Install or update
+
+Get the Windows installer, Linux AppImage or Flatpak bundle, or Mac DMG from the [0.10.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.10.0). Linux users can also install from [Flathub](https://flathub.org/apps/org.musacad.MusaCAD), which publishes updates separately.
+
+Version 0.10.0 opens older drawings and saves **native format 50**. Keep a copy before saving a drawing that still needs to open in 0.9.0. See [Updating Musa CAD](/get-started/updating/) and the [full release notes](/releases/v0-10-0/).

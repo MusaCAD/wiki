@@ -1,15 +1,18 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BEDIT"
 description: "The BEDIT (BE) command in Musa CAD: Open the Block Editor on a block: its objects to edit, the rest of the drawing hidden. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
-appliesTo: 0.9.0
-lastVerified: 2026-11-13
-status: stub
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
+status: complete
 kind: command
 command: "BEDIT"
-tableOfContents: false
 ---
+
+BEDIT opens a block definition on its own so you can edit its objects without the rest of the drawing in the way. Save changes with [BSAVE](/reference/commands/bsave/) or close the editor with [BCLOSE](/reference/commands/bclose/).
+
+Use **Test Block** on the ribbon, or [BTESTBLOCK](/reference/commands/btestblock/), to try the current contents before saving. **Close Test Block** returns to the editor and discards test edits.
+
+Saving preserves the block's insertion units. Closing a drawing or quitting waits for the Block Editor to close, so its save choice is not skipped.

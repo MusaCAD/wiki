@@ -4,8 +4,8 @@
 title: Musa CAD Wiki
 description: The official guide to Musa CAD, the free 2D CAD program that works like AutoCAD. Install it, draw your first part, look up any command, and automate your drawings.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: landing
 tableOfContents: false
@@ -23,7 +23,7 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 ## Start here
 
 <CardGrid>
-  <LinkCard title="Install Musa CAD" description="Windows, Linux (Flathub or AppImage) and the macOS preview. Five minutes." href="/get-started/install-linux/" />
+  <LinkCard title="Install Musa CAD" description="Windows, Linux (Flathub or AppImage) and macOS on Apple silicon. Five minutes." href="/get-started/install-linux/" />
   <LinkCard title="Your first drawing" description="Draw a plate with two holes, add dimensions and print it to PDF, step by step." href="/get-started/first-drawing/" />
   <LinkCard title="Coming from AutoCAD" description="What works the same, what is different, and what is not there yet." href="/get-started/coming-from-autocad/" />
   <LinkCard title="Find a command" description="Every command and setting, with its shortcut and where it is on the ribbon." href="/reference/" />
@@ -31,8 +31,8 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
 ## Current downloads
 
-- [Windows installer](/get-started/install-windows/) and [Linux packages](/get-started/install-linux/): **0.9.0**.
-- [macOS experimental build](/get-started/install-macos/): **0.9.0-1**, for Apple silicon and macOS 12 or later.
+- [Windows installer](/get-started/install-windows/) and [Linux packages](/get-started/install-linux/): **0.10.0**.
+- [Mac app](/get-started/install-macos/): **0.10.0**, for Apple silicon and macOS 12 or later.
 - [Updating an existing installation](/get-started/updating/): check your version, update your package and keep drawings compatible.
 
 ## What makes Musa CAD different
@@ -48,13 +48,13 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
     Musa CAD reads and writes DXF directly. It opens and saves DWG through the free ODA File Converter, which it downloads for you in one click.
   </Card>
   <Card title="Free, open source, no account">
-    It runs on Windows and Linux, with a macOS preview. There is no licence key, no sign-in and no subscription.
+    It runs on Windows, Linux and macOS on Apple silicon. There is no licence key, no sign-in and no subscription.
   </Card>
 </CardGrid>
 
 ## News
 
-New releases and longer write-ups are on the [blog](/blog/). The latest release is [Musa CAD 0.9.0](/blog/musa-cad-0-9-0/), with clearer Dynamic Input and better drawing interchange.
+New releases and longer write-ups are on the [blog](/blog/). The latest release is [Musa CAD 0.10.0](/blog/musa-cad-0-10-0/), with Mac support, Test Block, a floating text editor and Zoom Object.
 
 ## How to read this wiki
 
@@ -63,7 +63,7 @@ Every page tells you how far to trust it, just under its title:
 - **Complete** means the page covers its topic.
 - **Partial** means it covers part of it, and says what is missing.
 - **Not written yet** means the page only shows what Musa CAD itself reports, such as a command's name, shortcut and first prompt.
-- **Checked against Musa CAD 0.9.0** is the release the page was last tested with. If a newer release comes out and the page has not been checked again, a note at the top says so.
+- **Checked against Musa CAD 0.10.0** is the release the page was last tested with. If a newer release comes out and the page has not been checked again, a note at the top says so.
 
 The command lists and the pictures of drawings are made by Musa CAD itself whenever the wiki is built, so they always match the release it was built for.
 

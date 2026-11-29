@@ -4,8 +4,8 @@
 title: Annotation
 description: Adding words and sizes to a Musa CAD drawing. Single-line and multiline text, text styles and symbols, every kind of dimension and dimension styles, leaders and multileaders, tables, fields, and GD&T frames.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: guide
 sidebar:
@@ -24,7 +24,7 @@ Musa CAD has two kinds of text:
 - **Single-line text** (`DT` for TEXT). Each line is its own object. Good for labels and short notes. Press <kbd>Enter</kbd> at the end of a line to start the next one below it.
 - **Multiline text** (`MT` for MTEXT). One object holding a whole paragraph, which wraps to a width you set. Good for longer notes. It keeps formatting such as heights, colours, fonts, underlines and stacked fractions.
 
-Double-click a text, or type `ED`, to change its words.
+Double-click a text, or type `ED`, to change its words. [MTEXT](/reference/commands/mtext/) opens a floating editor for fonts, height, character formatting, colour and symbols. Select words to format them, then press Ctrl+Enter to save or Esc to cancel.
 
 For lettering along a curve, use [ARCTEXT](/reference/commands/arctext/). For a note read from a text file, use [RTEXT](/reference/commands/rtext/).
 

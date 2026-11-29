@@ -4,8 +4,8 @@
 title: Install on Windows
 description: How to install Musa CAD on Windows, what the security warnings mean, how updates work, and how to use it from a script.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.10.0
+lastVerified: 2026-11-29
 status: complete
 kind: guide
 platforms: [windows]
@@ -20,14 +20,14 @@ import { Steps } from '@astrojs/starlight/components';
 
 Musa CAD for Windows comes as a normal installer, `MusaCAD-<version>-x86_64-setup.exe`. You download it from the release page on GitHub.
 
-:::note[Windows 0.9.0]
-The [0.9.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.9.0) includes `MusaCAD-0.9.0-x86_64-setup.exe` and its SHA-256 checksum. The installer was built in CI. Runtime testing on physical Windows hardware is still pending.
+:::note[Windows 0.10.0]
+The [0.10.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.10.0) includes `MusaCAD-0.10.0-x86_64-setup.exe` and its SHA-256 checksum.
 :::
 
 ## What you need
 
 - Windows 10 or 11, 64-bit.
-- A graphics driver that supports **OpenGL 4.5**. Support depends on the graphics card as well as the driver. Musa CAD can try software rendering if the driver cannot provide it.
+- A graphics driver that supports **OpenGL 4.1**. Support depends on the graphics card as well as the driver. Musa CAD can try software rendering if the driver cannot provide it.
 - Nothing else. There is no account, licence key or internet connection needed to use it.
 
 ## Install it
@@ -38,7 +38,7 @@ The [0.9.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.9.0) incl
 
 2. Run the installer. Windows will show one or more warnings first; the next section explains them.
 
-3. Choose whether to tick **Register .musa / .dxf file types**. This makes Musa CAD open `.musa` files when you double-click them. For `.dxf` and `.dwg` files it only adds Musa CAD to the "Open with" list. It never takes those files away from another program.
+3. **Open .musa drawings with Musa CAD** is ticked by default. Untick it if you want to keep another default app. This makes Musa CAD open `.musa` files when you double-click them. For `.dxf` and `.dwg` files it only adds Musa CAD to the "Open with" list. It never takes those files away from another program.
 
 4. Click Finish. Musa CAD is now in the Start menu.
 
@@ -75,7 +75,7 @@ The [command line page](/scripting/command-line/) explains everything `musacad.e
 
 ## Updates
 
-Once a day, Musa CAD checks GitHub for a newer version. If there is one, a small notice appears in the status bar at the bottom of the window. Click it to open the Update window. On Windows, that window can download the new installer and run it for you. It first checks the download's size, its SHA-256 checksum and its version number, and refuses a file that does not match.
+Once a day, Musa CAD checks GitHub for a newer version. If there is one, an update icon appears beside command search. Click it to open the Update window. On Windows, that window can download the new installer and run it for you. It first checks the download's size, its SHA-256 checksum and its version number, and refuses a file that does not match.
 
 You can turn the daily check off in **Options** (type `OP`).
 
