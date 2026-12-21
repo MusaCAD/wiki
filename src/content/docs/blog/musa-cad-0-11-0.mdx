@@ -1,0 +1,63 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: Musa CAD 0.11.0 is out
+description: Musa CAD now saves your work automatically, justifies multiline text inside its box, shows text lineweights on screen and starts with the common object snaps on.
+tier: assisted
+appliesTo: 0.10.0
+lastVerified: 2026-12-21
+status: complete
+kind: blog
+date: 2026-12-21
+authors: pranay
+tags: [release]
+excerpt: Automatic save and crash recovery, text that sits where you put it, and snaps that are ready from the start.
+---
+
+Musa CAD 0.11.0 is available for **Windows, Linux and Mac**. This release is about keeping your work safe and fixing the text and snap issues you reported.
+
+## Your work is saved automatically
+
+Every 10 minutes, Musa CAD keeps a copy of each drawing with unsaved changes. If the program crashes or the power goes out, **Drawing Recovery** lists these copies the next time you start it. Recover, discard or decide later.
+
+A recovered drawing opens in a new tab. Your original file stays as it is until you save, and saving asks where to put it.
+
+Change the interval in [Options](/reference/commands/options/) or with `SAVETIME`. Set it to 0 to turn automatic save off.
+
+## Safer saving
+
+- A save that fails, for example on a full disk, keeps the previous file. The new contents replace it only once they are completely written. DXF export works the same way.
+- If another program or person changed a drawing's file since you opened it, saving asks first: save under another name, overwrite or cancel.
+- When you quit and a drawing you chose to save can't be saved, Musa CAD stays open and tells you why. Discarding changes no longer makes you wait.
+
+## Text sits where you put it
+
+The multiline Text Editor has a **Justify** list, from Top Left to Bottom Right. Changing the justification of existing [MTEXT](/reference/commands/mtext/), there, in Properties, with [MATCHPROP](/reference/commands/matchprop/) or with [JUSTIFYTEXT](/reference/commands/justifytext/), keeps the text box in place. Middle Center now puts the text in the middle of its box.
+
+Middle and bottom justified text in older drawings may move down slightly, by up to two thirds of the text height, to the position AutoCAD gives it. Check drawings where that text has to line up closely with other objects.
+
+A lineweight heavier than 0.25 mm on text, or on its layer, now shows in the drawing as well as in plots. Codes such as `%%p` and `%%c` work in a [dimension style's](/reference/commands/dimstyle/) prefix and suffix.
+
+## Snaps ready from the start
+
+Endpoint, Midpoint, Center, Intersection, Perpendicular and Extension are on when Musa CAD starts, so the snaps you use most work right away. Set [OSMODE](/reference/system-variables/osmode/) to 4133 for AutoCAD's smaller default set.
+
+## Tables
+
+- Rows grow to fit cell text with several lines, the same on screen, in plots, after EXPLODE and in DXF.
+- DXF export includes [tables](/reference/commands/table/) as lines and text. Keep the `.musa` drawing to edit the table.
+- CSV data links keep empty rows and quoted line breaks. A broken file leaves the linked table unchanged.
+
+## Your own workspace
+
+- Make tool palettes with the commands you use most, and drag tools and tabs into order.
+- Add commands to the Quick Access Toolbar with **More Commands...**, and drag ribbon panels into the order you like.
+- Named [workspaces](/reference/commands/workspace/) now restore the ribbon layout too.
+- Space accepts values like Enter and repeats the last command. AutoCAD's `_` and `.` command prefixes work everywhere you type commands.
+- [PAN](/reference/commands/pan/) works with left-button dragging. [Page Setup Manager](/reference/commands/pagesetup/) imports setups from another drawing.
+
+## Install or update
+
+Get the Windows installer, Linux AppImage or Flatpak bundle, or Mac DMG from the [0.11.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.11.0). Linux users can also install from [Flathub](https://flathub.org/apps/org.musacad.MusaCAD), which publishes updates separately.
+
+Version 0.11.0 opens older drawings and saves **native format 51**, which 0.10.0 can't open. Keep a copy before saving a drawing that still needs to open in 0.10.0. See [Updating Musa CAD](/get-started/updating/) and the [full release notes](https://github.com/MusaCAD/MusaCAD/blob/v0.11.0/docs/release-notes/v0.11.0.md).
