@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 concurrency:
@@ -81,9 +82,29 @@ jobs:
         run: |
           npm run check:headers
           npm run check:pages
-          npm run check:staleness
           npm run build
           npm run check:links
+
+      # Pages that are far behind are what the pull request asks a person to look at, so they are
+      # listed there and do not stop it. The CI workflow still fails on them before a merge.
+      - name: List the pages that are behind
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          {
+            echo
+            if npm run --silent check:staleness > staleness.log 2>&1; then
+              echo "No page is too far behind to merge."
+            else
+              echo "### Pages to update before the merge"
+              echo
+              echo '```'
+              grep FAIL staleness.log || cat staleness.log
+              echo '```'
+            fi
+            echo
+            echo "_The sync job checked headers, pages, the build and links. Pull requests opened by this workflow do not start the CI workflow by themselves: push a commit or re-run it to run the full audit._"
+          } > staleness.md
+          cat .cache/sync-report.md staleness.md > pr-body.md
 
       - name: Open the pull request
         if: steps.sync.outputs.changed == 'true'
@@ -92,19 +113,28 @@ jobs:
           VERSION: ${{ steps.sync.outputs.version }}
         run: |
           BRANCH="sync/v${VERSION}"
+          TITLE="Sync with Musa CAD ${VERSION}"
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')" ]; then
             echo "::notice::A pull request for $BRANCH is already open."
+            exit 0
+          fi
+          if [ -n "$(gh issue list --state open --limit 200 --json title -q '.[].title' | grep -Fx "$TITLE")" ]; then
+            echo "::notice::An issue for $BRANCH is already open."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add -A -- src/data src/content/docs/reference wiki.config.mjs
-          git commit -m "Sync with Musa CAD ${VERSION}" -m "Wiki-Sync: automated"
+          git commit -m "$TITLE" -m "Wiki-Sync: automated"
           git push --force origin "$BRANCH"
+          if gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file pr-body.md; then
+            exit 0
+          fi
+          # The repository may not let workflows open pull requests: leave an issue with the link.
           {
-            cat .cache/sync-report.md
+            echo "The branch is ready: [open the pull request](https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1)."
             echo
-            echo "_The checks above ran in the sync job (headers, pages, staleness, build, links). Pull requests opened by this workflow do not start the CI workflow by themselves: push a commit or re-run it to run the full audit._"
-          } > pr-body.md
-          gh pr create --base main --head "$BRANCH" --title "Sync with Musa CAD ${VERSION}" --body-file pr-body.md
+            cat pr-body.md
+          } > issue-body.md
+          gh issue create --title "$TITLE" --body-file issue-body.md

@@ -4,8 +4,8 @@
 title: A tour of the code
 description: How the Musa CAD source is organised. The five CMake targets, the three threads and how they talk, the folders, and where to look first for each kind of change.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: developer
 sidebar:
@@ -18,7 +18,7 @@ sidebar:
 | Target | Kind | What it holds |
 |---|---|---|
 | `musacad_core` | static library | Maths, the geometry store, the geometry kernel, threading, snapshots, the spatial index, file reading and writing. It does not depend on Qt or on any other target. |
-| `musacad_render` | static library | The GPU layer (an OpenGL 4.6 back end behind a back-end-neutral interface), the camera, the grid and the renderer that draws snapshots. |
+| `musacad_render` | static library | The GPU layer (an OpenGL 4.1 Core back end behind a back-end-neutral interface), the camera, the grid and the renderer that draws snapshots. |
 | `musacad_command` | static library | The command table, every command as a small state machine, coordinate parsing, the command processor. |
 | `musacad_ui` | static library | The Qt window: ribbon, drawing area, command line, Dynamic Input, status bar, dialogs, plotting. |
 | `musacad_app` | program | `main()`: the command line (`--check`, `--plot`), then the window. |

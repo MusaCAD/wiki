@@ -4,8 +4,8 @@
 title: Working with files
 description: Opening, saving and closing drawings in Musa CAD, working with several drawings in tabs, copying between drawings, and exchanging files with AutoCAD and other programs through DXF, DWG and PDF.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -27,9 +27,13 @@ Musa CAD saves drawings as `.musa` files. It reads and writes DXF itself, and DW
 | Save under a new name | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | `SAVEAS` |
 | Close the drawing | <kbd>Ctrl</kbd>+<kbd>W</kbd> | `CLOSE` |
 
-When you close a drawing or quit with changes not saved, Musa CAD asks whether to save them first.
+When you close a drawing or quit with changes not saved, Musa CAD asks whether to save them first. Quitting stays open if a drawing you chose to save could not be saved.
 
-Musa CAD 0.9.0 does not save automatically. Save often, and keep backups of drawings that matter.
+If the file was changed by another program or person since you opened it, saving asks first: save under another name, overwrite it, or cancel. If a save or a DXF export fails, for example because the disk is full, the previous file is kept and the drawing stays marked as changed.
+
+### Automatic save
+
+Every 10 minutes, Musa CAD keeps a copy of each drawing with unsaved changes. After a crash or a power cut, Drawing Recovery offers these copies the next time you start. Each one opens in a new tab, and your own file changes only when you save it. Change the number of minutes in **Options** (`OP`) or with the `SAVETIME` variable. Set it to 0 to turn automatic save off. It is still a good idea to save often, and to keep backups of drawings that matter.
 
 <CommandList label="File commands" names={['NEW', 'OPEN', 'QSAVE', 'SAVEAS', 'CLOSE', 'CLOSEALL', 'QUIT', 'DWGPROPS']} />
 
@@ -61,7 +65,7 @@ DWG needs the free ODA File Converter, which Musa CAD downloads for you from **D
 
 ## Files from newer versions
 
-Version 0.9.0 saves native format **49**. Files saved by it need Musa CAD 0.9.0 or newer. Keep an older copy if a collaborator still uses 0.8.0.
+Version 0.11.0 saves native format **51**. Files saved by it need Musa CAD 0.11.0 or newer. Keep an older copy if a collaborator still uses 0.10.0 or earlier.
 
 Each Musa CAD release can open drawings from itself and from every older release. A drawing saved by a newer release needs that release or newer. To send a drawing to someone with an older version, export it as DXF. [The .musa format](/file-formats/musa-format/) lists which release writes which version.
 

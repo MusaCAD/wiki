@@ -60,7 +60,8 @@ against (`appliesTo`), when (`lastVerified`), and how complete it is (`status`):
 - **human:** written by a person. Automation may flag it as out of date, never rewrite it.
 
 A page shows a note at the top when it is behind the newest release. Three releases behind
-fails the build (`scripts/check-staleness.mjs`).
+fails the build (`scripts/check-staleness.mjs`). Blog posts are left out: they describe the
+release they were written for.
 
 ## Writing
 

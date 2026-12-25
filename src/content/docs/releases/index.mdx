@@ -4,8 +4,8 @@
 title: Releases
 description: Every Musa CAD release with its date, file format and release notes, which files open in which version, and how to upgrade safely.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: landing
 sidebar:
@@ -15,7 +15,7 @@ sidebar:
 
 import ReleaseTable from '../../../components/reference/ReleaseTable.astro';
 
-The latest stable release is **0.10.0**, released on **29 November 2026**. The pages below include release notes, downloads and file compatibility. The release includes [Mac support](/get-started/install-macos/) for Apple silicon and macOS 12 or later.
+The latest stable release is **0.11.0**, released on **21 December 2026**. The pages below include release notes, downloads and file compatibility. Packages are available for Linux, Windows and [macOS](/get-started/install-macos/) (Apple silicon, macOS 12 or later).
 
 <ReleaseTable />
 
@@ -31,12 +31,12 @@ How to upgrade:
 | You installed from | To upgrade |
 |---|---|
 | Flathub | It updates with your other apps, or run `flatpak update org.musacad.MusaCAD`. |
-| The Windows installer | Click the update notice in the status bar; the Update window downloads and installs the new version. Or run the new installer over the old one. |
+| The Windows installer | Click the update icon beside command search; the Update window downloads and installs the new version. Or run the new installer over the old one. |
 | The AppImage | Download the new AppImage and use it instead of the old one. |
 | The Flatpak file | Install the new file with `flatpak install --user`. |
 | Source | Fetch the release tags, check out the required tag and rebuild. The `main` branch may contain unreleased changes. |
 
-Musa CAD checks once a day whether a new release is out, and says so in the status bar. You can turn that off in **Options** (`OP`).
+Musa CAD checks once a day whether a new release is out, and shows a small update icon beside command search. You can turn that off in **Options** (`OP`).
 
 For version checks, Flatpak troubleshooting and package-specific steps, see [Updating Musa CAD](/get-started/updating/).
 

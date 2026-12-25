@@ -4,8 +4,8 @@
 title: Moving projects from AutoCAD
 description: A step-by-step guide to bringing AutoCAD drawings, blocks, external references, fonts, plot settings and command aliases into Musa CAD, and checking that everything came across.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -51,8 +51,8 @@ This page is about your files. For how the commands and the screen compare, see 
 | Dimension styles and text styles | The same |
 | Layouts and viewports | The same, including per-viewport layer freezing |
 | Hatches, gradients and wipeouts | The same |
-| Multileaders | Text and block content are imported in 0.9.0; check the result against the original. |
-| Tables | ACAD_TABLE is still skipped on import. |
+| Multileaders | Text and block content are imported; check the result against the original. |
+| Tables | ACAD_TABLE is skipped on import. Going the other way, Musa CAD tables are written to DXF as lines and text. |
 | SHX fonts | Drawn with Musa CAD's own single-stroke font. See [Images and fonts](/file-formats/images-and-fonts/). |
 | Plot style tables (CTB and STB files) | Not read. Musa CAD plots in colour, monochrome or greyscale, chosen in the Plot window. |
 | 3D objects | Skipped. Musa CAD is 2D only. |

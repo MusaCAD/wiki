@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Pranay Kiran
 
 // Every page's `appliesTo` against the pinned release: warn at 1 release behind, fail at 3.
+// Blog posts are left out: a post describes the release it was written for.
 // Also counts coverage (complete / partial / stub) and screenshots' `capturedWith`.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -51,6 +52,7 @@ for (const file of pages(DOCS)) {
     failures.push(`${rel}: appliesTo ${fm.appliesTo} is not a known release`);
     continue;
   }
+  if (rel.startsWith('blog/')) continue;
   const behind = i - currentIndex;
   if (behind >= STALENESS.failAfter) failures.push(`${rel}: ${behind} releases behind (appliesTo ${fm.appliesTo})`);
   else if (behind >= STALENESS.warnAfter) warnings.push(`${rel}: ${behind} release(s) behind (appliesTo ${fm.appliesTo})`);

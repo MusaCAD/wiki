@@ -4,8 +4,8 @@
 title: "MATCHPROP"
 description: "The MATCHPROP (MA, PAINTER) command in Musa CAD copies the layer, colour, linetype, lineweight and other properties of one object onto others. What it copies between which kinds of object, and how to choose with Settings."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "MATCHPROP"
@@ -59,7 +59,7 @@ Type `S` at **Select destination object(s)** to open it. Every box is ticked at 
 - **Basic Properties:** **Color**, **Layer**, **Lineweight**, **Linetype**, **Linetype Scale**, **Plot Style**, **Transparency**, **Thickness**.
 - **Special Properties:** **Dimension**, **Text**, **Hatch**, **Polyline**, **Viewport**, **Table**, **Material**, **Shadow display**, **Multileader**, **Center object**.
 
-Some boxes are greyed out, with the tip `Not yet applicable in Musa CAD`: **Plot Style**, **Transparency**, **Thickness**, **Polyline**, **Viewport**, **Material**, **Shadow display** and **Center object**.
+Some boxes are greyed out, with the tip `Not yet applicable in Musa CAD`: **Plot Style**, **Thickness**, **Viewport**, **Table**, **Material**, **Shadow display**, **Multileader** and **Center object**. **Transparency** and **Polyline** can be ticked and unticked.
 
 ## Good to know
 
@@ -67,8 +67,8 @@ Some boxes are greyed out, with the tip `Not yet applicable in Musa CAD`: **Plot
 - Objects on locked, frozen or turned-off layers are skipped. Clicking the source object itself does nothing.
 - If nothing you picked could take any of the ticked properties, Musa CAD says `Nothing to match.`
 - A click on empty space as the source says `MATCHPROP: no source object found.`
-- Transparency and a polyline's width are copied even though their boxes are greyed out, because those boxes stay ticked.
-- The **Table** and **Multileader** boxes do not change anything yet. A multileader's text properties follow the **Text** box.
+- Untick **Transparency** or **Polyline** to stop transparency or a polyline's width from being copied.
+- The greyed **Table** and **Multileader** boxes do not change anything yet. A multileader's text properties follow the **Text** box.
 - <kbd>Esc</kbd> ends the command. The changes you already made stay.
 
 ## Compared with AutoCAD

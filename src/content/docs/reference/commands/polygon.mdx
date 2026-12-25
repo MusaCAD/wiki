@@ -4,8 +4,8 @@
 title: "POLYGON"
 description: "The POLYGON (POL) command in Musa CAD draws a regular polygon with 3 to 1024 equal sides as one closed polyline. How to size it inside or around a circle from its centre, or from the length of one edge."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "POLYGON"
@@ -47,7 +47,7 @@ Polygon created.
 ## Good to know
 
 - A polygon can have 3 to 1024 sides. Any other number is refused with `Requires an integer between 3 and 1024.`
-- The number of sides and your Inscribed or Circumscribed choice are kept until you close Musa CAD. Pressing <kbd>Enter</kbd> at the Inscribed or Circumscribed question keeps your last choice, but the prompt always shows `<I>`. Type `I` or `C` when you want to be sure.
+- The number of sides and your Inscribed or Circumscribed choice are kept until you close Musa CAD. Pressing <kbd>Enter</kbd> at the Inscribed or Circumscribed question keeps your last choice, and the prompt shows it: `<I>` at first, then `<C>` after you choose Circumscribed.
 - A radius of 0 or less is refused with `The radius must be greater than zero.` Two edge ends at the same place are refused with `The two edge endpoints must differ.`
 - The result is a closed polyline. To work on its sides as separate lines, use [EXPLODE](/reference/commands/explode/).
 - <kbd>Esc</kbd> cancels the command. Nothing is drawn.

@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: Install on macOS
-description: Install Musa CAD 0.10.0 on a Mac on Apple silicon, verify the download, open it through macOS security settings and report problems.
+description: Install Musa CAD 0.11.0 on a Mac on Apple silicon, verify the download, open it through macOS security settings and report problems.
 tier: assisted
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 platforms: [macos]
@@ -17,7 +17,7 @@ import Platforms from '../../../components/Platforms.astro';
 
 <Platforms items={['macos']} />
 
-**Musa CAD 0.10.0 is available for Mac.** Draw and edit on an Apple silicon Mac, save drawings and print them to PDF. The Mac app is part of the regular release, alongside Windows and Linux.
+**Musa CAD 0.11.0 is available for Mac.** Draw and edit on an Apple silicon Mac, save drawings and print them to PDF. The Mac app is part of the regular release, alongside Windows and Linux.
 
 ## What you need
 
@@ -28,13 +28,13 @@ The downloadable package does not support Intel Macs.
 
 ## Download and install
 
-1. Open the [0.10.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.10.0).
-2. Download `MusaCAD-0.10.0-arm64.dmg` and `MusaCAD-0.10.0-arm64.dmg.sha256` to the same folder.
+1. Open the [0.11.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.11.0).
+2. Download `MusaCAD-0.11.0-arm64.dmg` and `MusaCAD-0.11.0-arm64.dmg.sha256` to the same folder.
 3. In Terminal, change to that folder and check the download:
 
    ```sh
    cd ~/Downloads
-   shasum -a 256 -c MusaCAD-0.10.0-arm64.dmg.sha256
+   shasum -a 256 -c MusaCAD-0.11.0-arm64.dmg.sha256
    ```
 
    Continue only if the result says `OK`.
@@ -61,7 +61,7 @@ The executable is inside the application bundle:
 /Applications/MusaCAD.app/Contents/MacOS/musacad_app --plot part.musa part.pdf --paper A4
 ```
 
-The app reports `Musa CAD 0.10.0`. The [command line guide](/scripting/command-line/) explains the options.
+The app reports `Musa CAD 0.11.0`. The [command line guide](/scripting/command-line/) explains the options.
 
 ## Updates
 

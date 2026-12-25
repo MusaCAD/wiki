@@ -4,8 +4,8 @@
 title: "BLOCK"
 description: "The BLOCK (B) command in Musa CAD turns selected objects into a named block that you can insert again and again. How to name it, choose its base point, which objects it can hold, and what replaces the originals."
 tier: assisted
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "BLOCK"
@@ -57,7 +57,7 @@ Points, ellipses, splines, dimensions, leaders, multileaders, tables, images, co
 
 ## Compared with AutoCAD
 
-In Musa CAD, BLOCK and -BLOCK are the same command and both ask at the command line. The selected objects are always replaced by a block reference in place, and a name already in use is redefined without asking. Some kinds of object, such as dimensions and images, cannot go into a block yet. Hatches and multilines are supported in 0.9.0.
+In Musa CAD, BLOCK and -BLOCK are the same command and both ask at the command line. The selected objects are always replaced by a block reference in place, and a name already in use is redefined without asking. Some kinds of object, such as dimensions and images, cannot go into a block yet. Hatches and multilines can go into a block.
 
 ## Next
 

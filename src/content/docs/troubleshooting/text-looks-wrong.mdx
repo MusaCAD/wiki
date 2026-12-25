@@ -4,8 +4,8 @@
 title: Text looks different from the original
 description: Text from an AutoCAD drawing uses a different font, shows boxes or missing characters, or has lost its formatting. How Musa CAD replaces SHX and missing TrueType fonts, and how to find characters a font cannot draw.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: troubleshooting
 symptom:
@@ -46,7 +46,7 @@ It reports text that uses a character its font cannot draw, as well as text that
 
 ## Symbols such as ° and ± show as codes
 
-Musa CAD understands AutoCAD's text codes, so `%%d` shows as °, `%%p` as ± and `%%c` as ⌀. A code such as `\U+00B0` shows the Unicode character with that number. When you edit the text, you see the codes again. This is on purpose, so the text saves back unchanged.
+Musa CAD understands AutoCAD's text codes, so `%%d` shows as °, `%%p` as ± and `%%c` as ⌀. A code such as `\U+00B0` shows the Unicode character with that number. When you edit the text, you see the codes again. This is on purpose, so the text saves back unchanged. Multiline text that holds symbols opens in the visual editor, and **Source** in the Text Editor shows its formatting codes.
 
 ## Formatted text from AutoCAD
 

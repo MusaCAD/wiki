@@ -4,8 +4,8 @@
 title: Drawings from code
 description: Write a Musa CAD drawing from a short Python program, check it and print it to PDF. The picture on this page is made by exactly the code shown.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -26,7 +26,7 @@ A Musa CAD drawing is a plain text file. That means any program can write one: a
 
 The [SHF08 shaft holder example](/scripting/shf08-shaft-holder/) takes a FreeCAD model through the fabrication pipeline to an annotated drawing, with a hatched section, fits, geometric tolerances and machining notes.
 
-<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view, section A-A, hole callouts, six dimensions, datum A and machining notes." caption="A drawing from a 3D model, plotted by Musa CAD 0.10.0 without the title block." />
+<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view, section A-A, hole callouts, six dimensions, datum A and machining notes." caption="A drawing from a 3D model, plotted by Musa CAD 0.11.0 without the title block." />
 
 ## The program
 
@@ -50,7 +50,7 @@ This is the file the program produces:
 
 A few rules are worth knowing before you write your own:
 
-- **The first line names the format version**, here `MUSACAD 14`, and the last line is `END`. Musa CAD reads every older version, so a file written as version 14 opens in every release since 0.1.0. A newer release only refuses files that are newer than itself.
+- **The first line names the format version**, here `MUSACAD 14`, and the last line is `END`. Musa CAD reads every older version, so a file written as version 14 still opens. Musa CAD 0.11.0 itself saves format 51. A release only refuses files that are newer than itself.
 - **One object per line.** The numbers come first (`LINE x0 y0 x1 y1`, `CIRCLE cx cy r`), followed by seven numbers for the object's properties: layer, which properties come from the layer, colour, linetype and lineweight. `0 7 255 255 255 0 25` means layer 0, with colour, linetype and lineweight taken from the layer.
 - **Text takes three lines:** the record, the words, then the font (an empty line means the built-in font).
 - **Dimensions are measured, not typed.** A `DIM` record gives the points it measures and where its line goes; Musa CAD works out the number. You cannot make a dimension show a wrong value by accident.

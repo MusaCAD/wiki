@@ -4,8 +4,8 @@
 title: "ARC"
 description: "The ARC (A) command in Musa CAD draws an arc, most simply through three points. How to build one from a start, centre and end with an angle, chord length, direction or radius, continue from the last line, and switch direction with Ctrl."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "ARC"
@@ -67,7 +67,7 @@ A three-point arc always goes from the first point, through the second, to the t
 ## Good to know
 
 - `*Invalid*` means no arc fits what you gave: three points in a line, a chord longer than the circle is wide, or a radius shorter than half the distance from start to end. Musa CAD stays at the same prompt, so try another value.
-- **Direction** and Continue already fix which way the arc leaves, so holding <kbd>Ctrl</kbd> changes nothing there, even though the prompt mentions it.
+- With **Direction** and Continue the arc leaves the start in a fixed direction, so a click gives one arc. Hold <kbd>Ctrl</kbd> as you click to get the other arc of the same circle, the one that leaves the start the other way (against the last segment, for Continue).
 - Pressing <kbd>Enter</kbd> at the first prompt when you have not drawn a line or arc yet does nothing. The prompt stays.
 - Each arc is a separate object. To draw lines and arcs as one object, use the arc mode of [PLINE](/reference/commands/pline/).
 - <kbd>Esc</kbd> cancels the command. Nothing is drawn.

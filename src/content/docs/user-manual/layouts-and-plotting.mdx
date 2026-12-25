@@ -4,8 +4,8 @@
 title: Layouts, viewports and plotting
 description: Turning a Musa CAD drawing into sheets. Model space and layouts, viewports at a scale, per-viewport layers, page setups, the Plot window, PDF output, batch plotting to one PDF, and plotting from the command line.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -39,7 +39,7 @@ In model space itself, VPORTS splits the window into tiles that each show the dr
 
 ## Align or combine sheets
 
-[ALIGNSPACE](/reference/commands/alignspace/) aligns points shown through a viewport to points on the sheet. One point pair pans the view; two pairs also set its scale. It does not rotate the view in 0.9.0.
+[ALIGNSPACE](/reference/commands/alignspace/) aligns points shown through a viewport to points on the sheet. One point pair pans the view; two pairs also set its scale. It does not rotate the view.
 
 [LAYOUTMERGE](/reference/commands/layoutmerge/) moves objects from several layouts to one destination sheet and removes the source layouts. Save a separate copy first: Undo cannot restore a merged layout. Check the resulting sheet for overlapping objects.
 
@@ -59,7 +59,7 @@ Type `PLOT`, or press <kbd>Ctrl</kbd>+<kbd>P</kbd>. The Plot window sets:
 
 Click **Preview…** to see the page before you plot. PDFs are real vector files, so lines stay sharp at any zoom.
 
-A **page setup** saves these settings under a name, so every plot of a layout comes out the same. PAGESETUP manages them.
+A **page setup** saves these settings under a name, so every plot of a layout comes out the same. PAGESETUP manages them. Its Page Setup Manager can also import named setups from another `.musa` drawing: select one or several, and confirm before matching names are replaced. New, changed, deleted and imported setups can be undone.
 
 If a plot comes out wrong, see [A plot or PDF looks wrong](/troubleshooting/plot-looks-wrong/).
 

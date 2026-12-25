@@ -1,7 +1,7 @@
 {
   "cli": {
     "help": "Musa CAD -- 2D CAD engine\n\nUsage:\n  musacad [<drawing>]              open a drawing in the GUI\n  musacad --check <drawing> [check options]\n                                   read a drawing, check its text, report, exit\n  musacad --plot <drawing> <out.pdf> [plot options]\n                                   plot to PDF headlessly (no display needed)\n  musacad --dump-wiki-data <out.json>\n                                   write the commands, ribbon and keyboard\n                                   shortcuts as JSON, for the documentation\n  musacad --help                   show this help\n  musacad --version                show the version\n\n<drawing> is a .musa file, or a .dxf file (loaded through the DXF importer).\n\nPlot options:\n  --paper <name>    sheet: A4 A3 A2 A1 A0 Letter Tabloid   (default A4)\n  --landscape       sheet orientation                      (default)\n  --portrait        sheet orientation\n  --extents         plot the drawing's extents             (default)\n  --window x0,y0,x1,y1   plot an explicit world rectangle\n  --fit             scale the area to fill the sheet       (default)\n  --scale <n:m>     plot n mm per m drawing units, e.g. 1:5\n  --monochrome      plot everything black (the mono CTB style)\n\nCheck options:\n  --window x0,y0,x1,y1   the frame text must stay inside (default: the\n                    drawing's largest rectangle)\n  --lines           also report text that a line crosses\n  --json            print the report as JSON\n\nExit codes:\n  0  success\n  1  usage error (bad command line)\n  2  the drawing could not be read or parsed\n  3  the output could not be written\n  4  --check: text overlaps text, leaves the frame, crosses a line (--lines)\n     or uses a character the font has no glyph for\n\nSingle-dash options are passed through to Qt (e.g. -platform offscreen).\n",
-    "version": "Musa CAD 0.10.0"
+    "version": "Musa CAD 0.11.0"
   },
   "commands": [
     {
@@ -276,9 +276,9 @@
       "opening": {
         "echo": [
           "Command: -OSNAP",
-          "Current osnap modes: Endpoint, Center, Intersection, Extension"
+          "Current osnap modes: Endpoint, Midpoint, Center, Intersection, Perpendicular, Extension"
         ],
-        "prompt": "Enter list of object snap modes <End,Cen,Int,Ext>: "
+        "prompt": "Enter list of object snap modes <End,Mid,Cen,Int,Per,Ext>: "
       },
       "primaryAlias": "-OSNAP",
       "setvar": false
@@ -4798,7 +4798,7 @@
         "echo": [
           "Command: OSMODE"
         ],
-        "prompt": "Enter new value for OSMODE <4133>: "
+        "prompt": "Enter new value for OSMODE <4263>: "
       },
       "primaryAlias": "OSMODE",
       "setvar": true
@@ -4874,7 +4874,7 @@
       "opening": {
         "echo": [
           "Command: PAN",
-          "Press Esc or Enter to exit. Drag with the middle button, or hold the wheel, to pan."
+          "Drag with the left mouse button to pan. Press Esc or Enter to exit."
         ],
         "prompt": "Pan: "
       },
@@ -5784,6 +5784,22 @@
       },
       "primaryAlias": "SAVEAS",
       "setvar": false
+    },
+    {
+      "aliases": [
+        "SAVETIME"
+      ],
+      "description": "The minutes between automatic saves of the drawings with unsaved changes (0 to 600; 0: off).",
+      "dimvar": false,
+      "name": "SAVETIME",
+      "opening": {
+        "echo": [
+          "Command: SAVETIME"
+        ],
+        "prompt": "Enter new value for SAVETIME <10>: "
+      },
+      "primaryAlias": "SAVETIME",
+      "setvar": true
     },
     {
       "aliases": [
@@ -6994,7 +7010,7 @@
     "DIMTXTDIRECTION",
     "DIMTFAC"
   ],
-  "formatVersion": 50,
+  "formatVersion": 51,
   "generator": "musacad --dump-wiki-data",
   "schema": 1,
   "setvarNames": [
@@ -7062,6 +7078,7 @@
     "POLARANG",
     "PROJMODE",
     "PSLTSCALE",
+    "SAVETIME",
     "SELECTIONCYCLING",
     "SELECTIONPREVIEW",
     "TEMPOVERRIDES",
@@ -7122,6 +7139,10 @@
       },
       {
         "label": "Data Extraction",
+        "shown": false
+      },
+      {
+        "label": "More Commands...",
         "shown": false
       }
     ],
@@ -9238,10 +9259,10 @@
       }
     ]
   },
-  "version": "0.10.0",
+  "version": "0.11.0",
   "generatedFrom": {
-    "engine": "the v0.10.0 release AppImage",
-    "reports": "Musa CAD 0.10.0",
-    "source": "v0.10.0-2-gc41d4b4"
+    "engine": "the v0.11.0 release AppImage",
+    "reports": "Musa CAD 0.11.0",
+    "source": "v0.11.0-25-ged69c08"
   }
 }

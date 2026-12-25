@@ -4,8 +4,8 @@
 title: "HATCH"
 description: "The HATCH (H) command in Musa CAD fills a closed area with a pattern, a solid colour or a gradient. How to pick inside an area or select closed objects, choose the pattern, scale and angle, and undo a fill."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "HATCH"
@@ -17,7 +17,7 @@ HATCH fills an area with a pattern of lines, a solid colour or a gradient. Use i
 
 ## How it works
 
-Type `H` and press <kbd>Enter</kbd>. Click inside an area that is closed all the way round. Musa CAD finds the boundary around the point and fills it. Click inside more areas if you like, then press <kbd>Enter</kbd> to finish.
+Type `H` and press <kbd>Enter</kbd>. Click inside an area that is closed all the way round. Musa CAD finds the boundary around the point and fills it. While the cursor rests inside an area, its boundary is outlined to show what a click would fill. Click inside more areas if you like, then press <kbd>Enter</kbd> to finish.
 
 ```musacad
 Command: H
@@ -60,7 +60,7 @@ Hatch created.
 - **Angle:** turns the pattern, in degrees.
 - **Solid** (`S`): fills the area with the hatch's colour. No scale or angle is asked.
 - **User defined** (`U`): plain parallel lines. Musa CAD asks `Specify angle for crosshatch lines <0>:`, `Specify spacing between the lines <1.0000>:` and `Double hatch area? [Yes/No] <N>:`. Yes adds a second set of lines at right angles.
-- **Gradient** (`G`): shades from the hatch's colour to a second colour. Musa CAD asks `Specify second colour as r,g,b <255,255,255>:` and `Specify gradient angle <0>:`. The [GRADIENT](/reference/commands/gradient/) command starts HATCH with a gradient.
+- **Gradient** (`G`): shades from the hatch's colour to a second colour. Musa CAD first asks `Enter gradient pattern name or [?] <GR_LINEAR>:`. Besides the linear fill there are eight more: GR_CYLIN, GR_INVCYL, GR_SPHER, GR_INVSPH, GR_HEMISP, GR_INVHEM, GR_CURVED and GR_INVCUR (Cylinder, Inverted cylinder, Spherical, Inverted spherical, Hemispherical, Inverted hemispherical, Curved and Inverted curved). Type `?` to list them. Then it asks `Specify second colour as r,g,b <255,255,255>:` and `Specify gradient angle <0>:`. A gradient's name also works at the pattern prompt. The [GRADIENT](/reference/commands/gradient/) command starts HATCH with a gradient.
 
 The pattern, scale and angle are kept for the next hatch until you close Musa CAD.
 
@@ -76,7 +76,7 @@ A name that is not built in is looked for in the `.pat` pattern files in the dra
 - A new hatch follows its boundary. Move, rotate or scale the boundary, or drag its grips, and the hatch goes with it. Set [HPASSOC](/reference/system-variables/hpassoc/) to 0 to make new hatches stay as they are drawn.
 - How big a new hatch's pattern is drawn also depends on [MEASUREMENT](/reference/system-variables/measurement/). With 1 (metric), the standard patterns are drawn 25.4 times as large as with 0 (imperial).
 - If hatches do not show at all, check [FILLMODE](/reference/system-variables/fillmode/). When it is off, hatches are hidden.
-- When only hatches are selected, the ribbon shows the **Hatch Editor** tab, where you can change their pattern, scale and angle.
+- When only hatches are selected, the ribbon shows the **Hatch Editor** tab, where you can change their pattern, scale and angle, or use **Pick Points** to add areas to the selected hatch.
 
 ## Compared with AutoCAD
 

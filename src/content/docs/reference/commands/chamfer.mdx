@@ -4,8 +4,8 @@
 title: "CHAMFER"
 description: "The CHAMFER (CHA) command in Musa CAD cuts a straight bevel across the corner between two lines or polyline segments. How to set two distances or a length and an angle, bevel a whole polyline, keep the originals, and chamfer many corners."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "CHAMFER"
@@ -40,7 +40,7 @@ While you move over the second line, Musa CAD shows the result a click would mak
 
 | Option | What it does |
 |---|---|
-| **Undo** (`U`) | Takes back the last chamfer made in this run. Useful with **Multiple**. |
+| **Undo** (`U`) | Takes back the last chamfer made in this run. Each further **Undo** takes back one more, until `Nothing to undo.` Useful with **Multiple**. |
 | **Polyline** (`P`) | Bevels every corner of a 2D polyline at once. Asks `Select 2D polyline or [Distance/Angle/mEthod]:`, then reports how many corners it cut, such as `4 lines were chamfered.` |
 | **Distance** (`D`) | Asks `Specify first chamfer distance <0.0000>:`, then asks for the second distance, offering the first one as its default. Switches to the Distance method. |
 | **Angle** (`A`) | Asks `Specify chamfer length on the first line <0.0000>:`, then `Specify chamfer angle from the first line <0>:`. Switches to the Angle method. |
@@ -54,7 +54,7 @@ While you move over the second line, Musa CAD shows the result a click would mak
 CHAMFER can size the bevel in two ways.
 
 - **Distance:** two distances, one along each line. Equal distances give a 45 degree bevel on a square corner.
-- **Angle:** a length along the first line, and an angle measured from the first line.
+- **Angle:** a length along the first line, and an angle measured from the first line. The bevel is exact at any corner, not only a square one.
 
 The first line of each run shows the method in use. With the Angle method it reads, for example, `(TRIM mode) Current chamfer Length = 10.0000, Angle = 30`.
 
@@ -73,8 +73,7 @@ The distances, the length and angle, the method and the Trim mode are kept for t
 - With both distances 0 and Trim on, the lines are trimmed or extended to meet in a sharp corner, the same as a <kbd>Shift</kbd> pick. With **No trim**, there is nothing to add: `Chamfer: nothing to add with zero distances in No trim mode.`
 - On a polyline corner, distances longer than the segments are refused with `Chamfer: distances too large for that corner.` With **Polyline**, corners that are too short are skipped and counted at the end of the message.
 - The trimmed lines keep their layer, colour and linetype. The bevel takes the lines' properties when both are on the same layer; otherwise it goes on the current layer.
-- At the Trim mode prompt, <kbd>Enter</kbd> chooses **Trim**, even when the default shown is **No trim**. Type `N` to keep No trim.
-- **Undo** takes back only the most recent chamfer. After that it says `Nothing to undo.`
+- At the Trim mode prompt, <kbd>Enter</kbd> keeps the mode shown in the brackets. Type `T` or `N` to choose one.
 
 ## Compared with AutoCAD
 

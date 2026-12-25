@@ -4,8 +4,8 @@
 title: Musa CAD will not start
 description: Musa CAD closes at start with a message that it needs OpenGL 4.1, or does not open at all. How to fix it with a graphics driver update, 3D acceleration in a virtual machine, or the AppImage's FUSE fallback.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: troubleshooting
 symptom:
@@ -47,14 +47,14 @@ See [The command line](/scripting/command-line/).
 First make sure the file can run:
 
 ```sh
-chmod +x MusaCAD-0.10.0-x86_64.AppImage
-./MusaCAD-0.10.0-x86_64.AppImage
+chmod +x MusaCAD-0.11.0-x86_64.AppImage
+./MusaCAD-0.11.0-x86_64.AppImage
 ```
 
 If it says something about FUSE, your system does not have the library AppImages normally use. You can install it: on Ubuntu 22.04 and later, the package is `libfuse2`. Or you can tell the AppImage to unpack itself and run without FUSE:
 
 ```sh
-APPIMAGE_EXTRACT_AND_RUN=1 ./MusaCAD-0.10.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./MusaCAD-0.11.0-x86_64.AppImage
 ```
 
 The [Flathub version](/get-started/install-linux/) avoids this completely.

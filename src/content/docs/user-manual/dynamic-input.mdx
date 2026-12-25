@@ -4,8 +4,8 @@
 title: Dynamic Input
 description: Dynamic Input lets you type commands, answer prompts, pick options and enter exact lengths, angles and coordinates right next to the cursor in Musa CAD. How it works, every key, and every setting.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -15,7 +15,7 @@ sidebar:
 
 import Screenshot from '../../../components/Screenshot.astro';
 import commandEntry from '../../../assets/screenshots/command-entry.png';
-import dynamicInput from '../../../assets/screenshots/dynamic-input-0.9.0.png';
+import dynamicInput from '../../../assets/screenshots/dynamic-input.png';
 
 **Dynamic Input** means you work at the cursor. You type commands there, read the prompt there, pick options there, and type exact sizes there. Your eyes stay on the drawing instead of going back and forth to a command line at the bottom of the screen.
 
@@ -35,7 +35,7 @@ When Dynamic Input is off, the classic command line appears at the bottom of the
 
 ## Start a command
 
-<Screenshot src={commandEntry} alt="REC typed in a small box beside the crosshair on a house plan. Under the box, a list offers RECTANG and RECTANGLE, each with a one-line description." caption="Typing REC: the matching commands appear at the cursor." capturedWith="0.8.0" />
+<Screenshot src={commandEntry} alt="REC typed in a small box beside the crosshair on a house plan. Under the box, a list offers REC, RECTANG and RECTANGLE." caption="Typing REC: the matching commands appear at the cursor." capturedWith="0.11.0" />
 
 When no command is running, **just start typing** on the drawing. You do not need to click first.
 
@@ -52,14 +52,14 @@ Once a command starts, its prompt appears next to the cursor, for example:
 Specify next point or [Close/Undo]:
 ```
 
-- **Type a value** and press <kbd>Enter</kbd> or <kbd>Space</kbd>.
+- **Type a value** and press <kbd>Enter</kbd> or <kbd>Space</kbd>. Space works like Enter with Dynamic Input on or off, except inside text and names.
 - **Choose an option** by typing its capital letters (`C` for Close), or press <kbd>↓</kbd> to see the options as a list at the cursor and pick one.
 - **Accept the default** shown in angle brackets, like `<10.0000>`, by pressing <kbd>Enter</kbd> without typing anything.
 - **Cancel** with <kbd>Esc</kbd>. It always cancels the command, even if you have half-typed a value.
 
 ## Type exact sizes while you draw
 
-<Screenshot src={dynamicInput} alt="Musa CAD 0.9.0 drawing a line beside a floor plan. The Length field is selected in blue, Angle shows 45 degrees, and the prompt lists the Tab, Enter and down-arrow keys." caption="Dynamic Input in 0.9.0: named fields, a blue active value and keyboard hints beside the drawing." capturedWith="0.9.0" />
+<Screenshot src={dynamicInput} alt="A wide polyline being drawn beside a floor plan. The Length field is selected in blue, Angle shows 45 degrees, the prompt lists the Tab, Enter and down-arrow keys, and a polar tooltip shows the length and the angle." caption="Dynamic Input: named fields, a blue active value and keyboard hints beside the drawing." capturedWith="0.11.0" />
 
 While you draw, Musa CAD shows the size of what you are drawing in small boxes stuck to the shape:
 
@@ -84,7 +84,7 @@ Other commands show their prompt and value at the cursor in the same way. The bo
 Version 0.9.0 uses readable UI text for the fields and tracking tips. Each dimension has a label, such as **Length**, **Width**, **Angle**, **Radius** or **Diameter**. Live angles include a degree sign.
 
 - A **blue selection** marks the active live value. Start typing to replace it.
-- A **caret** appears at the end of a typed value. Use Backspace to remove the last character. In 0.9.0, these on-canvas fields do not support moving the caret with the arrow keys.
+- A **caret** appears at the end of a typed value. Use Backspace to remove the last character (a whole character, even outside plain ASCII). In 0.9.0, these on-canvas fields do not support moving the caret with the arrow keys.
 - A **padlock** marks a valid typed constraint. It remains visible when you move to another field.
 - The prompt and value use separate rows. The hints below the prompt show how to switch fields, accept input or open options.
 

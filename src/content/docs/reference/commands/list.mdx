@@ -4,8 +4,8 @@
 title: "LIST"
 description: "The LIST (LI) command in Musa CAD prints the facts about the objects you select: kind, layer, space, handle, colour, linetype, lineweight, geometry, and area and perimeter. How to read each part of the report."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "LIST"
@@ -32,7 +32,7 @@ Select objects: (click a line and a circle) ↵
                             Space: Model space
                             Handle = 30
                             Color: BYLAYER    Linetype: BYLAYER    Lineweight: BYLAYER
-             centre (100.0000,50.0000)
+             center (100.0000,50.0000)
              radius 25.0000
              area 1963.4954,  circumference 157.0796
 ```
@@ -55,8 +55,8 @@ The geometry lines for common objects:
 | Object | Geometry lines |
 |---|---|
 | Line | `from (x,y) to (x,y)`, `length` |
-| Circle | `centre (x,y)`, `radius` |
-| Arc | `centre (x,y)`, `radius`, `from` start angle `to` end angle |
+| Circle | `center (x,y)`, `radius` |
+| Arc | `center (x,y)`, `radius`, `from` start angle `to` end angle |
 | Polyline | the number of vertices, `open` or `closed`, and `constant width` or the segment `widths` if it has any |
 | Ellipse | `center (x,y)`, `major radius`, `minor radius`, `rotation` |
 | Text | `height`, and the words in quotes |

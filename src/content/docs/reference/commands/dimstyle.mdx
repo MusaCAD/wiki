@@ -4,8 +4,8 @@
 title: "DIMSTYLE"
 description: "The DIMSTYLE (D) command in Musa CAD opens the Dimension Style Manager, where you make, change and choose dimension styles. Every button of the manager and every tab of the style editor, from arrows to units."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "DIMSTYLE"
@@ -94,7 +94,7 @@ Every colour list offers **ByLayer** (the colour of the dimension's layer), seve
 | **Fraction format:** | **Horizontal**, **Diagonal** or **Not stacked**. |
 | **Decimal separator:** | **'.' (Period)** or **',' (Comma)**. |
 | **Round off:** | Rounds every length to a multiple of this. 0 means no rounding. |
-| **Prefix:** and **Suffix:** | Text written before and after the value, such as a unit. On a radius or diameter dimension, a prefix takes the place of the R or the diameter sign. |
+| **Prefix:** and **Suffix:** | Text written before and after the value, such as a unit. Control codes show as symbols, so `%%p0.1` reads `±0.1`. On a radius or diameter dimension, a prefix takes the place of the R or the diameter sign. |
 | **Measurement scale factor:** | Every measured length is multiplied by this before it is written. |
 | **Zero suppression** | Tick **Leading (0.50 reads .50)** or **Trailing (12.50 reads 12.5)** to leave out those zeros. For feet and inches, **0 feet (0'-6" reads 6")** and **0 inches (1'-0" reads 1')** do the same. |
 | **Angular dimensions** > **Units format:** | **Decimal Degrees**, **Degrees Minutes Seconds**, **Gradians** or **Radians**. |
@@ -144,7 +144,7 @@ Each of these sets one value of the current style at the command line, which is 
 
 - Standard is always there. It cannot be renamed or deleted.
 - A new style starts as a copy of the style selected when you click **New...**, so select the closest one first.
-- A new style's name cannot contain `<`, `>`, `/`, `\`, `"`, `:`, `;`, `?`, `*`, `|`, `,`, `=` or a backquote (`` ` ``). Musa CAD says `A style name cannot contain` and the character. A name already in use is refused with `There is already a style called` and the name.
+- A style's name, new or renamed, cannot contain `<`, `>`, `/`, `\`, `"`, `:`, `;`, `?`, `*`, `|`, `,`, `=` or a backquote (`` ` ``). Musa CAD says `A style name cannot contain` and the character. A name already in use is refused with `There is already a style called` and the name.
 - Changes to styles are not undo steps: [U](/reference/commands/u/) does not take them back. Use **Modify...** again to change a style back.
 - Styles are saved with the drawing.
 - To give a few dimensions their own values without changing the style, use [DIMOVERRIDE](/reference/commands/dimoverride/).

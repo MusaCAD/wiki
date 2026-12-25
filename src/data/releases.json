@@ -1,5 +1,19 @@
 [
   {
+    "id": "0.11.0",
+    "version": "0.11.0",
+    "tag": "v0.11.0",
+    "date": "2026-12-21",
+    "formatVersion": 51,
+    "assets": [
+      "exe",
+      "appimage",
+      "flatpak",
+      "dmg"
+    ],
+    "summary": "- The multiline Text Editor has a Justify list. Changing the justification of existing MTEXT keeps its box in place, so Middle Center goes to the middle of the box. JUSTIFYTEXT works on MTEXT too. - A lineweight heavier than 0.25 mm set on text, or on its layer, shows in the drawing as well as in plots. - Text with degree, diameter and other symbols opens in the visual editor. Source shows its formatting codes. - FIND and TCASE keep formatting and fields, and reach inherited block attribute values. - Codes such as `%%p` and `%%c` work in a dimension style's prefix and suffix."
+  },
+  {
     "id": "0.10.0",
     "version": "0.10.0",
     "tag": "v0.10.0",

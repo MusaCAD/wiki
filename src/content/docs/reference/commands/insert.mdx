@@ -4,8 +4,8 @@
 title: "INSERT"
 description: "The INSERT (I) command in Musa CAD places a copy of a block, or of another drawing, at a point you choose, at any scale and angle. How to set the scale, the rotation, a corner, and attribute values."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "INSERT"
@@ -73,7 +73,7 @@ Press <kbd>Enter</kbd> to keep the default. Attributes set as Constant or Preset
 
 ## Good to know
 
-- Block names must match exactly, capitals and all. A name that does not match says `Block "house" not found.` Type `?` to see the names.
+- Block names are matched without regard to case: `house` finds `HOUSE`. A name that is not a block says `Block "hous" not found.` Type `?` to see the names.
 - With no name and no earlier insert, Musa CAD says `A block name is required.`
 - A scale of 0 is refused with `Enter a non-zero scale factor.` A corner level with the insertion point, or straight above or below it, is refused with `The corner is in line with the insertion point: a scale of 0.`
 - A block made in other units is scaled to the drawing's units as it goes in. A block in millimetres placed in a drawing in inches comes in at 1/25.4. See [INSUNITS](/reference/system-variables/insunits/).

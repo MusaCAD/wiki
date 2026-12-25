@@ -4,8 +4,8 @@
 title: Building Musa CAD
 description: Build Musa CAD from source on Linux, Windows and macOS. Prerequisites, the CMake presets, where the programs land, DWG support, sanitizer builds and the headless smoke test.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: developer
 sidebar:
@@ -38,7 +38,7 @@ On Debian or Ubuntu:
 
 ```sh
 sudo apt-get install -y build-essential cmake ninja-build qt6-base-dev libqt6opengl6-dev qt6-svg-dev
-git clone --branch v0.10.0 https://github.com/MusaCAD/MusaCAD.git
+git clone --branch v0.11.0 https://github.com/MusaCAD/MusaCAD.git
 cd MusaCAD
 cmake --preset release
 cmake --build --preset release
@@ -72,7 +72,7 @@ Use the regular release tag. With Qt 6, Ninja and `rsvg-convert` installed:
 
 ```sh
 brew install qt ninja librsvg
-git clone --branch v0.10.0 https://github.com/MusaCAD/MusaCAD.git
+git clone --branch v0.11.0 https://github.com/MusaCAD/MusaCAD.git
 cd MusaCAD
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_SANITIZERS=OFF -DENABLE_TSAN=OFF
 cmake --build build --target musacad_app

@@ -4,8 +4,8 @@
 title: "QSAVE"
 description: "The QSAVE command in Musa CAD saves the drawing under its own file name, the same as Ctrl+S. What happens the first time, which file format it writes, and the messages you may see."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "QSAVE"
@@ -34,9 +34,13 @@ Saved 128 entities.
 
 - QSAVE always writes Musa CAD's own format, a `.musa` file. To make a DXF file, use [EXPORT](/reference/commands/export/). For DWG, use [DWGOUT](/reference/commands/dwgout/).
 - A drawing you brought in from a DXF file has no `.musa` name yet, so the first QSAVE asks for one. The DXF file itself is not changed.
+- If the file was changed by another program or person since you opened or last saved it, Musa CAD asks first: **Save As…** under another name, **Overwrite** it, or **Cancel**.
+- A save that fails, for example on a full disk, leaves the previous file as it was, and the drawing stays marked as changed.
+- Apart from QSAVE, Musa CAD also keeps a copy of each drawing with unsaved changes every [SAVETIME](/reference/system-variables/savetime/) minutes (10 by default). After a crash, **Drawing Recovery** offers those copies at the next start. Your own file changes only when you save it.
 - QSAVE writes over the file and keeps no backup copy. To keep the old version, save under a new name with [SAVEAS](/reference/commands/saveas/) first.
 - With the Block Editor open, saving is refused: `Close the Block Editor (BCLOSE) before saving: the drawing's other objects are hidden while it is open.` Close it with [BCLOSE](/reference/commands/bclose/) and save again.
 - If the file cannot be written, for example in a folder you may not write to, Musa CAD says `Cannot write file:` or `Write failed:` with the file's path.
+- The **Save Drawing As** window starts with the drawing's own name and the `.musa` extension.
 - In the Flatpak version, if you type a name without `.musa`, Musa CAD saves under exactly the name you typed and says why: the sandbox lets it write only the name chosen in the window.
 - Each save also stores the total editing time and the time of the save, which [TIME](/reference/commands/time/) shows.
 

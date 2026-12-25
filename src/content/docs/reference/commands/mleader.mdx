@@ -4,8 +4,8 @@
 title: "MLEADER"
 description: "The MLEADER (MLD) command in Musa CAD draws a multileader: an arrowhead, a leader line, a short landing and a note. How to place it starting from the arrowhead, the landing or the text, and change its options."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "MLEADER"
@@ -65,10 +65,14 @@ These are offered at the first prompt.
 |---|---|
 | **Leader type** (`L`) | `Select a leader type [Straight/sPline/None] <Straight>:`. **Straight** draws straight segments, **sPline** a smooth curve, and **None** no leader line at all. <kbd>Enter</kbd> keeps the type you have. |
 | **leader lAnding** (`A`) | `Use landing [Yes/No] <Yes>:`. **No** leaves out the short horizontal landing. |
-| **Content type** (`C`) | `Select a content type [Mtext/None] <Mtext>:`. **None** draws the leader with no text, so Musa CAD does not ask for any. |
-| **Maxpoints** (`M`) | `Enter the maximum points for leader line <2>:`. How many points the leader has, counting the arrowhead and the landing location. With 3 or more, Musa CAD asks `Specify next point:` for the bends between them; press <kbd>Enter</kbd> there to use the last point as the landing. |
+| **Content type** (`C`) | `Select a content type [Block/Mtext/None] <Mtext>:`. **None** draws the leader with no text, so Musa CAD does not ask for any. **Block** puts a block at the landing instead of text (see below). |
+| **Maxpoints** (`M`) | `Enter the maximum points for leader line (0 for no limit) <2>:`. How many points the leader has, counting the arrowhead and the landing location. With 3 or more, Musa CAD asks `Specify next point:` for the bends between them; press <kbd>Enter</kbd> there to use the last point as the landing. With 0 the prompt shows `<No limit>` and you can add points until you press <kbd>Enter</kbd>. |
 | **First angle** (`F`), **Second angle** (`S`) | Not available yet. Musa CAD says `Angle constraints are not available yet.` |
 | **eXit options** (`X`) | Goes back to the first prompt. <kbd>Enter</kbd> does the same. |
+
+### Block content
+
+With **Block** at **Content type**, Musa CAD asks `Enter block name or [?] <_TagCircle>:`. Type `?` to list the standard tag blocks. AutoCAD's standard ones (`_TagCircle`, `_TagBox`, `_TagHexagon`, `_TagSlot`, `_TagTriangle` and `_DetailCallout`) are added to the drawing the first time they are used, and any block of the drawing works too. The block goes at the end of the landing, and Musa CAD asks for its attribute values, for example `Enter tag number <TAGNUMBER>:`. No text is asked for. A multileader style of type Block does this from the start, using the style's source block.
 
 For example, this draws a leader with one bend:
 
@@ -76,7 +80,7 @@ For example, this draws a leader with one bend:
 Command: MLD
 Specify leader arrowhead location or [leader Landing first/Content first/Options] <Options>: ↵
 Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <eXit options>: M
-Enter the maximum points for leader line <2>: 3
+Enter the maximum points for leader line (0 for no limit) <2>: 3
 Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <eXit options>: X
 Specify leader arrowhead location or [leader Landing first/Content first/Options] <Options>: (click)
 Specify next point: (click the bend)
@@ -89,13 +93,13 @@ Multileader placed.
 
 - MLEADER starts with the settings of the current multileader style: its arrowhead, landing, text height, number of points and leader type. Changes made with **Options** apply to this one leader only. To change them for every new leader, use [MLEADERSTYLE](/reference/commands/mleaderstyle/).
 - A multileader keeps following the multileader style it was drawn with. Modify that style, and its arrowhead, text height, landing and leader type change too.
-- **Maxpoints** takes a whole number from 2 to 99. Anything else is refused with `Requires a whole number from 2 to 99.`
-- Block content is not available yet: typing `B` at **Content type** says `Block content is not available yet.`
+- **Maxpoints** takes a whole number from 2 to 99, or 0 for no limit. Anything else is refused with `Requires a whole number from 2 to 99, or 0 for no limit.`
+- With a block, [EXPLODE](/reference/commands/explode/) turns the multileader into block references. Use [MLEADERCOLLECT](/reference/commands/mleadercollect/) to gather several of them into one.
 - The whole multileader is one object and one undo step. <kbd>Esc</kbd> cancels without drawing anything.
 
 ## Compared with AutoCAD
 
-MLEADER has AutoCAD's prompts and options. Block content and the **First angle** and **Second angle** settings are not available yet, and there is no MLEADERCOLLECT.
+MLEADER has AutoCAD's prompts and options. The **First angle** and **Second angle** settings are not available yet.
 
 ## Next
 
