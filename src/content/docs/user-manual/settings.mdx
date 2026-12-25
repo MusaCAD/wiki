@@ -4,8 +4,8 @@
 title: Settings and system variables
 description: How Musa CAD is set up and how to change it. The Options window, drafting settings, drawing units, system variables typed by name, which settings travel with a drawing, and where your own settings are kept.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -21,7 +21,7 @@ Most of Musa CAD's settings have sensible starting values, so you can draw witho
 
 | Window | Open with | What it holds |
 |---|---|---|
-| **Options** | `OP` | Whether Musa CAD checks for updates, and the performance overlay. |
+| **Options** | `OP` | Whether Musa CAD checks for updates, the minutes between automatic saves (`SAVETIME`), and the performance overlay. |
 | **Drafting Settings** | `DS` or `OS` | Snap and grid, polar tracking, object snaps, and Dynamic Input. |
 | **Drawing Units** | `UN` | How lengths and angles are shown, their precision, and the drawing's unit. |
 | **Dimension Style Manager** | `D` | How dimensions look. |
@@ -43,7 +43,7 @@ SETVAR does the same and can list them. The [system variable reference](/referen
 
 Some settings belong to the drawing and are saved in the `.musa` file, so anyone who opens it sees the same thing. These include the drawing units, the limits, the linetype scale, the layers, and the text, dimension, table and multileader styles.
 
-Other settings belong to you and stay the same in every drawing you open, such as your keyboard shortcuts, your command aliases, the Dynamic Input settings and the update check.
+Other settings belong to you and stay the same in every drawing you open, such as your keyboard shortcuts, your command aliases, the Dynamic Input settings, the automatic save interval and the update check. Named workspaces, custom tool palettes and the Quick Access Toolbar tools are kept the same way.
 
 ## Where your own settings are kept
 

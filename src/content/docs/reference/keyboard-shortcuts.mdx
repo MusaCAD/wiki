@@ -4,8 +4,8 @@
 title: Keyboard shortcuts
 description: Every keyboard shortcut in Musa CAD, from F3 (object snap) to Ctrl+P (plot), plus the keys the drawing area reads and the Shift keys that change snapping for a moment.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: reference
 sidebar:
@@ -20,10 +20,14 @@ These are the keyboard shortcuts Musa CAD answers to on a fresh install. The tab
 Most commands do not need a shortcut, because you start them by typing their alias at the cursor: `L` for LINE, `C` for CIRCLE, `TR` for TRIM. See the [command reference](/reference/) for every alias.
 
 :::note[Windows, Linux and macOS]
-The list was made on Linux. A few shortcuts follow each operating system's own standard. **Redo** is <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on Linux and <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows. <kbd>Ctrl</kbd>+<kbd>Y</kbd> does not redo on Linux yet; that is [issue #85](https://github.com/MusaCAD/MusaCAD/issues/85). On a Mac, <kbd>Cmd</kbd> takes the place of <kbd>Ctrl</kbd>.
+The list was made on Linux. A few shortcuts follow each operating system's own standard. **Redo** is <kbd>Ctrl</kbd>+<kbd>Y</kbd> on all of them, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> works too. On a Mac, <kbd>Cmd</kbd> takes the place of <kbd>Ctrl</kbd>.
 :::
 
 <ShortcutTable />
+
+## Space
+
+<kbd>Space</kbd> works like <kbd>Enter</kbd>: it accepts a command, confirms a value and finishes a prompt, with Dynamic Input on or off. At an empty command prompt, <kbd>Space</kbd> and <kbd>Enter</kbd> both repeat the last command. Inside text and names a space is still a space.
 
 ## Make your own
 

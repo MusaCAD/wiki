@@ -4,8 +4,8 @@
 title: "ARRAY"
 description: "The ARRAY (AR) command in Musa CAD makes many copies of selected objects in a pattern: rows and columns, around a centre, or along a path. How to choose the type, change counts and spacing, and finish the array."
 tier: assisted
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "ARRAY"
@@ -120,19 +120,19 @@ Enter path method [Divide/Measure] <Measure>: D
 Select grip to edit array or [ASsociative/Method/Base point/Tangent direction/Items/Rows/Levels/Align items/Z direction/eXit]<eXit>: I
 Enter number of items along path or [Expression] <2>: 5
 Select grip to edit array or [ASsociative/Method/Base point/Tangent direction/Items/Rows/Levels/Align items/Z direction/eXit]<eXit>: ↵
-Path array created: 5 copies along the path.
+Path array created: 4 copies along the path.
 ```
 
-Unlike the other two types, every item along the path is a new copy, starting at the beginning of the path. The original stays where it was. By default the middle of the selected objects goes onto the path; use **Base point** to choose another point.
+By default the selected objects stay where they are as the first item, and the other items keep their offset from the path. Choose a **Base point** of your own to put that point of the selection on the path instead; the selection moves to the first position with it.
 
 | Option | What it does |
 |---|---|
 | **Method** (`M`) | **Measure**, the default, places an item at every set distance from the start of the path. **Divide** spreads a number of items evenly over the whole path; on an open path the first and last items sit on its two ends. |
 | **Items** (`I`) | With Measure: asks for the distance between items, then how many, or **Fill entire path** (`F`) for as many as fit. With Divide: asks how many items, at least 2. |
 | **Align items** (`A`) | **Yes**, the default, turns each copy to follow the curve. The first copy keeps the direction you drew. **No** keeps every copy as drawn. |
-| **Base point** (`B`) | The point on the selected objects that goes onto the path. <kbd>Enter</kbd> keeps the middle of the objects. |
-| **Tangent direction** (`T`) | Choose two points to define the source tangent direction. It controls how aligned items turn relative to the path. |
-| **Rows** (`R`) | Sets the number of rows and their spacing across the path. Row elevation is accepted but has no effect in 2D. |
+| **Base point** (`B`) | The point on the selected objects that goes onto the path. <kbd>Enter</kbd> keeps the default, where the selection stays where it is. |
+| **Tangent direction** (`T`) | Asks `Specify first point of tangent vector or [Normal]:` and then the second point. That direction in the selection is laid along the path at the first item, and every item turns with it. **Normal** leaves the selection as drawn. |
+| **Rows** (`R`) | Repeats the items alongside the path. Each row is the path offset by the distance between rows: to the left of the path's direction for a positive distance, to the right for a negative one. **Total** gives the distance from the first row to the last. Row elevation is accepted but has no effect in 2D. |
 | **Z direction** (`Z`) | A 3D setting. It changes nothing in a 2D drawing. |
 
 The default distance in Measure is one and a half times the width of what you selected.
@@ -159,7 +159,8 @@ If objects are already selected when you start ARRAY, it uses them and goes stra
 - A fill angle of 0, or more than 360 either way, is refused with `Requires an angle between -360 and 360, not 0.`
 - On a full circle, the **Fill angle** question shows the default as `<0>`. Pressing <kbd>Enter</kbd> there keeps the full circle.
 - In Measure, a distance of 0 or less says `Requires a positive distance.` In Divide, fewer than 2 items says `Requires an integer of 2 or more.`
-- **Base point** is asked for all three types, but in version 0.9.0 it only changes path arrays.
+- A polar array goes round one base point for the whole selection: the **Base point** you give, or else the centre of the selection. Items that are not rotated keep their arrangement. In a rectangular array, **Base point** changes nothing.
+- An array of more than 100,000 objects, counting every source object and row, is refused with `Array exceeds the limit of 100,000 objects. Reduce the item count or increase the spacing.` The preview uses the same limit, and the drawing, the selection and the undo history stay as they were. A polar array with too many items says `Too many array items. Increase the angle between items.`
 - Nothing is remembered between runs. Every array starts from the defaults.
 - A 1 by 1 rectangular array adds nothing and says `Array: a 1x1 array adds nothing.` A polar array of 1 item says `Polar array: need at least two items.`
 - For a path array, clicking where there is no curve says `Path array: no curve under the pick.` Selecting the path itself says `Path array: the path curve is part of the selection. Deselect it first.`

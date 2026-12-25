@@ -4,8 +4,8 @@
 title: "SCALE"
 description: "The SCALE (SC) command in Musa CAD makes selected objects larger or smaller about a base point. How to type a scale factor, keep the original with Copy, and scale to an exact length with Reference."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "SCALE"
@@ -81,6 +81,7 @@ If objects are already selected when you start SCALE, it uses them and goes stra
 - Polyline widths scale too.
 - When it is done, Musa CAD says `Scaled.`, or `Scaled a copy.` with **Copy**. The scaled objects stay selected.
 - Associative dimensions and hatches that are attached to the scaled objects go with them, even if you did not select them.
+- A copy made with **Copy** is drawn on top of the other objects.
 - One SCALE is one undo step. <kbd>Esc</kbd> cancels, and nothing changes.
 - Objects on layers that are off, frozen or locked cannot be selected.
 

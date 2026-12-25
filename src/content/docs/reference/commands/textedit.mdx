@@ -4,8 +4,8 @@
 title: "TEXTEDIT"
 description: "The TEXTEDIT (ED, DDEDIT) command in Musa CAD replaces the words of text you already placed: single-line text, MTEXT, leader labels and table cells. How to edit one or many, undo an edit, and edit by double-click."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "TEXTEDIT"
@@ -43,10 +43,11 @@ The mode is kept for next time. It is the [TEXTEDITMODE](/reference/system-varia
 
 ## Editing by double-click
 
-When no command is running, double-click a text. A small window opens with the current words already in it, codes and all.
+When no command is running, double-click a text. An editor opens with the current words already in it, codes and all.
 
-- For single-line text and table cells, the window is called **Edit Text**. It has one line; press <kbd>Enter</kbd> or click **OK** to save.
-- For paragraph text and leader labels, the window is called **Edit MText**. It has a larger box where <kbd>Enter</kbd> starts a new line. Click **OK** to save.
+- For single-line text, a small window called **Edit Text** has one line. Press <kbd>Enter</kbd> or click **OK** to save.
+- For a table cell, the **Edit Table Cell** window has a larger box where <kbd>Enter</kbd> starts a new line. Click **OK** to save.
+- For paragraph text and leader labels, the floating text editor opens, the same one [MTEXT](/reference/commands/mtext/) uses. It formats selected characters and has a **Justify** list. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save.
 
 Click **Cancel**, or press <kbd>Esc</kbd>, to leave the text as it was. Each change is one undo step.
 
@@ -54,7 +55,7 @@ When you select text, the ribbon also shows a **Text Editor** tab. Its **Edit Te
 
 ## Good to know
 
-- At `Enter new text:` you type one line. For paragraph text this replaces the whole paragraph with that line. To keep or add line breaks, double-click the text and use the **Edit MText** window instead.
+- At `Enter new text:` you type one line. For paragraph text this replaces the whole paragraph with that line. To keep or add line breaks, double-click the text and use the floating text editor instead.
 - Musa CAD looks for the nearest text around the point you click. If there is none there, it says `No editable text there.` and nothing changes.
 - Text on a locked, frozen or turned-off layer cannot be edited.
 - In a table, the click picks the cell under it. Musa CAD says `Table cell edited.` If the click lands on a border rather than in a cell, it says `Pick inside a cell to edit it.`
@@ -63,7 +64,7 @@ When you select text, the ribbon also shows a **Text Editor** tab. Its **Edit Te
 
 ## Compared with AutoCAD
 
-TEXTEDIT keeps the names AutoCAD users know: DDEDIT as an alias, the TEXTEDITMODE setting, and Single and Multiple modes. In Musa CAD the new words are typed at the command line, and double-clicking opens a small window to edit in, not an editor on the drawing itself.
+TEXTEDIT keeps the names AutoCAD users know: DDEDIT as an alias, the TEXTEDITMODE setting, and Single and Multiple modes. In Musa CAD the new words are typed at the command line, and double-clicking opens an editor window, not an editor on the drawing itself.
 
 ## Next
 

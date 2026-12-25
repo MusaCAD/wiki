@@ -4,8 +4,8 @@
 title: Coming from AutoCAD
 description: Switching from AutoCAD? Most of your habits work in Musa CAD as they are. Here is what carries over, where Musa CAD goes further, what is different, what is missing, and how to bring your work across.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -24,12 +24,12 @@ Every written page in the [command reference](/reference/) also ends with its ow
 | Your habit | In Musa CAD |
 |---|---|
 | **Typing commands and aliases** | The same names and aliases: `L`, `C`, `PL`, `A`, `REC`, `E`, `M`, `CO`, `RO`, `SC`, `MI`, `O`, `TR`, `EX`, `F`, `CHA`, `H`, `DLI`, `MT`, `B`, `I`, `X`, `LA`, `Z`, `U` and the rest. Capital or small letters both work, and a list of matches appears as you type. |
-| **The prompts** | `Specify next point or [Close/Undo]:` and so on, with the same options. Options are in square brackets, the default is in angle brackets. <kbd>Enter</kbd> repeats the last command, <kbd>Esc</kbd> cancels. |
+| **The prompts** | `Specify next point or [Close/Undo]:` and so on, with the same options. Options are in square brackets, the default is in angle brackets. <kbd>Enter</kbd> or <kbd>Space</kbd> repeats the last command, <kbd>Esc</kbd> cancels. AutoCAD's `_` and `.` command prefixes work too. |
 | **Selecting objects** | Click to pick. Click two corners for a box: left to right for a window, right to left for a crossing. Press and drag for a lasso. <kbd>Shift</kbd>+click removes an object. <kbd>Ctrl</kbd>+<kbd>A</kbd> selects everything. At `Select objects:` you can type Window, Crossing, Fence, WPolygon, CPolygon, ALL, Last, Previous, Add, Remove, Undo and the other keywords. Selecting first and then running a command also works. |
 | **Coordinates** | `10,20`, `@30,0` (relative), `@30<45` (polar), and `#` for absolute inside Dynamic Input. Feet, inches and fractions work at every prompt. |
 | **The ribbon** | Home, Insert, Annotate, Parametric, View, Manage and Output, with AutoCAD's panels in AutoCAD's places. |
-| **Function keys** | <kbd>F3</kbd> object snap, <kbd>F7</kbd> grid, <kbd>F8</kbd> ortho, <kbd>F9</kbd> snap, <kbd>F10</kbd> polar, <kbd>F11</kbd> object snap tracking, <kbd>F12</kbd> Dynamic Input. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Redo is <kbd>Ctrl</kbd>+<kbd>Y</kbd> on Windows and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> on Linux. |
-| **Object snaps** | Running snaps, and one-off snaps typed at a prompt: `END`, `MID`, `CEN`, `INT`, `TAN`, `PER`, `EXT`, `NEA`, `QUA`, `NOD`, `INS`, `APP`, `PAR`, `GCEN`, `NON`. Also `FROM`, `M2P`, `TT`, `TK`, the <kbd>Shift</kbd>+right-click snap menu, and the <kbd>Shift</kbd> override keys. |
+| **Function keys** | <kbd>F3</kbd> object snap, <kbd>F7</kbd> grid, <kbd>F8</kbd> ortho, <kbd>F9</kbd> snap, <kbd>F10</kbd> polar, <kbd>F11</kbd> object snap tracking, <kbd>F12</kbd> Dynamic Input. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. Redo is <kbd>Ctrl</kbd>+<kbd>Y</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> works too). |
+| **Object snaps** | Running snaps (Endpoint, Midpoint, Center, Intersection, Perpendicular and Extension are on at the start; set `OSMODE` to 4133 for AutoCAD's smaller default set), and one-off snaps typed at a prompt: `END`, `MID`, `CEN`, `INT`, `TAN`, `PER`, `EXT`, `NEA`, `QUA`, `NOD`, `INS`, `APP`, `PAR`, `GCEN`, `NON`. Also `FROM`, `M2P`, `TT`, `TK`, the <kbd>Shift</kbd>+right-click snap menu, and the <kbd>Shift</kbd> override keys. |
 | **Grips** | Every object has grips. Drag them to stretch or move; dimensions have a grip on their text. |
 | **Layers and properties** | The Layer Properties Manager with layer states and filters; `-LAYER` at the command line; LAYISO, LAYOFF, LAYFRZ and the other layer tools; ByLayer and ByBlock. |
 | **Blocks** | BLOCK, WBLOCK, INSERT, the Block Editor (BEDIT), attributes (ATTDEF, EATTEDIT, BATTMAN, ATTSYNC), REFEDIT, external references (XREF) and images. |
@@ -71,14 +71,14 @@ These are the commands most drafters use every day. All of them are in Musa CAD,
 - **Dimension variables change the style.** Typing `DIMTXT` or another dimension variable changes the current dimension style itself, where AutoCAD would keep it as an override. To give one dimension a setting of its own, use DIMOVERRIDE or the Properties palette.
 - **Blocks hold the common objects.** A block can contain common geometry, text, attributes, nested blocks, hatches and multilines. Unsupported objects are reported. Imported dimensions inside blocks may keep only their drawn appearance; see [DXF limits](/file-formats/dxf/).
 - **Plot styles are three built-in choices:** in colour, monochrome or grayscale. CTB and STB files are not read.
-- **Musa CAD 0.9.0 does not save automatically.** Save often with <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+- **Automatic saves are copies, not your file.** Every 10 minutes (`SAVETIME`), Musa CAD keeps a copy of each drawing with unsaved changes, and Drawing Recovery offers it after a crash. Your own file changes only when you save it with <kbd>Ctrl</kbd>+<kbd>S</kbd>.
 
 ## What is not there yet
 
 - **3D.** Musa CAD is for 2D only.
 - **AutoLISP, VBA, .NET and ObjectARX.** None of these run inside Musa CAD. Automation is done from outside, by programs that write drawings and call the `musacad` command. For many jobs this goes further than a LISP routine: it can build a whole drawing set. See [Scripting and automation](/scripting/).
 - **Parametric constraints.** The Parametric tab is there, but its buttons are greyed out, and each tooltip says the tool is not built yet.
-- **Sheet sets, dynamic blocks, annotative objects, named plot styles (STB) and real SHX fonts** are not in version 0.9.0.
+- **Sheet sets, dynamic blocks, annotative objects, named plot styles (STB) and real SHX fonts** are not in version 0.11.0.
 - **Every last option.** Most draw, modify and annotate commands follow AutoCAD option for option, but some settings are still to come. The [command status table](/reference/command-status/) tracks every command, and the [AutoCAD settings status](/reference/autocad-settings-status/) tracks the dimension style and options settings one by one.
 
 The [roadmap](/project/roadmap/) lists what is still missing, theme by theme, with an issue for each.

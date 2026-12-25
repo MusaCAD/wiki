@@ -4,8 +4,8 @@
 title: "MTEXT"
 description: "The MTEXT (MT, T) command in Musa CAD places a paragraph of text that wraps inside a box you draw. How to set its height, justification, line spacing and width, type symbols, and edit the text afterwards."
 tier: assisted
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "MTEXT"
@@ -28,7 +28,7 @@ Specify opposite corner or [Height/Justify/Line spacing/Rotation/Style/Width/Col
 
 While you choose the opposite corner, a rectangle follows the cursor. An arrow inside it shows which way the text will grow: down from a top justification, up from a bottom one, and both ways from the middle.
 
-Only the width of the box really matters. The text wraps at the box's width and takes as many lines as it needs, even if that runs past the box's bottom edge. The box's height only helps place the text when you choose a middle or bottom justification.
+Only the width of the box really matters. The text wraps at the box's width and takes as many lines as it needs, even if that runs past the box's bottom edge. The box's height only helps place the text when you choose a middle or bottom justification. With Middle Center the text sits in the middle of its box, and with a bottom justification the last line sits on the point, as in AutoCAD.
 
 After each option, Musa CAD asks for the opposite corner again, so you can set several options before you click.
 
@@ -46,9 +46,9 @@ After each option, Musa CAD asks for the opposite corner again, so you can set s
 
 ## Typing the text
 
-The floating editor lets you choose a font, set the height, and apply bold, italic, underline, overline, strikethrough, colour and symbols to selected characters. Press <kbd>Enter</kbd> for a new paragraph, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save, or <kbd>Esc</kbd> to cancel.
+The floating editor lets you choose a font, set the height, and apply bold, italic, underline, overline, strikethrough, colour and symbols to selected characters. Its **Justify** list, from Top Left to Bottom Right, sets where the text sits in its box; it works for new and existing text. Press <kbd>Enter</kbd> for a new paragraph, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save, or <kbd>Esc</kbd> to cancel.
 
-Text codes such as `%%d` for °, `%%p` for ± and `%%c` for ⌀ also work. Imported text keeps its formatting codes. If the editor cannot represent a formatting code, it offers source editing so the code is kept.
+Text codes such as `%%d` for °, `%%p` for ± and `%%c` for ⌀ also work. Imported text keeps its formatting codes. Text with degree, diameter or other symbols opens in the visual editor. The **Source** box shows the formatting codes, and you can switch back to the visual view when the codes are supported. If the editor cannot represent a formatting code, the text stays editable as source and the code is kept.
 
 ## Editing the text afterwards
 
@@ -58,7 +58,7 @@ You can also:
 
 - Drag the text's grips. One moves the text; the width grip changes the width, and the text wraps again as you drag.
 - Use [TEXTEDIT](/reference/commands/textedit/) to type new words at the command line.
-- Change the height, justification, line spacing and more in the [PROPERTIES](/reference/commands/properties/) palette.
+- Change the height, justification, line spacing and more in the [PROPERTIES](/reference/commands/properties/) palette. Changing the justification of existing text keeps its box in place and lines the text up inside it, so Middle Center goes to the middle of the box. [MATCHPROP](/reference/commands/matchprop/) and [JUSTIFYTEXT](/reference/commands/justifytext/) work the same way.
 
 ## Good to know
 

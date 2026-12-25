@@ -4,8 +4,8 @@
 title: Drawing
 description: How drawing works in Musa CAD. Starting commands, answering prompts and options, and the tools for lines, polylines, circles, arcs, rectangles, curves, hatches, construction lines and points.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -40,11 +40,11 @@ A few keys work the same in every command:
 | <kbd>Enter</kbd> | Accepts what you typed, or the default. At a prompt that repeats, such as LINE's next point, it ends the command. |
 | <kbd>Space</kbd> | The same as <kbd>Enter</kbd>, except while you are typing text. |
 | <kbd>Esc</kbd> | Cancels the command. What it already drew stays. |
-| <kbd>Enter</kbd> with no command running | Starts the last command again. |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> with no command running | Starts the last command again. |
 | Right-click during a command | The same as <kbd>Enter</kbd>. |
 | Right-click with no command running | A menu with **Repeat** for the last command, recent input, the clipboard and selection tools. |
 
-Undo a whole command with [U](/reference/commands/u/) or <kbd>Ctrl</kbd>+<kbd>Z</kbd>. To run any command over and over until you press <kbd>Esc</kbd>, type `MULTIPLE` and then the command's name.
+Undo a whole command with [U](/reference/commands/u/) or <kbd>Ctrl</kbd>+<kbd>Z</kbd>. To run any command over and over until you press <kbd>Esc</kbd>, type `MULTIPLE` and then the command's name, such as `MULTIPLE CIRCLE`. AutoCAD's prefixes work too: `_LINE` is the same as `LINE`, and `.LINE` runs the built-in command even if one of your aliases replaces it.
 
 ## Lines and polylines
 

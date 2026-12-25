@@ -4,8 +4,8 @@
 title: "PLINE"
 description: "The PLINE (PL) command in Musa CAD draws a polyline: straight and curved segments joined into one object. How to switch to arcs, give exact lengths, set widths, close the shape and undo a segment."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "PLINE"
@@ -42,7 +42,7 @@ When it ends, Musa CAD says `Polyline created (4 vertices).` for an open polylin
 | Option | What it does |
 |---|---|
 | **Arc** (`A`) | Switches to arc mode: the next segments are arcs. See [Arc mode](#arc-mode). |
-| **Close** (`C`) | Draws a straight segment back to the start point and ends the command. You need at least three points. With fewer, Musa CAD says `Need at least 3 points to close.` |
+| **Close** (`C`) | Draws a straight segment back to the start point and ends the command. It is offered from the first segment on: after one straight segment, the closing segment runs back over it. With fewer than two points, Musa CAD says `Need at least 2 points to close.` |
 | **Halfwidth** (`H`) | Like **Width**, but you give half the width: the distance from the middle of the line to its edge. |
 | **Length** (`L`) | Asks `Specify length of line:` and draws a straight segment that long, going on in the direction of the last segment. After an arc, it carries on along the arc's direction at its end. |
 | **Undo** (`U`) | Removes the last segment. With no segments left, it forgets the start point and asks for it again. |

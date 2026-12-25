@@ -1,6 +1,6 @@
 {
-  "current": 50,
-  "from": "v0.10.0",
+  "current": 51,
+  "from": "v0.11.0",
   "history": [
     {
       "version": 1,
@@ -401,6 +401,13 @@
       "release": "0.10.0",
       "notes": [
         "DIM prefix/suffix, text override and inspection label/rate escape backslashes and newlines. Versions through v49 retain their literal string interpretation"
+      ]
+    },
+    {
+      "version": 51,
+      "release": null,
+      "notes": [
+        "table cells can contain line breaks and literal escapes"
       ]
     }
   ]

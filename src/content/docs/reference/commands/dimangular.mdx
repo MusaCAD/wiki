@@ -4,8 +4,8 @@
 title: "DIMANGULAR"
 description: "The DIMANGULAR (DAN) command in Musa CAD dimensions an angle: between two lines, across an arc, on a circle or from three points. How the place you click decides which angle is measured, and every option."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "DIMANGULAR"
@@ -69,7 +69,7 @@ These options are offered while you place the arc. After you choose one, Musa CA
 - Two parallel lines have no angle between them. Musa CAD then says `Could not dimension that object -- select a line, circle, or arc.` when you place the arc, and draws nothing.
 - The value follows the current dimension style. The Standard style writes decimal degrees with two places, such as `40.00°`. Change the angle format in [DIMSTYLE](/reference/commands/dimstyle/), on the **Primary Units** tab.
 - The arc has a grip, so you can drag it nearer or further later. [ROTATE](/reference/commands/rotate/), [MIRROR](/reference/commands/mirror/) and [SCALE](/reference/commands/scale/) keep it.
-- When you save as DXF, the arc's distance from the vertex is not written. Read back, the dimension shows the smaller angle.
+- A DXF keeps the arc's distance from the vertex and which way round the angle goes, so a dimension over 180° reads back the same. With [DIMASSOC](/reference/system-variables/dimassoc/) at 2, it also names the objects it was measured from.
 - <kbd>Esc</kbd> cancels without drawing anything. [U](/reference/commands/u/) removes the dimension in one step.
 
 ## Compared with AutoCAD

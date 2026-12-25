@@ -4,8 +4,8 @@
 title: Modifying
 description: How to select objects and change them in Musa CAD. Clicking, windows, crossings and lasso, grips, moving and copying, trimming and filleting, the Properties palette, and undo.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -31,7 +31,7 @@ You can select first and then start a command, or start a command and select whe
 | Less | <kbd>Shift</kbd>+click a selected object to remove it. |
 | Nothing | <kbd>Esc</kbd>. |
 
-As the cursor passes over an object, it is highlighted, so you can see what a click will pick. If you prefer to drag boxes instead of clicking two corners, set [PICKDRAG](/reference/system-variables/pickdrag/) to `1`. Version 0.9.0 remembers this setting between sessions.
+As the cursor passes over an object, it is highlighted, so you can see what a click will pick. If you prefer to drag boxes instead of clicking two corners, set [PICKDRAG](/reference/system-variables/pickdrag/) to `1`. Musa CAD remembers this setting between sessions.
 
 When a command asks `Select objects:`, keep selecting, then press <kbd>Enter</kbd> or right-click to finish. You can also type a selection keyword there, such as `ALL`, `L` for the last object drawn, `P` for the previous selection, or `F` for a fence. [SELECT](/reference/commands/select/) lists them all.
 
@@ -50,6 +50,8 @@ Right-click a polyline's grip for a menu of what that grip can do, such as addin
 ## Move, copy and transform
 
 These commands select objects, then ask for a base point and a second point. The objects move or copy by the distance and direction between the two.
+
+ARRAY refuses results of more than 100,000 objects and leaves the drawing as it was.
 
 <CommandList label="Commands that move and copy" names={['MOVE', 'COPY', 'ROTATE', 'SCALE', 'MIRROR', 'STRETCH', 'ARRAY', 'ALIGN', 'MOCORO', 'ERASE', 'OOPS']} />
 

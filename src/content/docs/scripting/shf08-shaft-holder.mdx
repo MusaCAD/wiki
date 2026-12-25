@@ -4,8 +4,8 @@
 title: SHF08 shaft holder drawing
 description: Turn a FreeCAD model into a checked drawing with sections, dimensions, fits, geometric tolerances and machining notes.
 tier: assisted
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -18,7 +18,7 @@ import source from '../../../../examples/provenance/shf08/make_drawing.py?raw';
 
 This example starts with an SHF08 shaft holder from the FreeCAD Parts Library. A Python program records the drafting decisions, then the fabrication pipeline reads the model, builds the views and annotations, and checks the finished drawing. Musa CAD opens and plots the resulting `.musa` file.
 
-<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view and hatched section A-A, three hole callouts, six dimensions, datum A, perpendicularity and position frames, and seven machining notes." caption="MC-SHF08-01, plotted by Musa CAD 0.10.0 at 2:1. The title block and parts row are outside this view." eager />
+<Figure id="shf08_shaft_holder" alt="SHF08 shaft holder with a front view and hatched section A-A, three hole callouts, six dimensions, datum A, perpendicularity and position frames, and seven machining notes." caption="MC-SHF08-01, plotted by Musa CAD 0.11.0 at 2:1. The title block and parts row are outside this view." eager />
 
 [Download the drawing](/examples/shf08_shaft_holder.musa) · [Open the drawing-only PDF](/examples/shf08_shaft_holder.pdf) · [Open the full sheet](/examples/shf08_shaft_holder_sheet.pdf)
 
@@ -37,7 +37,7 @@ There is no pictorial because the pipeline's raster image would not be included 
 
 ## Plot it with Musa CAD
 
-The committed drawing is native format v14 and opens in Musa CAD 0.10.0. Plotting it needs only Musa CAD, not FreeCAD or the pipeline:
+The committed drawing is native format v14 and opens in Musa CAD 0.11.0. Plotting it needs only Musa CAD, not FreeCAD or the pipeline:
 
 ```sh
 musacad --plot shf08_shaft_holder.musa shf08_shaft_holder.pdf --paper A4 --landscape --scale 2:1 --window 8.454,39.253,91.766,118.185

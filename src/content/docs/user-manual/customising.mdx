@@ -4,8 +4,8 @@
 title: Customising
 description: Making Musa CAD work your way. Keyboard shortcuts of your own, command aliases including your AutoCAD acad.pgp, workspaces, tool palettes, and automating drawings with scripts.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -25,13 +25,19 @@ Type `CUI` to give any command a key of your own. If the key is already used, Mu
 
 An alias is a short name that starts a command, such as `L` for LINE. Type `ALIASEDIT` to add your own, change them, or remove them.
 
+Aliases cannot start with `.` or `_`. Those two characters are reserved: `_` is AutoCAD's global prefix, so `_LINE` works, and a leading `.` runs the built-in command even if one of your aliases replaces it, as in `.LINE`.
+
 Coming from AutoCAD? Click **Load...** in that window and pick your `acad.pgp` file. Its aliases are added to yours, and your AutoCAD file is not changed. Your aliases are kept in a file of your own (see [where your settings are kept](/user-manual/settings/#where-your-own-settings-are-kept)). If you edit that file by hand, type `REINIT` to read it again.
 
 ## Workspaces and palettes
 
-A **workspace** remembers how the window is arranged: the palettes, the ribbon and the Quick Access Toolbar. Save the current arrangement with WSSAVE, and switch between saved ones with WORKSPACE.
+A **workspace** remembers how the window is arranged: the palettes, the ribbon and the Quick Access Toolbar. The ribbon part covers the order of tabs and panels, hidden and floating panels, and the display mode. Save the current arrangement with WSSAVE, and switch between saved ones with WORKSPACE. **Drafting & Annotation** brings back the default ribbon. A workspace saved by an older version keeps the current ribbon until you save it again.
 
-The **Tool Palettes** (<kbd>Ctrl</kbd>+<kbd>3</kbd>) put commands, hatch patterns and the drawing's blocks a click away.
+To reorder the ribbon, drag a panel by its title. A mark shows where it will go, and <kbd>Esc</kbd> cancels. Dropping it outside the ribbon floats the panel.
+
+In the Quick Access Toolbar, **More Commands...** lets you search for commands and add them.
+
+The **Tool Palettes** (<kbd>Ctrl</kbd>+<kbd>3</kbd>) put commands, hatch patterns and the drawing's blocks a click away. You can make palettes of your own for the commands you use most: right-click a palette tab and choose **New Palette**, then use **Add Commands** to search for commands. Drag tools and tabs to put them in order.
 
 <CommandList label="Customising commands" names={['CUI', 'ALIASEDIT', 'REINIT', 'WORKSPACE', 'WSSAVE', 'TOOLPALETTES', 'NAVBAR', 'UCSICON']} />
 

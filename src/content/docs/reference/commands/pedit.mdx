@@ -4,8 +4,8 @@
 title: "PEDIT"
 description: "The PEDIT (PE) command in Musa CAD edits polylines: close or open them, join pieces, set widths, move and add vertices, fit curves, and reverse. It also turns lines and arcs into polylines and edits several at once."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "PEDIT"
@@ -69,7 +69,7 @@ Select objects to join: ↵
 Enter an option [Close/Join/Width/Edit vertex/Fit/Spline/Decurve/Ltype gen/Reverse/Undo]: ↵
 ```
 
-Press <kbd>Enter</kbd> or type `Y` to go on. Type `N` to pick something else. The line or arc becomes a polyline when you use the first option, and Musa CAD says so, for example `Converted to a polyline. Closed.` If you press <kbd>Enter</kbd> at the option list straight away, it stays as it was.
+Press <kbd>Enter</kbd> or type `Y` to go on. Type `N` to pick something else. The line or arc becomes a polyline as soon as you answer Yes, and stays one for the rest of the command. Musa CAD says so, for example `Converted to a polyline. Closed.` If you click something PEDIT cannot edit, such as text, Musa CAD says `Object selected is not a polyline, line or arc.`
 
 To skip the question every time, set [PEDITACCEPT](/reference/system-variables/peditaccept/) to `1`.
 

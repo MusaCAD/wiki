@@ -4,8 +4,8 @@
 title: What Musa CAD is
 description: Musa CAD is a free, open-source 2D CAD program that works like AutoCAD. Here is what it can do, what makes it different, what it runs on, and what it does not do yet.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -19,7 +19,7 @@ Musa CAD is a free program for making 2D technical drawings: mechanical parts, f
 
 It is open source under the LGPL-3.0-or-later licence. It costs nothing, needs no account and has no licence key.
 
-<Screenshot src={overview} alt="The Musa CAD window: the ribbon with its Home, Insert, Annotate, Parametric, View, Manage and Output tabs; three drawing tabs; a house floor plan with one outside wall selected and its grips showing; the Properties palette on the right listing the wall's layer and width." caption="Musa CAD 0.8.0 with a floor plan open and one wall selected." capturedWith="0.8.0" eager />
+<Screenshot src={overview} alt="The Musa CAD window: the ribbon with its Home, Insert, Annotate, Parametric, View, Manage and Output tabs; three drawing tabs; a house floor plan with one outside wall selected and its grips showing; the Properties palette on the right listing the wall's layer, colour and linetype." caption="Musa CAD with a floor plan open and one wall selected." capturedWith="0.11.0" eager />
 
 ## What you can do with it
 
@@ -29,6 +29,7 @@ It is open source under the LGPL-3.0-or-later licence. It costs nothing, needs n
 - **Annotate** with text, dimensions of every common kind, leaders, tables, and geometric tolerance frames (GD&T).
 - **Organise** a drawing with layers, linetypes, lineweights, blocks with attributes, external references, images and groups.
 - **Print** layouts with viewports to PDF or to a printer, one sheet or a whole set at once.
+- **Keep your work safe** with automatic saves. After a crash, Drawing Recovery offers the copies at the next start.
 - **Exchange files** in DXF directly, and DWG through a free converter.
 
 Each release adds more. The [release notes](https://github.com/MusaCAD/MusaCAD/releases) list what each version added, and what is still missing.
@@ -60,7 +61,7 @@ This is enough for an AI agent to produce complete drawing sets. One real exampl
 - **3D.** Musa CAD is for 2D drawings only. There is no 3D modelling, and none is planned at the moment.
 - **AutoLISP, VBA or plug-ins.** These do not run inside Musa CAD. Automation works from the outside instead: a program writes the drawing file and calls the `musacad` command to check and print it. See [Scripting and automation](/scripting/).
 - **DWG on its own.** Musa CAD's own format is `.musa`. DWG files go through the free ODA File Converter, which Musa CAD downloads for you. DXF needs nothing extra.
-- **Everything AutoCAD has.** Musa CAD is at version 0.10.0, released on 29 November 2026. Most everyday drafting is covered. Some tools are still missing. On the ribbon, those tools appear greyed out, and their tooltip says they are not built yet.
+- **Everything AutoCAD has.** Musa CAD is at version 0.11.0, released on 21 December 2026. Most everyday drafting is covered. Some tools are still missing. On the ribbon, those tools appear greyed out, and their tooltip says they are not built yet.
 
 ## How it is built
 

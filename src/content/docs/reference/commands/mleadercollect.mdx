@@ -4,8 +4,8 @@
 title: MLEADERCOLLECT
 description: Collect matching block multileaders into a row, column or wrapped rows.
 tier: assisted
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "MLEADERCOLLECT"
@@ -17,7 +17,7 @@ MLEADERCOLLECT (`MLC`) combines two or more multileaders that use the **same blo
 
 1. Create at least two multileaders with block content.
 2. Type `MLC`, select the multileaders and press Enter. A selection made before starting the command also works.
-3. Choose **Horizontal**, **Vertical** or **Wrap**.
+3. At `Specify collected multileader location or [Vertical/Horizontal/Wrap] <Horizontal>:`, choose **Horizontal**, **Vertical** or **Wrap**. The prompt comes back showing your choice as the default.
 4. Pick the location for the collected blocks.
 
 Text-content multileaders do not qualify. Multileaders using a different block are left in place.
@@ -30,7 +30,7 @@ Text-content multileaders do not qualify. Multileaders using a different block a
 | Vertical (`V`) | A column of blocks. |
 | Wrap (`W`) | Rows with a maximum number of blocks in each row. |
 
-For Wrap, choose **Number** (`N`) at the next prompt, then enter a whole number from **2 to 99**. Version 0.9.0 asks about wrap width, but only the Number option is implemented; a physical width is not accepted.
+For Wrap, Musa CAD asks `Specify wrap width or [Number]:`. Choose **Number** (`N`), then enter the number of blocks in a row, a whole number from **2 to 99**. Only the Number option is implemented; a physical width is not accepted.
 
 For example, select six matching block multileaders, choose Wrap, Number and `3`, then pick the location to arrange them in two rows.
 

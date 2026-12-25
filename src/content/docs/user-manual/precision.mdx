@@ -4,8 +4,8 @@
 title: Precision and drafting aids
 description: How to place every point exactly in Musa CAD. Typed coordinates, object snaps and their keywords, FROM and midpoint input, ortho, polar and object snap tracking, grid and snap, and measuring what you drew.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -41,7 +41,7 @@ With [Dynamic Input](/user-manual/dynamic-input/) on, you type lengths and angle
 
 Object snaps lock the cursor onto exact places on objects you already drew, such as the end of a line or the centre of a circle. When the cursor comes near one, a marker appears. Click, and the point is exactly there.
 
-**Running snaps** work all the time while object snap is on. Press <kbd>F3</kbd> to turn them on or off, and type `OS` to choose which ones run. To begin with, Endpoint, Center, Intersection and Extension are on.
+**Running snaps** work all the time while object snap is on. Press <kbd>F3</kbd> to turn them on or off, and type `OS` to choose which ones run. To begin with, Endpoint, Midpoint, Center, Intersection, Perpendicular and Extension are on, so the common snaps work without opening Drafting Settings. Set `OSMODE` to 4133 for AutoCAD's smaller default set.
 
 To use a snap **for one point only**, type its keyword when a command asks for a point, then click. You can also hold <kbd>Shift</kbd> and right-click to choose a snap from a menu.
 

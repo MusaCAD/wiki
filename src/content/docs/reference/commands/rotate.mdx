@@ -4,8 +4,8 @@
 title: "ROTATE"
 description: "The ROTATE (RO) command in Musa CAD turns selected objects around a base point. How to type or pick an angle, keep the original with Copy, and turn objects to match a direction with Reference."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "ROTATE"
@@ -32,7 +32,7 @@ Rotated.
 
 <Figure id="cmd-rotate" alt="An L shape drawn dashed in grey, and the same shape in blue turned 30 degrees counter-clockwise about its lower-left corner, which is marked as point 1, the base point. An arc between the two bottom edges is labelled 30." caption="A rotation angle of 30 turns the shape counter-clockwise about the base point." />
 
-A positive angle turns the objects counter-clockwise, and a negative angle turns them clockwise. Before you type, the objects turn with the cursor and the angle shows beside it. Click instead of typing, and the angle is the direction from the base point to where you clicked.
+A positive angle turns the objects counter-clockwise, and a negative angle turns them clockwise. If the `ANGDIR` setting is clockwise, it is the other way round, as the `Current positive angle` line says. Before you type, the objects turn with the cursor and the angle shows beside it. Click instead of typing, and the angle is the direction from the base point to where you clicked.
 
 ## Options
 
@@ -74,10 +74,11 @@ If objects are already selected when you start ROTATE, it uses them and goes str
 
 ## Good to know
 
-- A number you type is always taken as degrees. Anything that is neither a number nor a point is refused with `Requires valid numeric angle or second point.`
+- A number you type is always taken as degrees, in the direction ANGDIR gives. For **Reference**, the reference and new angles you type are directions measured from ANGBASE. Anything that is neither a number nor a point is refused with `Requires valid numeric angle or second point.`
 - The angle is not remembered. The default is always 0.
 - When it is done, Musa CAD says `Rotated.`, or `Rotated a copy.` with **Copy**. The turned objects stay selected.
 - Associative dimensions and hatches that are attached to the turned objects go with them, even if you did not select them.
+- A copy made with **Copy** is drawn on top of the other objects.
 - One ROTATE is one undo step. <kbd>Esc</kbd> cancels, and nothing turns.
 - Objects on layers that are off, frozen or locked cannot be selected.
 

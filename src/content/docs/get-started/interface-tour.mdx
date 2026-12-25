@@ -4,8 +4,8 @@
 title: A tour of the interface
 description: The parts of the Musa CAD window and what they are called. The ribbon, the application menu, drawing tabs, Dynamic Input, the command line, the status bar and the Properties palette.
 tier: human
-appliesTo: 0.10.0
-lastVerified: 2026-11-29
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: guide
 sidebar:
@@ -15,11 +15,11 @@ sidebar:
 import Screenshot from '../../../components/Screenshot.astro';
 import overview from '../../../assets/screenshots/overview.png';
 import commandEntry from '../../../assets/screenshots/command-entry.png';
-import dynamicInput from '../../../assets/screenshots/dynamic-input-0.9.0.png';
+import dynamicInput from '../../../assets/screenshots/dynamic-input.png';
 
 This page names the parts of the Musa CAD window, so the rest of the wiki makes sense. The layout and the names are the same as AutoCAD's "Drafting & Annotation" workspace, so if you know AutoCAD you can skim it.
 
-<Screenshot src={overview} alt="The Musa CAD window. At the top: the application menu button with the Musa CAD logo, the Quick Access Toolbar, and the ribbon showing its Home tab with the Draw, Modify, Annotation, Layers, Block, Properties, Groups, Utilities and Clipboard panels. Below the ribbon are three drawing tabs. The drawing area shows a house floor plan with one outside wall selected and small square grips on it. On the right is the Properties palette. At the bottom is the status bar with the OSNAP, GRID, ORTHO, SNAP, POLAR, OTRACK and DYN buttons." caption="The Musa CAD window with a wall selected and the Properties palette open." capturedWith="0.8.0" eager />
+<Screenshot src={overview} alt="The Musa CAD window. At the top: the application menu button with the Musa CAD logo, the Quick Access Toolbar, and the ribbon showing its Home tab with the Draw, Modify, Annotation, Layers, Block, Properties, Groups, Utilities and Clipboard panels. Below the ribbon are three drawing tabs. The drawing area shows a house floor plan with one outside wall selected and small square grips on it. On the right is the Properties palette. At the bottom is the status bar with the OSNAP, GRID, ORTHO, SNAP, POLAR, OTRACK and DYN buttons." caption="The Musa CAD window with a wall selected and the Properties palette open." capturedWith="0.11.0" eager />
 
 ## The ribbon
 
@@ -30,15 +30,15 @@ A few things worth knowing:
 - **Hover over any button** to see the command's name, its short alias and what it does.
 - **A small arrow under a button** opens more ways to use it. Circle, for instance, has six ways to draw a circle.
 - **A small arrow in a panel's corner** opens the matching window, such as the Dimension Style Manager.
-- **A greyed-out button** is a tool Musa CAD does not have yet. Its tooltip says so. The whole Parametric tab is like that in version 0.9.0.
+- **A greyed-out button** is a tool Musa CAD does not have yet. Its tooltip says so. The whole Parametric tab is like that in version 0.11.0.
 
-When the window gets narrow, the panels shrink to icons so everything still fits. Extra tabs appear while you work on a hatch, a text, a block or in the Block Editor.
+Drag a panel by its title to put it in another place; drag it off the ribbon and it floats in its own window. Musa CAD remembers the order. When the window gets narrow, the panels shrink to icons so everything still fits. Extra tabs appear while you work on a hatch, a text, a block or in the Block Editor.
 
 ## The application menu and the Quick Access Toolbar
 
 Click the **Musa CAD logo** at the top left for the application menu: New, Open, Save, Save As, Import, Export, Plot, DWG Setup, Options, Check for Updates, Save Bug Report, About and Exit.
 
-Next to it is the **Quick Access Toolbar** with New, Open, Save, Save As, Undo, Redo and Plot. Its small drop-down arrow lets you add more buttons, or move the toolbar below the ribbon.
+Next to it is the **Quick Access Toolbar** with New, Open, Save, Save As, Undo, Redo and Plot. Its small drop-down arrow lets you add buttons, or move the toolbar below the ribbon. **More Commands...** lets you search for any other command to add.
 
 ## Drawing tabs
 
@@ -46,7 +46,7 @@ You can have several drawings open at once. Each one gets a tab above the drawin
 
 ## Typing commands: Dynamic Input
 
-<Screenshot src={commandEntry} alt="REC typed in a small box next to the crosshair on a house plan. Under it, a list offers RECTANG and RECTANGLE, each with a one-line description." caption="Type a command and the matches appear right at the cursor." capturedWith="0.8.0" />
+<Screenshot src={commandEntry} alt="REC typed in a small box next to the crosshair on a house plan. Under it, a list offers REC, RECTANG and RECTANGLE." caption="Type a command and the matches appear right at the cursor." capturedWith="0.11.0" />
 
 This is the part of Musa CAD you will use most, and it is switched on from the start. You never need to click into a command line. **Just start typing** on the drawing:
 
@@ -55,7 +55,7 @@ This is the part of Musa CAD you will use most, and it is switched on from the s
 - At a prompt with options, press <kbd>↓</kbd> (the down arrow) to see the options as a list, and pick one.
 - While you draw, named fields show the length, angle or other dimensions. The active value is selected in blue. Type to replace it, and press <kbd>Tab</kbd> to move to the next field. A padlock marks a valid typed constraint.
 
-<Screenshot src={dynamicInput} alt="Musa CAD 0.9.0 drawing a line beside a floor plan. The Length field is selected in blue, Angle shows 45 degrees, and the prompt lists the Tab, Enter and down-arrow keys." caption="Dynamic Input in 0.9.0: named fields, a blue active value and keyboard hints beside the drawing." capturedWith="0.9.0" />
+<Screenshot src={dynamicInput} alt="A wide polyline being drawn beside a floor plan. The Length field is selected in blue, Angle shows 45 degrees, the prompt lists the Tab, Enter and down-arrow keys, and a polar tooltip shows the length and the angle." caption="Dynamic Input: named fields, a blue active value and keyboard hints beside the drawing." capturedWith="0.11.0" />
 
 Prefer the classic command line at the bottom of the window? Press <kbd>F12</kbd>. The prompts and commands are exactly the same either way. [Read more about Dynamic Input](/user-manual/dynamic-input/).
 
@@ -64,7 +64,8 @@ Prefer the classic command line at the bottom of the window? Press <kbd>F12</kbd
 - Type a command's full name or its alias: `LINE` or `L`.
 - Choose an option by typing its capital letters: `C` for Close, `U` for Undo.
 - <kbd>Enter</kbd> or <kbd>Space</kbd> confirms. <kbd>Esc</kbd> cancels.
-- <kbd>Enter</kbd> when no command is running repeats the last command.
+- <kbd>Enter</kbd> or <kbd>Space</kbd> when no command is running repeats the last command.
+- AutoCAD's `_` prefix works (`_LINE`). A leading `.` (`.LINE`) runs the built-in command even if an alias of yours replaces it.
 - <kbd>↑</kbd> and <kbd>↓</kbd> step through the commands you typed before (at the command line).
 
 ## The status bar
@@ -102,6 +103,8 @@ Right-click on an empty part of the drawing, with no command running, for quick 
 - **Your own keyboard shortcuts:** type `CUI` (Manage tab ▸ Customization panel).
 - **Your own command aliases:** type `ALIASEDIT`. It can also read an AutoCAD `acad.pgp` file, so you can bring your aliases with you.
 - **Show or hide ribbon tabs and panels:** right-click the ribbon.
+- **Tool palettes with your own commands:** type `TOOLPALETTES` (Ctrl+3), then right-click a palette tab to create one.
+- **Workspaces** also remember your ribbon: tab and panel order, hidden and floating panels.
 
 ## Next
 

@@ -4,8 +4,8 @@
 title: "EXPLODE"
 description: "The EXPLODE (X) command in Musa CAD breaks a polyline, block, dimension, hatch, table or other compound object into the simple objects it is made of. What each kind becomes, and what is lost on the way."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "EXPLODE"
@@ -31,12 +31,12 @@ The message tells you how many objects were exploded and how many parts they bec
 | Object | Becomes |
 |---|---|
 | Polyline | One line or arc for each segment. Any width is lost. |
-| Block reference | The objects inside the block, placed where the block was. Only one level: a block inside the block stays a block reference. Attributes turn back into attribute definitions, which show the tag; the values are dropped. |
+| Block reference | The objects inside the block, placed where the block was. Only one level: a block inside the block stays a block reference. Attributes turn back into attribute definitions, which show the tag; the values are dropped. Hatches and multilines inside the block come back as hatches and multilines. |
 | Dimension | Lines, the arrowheads as filled solid hatches, and text. |
-| Leader and multileader | Lines, the arrowhead, and the text. A multileader's text becomes multiline text. |
+| Leader and multileader | Lines, the arrowhead, and the text. A multileader's text becomes multiline text. A multileader with a block (a balloon) becomes its leader lines and a block reference. |
 | Hatch | A pattern becomes its lines. A solid fill becomes its boundary, as closed polylines. A wipeout becomes the lines of its frame. |
 | Multiline text | One single-line text for each line. |
-| Table | Lines for the grid and text for the cells. |
+| Table | Lines for the grid and text for the cells. A line break in a cell stays a line break. |
 | Multiline | Lines and arcs. |
 
 Lines, circles, arcs, ellipses, splines, points, single-line text and other simple objects are already as simple as they get, so EXPLODE leaves them alone.

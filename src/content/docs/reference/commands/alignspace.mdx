@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: ALIGNSPACE
-description: How to use ALIGNSPACE in Musa CAD 0.9.0. Align a layout viewport to points on the sheet.
+description: How to use ALIGNSPACE in Musa CAD. Align a layout viewport to points on the sheet.
 tier: assisted
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "ALIGNSPACE"
@@ -32,7 +32,7 @@ For example, if two model points are 100 units apart and their paper-space desti
 ## Limits
 
 - The first pick must be inside a viewport on the active layout.
-- Version 0.9.0 adjusts **position and scale only**. It does not rotate the view to match the angle between the point pairs. If the angles differ, the command reports this.
+- ALIGNSPACE adjusts **position and scale only**. It does not rotate the view to match the angle between the point pairs. If the angles differ, the command reports this.
 - Use [U](/reference/commands/u/) to undo the viewport change.
 
 See [Layouts and plotting](/user-manual/layouts-and-plotting/) for setting up the sheet and its viewports.

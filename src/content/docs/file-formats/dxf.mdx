@@ -4,8 +4,8 @@
 title: DXF files
 description: How Musa CAD reads and writes DXF, the exchange format most CAD programs understand. Which objects come in, which are skipped and reported, the AutoCAD R2000 files it writes, and what changes on the way out.
 tier: human
-appliesTo: 0.9.0
-lastVerified: 2026-11-21
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: reference
 sidebar:
@@ -47,7 +47,7 @@ Anything Musa CAD cannot read is skipped and named, never dropped silently. Ever
 Imported 412 entities on 9 layers (36 block refs over 12 definitions); skipped 3 unsupported (ACAD_TABLE, 3DSOLID).
 ```
 
-These limits apply in version 0.9.0:
+These limits apply in version 0.11.0:
 
 - **Tables** (ACAD_TABLE) are not imported. Multileaders are now read, including block content.
 - **3D objects:** 3D polylines, meshes, 3D faces, solids, regions and surfaces. Musa CAD is a 2D program.
@@ -67,7 +67,7 @@ DXF has no place for a few things Musa CAD can do. They are written as the close
 
 | In Musa CAD | In the DXF file |
 |---|---|
-| Table | Not written yet. Keep tables in the `.musa` file. |
+| Table | Lines for its borders and text for its labels. The editable table and its data link stay in the `.musa` file. |
 | Multileader | LEADER geometry with MTEXT for text content or block references for block content. It does not remain a native MULTILEADER object in the exported R2000 file. |
 | Jogged radius dimension | A radius dimension |
 | Arc length dimension | An aligned dimension showing the arc length as its text |
@@ -77,6 +77,8 @@ DXF has no place for a few things Musa CAD can do. They are written as the close
 | Layer states | Not written yet |
 | Embedded image | The image is saved as a file beside the DXF |
 | Several layouts | Written as one paper space |
+
+If saving or exporting fails, for example because the disk is full, Musa CAD reports an error and keeps the previous file. The new contents replace it only when they are completely written.
 
 ## Next
 

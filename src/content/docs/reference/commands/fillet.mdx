@@ -4,8 +4,8 @@
 title: "FILLET"
 description: "The FILLET (F) command in Musa CAD rounds the corner between two objects with an arc of the radius you set, or makes a sharp corner at radius 0. How to set the radius, round a whole polyline, keep the originals, and fillet many corners."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "FILLET"
@@ -39,7 +39,7 @@ Hold <kbd>Shift</kbd> as you pick the second object to make a sharp corner this 
 
 | Option | What it does |
 |---|---|
-| **Undo** (`U`) | Takes back the last fillet made in this run. Useful with **Multiple**. |
+| **Undo** (`U`) | Takes back the last fillet made in this run. Each further **Undo** takes back one more, until `Nothing to undo.` Useful with **Multiple**. |
 | **Polyline** (`P`) | Rounds every corner of a 2D polyline at once. Asks `Select 2D polyline or [Radius]:`, then reports how many corners it rounded, such as `4 lines were filleted.` |
 | **Radius** (`R`) | Asks `Specify fillet radius <0.0000>:`. Type the new radius, or press <kbd>Enter</kbd> to keep it. Also offered at the second prompt. |
 | **Trim** (`T`) | Asks `Enter Trim mode option [Trim/No trim] <Trim>:`. **Trim** cuts or extends the objects to meet the arc. **No trim** leaves them as they are and only adds the arc. |
@@ -70,8 +70,7 @@ The radius and the Trim mode are kept for the next time, for as long as Musa CAD
 - Radius 0 with **No trim** has nothing to add: `Fillet: nothing to add with radius 0 in No trim mode.`
 - With **Polyline**, corners too short for the radius are skipped and counted at the end of the message. If none fit, Musa CAD says `Fillet: the radius fits none of the polyline's corners.`
 - The trimmed objects keep their layer, colour and linetype. The new arc takes the objects' properties when both are on the same layer, and otherwise goes on the current layer. A fillet between an arc or circle and a line, arc or circle always puts the new arc on the current layer.
-- At the Trim mode prompt, <kbd>Enter</kbd> chooses **Trim**, even when the default shown is **No trim**. Type `N` to keep No trim.
-- **Undo** takes back only the most recent fillet. After that it says `Nothing to undo.`
+- At the Trim mode prompt, <kbd>Enter</kbd> keeps the mode shown in the brackets. Type `T` or `N` to choose one.
 
 ## Compared with AutoCAD
 

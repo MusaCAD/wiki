@@ -4,8 +4,8 @@
 title: "OSNAP"
 description: "The OSNAP (OS) command in Musa CAD opens the Drafting Settings window, where you choose the object snaps that catch exact points such as ends, midpoints and centres. Every snap, its keyword, and every tab."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "OSNAP"
@@ -47,7 +47,7 @@ When a running snap finds its point near the cursor, a marker shows there. Click
 | **Extension** | `EXT` | A point along a line or arc carried on past its end. Rest the cursor on the end first; a small cross marks it, and a dashed path shows the extension. | 4096 |
 | **Parallel** | `PAR` | A point on the line through the last point that runs parallel to a line you hover over. | 8192 |
 
-The last column is the value each snap adds to the [OSMODE](/reference/system-variables/osmode/) system variable. Musa CAD starts with **Endpoint**, **Center**, **Intersection** and **Extension** on, which is OSMODE 4133.
+The last column is the value each snap adds to the [OSMODE](/reference/system-variables/osmode/) system variable. Musa CAD starts with **Endpoint**, **Midpoint**, **Center**, **Intersection**, **Perpendicular** and **Extension** on, which is OSMODE 4263.
 
 ## A snap for one pick
 
@@ -120,14 +120,14 @@ The same menu and prompt also take four point helpers that are not snaps:
 ## Good to know
 
 - When several snap points are near the cursor, Musa CAD prefers them in this order: Endpoint, Midpoint, Center, Node, Quadrant, Intersection, Perpendicular, Tangent, Geometric Center, Insertion, Apparent Intersection, Parallel, Extension, Nearest. Turn off the snaps you do not need if the wrong point keeps winning.
-- Hold <kbd>Shift</kbd>+<kbd>A</kbd> at a point prompt to turn object snap on or off for the moment. Hold <kbd>Shift</kbd>+<kbd>E</kbd> for Endpoint alone, <kbd>Shift</kbd>+<kbd>V</kbd> for Midpoint alone, or <kbd>Shift</kbd>+<kbd>C</kbd> for Center alone.
+- Hold <kbd>Shift</kbd>+<kbd>A</kbd> at a point prompt to turn object snap on or off for the moment. Hold <kbd>Shift</kbd>+<kbd>E</kbd> (or <kbd>Shift</kbd>+<kbd>P</kbd>) for Endpoint alone, <kbd>Shift</kbd>+<kbd>V</kbd> (or <kbd>Shift</kbd>+<kbd>M</kbd>) for Midpoint alone, or <kbd>Shift</kbd>+<kbd>C</kbd> for Center alone.
 - Splines, dimensions, leaders, hatches, images and tables have no snap points of their own.
 - The **Dynamic Input** tab only turns Dynamic Input on or off. Its other settings are system variables such as [DYNMODE](/reference/system-variables/dynmode/) and [DYNPROMPT](/reference/system-variables/dynprompt/).
 - To set the running snaps by typing at the command line, use [-OSNAP](/reference/commands/dash-osnap/) or [OSMODE](/reference/system-variables/osmode/).
 
 ## Compared with AutoCAD
 
-Musa CAD starts with AutoCAD's default running snaps: Endpoint, Center, Intersection and Extension. The one-pick keywords are AutoCAD's, the prompt shows them the way AutoCAD does (`_end of`), and AutoCAD's older spellings `CENTROID` and `INSERT` are taken too.
+Musa CAD starts with a few more running snaps than AutoCAD does, so the common ones work at once. AutoCAD's smaller default set (Endpoint, Center, Intersection and Extension) is OSMODE 4133, which you can set yourself. The one-pick keywords are AutoCAD's, the prompt shows them the way AutoCAD does (`_end of`), and AutoCAD's older spellings `CENTROID` and `INSERT` are taken too.
 
 ## Next
 

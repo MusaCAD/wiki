@@ -4,8 +4,8 @@
 title: Tests
 description: How Musa CAD is tested. The Catch2 unit tests, the end-to-end command-line test, the header check, the self-test hooks, and the AddressSanitizer and ThreadSanitizer builds.
 tier: human
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: developer
 sidebar:
@@ -21,7 +21,7 @@ cmake --build --preset dev
 ctest --preset dev
 ```
 
-The `dev` preset builds in Debug with AddressSanitizer and UndefinedBehaviorSanitizer, so a test that reads freed memory or overflows fails even if its assertions pass. To build the tests in another configuration, set `-DMUSACAD_BUILD_TESTS=ON`.
+The `dev` preset builds in Debug with AddressSanitizer and UndefinedBehaviorSanitizer, so a test that reads freed memory or overflows fails even if its assertions pass. To build the tests in another configuration, set `-DMUSACAD_BUILD_TESTS=ON`. The `dev` and `tsan` presets also compress the debug information and use thin static libraries, which keeps a sanitizer build much smaller on disk (`MUSACAD_COMPRESS_DEBUG` and `MUSACAD_THIN_ARCHIVES`, off by default and not used on macOS).
 
 ## What runs
 
@@ -29,6 +29,7 @@ The `dev` preset builds in Debug with AddressSanitizer and UndefinedBehaviorSani
 |---|---|
 | The unit tests (Catch2) | The geometry kernel, the store, snapshots, the command processor and every command, file reading and writing, dimensions, hatches, text. Commands are driven through the processor with no window. |
 | `cli_check` | The real program, run with no display: `--help`, `--version`, `--check` and `--plot` exit with the documented codes and write real output. |
+| `release_version` | The release version script accepts the version in `CMakeLists.txt` and rejects a mismatched version or tag. |
 | `header_hygiene_scan` | The public core headers include no Qt, Vulkan, OpenGL or third-party geometry library, so the core stays independent of them. |
 
 The unit tests are split across several binaries so that each one links quickly under the sanitizers. New test files go in the `_musacad_test_files` list in `tests/CMakeLists.txt`.

@@ -4,8 +4,8 @@
 title: "LAYER"
 description: "The LAYER (LA) command in Musa CAD opens the Layer Properties Manager, where you add, delete and rename layers and set their colour, linetype, lineweight and visibility. Every column, button and filter."
 tier: assisted
-appliesTo: 0.8.0
-lastVerified: 2026-10-23
+appliesTo: 0.11.0
+lastVerified: 2026-12-25
 status: complete
 kind: command
 command: "LAYER"
@@ -48,9 +48,9 @@ Each row is one layer. Click a box or a list in a row to change that layer.
 
 | Column | What it does |
 |---|---|
-| **Name** | The layer's name. The current layer has a dot (•) in front of it. Double-click a name to rename the layer. Layer 0 cannot be renamed. |
+| **Name** | The layer's name. The current layer has a dot (•) in front of it. Double-click a name to rename the layer. Layer 0 cannot be renamed. A name another layer already has is refused, whatever the case. |
 | **On** | Untick to hide the layer's objects. They stay in the drawing. |
-| **Frozen** | Tick to freeze the layer. Its objects are hidden. |
+| **Frozen** | Tick to freeze the layer. Its objects are hidden. The current layer cannot be frozen. |
 | **Locked** | Tick to lock the layer. Its objects still show, but you cannot select or change them. |
 | **Color** | The coloured square shows the layer's colour. Click it to pick another in the **Layer Colour** window. |
 | **Linetype** | **Continuous**, **Dashed**, **Center**, **Hidden**, or any linetype loaded into the drawing. |
