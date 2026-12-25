@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: Privacy
-description: Musa CAD has no telemetry, no analytics and no account. What the app sends over the network and how to turn it off, where crash reports stay, and what this wiki stores in your browser. No cookies, no tracking.
+description: Musa CAD has no telemetry, no analytics and no account. What the app sends over the network and how to turn it off, which files it keeps on your computer, and what this wiki stores in your browser. No cookies, no tracking.
 tier: human
 appliesTo: 0.8.0
-lastVerified: 2026-10-23
+lastVerified: 2026-12-25
 status: complete
 kind: project
 sidebar:
@@ -34,7 +34,17 @@ The check is on in the packages and off in builds you compile yourself. To turn 
 
 ### Crash reports
 
-When Musa CAD crashes, it saves a report on your computer. The report holds the version, your system, your last commands and the drawing's file name, but no drawing contents. It is never sent anywhere. It only leaves your computer if you attach it to an issue yourself. See [How to report a bug](/troubleshooting/bug-reports/).
+When Musa CAD crashes, it saves a report on your computer. The report holds the version, your system and graphics driver, the drawing's file name, where in the program it stopped, and the last lines of the command line. Those lines can hold text you typed, points you picked and the names of files and folders. The drawing itself is not in the report.
+
+Musa CAD never sends the report. It only leaves your computer if you share it yourself, for example by attaching it to a public issue, so read it first. See [How to report a bug](/troubleshooting/bug-reports/).
+
+### Automatic saves
+
+Musa CAD keeps copies of drawings with unsaved changes on your computer, so you can get them back after a crash. They are removed when you save or close the drawing.
+
+### Who has a drawing open
+
+In versions after 0.11.0, a small hidden file sits beside a drawing while you have it open. It holds your user name and your computer's name, so that others who use the same folder can see who has the drawing open. It is removed when you close the drawing. After a crash it can stay until the drawing is opened again. The Flatpak does not write it, unless you gave it access to the folder.
 
 ## This wiki
 
