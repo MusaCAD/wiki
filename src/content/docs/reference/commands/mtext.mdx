@@ -4,8 +4,8 @@
 title: "MTEXT"
 description: "The MTEXT (MT, T) command in Musa CAD places a paragraph of text that wraps inside a box you draw. How to set its height, justification, line spacing and width, type symbols, and edit the text afterwards."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: command
 command: "MTEXT"
@@ -42,7 +42,7 @@ After each option, Musa CAD asks for the opposite corner again, so you can set s
 | **Rotation** (`R`) | Asks `Specify rotation angle <0.0000>:`. The angle of the whole paragraph, in degrees. |
 | **Style** (`S`) | Asks `Enter style name or [?] <Standard>:`. Uses that text style's font, and its height if it has one, for this text. `?` lists the styles. It does not change the current style. |
 | **Width** (`W`) | Asks `Specify width:`. Type the width, or click a point to give it, instead of clicking the opposite corner. The text hangs from the first corner. A width of `0` means the text does not wrap. |
-| **Columns** (`C`) | Asks `Enter column type [Dynamic/Static/No columns] <Dynamic>:`. Columns are not available yet: any answer but `N` or <kbd>Enter</kbd> gets `Columns are not available yet; the text is one column.` |
+| **Columns** (`C`) | Asks `Enter column type [Dynamic/Static/No columns] <Dynamic>:`, then the width of a column, the gutter between columns and their height. **Static** also asks for the number of columns; **Dynamic** makes as many as the text needs. Text that fills one column goes on in the next. |
 
 ## Typing the text
 
@@ -71,7 +71,7 @@ You can also:
 
 ## Compared with AutoCAD
 
-MTEXT uses the prompts AutoCAD users know, with AutoCAD's single line spacing of 5/3 of the text height. Columns are not available yet. Use the floating editor to format selected words. Unsupported imported formatting stays available through source editing.
+MTEXT uses the prompts AutoCAD users know, with AutoCAD's single line spacing of 5/3 of the text height. Use the floating editor to format selected words, make fractions with **Stack**, and set alignment, bullets and indents with **Paragraph**. Properties can change the columns later. Unsupported imported formatting stays available through source editing.
 
 ## Next
 

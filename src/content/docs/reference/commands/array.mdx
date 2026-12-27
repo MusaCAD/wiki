@@ -4,8 +4,8 @@
 title: "ARRAY"
 description: "The ARRAY (AR) command in Musa CAD makes many copies of selected objects in a pattern: rows and columns, around a centre, or along a path. How to choose the type, change counts and spacing, and finish the array."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: command
 command: "ARRAY"
@@ -25,14 +25,14 @@ Select objects: (pick the circle)
 1 found.
 Select objects: ↵
 Enter array type [Rectangular/PAth/POlar] <Rectangular>: ↵
-Type = Rectangular  Associative = No
+Type = Rectangular  Associative = Yes
 Select grip to edit array or [ASsociative/Base point/COUnt/Spacing/COLumns/Rows/Levels/eXit]<eXit>: ↵
-Array created: 11 copies.
+Array created: 4 columns, 3 rows.
 ```
 
 <Figure id="cmd-array" alt="Three examples side by side. Rectangular: twelve circles in 4 columns and 3 rows, the lower-left one black and the rest blue. Polar: six small rectangles evenly spaced around a centre cross, each turned to face outward, the top one black. Path: a black arc with five blue circles spread evenly along it from end to end, and the original black circle off to the left, labelled original." caption="A rectangular array with its defaults, a polar array with its default six items, and a path array set to Divide with five items." />
 
-The original objects stay where they are. In rectangular and polar arrays they are the first item, so 4 columns and 3 rows make 11 copies. The copies are ordinary, separate objects.
+The original objects stay where they are. In rectangular and polar arrays they are the first item, so 4 columns and 3 rows are 12 items. The array is one object: change its rows, items and spacing later with [ARRAYEDIT](/reference/commands/arrayedit/), in Properties or with its grips. [EXPLODE](/reference/commands/explode/) makes separate objects of it.
 
 You can also start each type directly, without the type question, with [ARRAYRECT](/reference/commands/arrayrect/), [ARRAYPOLAR](/reference/commands/arraypolar/) or [ARRAYPATH](/reference/commands/arraypath/). They ask the same questions as the matching type here.
 
@@ -45,7 +45,7 @@ These are the answers to the type question, and the options all three types shar
 | **Rectangular** (`R`) | Rows and columns. <kbd>Enter</kbd> at the type question picks this. |
 | **PAth** (`PA`) | Copies along a path you pick. A plain `P` is refused with `Ambiguous: enter PA for path or PO for polar.` |
 | **POlar** (`PO`) | Copies around a centre point. |
-| **ASsociative** (`AS`) | Asks `Create associative array [Yes/No] <No>:`. Musa CAD always makes separate copies; answering Yes says `Associative arrays are not made yet: the items are separate copies.` |
+| **ASsociative** (`AS`) | Asks `Create associative array [Yes/No] <Yes>:`. **No** makes separate copies instead of one array object. The answer is remembered in [ARRAYASSOCIATIVITY](/reference/system-variables/arrayassociativity/). |
 | **Base point** (`B`) | Asks for the point on the selected objects that the pattern is placed by. See [Path arrays](#path-arrays). **Key point** (`K`) asks you to click a point on the objects. |
 | **Levels** (`L`) | Asks for the number of levels and the distance between them. Levels stack copies upward in 3D, so a 2D drawing keeps one; a number above 1 says `Levels stack the array in Z: a 2D drawing keeps one level.` |
 | **eXit** (`X`) | Makes the array and ends the command. <kbd>Enter</kbd> does the same. |
@@ -169,7 +169,7 @@ If objects are already selected when you start ARRAY, it uses them and goes stra
 
 ## Compared with AutoCAD
 
-ARRAY asks AutoCAD's questions, including `PA` for Path and `PO` for Polar. Musa CAD's arrays are not associative: they are ordinary separate copies, as AutoCAD's own -ARRAY makes, so there is no ARRAYEDIT or ARRAYCLOSE. Levels, row elevation and Z direction are accepted for AutoCAD habits but do nothing in 2D.
+ARRAY asks AutoCAD's questions, including `PA` for Path and `PO` for Polar. Arrays are associative, and ARRAYEDIT changes them. With its **Source** option you edit the objects of one item, and ARRAYCLOSE saves them to every item. [-ARRAY](/reference/commands/dash-array/) makes separate copies, as in AutoCAD. Levels, row elevation and Z direction are accepted for AutoCAD habits but do nothing in 2D.
 
 ## Next
 

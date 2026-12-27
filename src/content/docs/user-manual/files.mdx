@@ -4,8 +4,8 @@
 title: Working with files
 description: Opening, saving and closing drawings in Musa CAD, working with several drawings in tabs, copying between drawings, and exchanging files with AutoCAD and other programs through DXF, DWG and PDF.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: guide
 sidebar:
@@ -53,19 +53,20 @@ To paste in exactly the same place, use PASTEORIG. To choose the point you paste
 
 | Format | Open | Save |
 |---|---|---|
-| DXF | **Import ▸ DXF…** in the application menu, or `IMPORT` | **Export ▸ DXF…**, or `EXPORT` |
-| DWG | **Import ▸ DWG…**, or `DWGIN` | **Export ▸ DWG…**, or `DWGOUT` |
+| DXF | **Open** in the File menu, or `IMPORT` | **Export ▸ DXF…**, or `EXPORT` |
+| DWG | **Open** in the File menu, or `DWGIN` | **Export ▸ DWG…**, or `DWGOUT` |
+| PNG, JPEG, SVG | As attached images (PNG and JPEG) | **Image...** or **SVG...** in the Export panel, or `PNGOUT`, `JPGOUT` and `SVGOUT` |
 | PDF | Not read | `EXPORTPDF`, or plot to PDF |
 
 When Musa CAD imports a file, it tells you anything it could not bring across. Read that message: it is the list of what to check. Keep your working copy as `.musa`, because DXF and DWG cannot hold everything Musa CAD can.
 
 DWG needs the free ODA File Converter, which Musa CAD downloads for you from **DWG Setup…** in the application menu. See [DWG files](/file-formats/dwg/).
 
-<CommandList label="Import and export commands" names={['IMPORT', 'EXPORT', 'DWGIN', 'DWGOUT', 'EXPORTPDF', 'WBLOCK']} />
+<CommandList label="Import and export commands" names={['IMPORT', 'EXPORT', 'DWGIN', 'DWGOUT', 'EXPORTPDF', 'PNGOUT', 'JPGOUT', 'SVGOUT', 'ETRANSMIT', 'WBLOCK']} />
 
 ## Files from newer versions
 
-Version 0.11.0 saves native format **51**. Files saved by it need Musa CAD 0.11.0 or newer. Keep an older copy if a collaborator still uses 0.10.0 or earlier.
+Version 0.12.0 saves native format **52**. Files saved by it need Musa CAD 0.12.0 or newer. Keep an older copy if a collaborator still uses 0.11.0 or earlier.
 
 Each Musa CAD release can open drawings from itself and from every older release. A drawing saved by a newer release needs that release or newer. To send a drawing to someone with an older version, export it as DXF. [The .musa format](/file-formats/musa-format/) lists which release writes which version.
 

@@ -4,8 +4,8 @@
 title: Scripting and automation
 description: Musa CAD drawings can be made, checked and printed entirely by programs, scripts and AI agents. How it works, what you can automate, and where to start.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: landing
 sidebar:
@@ -19,12 +19,13 @@ Musa CAD is built so that programs can do everything a drafter does at the keybo
 
 ## How it works
 
-Automation in Musa CAD rests on four simple pieces.
+Automation in Musa CAD rests on five simple pieces.
 
 1. **Drawings are plain text.** A `.musa` file is a list of readable records, one object per line: `LINE 0 0 120 0 ...`, `CIRCLE 30 40 10 ...`. Any language can write one. DXF works too.
 2. **The `musacad` command runs without a window.** `musacad --check` opens a drawing and reports problems. `musacad --plot` prints it to PDF. Neither needs a screen, so they work on servers, in scheduled jobs and in build pipelines.
 3. **Clear answers for programs.** Every run ends with an exit code that a script can test, and `--check --json` gives a report a program can read.
-4. **The libraries can be linked.** Musa CAD is LGPL-licensed C++, so your own tool can link its libraries to load, change and plot drawings directly.
+4. **There is a library.** Each release has a C library and a Python module that read, make, change and check drawings. See [the library guide](https://github.com/MusaCAD/MusaCAD/blob/v0.12.0/docs/C-API.md).
+5. **Scripts run too.** [SCRIPT](/reference/commands/script/) runs the commands in a `.scr` file, and `musacad --script` does it without a window.
 
 There is no macro language inside the program (no AutoLISP or VBA). Work happens outside it: a program writes the drawing, and Musa CAD checks and prints it. For most automation this is simpler and goes further, because the program can use any language, any data source and any library.
 

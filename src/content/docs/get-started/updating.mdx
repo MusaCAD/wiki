@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: Updating Musa CAD
-description: Update Musa CAD to 0.11.0, check which copy is running and understand Flatpak updates, version numbers and drawing compatibility.
+description: Update Musa CAD to 0.12.0, check which copy is running and understand Flatpak updates, version numbers and drawing compatibility.
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: guide
 sidebar:
   order: 9
 ---
 
-The latest stable release is **0.11.0**. Save your drawings and close Musa CAD before replacing an installed package.
+The latest stable release is **0.12.0**. Save your drawings and close Musa CAD before replacing an installed package.
 
 ## Check the version you are running
 
@@ -25,10 +25,10 @@ flatpak run org.musacad.MusaCAD --version
 For an AppImage, use its full path:
 
 ```sh
-./MusaCAD-0.11.0-x86_64.AppImage --version
+./MusaCAD-0.12.0-x86_64.AppImage --version
 ```
 
-Both 0.11.0 packages print `Musa CAD 0.11.0`. On Windows, use `musacad.exe --version` from the install folder.
+Both 0.12.0 packages print `Musa CAD 0.12.0`. On Windows, use `musacad.exe --version` from the install folder.
 
 About also shows the source revision. Include the version, revision and package source when reporting a problem.
 
@@ -75,18 +75,18 @@ Flathub builds and publishes separately from GitHub. A release appearing on GitH
 
 ## AppImage or Flatpak bundle
 
-Download the new package and its `.sha256` file from the [0.11.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.11.0). Keep both files in the same folder and verify the AppImage with:
+Download the new package and its `.sha256` file from the [0.12.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.12.0). Keep both files in the same folder and verify the AppImage with:
 
 ```sh
-sha256sum -c MusaCAD-0.11.0-x86_64.AppImage.sha256
-chmod +x MusaCAD-0.11.0-x86_64.AppImage
-./MusaCAD-0.11.0-x86_64.AppImage
+sha256sum -c MusaCAD-0.12.0-x86_64.AppImage.sha256
+chmod +x MusaCAD-0.12.0-x86_64.AppImage
+./MusaCAD-0.12.0-x86_64.AppImage
 ```
 
 Update any shortcut that still points to the old AppImage. For a bundle, verify its matching checksum and install it with:
 
 ```sh
-flatpak install --user MusaCAD-0.11.0.flatpak
+flatpak install --user MusaCAD-0.12.0.flatpak
 ```
 
 ## Windows
@@ -107,4 +107,4 @@ Since 0.11.0, Musa CAD saves a copy of each drawing with unsaved changes every 1
 
 ## Keep drawings compatible
 
-Version 0.11.0 opens older drawings and saves **format 51**. A drawing saved by it needs 0.11.0 or newer. Keep a backup if someone still needs the older native file. You can send a DXF exchange copy, but check the exported drawing for any changes. See [The .musa format](/file-formats/musa-format/) and [DXF files](/file-formats/dxf/).
+Version 0.12.0 opens older drawings and saves **format 52**. A drawing saved by it needs 0.12.0 or newer. Keep a backup if someone still needs the older native file. You can send a DXF exchange copy, but check the exported drawing for any changes. See [The .musa format](/file-formats/musa-format/) and [DXF files](/file-formats/dxf/).
