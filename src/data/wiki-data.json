@@ -1,7 +1,7 @@
 {
   "cli": {
-    "help": "Musa CAD -- 2D CAD engine\n\nUsage:\n  musacad [<drawing>]              open a drawing in the GUI\n  musacad --check <drawing> [check options]\n                                   read a drawing, check its text, report, exit\n  musacad --plot <drawing> <out.pdf> [plot options]\n                                   plot to PDF headlessly (no display needed)\n  musacad --dump-wiki-data <out.json>\n                                   write the commands, ribbon and keyboard\n                                   shortcuts as JSON, for the documentation\n  musacad --help                   show this help\n  musacad --version                show the version\n\n<drawing> is a .musa file, or a .dxf file (loaded through the DXF importer).\n\nPlot options:\n  --paper <name>    sheet: A4 A3 A2 A1 A0 Letter Tabloid   (default A4)\n  --landscape       sheet orientation                      (default)\n  --portrait        sheet orientation\n  --extents         plot the drawing's extents             (default)\n  --window x0,y0,x1,y1   plot an explicit world rectangle\n  --fit             scale the area to fill the sheet       (default)\n  --scale <n:m>     plot n mm per m drawing units, e.g. 1:5\n  --monochrome      plot everything black (the mono CTB style)\n\nCheck options:\n  --window x0,y0,x1,y1   the frame text must stay inside (default: the\n                    drawing's largest rectangle)\n  --lines           also report text that a line crosses\n  --json            print the report as JSON\n\nExit codes:\n  0  success\n  1  usage error (bad command line)\n  2  the drawing could not be read or parsed\n  3  the output could not be written\n  4  --check: text overlaps text, leaves the frame, crosses a line (--lines)\n     or uses a character the font has no glyph for\n\nSingle-dash options are passed through to Qt (e.g. -platform offscreen).\n",
-    "version": "Musa CAD 0.11.0"
+    "help": "Musa CAD -- 2D CAD engine\n\nUsage:\n  musacad [<drawing>...]           open drawings in the GUI, each in a tab\n  musacad --check <drawing> [check options]\n                                   read a drawing, check its text, report, exit\n  musacad --plot <drawing> <output> [plot options]\n                                   plot without a window (no display needed) to a\n                                   .pdf, .svg, .png or .jpg file\n  musacad --convert <drawing> <output> [--dxf-version VERSION]\n                                   save a drawing as .dxf or .musa; the DXF version is\n                                   R12, 2000 (unless given), 2004, 2007, 2010, 2013 or 2018\n  musacad --script <file.scr> [<drawing>]\n                                   run a script of commands without a window, on the\n                                   drawing or on a new one\n  musacad --dump-wiki-data <out.json>\n                                   write the commands, ribbon and keyboard\n                                   shortcuts as JSON, for the documentation\n  musacad --help                   show this help\n  musacad --version                show the version\n\n<drawing> is a .musa or .dxf file. The window opens .dwg files too, with the DWG\nconverter chosen in DWG Setup.\n\nPlot options:\n  --paper <name>    sheet: A4 A3 A2 A1 A0 Letter Tabloid   (default A4)\n  --landscape       sheet orientation                      (default)\n  --portrait        sheet orientation\n  --extents         plot the drawing's extents             (default)\n  --window x0,y0,x1,y1   plot an explicit world rectangle\n  --fit             scale the area to fill the sheet       (default)\n  --scale <n:m>     plot n mm per m drawing units, e.g. 1:5\n  --monochrome      plot everything black (the mono CTB style)\n  --plot-style <f>  plot by a plot style table: a .ctb file, or the name of one\n                    in the Plot Style Manager\n  --dpi <n>         PNG and JPEG: pixels per inch of the sheet  (default 300)\n  --size <WxH>      PNG and JPEG: the size in pixels, instead of a sheet\n  --background <b>  PNG, JPEG and SVG: white, dark or transparent (default white)\n\nCheck options:\n  --window x0,y0,x1,y1   the frame text must stay inside (default: the\n                    drawing's largest rectangle)\n  --lines           also report text that a line crosses\n  --json            print the report as JSON\n\nExit codes:\n  0  success\n  1  usage error (bad command line)\n  2  the drawing could not be read or parsed\n  3  the output could not be written\n  4  --check: text overlaps text, leaves the frame, crosses a line (--lines)\n     or uses a character the font has no glyph for\n  5  --script: a line of the script failed\n\nSingle-dash options are passed through to Qt (e.g. -platform offscreen).\n",
+    "version": "Musa CAD 0.12.0"
   },
   "commands": [
     {
@@ -56,6 +56,23 @@
     },
     {
       "aliases": [
+        "-BVSTATE"
+      ],
+      "description": "The block's visibility states at the command line.",
+      "dimvar": false,
+      "name": "-BVSTATE",
+      "opening": {
+        "echo": [
+          "Command: -BVSTATE",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "-BVSTATE",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "-COLOR",
         "-COL",
         "-COLOUR"
@@ -70,6 +87,22 @@
         "prompt": "Enter default object color [Truecolor/COlorbook] <BYLAYER>: "
       },
       "primaryAlias": "-COLOR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "-DATAEXTRACTION"
+      ],
+      "description": "Data extraction on the command line.",
+      "dimvar": false,
+      "name": "-DATAEXTRACTION",
+      "opening": {
+        "echo": [
+          "Command: -DATAEXTRACTION"
+        ],
+        "prompt": "Extract from [Drawing/Selection/Properties] <Drawing>: "
+      },
+      "primaryAlias": "-DATAEXTRACTION",
       "setvar": false
     },
     {
@@ -298,6 +331,40 @@
         "prompt": "Specify base point or displacement: "
       },
       "primaryAlias": "-P",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "-PAR",
+        "-PARAMETERS"
+      ],
+      "description": "Make, edit, rename, delete and list parameters at the command line.",
+      "dimvar": false,
+      "name": "-PARAMETERS",
+      "opening": {
+        "echo": [
+          "Command: -PARAMETERS"
+        ],
+        "prompt": "Enter a parameter option [New/Edit/Rename/Delete/?] <New>: "
+      },
+      "primaryAlias": "-PAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "-PLOT"
+      ],
+      "description": "Plot to a file at the command line: the layout, a page setup and the file name.",
+      "dimvar": false,
+      "icon": "assets/ribbon/plot.svg",
+      "name": "-PLOT",
+      "opening": {
+        "echo": [
+          "Command: -PLOT"
+        ],
+        "prompt": "Enter a layout name, Model, or <the one in front>: "
+      },
+      "primaryAlias": "-PLOT",
       "setvar": false
     },
     {
@@ -602,6 +669,39 @@
     },
     {
       "aliases": [
+        "ARRAYASSOCIATIVITY"
+      ],
+      "description": "Whether ARRAY makes one associative array (1) or separate copies (0).",
+      "dimvar": false,
+      "name": "ARRAYASSOCIATIVITY",
+      "opening": {
+        "echo": [
+          "Command: ARRAYASSOCIATIVITY"
+        ],
+        "prompt": "Enter new value for ARRAYASSOCIATIVITY <1>: "
+      },
+      "primaryAlias": "ARRAYASSOCIATIVITY",
+      "setvar": true
+    },
+    {
+      "aliases": [
+        "ARRAYEDIT"
+      ],
+      "description": "Change the items, rows, spacing or source objects of an associative array.",
+      "dimvar": false,
+      "icon": "assets/ribbon/array.svg",
+      "name": "ARRAYEDIT",
+      "opening": {
+        "echo": [
+          "Command: ARRAYEDIT"
+        ],
+        "prompt": "Select array: "
+      },
+      "primaryAlias": "ARRAYEDIT",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "ARRAYPATH"
       ],
       "description": "Distribute copies evenly along a path curve.",
@@ -789,6 +889,22 @@
     },
     {
       "aliases": [
+        "AUTOCONSTRAIN"
+      ],
+      "description": "Constrain the selected objects the way they are drawn now.",
+      "dimvar": false,
+      "name": "AUTOCONSTRAIN",
+      "opening": {
+        "echo": [
+          "Command: AUTOCONSTRAIN"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "AUTOCONSTRAIN",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "AUTOSNAP"
       ],
       "description": "AutoSnap and AutoTrack: 8 polar tracking, 16 object snap tracking.",
@@ -802,6 +918,25 @@
       },
       "primaryAlias": "AUTOSNAP",
       "setvar": true
+    },
+    {
+      "aliases": [
+        "BACTION",
+        "BACTIONTOOL"
+      ],
+      "description": "Say what a parameter does to the block's objects: move, stretch, scale, array, rotate or flip them.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-action.svg",
+      "name": "BACTION",
+      "opening": {
+        "echo": [
+          "Command: BACTION",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BACTION",
+      "setvar": false
     },
     {
       "aliases": [
@@ -839,7 +974,8 @@
     },
     {
       "aliases": [
-        "BCLOSE"
+        "BCLOSE",
+        "ARRAYCLOSE"
       ],
       "description": "Close the Block Editor, saving the block or not.",
       "dimvar": false,
@@ -956,9 +1092,27 @@
         "echo": [
           "Command: BOUNDARY"
         ],
-        "prompt": "Pick internal point: "
+        "prompt": "Pick internal point or [Object type]: "
       },
       "primaryAlias": "BO",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "BPARAMETER"
+      ],
+      "description": "Add a parameter to the block: what its references can set, such as a length, an angle, a flip or a visibility.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-parameter.svg",
+      "name": "BPARAMETER",
+      "opening": {
+        "echo": [
+          "Command: BPARAMETER",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BPARAMETER",
       "setvar": false
     },
     {
@@ -1065,6 +1219,60 @@
     },
     {
       "aliases": [
+        "BVHIDE"
+      ],
+      "description": "Hide objects in the current visibility state of the block, or in every one.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-hide.svg",
+      "name": "BVHIDE",
+      "opening": {
+        "echo": [
+          "Command: BVHIDE",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BVHIDE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "BVSHOW"
+      ],
+      "description": "Show objects hidden in the current visibility state of the block, or in every one.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-show.svg",
+      "name": "BVSHOW",
+      "opening": {
+        "echo": [
+          "Command: BVSHOW",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BVSHOW",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "BVSTATE"
+      ],
+      "description": "The block's visibility states: make, rename, order and delete them.",
+      "dimvar": false,
+      "icon": "assets/ribbon/block-states.svg",
+      "name": "BVSTATE",
+      "opening": {
+        "echo": [
+          "Command: BVSTATE",
+          "** BEDIT needed: this command works in the Block Editor. **"
+        ],
+        "finished": true
+      },
+      "primaryAlias": "BVSTATE",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "CAL"
       ],
       "description": "Evaluate an expression: arithmetic, sin/cos/tan, sqrt, [x,y] points, dist, ang, vec, cvunit.",
@@ -1078,6 +1286,23 @@
         "prompt": ">> Expression: "
       },
       "primaryAlias": "CAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "CANNOSCALE"
+      ],
+      "description": "The annotation scale: annotative text, dimensions and symbols are sized for it.",
+      "dimvar": false,
+      "icon": "assets/ribbon/ltscale.svg",
+      "name": "CANNOSCALE",
+      "opening": {
+        "echo": [
+          "Command: CANNOSCALE"
+        ],
+        "prompt": "Enter new value for CANNOSCALE <\"1:1\">: "
+      },
+      "primaryAlias": "CANNOSCALE",
       "setvar": false
     },
     {
@@ -1147,6 +1372,22 @@
     },
     {
       "aliases": [
+        "CENTERDISASSOCIATE"
+      ],
+      "description": "Center marks and centerlines no longer follow the objects they are of.",
+      "dimvar": false,
+      "name": "CENTERDISASSOCIATE",
+      "opening": {
+        "echo": [
+          "Command: CENTERDISASSOCIATE"
+        ],
+        "prompt": "Select center marks or centerlines to disassociate: "
+      },
+      "primaryAlias": "CENTERDISASSOCIATE",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "CL",
         "CENTERLINE"
       ],
@@ -1177,6 +1418,38 @@
         "prompt": "Select circle or arc to add centermark: "
       },
       "primaryAlias": "CM",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "CENTERREASSOCIATE"
+      ],
+      "description": "Make a center mark or centerline follow a circle, an arc or two lines.",
+      "dimvar": false,
+      "name": "CENTERREASSOCIATE",
+      "opening": {
+        "echo": [
+          "Command: CENTERREASSOCIATE"
+        ],
+        "prompt": "Select center mark or centerline to reassociate: "
+      },
+      "primaryAlias": "CENTERREASSOCIATE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "CENTERRESET"
+      ],
+      "description": "Give center marks and centerlines their usual size again.",
+      "dimvar": false,
+      "name": "CENTERRESET",
+      "opening": {
+        "echo": [
+          "Command: CENTERRESET"
+        ],
+        "prompt": "Select center marks or centerlines to reset: "
+      },
+      "primaryAlias": "CENTERRESET",
       "setvar": false
     },
     {
@@ -1435,6 +1708,78 @@
     },
     {
       "aliases": [
+        "COMPARE",
+        "-COMPARE"
+      ],
+      "description": "Show what changed between this drawing and another, in a drawing of its own.",
+      "dimvar": false,
+      "icon": "assets/ribbon/compare.svg",
+      "name": "COMPARE",
+      "opening": {
+        "echo": [
+          "Command: COMPARE"
+        ],
+        "prompt": "Enter drawing to compare with (~ for the file dialog): "
+      },
+      "primaryAlias": "COMPARE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "COMPARENEXT"
+      ],
+      "description": "Zoom to the next change of a comparison.",
+      "dimvar": false,
+      "icon": "assets/ribbon/compare.svg",
+      "name": "COMPARENEXT",
+      "opening": {
+        "echo": [
+          "Command: COMPARENEXT",
+          "There are no changes to go to. COMPARE shows them."
+        ],
+        "finished": true
+      },
+      "primaryAlias": "COMPARENEXT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "COMPAREPREV",
+        "COMPAREPREVIOUS"
+      ],
+      "description": "Zoom to the change before of a comparison.",
+      "dimvar": false,
+      "icon": "assets/ribbon/compare.svg",
+      "name": "COMPAREPREV",
+      "opening": {
+        "echo": [
+          "Command: COMPAREPREV",
+          "There are no changes to go to. COMPARE shows them."
+        ],
+        "finished": true
+      },
+      "primaryAlias": "COMPAREPREV",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "CBAR",
+        "CONSTRAINTBAR"
+      ],
+      "description": "Show or hide the marks of the geometric constraints.",
+      "dimvar": false,
+      "name": "CONSTRAINTBAR",
+      "opening": {
+        "echo": [
+          "Command: CONSTRAINTBAR"
+        ],
+        "prompt": "Enter an option [Show/Hide] <Show>: "
+      },
+      "primaryAlias": "CBAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "CO",
         "CP",
         "COPY"
@@ -1557,14 +1902,15 @@
         "DATAEXTRACTION",
         "EATTEXT"
       ],
-      "description": "Count the block references by name and attribute values into a table or a CSV file.",
+      "description": "Count blocks by their attributes, or objects by their properties, into a table or a CSV file.",
       "dimvar": false,
       "name": "DATAEXTRACTION",
       "opening": {
         "echo": [
           "Command: DATAEXTRACTION"
         ],
-        "prompt": "Extract from [Drawing/Selection] <Drawing>: "
+        "prompt": "Extract from [Drawing/Selection/Properties] <Drawing>: ",
+        "window": "Data Extraction"
       },
       "primaryAlias": "DX",
       "setvar": false
@@ -1639,6 +1985,159 @@
         "finished": true
       },
       "primaryAlias": "DBLIST",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCALIGNED"
+      ],
+      "description": "Drive the distance between two points, or the length of a line.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-aligned.svg",
+      "name": "DCALIGNED",
+      "opening": {
+        "echo": [
+          "Command: DCALIGNED"
+        ],
+        "prompt": "Specify first constraint point or [Object] <Object>: "
+      },
+      "primaryAlias": "DCALIGNED",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCANGULAR"
+      ],
+      "description": "Drive the angle between two lines.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-angular.svg",
+      "name": "DCANGULAR",
+      "opening": {
+        "echo": [
+          "Command: DCANGULAR"
+        ],
+        "prompt": "Select first line: "
+      },
+      "primaryAlias": "DCANGULAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCDIAMETER"
+      ],
+      "description": "Drive the diameter of a circle or an arc.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-diameter.svg",
+      "name": "DCDIAMETER",
+      "opening": {
+        "echo": [
+          "Command: DCDIAMETER"
+        ],
+        "prompt": "Select arc or circle: "
+      },
+      "primaryAlias": "DCDIAMETER",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCHORIZONTAL"
+      ],
+      "description": "Drive the horizontal distance between two points.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-linear.svg",
+      "name": "DCHORIZONTAL",
+      "opening": {
+        "echo": [
+          "Command: DCHORIZONTAL"
+        ],
+        "prompt": "Specify first constraint point or [Object] <Object>: "
+      },
+      "primaryAlias": "DCHORIZONTAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCLINEAR"
+      ],
+      "description": "Drive the horizontal or vertical distance between two points.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-linear.svg",
+      "name": "DCLINEAR",
+      "opening": {
+        "echo": [
+          "Command: DCLINEAR"
+        ],
+        "prompt": "Specify first constraint point or [Object] <Object>: "
+      },
+      "primaryAlias": "DCLINEAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCRADIUS"
+      ],
+      "description": "Drive the radius of a circle or an arc.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-radius.svg",
+      "name": "DCRADIUS",
+      "opening": {
+        "echo": [
+          "Command: DCRADIUS"
+        ],
+        "prompt": "Select arc or circle: "
+      },
+      "primaryAlias": "DCRADIUS",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCVERTICAL"
+      ],
+      "description": "Drive the vertical distance between two points.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-linear.svg",
+      "name": "DCVERTICAL",
+      "opening": {
+        "echo": [
+          "Command: DCVERTICAL"
+        ],
+        "prompt": "Specify first constraint point or [Object] <Object>: "
+      },
+      "primaryAlias": "DCVERTICAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DELAY"
+      ],
+      "description": "Pause a script, for a number of milliseconds.",
+      "dimvar": false,
+      "name": "DELAY",
+      "opening": {
+        "echo": [
+          "Command: DELAY"
+        ],
+        "prompt": "Enter delay time (in milliseconds): "
+      },
+      "primaryAlias": "DELAY",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DELCON",
+        "DELCONSTRAINT"
+      ],
+      "description": "Remove every constraint of the selected objects.",
+      "dimvar": false,
+      "icon": "assets/ribbon/delconstraint.svg",
+      "name": "DELCONSTRAINT",
+      "opening": {
+        "echo": [
+          "Command: DELCONSTRAINT"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "DELCON",
       "setvar": false
     },
     {
@@ -1986,6 +2485,24 @@
         "prompt": "Enter new value for DIMCLRT <BYLAYER>: "
       },
       "primaryAlias": "DIMCLRT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "DCON",
+        "DIMCONSTRAINT"
+      ],
+      "description": "A dimension that drives what it measures, by a number or an expression.",
+      "dimvar": false,
+      "icon": "assets/ribbon/dim-linear.svg",
+      "name": "DIMCONSTRAINT",
+      "opening": {
+        "echo": [
+          "Command: DIMCONSTRAINT"
+        ],
+        "prompt": "Enter a dimensional constraint option [LInear/Horizontal/Vertical/Aligned/ANgular/Radius/Diameter] <Aligned>: "
+      },
+      "primaryAlias": "DCON",
       "setvar": false
     },
     {
@@ -2864,6 +3381,25 @@
     },
     {
       "aliases": [
+        "ETRANSMIT"
+      ],
+      "description": "Pack the drawing with every file it uses into a folder or a ZIP file.",
+      "dimvar": false,
+      "icon": "assets/ribbon/export.svg",
+      "name": "ETRANSMIT",
+      "opening": {
+        "echo": [
+          "Command: ETRANSMIT",
+          "ETRANSMIT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:ETRANSMIT"
+      },
+      "primaryAlias": "ETRANSMIT",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "X",
         "EXPLODE"
       ],
@@ -3106,6 +3642,211 @@
         "prompt": "Select block or attribute [Block name]: "
       },
       "primaryAlias": "GATTE",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCCOINCIDENT"
+      ],
+      "description": "Keep two points together, or a point on an object.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-coincident.svg",
+      "name": "GCCOINCIDENT",
+      "opening": {
+        "echo": [
+          "Command: GCCOINCIDENT"
+        ],
+        "prompt": "Specify first point or [Object] <Object>: "
+      },
+      "primaryAlias": "GCCOINCIDENT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCCOLLINEAR"
+      ],
+      "description": "Keep two lines on one straight line.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-collinear.svg",
+      "name": "GCCOLLINEAR",
+      "opening": {
+        "echo": [
+          "Command: GCCOLLINEAR"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCCOLLINEAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCCONCENTRIC"
+      ],
+      "description": "Keep circles and arcs on one center.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-concentric.svg",
+      "name": "GCCONCENTRIC",
+      "opening": {
+        "echo": [
+          "Command: GCCONCENTRIC"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCCONCENTRIC",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCEQUAL"
+      ],
+      "description": "Keep lines the same length, or circles and arcs the same radius.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-equal.svg",
+      "name": "GCEQUAL",
+      "opening": {
+        "echo": [
+          "Command: GCEQUAL"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCEQUAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCFIX"
+      ],
+      "description": "Keep a point or an object where it is.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-fix.svg",
+      "name": "GCFIX",
+      "opening": {
+        "echo": [
+          "Command: GCFIX"
+        ],
+        "prompt": "Specify point or [Object] <Object>: "
+      },
+      "primaryAlias": "GCFIX",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCHORIZONTAL"
+      ],
+      "description": "Keep a line, or two points, horizontal.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-horizontal.svg",
+      "name": "GCHORIZONTAL",
+      "opening": {
+        "echo": [
+          "Command: GCHORIZONTAL"
+        ],
+        "prompt": "Select an object or [2Points] <2Points>: "
+      },
+      "primaryAlias": "GCHORIZONTAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCPARALLEL"
+      ],
+      "description": "Keep two lines parallel.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-parallel.svg",
+      "name": "GCPARALLEL",
+      "opening": {
+        "echo": [
+          "Command: GCPARALLEL"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCPARALLEL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCPERPENDICULAR"
+      ],
+      "description": "Keep two lines at a right angle.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-perpendicular.svg",
+      "name": "GCPERPENDICULAR",
+      "opening": {
+        "echo": [
+          "Command: GCPERPENDICULAR"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCPERPENDICULAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCSYMMETRIC"
+      ],
+      "description": "Keep two objects or points symmetric about a line.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-symmetric.svg",
+      "name": "GCSYMMETRIC",
+      "opening": {
+        "echo": [
+          "Command: GCSYMMETRIC"
+        ],
+        "prompt": "Select first object or [2Points] <2Points>: "
+      },
+      "primaryAlias": "GCSYMMETRIC",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCTANGENT"
+      ],
+      "description": "Keep a circle or an arc tangent to a line, a circle or an arc.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-tangent.svg",
+      "name": "GCTANGENT",
+      "opening": {
+        "echo": [
+          "Command: GCTANGENT"
+        ],
+        "prompt": "Select first object: "
+      },
+      "primaryAlias": "GCTANGENT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCVERTICAL"
+      ],
+      "description": "Keep a line, or two points, vertical.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-vertical.svg",
+      "name": "GCVERTICAL",
+      "opening": {
+        "echo": [
+          "Command: GCVERTICAL"
+        ],
+        "prompt": "Select an object or [2Points] <2Points>: "
+      },
+      "primaryAlias": "GCVERTICAL",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "GCON",
+        "GEOMCONSTRAINT"
+      ],
+      "description": "A geometric relation that objects keep: parallel, tangent, equal and others.",
+      "dimvar": false,
+      "icon": "assets/ribbon/c-coincident.svg",
+      "name": "GEOMCONSTRAINT",
+      "opening": {
+        "echo": [
+          "Command: GEOMCONSTRAINT"
+        ],
+        "prompt": "Enter constraint type [Horizontal/Vertical/Perpendicular/PArallel/Tangent/COLlinear/Coincident/CONcentric/Equal/Symmetric/Fix] <Coincident>: "
+      },
+      "primaryAlias": "GCON",
       "setvar": false
     },
     {
@@ -3567,6 +4308,23 @@
     },
     {
       "aliases": [
+        "IN",
+        "INTERSECT"
+      ],
+      "description": "Keep only the area regions share.",
+      "dimvar": false,
+      "name": "INTERSECT",
+      "opening": {
+        "echo": [
+          "Command: INTERSECT"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "IN",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "ISODRAFT"
       ],
       "description": "Isometric drafting on, in a plane (Left, Top, Right), or off (Orthographic).",
@@ -3629,6 +4387,25 @@
         "prompt": "Select source object or multiple objects to join at once: "
       },
       "primaryAlias": "J",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "JPGOUT"
+      ],
+      "description": "Save the drawing, a part of it or the layout in front as a JPEG image.",
+      "dimvar": false,
+      "icon": "assets/ribbon/export.svg",
+      "name": "JPGOUT",
+      "opening": {
+        "echo": [
+          "Command: JPGOUT",
+          "JPGOUT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:JPGOUT"
+      },
+      "primaryAlias": "JPGOUT",
       "setvar": false
     },
     {
@@ -4584,7 +5361,7 @@
         "MVIEW",
         "MV"
       ],
-      "description": "A viewport on the layout showing model space: two corners or Fit; ON, OFF, Scale, Center.",
+      "description": "A viewport on the layout showing model space: two corners, Fit, a polygon or an object; ON, OFF, Scale, Center, Lock.",
       "dimvar": false,
       "name": "MVIEW",
       "opening": {
@@ -4883,6 +5660,26 @@
     },
     {
       "aliases": [
+        "PAR",
+        "PARAMETERS"
+      ],
+      "description": "The Parameters Manager: named values and expressions behind the dimensional constraints.",
+      "dimvar": false,
+      "icon": "assets/ribbon/parameters.svg",
+      "name": "PARAMETERS",
+      "opening": {
+        "echo": [
+          "Command: PARAMETERS",
+          "PARAMETERS needs the drawing window."
+        ],
+        "finished": true,
+        "window": "Parameters Manager"
+      },
+      "primaryAlias": "PAR",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "PASTEBLOCK"
       ],
       "description": "Paste copied objects as one block at a point.",
@@ -5174,6 +5971,26 @@
         "window": "Plot"
       },
       "primaryAlias": "PLOT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "PNGOUT",
+        "IMAGEOUT"
+      ],
+      "description": "Save the drawing, a part of it or the layout in front as a PNG image.",
+      "dimvar": false,
+      "icon": "assets/ribbon/export.svg",
+      "name": "PNGOUT",
+      "opening": {
+        "echo": [
+          "Command: PNGOUT",
+          "PNGOUT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:PNGOUT"
+      },
+      "primaryAlias": "PNGOUT",
       "setvar": false
     },
     {
@@ -5663,6 +6480,23 @@
     },
     {
       "aliases": [
+        "REG",
+        "REGION"
+      ],
+      "description": "Make regions of closed shapes, or of objects whose ends meet.",
+      "dimvar": false,
+      "name": "REGION",
+      "opening": {
+        "echo": [
+          "Command: REGION"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "REG",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "REINIT"
       ],
       "description": "Read your command aliases (the PGP file) again.",
@@ -5694,6 +6528,40 @@
         "prompt": "Enter object type to rename [Block/Dimstyle/LAyer/LType/Material/multileadeRstyle/Plotstyle/textStyle/Tablestyle/Ucs/VPort/View]: "
       },
       "primaryAlias": "REN",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "RESETBLOCK"
+      ],
+      "description": "Put dynamic block references back to the block's own values.",
+      "dimvar": false,
+      "name": "RESETBLOCK",
+      "opening": {
+        "echo": [
+          "Command: RESETBLOCK"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "RESETBLOCK",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "RESUME"
+      ],
+      "description": "Go on with a script that Escape or an error stopped.",
+      "dimvar": false,
+      "name": "RESUME",
+      "opening": {
+        "echo": [
+          "Command: RESUME",
+          "RESUME needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:RESUME"
+      },
+      "primaryAlias": "RESUME",
       "setvar": false
     },
     {
@@ -5746,6 +6614,24 @@
         "prompt": "Select objects: "
       },
       "primaryAlias": "RO",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "RSCRIPT"
+      ],
+      "description": "Run the last script again from its start.",
+      "dimvar": false,
+      "name": "RSCRIPT",
+      "opening": {
+        "echo": [
+          "Command: RSCRIPT",
+          "RSCRIPT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:RSCRIPT"
+      },
+      "primaryAlias": "RSCRIPT",
       "setvar": false
     },
     {
@@ -5833,6 +6719,26 @@
         "prompt": "Select objects: "
       },
       "primaryAlias": "SCALETEXT",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "SCRIPT",
+        "SCR"
+      ],
+      "description": "Run a script: a .scr text file of commands, as they are typed.",
+      "dimvar": false,
+      "icon": "assets/ribbon/script.svg",
+      "name": "SCRIPT",
+      "opening": {
+        "echo": [
+          "Command: SCRIPT",
+          "SCRIPT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:SCRIPT"
+      },
+      "primaryAlias": "SCRIPT",
       "setvar": false
     },
     {
@@ -6003,6 +6909,26 @@
     },
     {
       "aliases": [
+        "SPELL",
+        "SP"
+      ],
+      "description": "Check the spelling of the drawing's text.",
+      "dimvar": false,
+      "icon": "assets/ribbon/spell.svg",
+      "name": "SPELL",
+      "opening": {
+        "echo": [
+          "Command: SPELL",
+          "SPELL needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:SPELL"
+      },
+      "primaryAlias": "SPELL",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "SPL",
         "SPLINE"
       ],
@@ -6125,6 +7051,42 @@
     },
     {
       "aliases": [
+        "STYLESMANAGER"
+      ],
+      "description": "Make, edit and import plot style tables (.ctb), which say how each color plots.",
+      "dimvar": false,
+      "icon": "assets/ribbon/settings.svg",
+      "name": "STYLESMANAGER",
+      "opening": {
+        "echo": [
+          "Command: STYLESMANAGER",
+          "STYLESMANAGER needs the drawing window."
+        ],
+        "finished": true,
+        "window": "Plot Style Manager"
+      },
+      "primaryAlias": "STYLESMANAGER",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "SU",
+        "SUBTRACT"
+      ],
+      "description": "Take regions away from others.",
+      "dimvar": false,
+      "name": "SUBTRACT",
+      "opening": {
+        "echo": [
+          "Command: SUBTRACT"
+        ],
+        "prompt": "Select regions to subtract from: "
+      },
+      "primaryAlias": "SU",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "SUPERHATCH"
       ],
       "description": "Fill an area with copies of a block or an image side by side, or with a wipeout.",
@@ -6138,6 +7100,25 @@
         "prompt": "Enter a pattern type [Block/Wipeout/Select existing] <Block>: "
       },
       "primaryAlias": "SUPERHATCH",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "SVGOUT"
+      ],
+      "description": "Save the drawing, a part of it or the layout in front as an SVG file, in millimetres.",
+      "dimvar": false,
+      "icon": "assets/ribbon/export.svg",
+      "name": "SVGOUT",
+      "opening": {
+        "echo": [
+          "Command: SVGOUT",
+          "SVGOUT needs the drawing window."
+        ],
+        "finished": true,
+        "window": "window:SVGOUT"
+      },
+      "primaryAlias": "SVGOUT",
       "setvar": false
     },
     {
@@ -6625,6 +7606,24 @@
     },
     {
       "aliases": [
+        "UCS"
+      ],
+      "description": "Move or turn the coordinate system you draw in.",
+      "dimvar": false,
+      "icon": "assets/ribbon/ucs.svg",
+      "name": "UCS",
+      "opening": {
+        "echo": [
+          "Command: UCS",
+          "Current ucs name:  *WORLD*"
+        ],
+        "prompt": "Specify origin of UCS or [NAmed/OBject/Previous/World/Z] <World>: "
+      },
+      "primaryAlias": "UCS",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "UCSDETECT"
       ],
       "description": "Dynamic UCS on (1) or off (0) (F6).",
@@ -6671,6 +7670,23 @@
         "prompt": "Select group or [Name]: "
       },
       "primaryAlias": "UNGROUP",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "UNI",
+        "UNION"
+      ],
+      "description": "Join regions into one.",
+      "dimvar": false,
+      "name": "UNION",
+      "opening": {
+        "echo": [
+          "Command: UNION"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "UNI",
       "setvar": false
     },
     {
@@ -6747,6 +7763,23 @@
         "window": "View Manager"
       },
       "primaryAlias": "V",
+      "setvar": false
+    },
+    {
+      "aliases": [
+        "VPCLIP"
+      ],
+      "description": "Another boundary for a layout viewport: a closed object or a polygon; Delete for a rectangle.",
+      "dimvar": false,
+      "name": "VPCLIP",
+      "opening": {
+        "echo": [
+          "Command: VPCLIP",
+          "VPCLIP works on a layout: pick a layout tab (or LAYOUT Set) first."
+        ],
+        "finished": true
+      },
+      "primaryAlias": "VPCLIP",
       "setvar": false
     },
     {
@@ -6898,6 +7931,24 @@
     },
     {
       "aliases": [
+        "XC",
+        "XCLIP"
+      ],
+      "description": "Show only part of a block reference or xref: a boundary, ON, OFF, Delete.",
+      "dimvar": false,
+      "icon": "assets/ribbon/imageclip.svg",
+      "name": "XCLIP",
+      "opening": {
+        "echo": [
+          "Command: XCLIP"
+        ],
+        "prompt": "Select objects: "
+      },
+      "primaryAlias": "XC",
+      "setvar": false
+    },
+    {
+      "aliases": [
         "XL",
         "XLINE"
       ],
@@ -6936,7 +7987,7 @@
         "XREF",
         "-XREF"
       ],
-      "description": "External references: attach a drawing as a block that follows its file; detach, reload, ?.",
+      "description": "External references: attach or overlay a drawing as a block that follows its file; bind, detach, path, reload, unload, ?.",
       "dimvar": false,
       "icon": "assets/ribbon/xref.svg",
       "name": "XREF",
@@ -6944,7 +7995,7 @@
         "echo": [
           "Command: XREF"
         ],
-        "prompt": "Enter an option [?/Attach/Detach/Reload] <Attach>: "
+        "prompt": "Enter an option [?/Attach/Bind/Detach/Overlay/Path/pAthtype/Reload/Type/Unload] <Attach>: "
       },
       "primaryAlias": "XR",
       "setvar": false
@@ -7010,10 +8061,11 @@
     "DIMTXTDIRECTION",
     "DIMTFAC"
   ],
-  "formatVersion": 51,
+  "formatVersion": 52,
   "generator": "musacad --dump-wiki-data",
   "schema": 1,
   "setvarNames": [
+    "ARRAYASSOCIATIVITY",
     "ATTDISP",
     "AUTOSNAP",
     "CECOLOR",
@@ -7443,10 +8495,28 @@
                 "slideout": true
               },
               {
+                "command": "REGION",
                 "label": "Region",
-                "placeholder": true,
+                "menu": [
+                  {
+                    "command": "REGION",
+                    "label": "Region"
+                  },
+                  {
+                    "command": "UNION",
+                    "label": "Union"
+                  },
+                  {
+                    "command": "SUBTRACT",
+                    "label": "Subtract"
+                  },
+                  {
+                    "command": "INTERSECT",
+                    "label": "Intersect"
+                  }
+                ],
                 "slideout": true,
-                "tooltip": "Region (coming soon)"
+                "split": true
               }
             ]
           },
@@ -7533,6 +8603,10 @@
                   {
                     "command": "ARRAYPOLAR",
                     "label": "Polar Array"
+                  },
+                  {
+                    "command": "ARRAYEDIT",
+                    "label": "Edit Array"
                   }
                 ],
                 "split": true
@@ -8135,6 +9209,13 @@
                     ]
                   },
                   {
+                    "command": "XR",
+                    "label": "Overlay Xref",
+                    "macro": [
+                      "O"
+                    ]
+                  },
+                  {
                     "command": "IAT",
                     "label": "Attach Image"
                   }
@@ -8143,7 +9224,18 @@
               },
               {
                 "command": "ICL",
-                "label": "Clip"
+                "label": "Clip",
+                "menu": [
+                  {
+                    "command": "XC",
+                    "label": "Clip Block or Xref"
+                  },
+                  {
+                    "command": "ICL",
+                    "label": "Clip Image"
+                  }
+                ],
+                "split": false
               },
               {
                 "command": "IMAGEFRAME",
@@ -8193,6 +9285,27 @@
                   },
                   {
                     "command": "XR",
+                    "label": "Unload",
+                    "macro": [
+                      "U"
+                    ]
+                  },
+                  {
+                    "command": "XR",
+                    "label": "Bind",
+                    "macro": [
+                      "B"
+                    ]
+                  },
+                  {
+                    "command": "XR",
+                    "label": "Change Path",
+                    "macro": [
+                      "P"
+                    ]
+                  },
+                  {
+                    "command": "XR",
                     "label": "Detach",
                     "macro": [
                       "D"
@@ -8200,6 +9313,30 @@
                   }
                 ],
                 "split": false
+              }
+            ]
+          },
+          {
+            "title": "Compare",
+            "tools": [
+              {
+                "command": "COMPARE",
+                "label": "Compare",
+                "menu": [
+                  {
+                    "command": "COMPARE",
+                    "label": "Compare Drawings"
+                  },
+                  {
+                    "command": "COMPARENEXT",
+                    "label": "Next Change"
+                  },
+                  {
+                    "command": "COMPAREPREV",
+                    "label": "Previous Change"
+                  }
+                ],
+                "split": true
               }
             ]
           },
@@ -8290,6 +9427,10 @@
               {
                 "command": "ED",
                 "label": "Edit Text"
+              },
+              {
+                "command": "SPELL",
+                "label": "Check Spelling"
               }
             ]
           },
@@ -8466,49 +9607,44 @@
             "title": "Geometric",
             "tools": [
               {
-                "label": "Coincident",
-                "placeholder": true,
-                "tooltip": "Coincident (coming soon)"
+                "command": "AUTOCONSTRAIN",
+                "label": "Auto Constrain"
               },
               {
-                "label": "Collinear",
-                "placeholder": true,
-                "tooltip": "Collinear (coming soon)"
+                "command": "GCCOINCIDENT",
+                "label": "Coincident"
               },
               {
-                "label": "Concentric",
-                "placeholder": true,
-                "tooltip": "Concentric (coming soon)"
+                "command": "GCCOLLINEAR",
+                "label": "Collinear"
               },
               {
-                "label": "Fix",
-                "placeholder": true,
-                "tooltip": "Fix (coming soon)"
+                "command": "GCCONCENTRIC",
+                "label": "Concentric"
               },
               {
-                "label": "Parallel",
-                "placeholder": true,
-                "tooltip": "Parallel (coming soon)"
+                "command": "GCFIX",
+                "label": "Fix"
               },
               {
-                "label": "Perpendicular",
-                "placeholder": true,
-                "tooltip": "Perpendicular (coming soon)"
+                "command": "GCPARALLEL",
+                "label": "Parallel"
               },
               {
-                "label": "Horizontal",
-                "placeholder": true,
-                "tooltip": "Horizontal (coming soon)"
+                "command": "GCPERPENDICULAR",
+                "label": "Perpendicular"
               },
               {
-                "label": "Vertical",
-                "placeholder": true,
-                "tooltip": "Vertical (coming soon)"
+                "command": "GCHORIZONTAL",
+                "label": "Horizontal"
               },
               {
-                "label": "Tangent",
-                "placeholder": true,
-                "tooltip": "Tangent (coming soon)"
+                "command": "GCVERTICAL",
+                "label": "Vertical"
+              },
+              {
+                "command": "GCTANGENT",
+                "label": "Tangent"
               },
               {
                 "label": "Smooth",
@@ -8516,14 +9652,32 @@
                 "tooltip": "Smooth (coming soon)"
               },
               {
-                "label": "Symmetric",
-                "placeholder": true,
-                "tooltip": "Symmetric (coming soon)"
+                "command": "GCSYMMETRIC",
+                "label": "Symmetric"
               },
               {
-                "label": "Equal",
-                "placeholder": true,
-                "tooltip": "Equal (coming soon)"
+                "command": "GCEQUAL",
+                "label": "Equal"
+              },
+              {
+                "label": "Marks",
+                "menu": [
+                  {
+                    "command": "CONSTRAINTBAR",
+                    "label": "Show All",
+                    "macro": [
+                      "S"
+                    ]
+                  },
+                  {
+                    "command": "CONSTRAINTBAR",
+                    "label": "Hide All",
+                    "macro": [
+                      "H"
+                    ]
+                  }
+                ],
+                "split": false
               }
             ]
           },
@@ -8531,29 +9685,24 @@
             "title": "Dimensional",
             "tools": [
               {
-                "label": "Linear",
-                "placeholder": true,
-                "tooltip": "Linear (coming soon)"
+                "command": "DCLINEAR",
+                "label": "Linear"
               },
               {
-                "label": "Aligned",
-                "placeholder": true,
-                "tooltip": "Aligned (coming soon)"
+                "command": "DCALIGNED",
+                "label": "Aligned"
               },
               {
-                "label": "Radius",
-                "placeholder": true,
-                "tooltip": "Radius (coming soon)"
+                "command": "DCANGULAR",
+                "label": "Angular"
               },
               {
-                "label": "Diameter",
-                "placeholder": true,
-                "tooltip": "Diameter (coming soon)"
+                "command": "DCRADIUS",
+                "label": "Radius"
               },
               {
-                "label": "Angular",
-                "placeholder": true,
-                "tooltip": "Angular (coming soon)"
+                "command": "DCDIAMETER",
+                "label": "Diameter"
               }
             ]
           },
@@ -8561,14 +9710,12 @@
             "title": "Manage",
             "tools": [
               {
-                "label": "Delete Constraints",
-                "placeholder": true,
-                "tooltip": "Delete Constraints (coming soon)"
+                "command": "DELCONSTRAINT",
+                "label": "Delete Constraints"
               },
               {
-                "label": "Parameters Manager",
-                "placeholder": true,
-                "tooltip": "Parameters Manager (coming soon)"
+                "command": "PARAMETERS",
+                "label": "Parameters Manager"
               }
             ]
           }
@@ -8671,6 +9818,27 @@
                 "label": "View Cube",
                 "placeholder": true,
                 "tooltip": "View Cube (coming soon)"
+              }
+            ]
+          },
+          {
+            "title": "Coordinates",
+            "tools": [
+              {
+                "command": "UCS",
+                "label": "UCS"
+              },
+              {
+                "command": "UCS",
+                "label": "World"
+              },
+              {
+                "command": "UCS",
+                "label": "Object"
+              },
+              {
+                "command": "UCS",
+                "label": "Named"
               }
             ]
           },
@@ -8836,6 +10004,15 @@
                 "label": "Edit Aliases"
               }
             ]
+          },
+          {
+            "title": "Applications",
+            "tools": [
+              {
+                "command": "SCRIPT",
+                "label": "Run Script"
+              }
+            ]
           }
         ],
         "title": "Manage"
@@ -8860,6 +10037,10 @@
               {
                 "command": "PAGESETUP",
                 "label": "Page Setup Manager"
+              },
+              {
+                "command": "STYLESMANAGER",
+                "label": "Plot Style Manager"
               }
             ]
           },
@@ -8878,9 +10059,21 @@
                   {
                     "command": "EXPORTPDF",
                     "label": "PDF…"
+                  },
+                  {
+                    "command": "PNGOUT",
+                    "label": "Image…"
+                  },
+                  {
+                    "command": "SVGOUT",
+                    "label": "SVG…"
                   }
                 ],
                 "split": false
+              },
+              {
+                "command": "ETRANSMIT",
+                "label": "eTransmit"
               },
               {
                 "label": "DWG Setup"
@@ -8983,6 +10176,36 @@
               {
                 "command": "BTESTBLOCK",
                 "label": "Test Block"
+              }
+            ]
+          },
+          {
+            "title": "Action Parameters",
+            "tools": [
+              {
+                "command": "BPARAMETER",
+                "label": "Parameter"
+              },
+              {
+                "command": "BACTION",
+                "label": "Action"
+              }
+            ]
+          },
+          {
+            "title": "Visibility",
+            "tools": [
+              {
+                "command": "BVSTATE",
+                "label": "Visibility States"
+              },
+              {
+                "command": "BVHIDE",
+                "label": "Make Invisible"
+              },
+              {
+                "command": "BVSHOW",
+                "label": "Make Visible"
               }
             ]
           },
@@ -9259,10 +10482,10 @@
       }
     ]
   },
-  "version": "0.11.0",
+  "version": "0.12.0",
   "generatedFrom": {
-    "engine": "the v0.11.0 release AppImage",
-    "reports": "Musa CAD 0.11.0",
-    "source": "v0.11.0-25-ged69c08"
+    "engine": "the v0.12.0 release AppImage",
+    "reports": "Musa CAD 0.12.0",
+    "source": "v0.12.0"
   }
 }

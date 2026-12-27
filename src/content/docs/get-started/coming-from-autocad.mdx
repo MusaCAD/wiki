@@ -4,8 +4,8 @@
 title: Coming from AutoCAD
 description: Switching from AutoCAD? Most of your habits work in Musa CAD as they are. Here is what carries over, where Musa CAD goes further, what is different, what is missing, and how to bring your work across.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: guide
 sidebar:
@@ -67,18 +67,17 @@ These are the commands most drafters use every day. All of them are in Musa CAD,
 - **The interface is dark,** dialogs included.
 - **Fonts:** text uses Musa CAD's built-in line font or any TrueType or OpenType font on your computer. SHX font files are not read. A drawing that asks for one is drawn with Musa CAD's own line font, and the Properties palette still shows the font it asked for. See [Images and fonts](/file-formats/images-and-fonts/).
 - **New releases change the file format.** A file saved by a newer version needs that version or newer to open. Older files always open.
-- **Arrays are plain copies.** ARRAY makes ordinary objects, not an associative array, so there is no ARRAYEDIT. Change one copy and the others stay as they are.
+- **Arrays are associative.** ARRAY makes one object that you can change later with [ARRAYEDIT](/reference/commands/arrayedit/), Properties or its grips. Set `ARRAYASSOCIATIVITY` to 0 for separate copies.
 - **Dimension variables change the style.** Typing `DIMTXT` or another dimension variable changes the current dimension style itself, where AutoCAD would keep it as an override. To give one dimension a setting of its own, use DIMOVERRIDE or the Properties palette.
 - **Blocks hold the common objects.** A block can contain common geometry, text, attributes, nested blocks, hatches and multilines. Unsupported objects are reported. Imported dimensions inside blocks may keep only their drawn appearance; see [DXF limits](/file-formats/dxf/).
-- **Plot styles are three built-in choices:** in colour, monochrome or grayscale. CTB and STB files are not read.
+- **Plot styles** are in colour, monochrome, grayscale, or a CTB file. Import your own with [STYLESMANAGER](/reference/commands/stylesmanager/). STB files are not read.
 - **Automatic saves are copies, not your file.** Every 10 minutes (`SAVETIME`), Musa CAD keeps a copy of each drawing with unsaved changes, and Drawing Recovery offers it after a crash. Your own file changes only when you save it with <kbd>Ctrl</kbd>+<kbd>S</kbd>.
 
 ## What is not there yet
 
 - **3D.** Musa CAD is for 2D only.
 - **AutoLISP, VBA, .NET and ObjectARX.** None of these run inside Musa CAD. Automation is done from outside, by programs that write drawings and call the `musacad` command. For many jobs this goes further than a LISP routine: it can build a whole drawing set. See [Scripting and automation](/scripting/).
-- **Parametric constraints.** The Parametric tab is there, but its buttons are greyed out, and each tooltip says the tool is not built yet.
-- **Sheet sets, dynamic blocks, annotative objects, named plot styles (STB) and real SHX fonts** are not in version 0.11.0.
+- **Sheet sets, named plot styles (STB) and real SHX fonts** are not in version 0.12.0. Annotative objects have one scale for all of them, not a list of scales for each.
 - **Every last option.** Most draw, modify and annotate commands follow AutoCAD option for option, but some settings are still to come. The [command status table](/reference/command-status/) tracks every command, and the [AutoCAD settings status](/reference/autocad-settings-status/) tracks the dimension style and options settings one by one.
 
 The [roadmap](/project/roadmap/) lists what is still missing, theme by theme, with an issue for each.
@@ -87,7 +86,7 @@ The [roadmap](/project/roadmap/) lists what is still missing, theme by theme, wi
 
 <Steps>
 
-1. **Your files.** Choose **Import ▸ DXF…** from the application menu for DXF files. For DWG, open **DWG Setup…** once and let it download the converter, then choose **Import ▸ DWG…** to open a drawing. Read the import message: it lists anything that could not be brought across. [Moving projects from AutoCAD](/file-formats/from-autocad/) goes through this in detail.
+1. **Your files.** Choose **Open** from the File menu for DXF files. For DWG, open **DWG Setup…** once and let it download the converter, then choose **Import ▸ DWG…** to open a drawing. Read the import message: it lists anything that could not be brought across. [Moving projects from AutoCAD](/file-formats/from-autocad/) goes through this in detail.
 
 2. **Your aliases.** Type `ALIASEDIT` and load your `acad.pgp`.
 

@@ -1,0 +1,65 @@
+---
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Pranay Kiran
+title: "Happy New Year: Musa CAD 0.12.0 is out"
+description: The biggest Musa CAD release so far, with parametric constraints, dynamic blocks, associative arrays, measurements in Properties, picture export, scripts and Spanish.
+tier: assisted
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
+status: complete
+kind: blog
+date: 2026-12-27
+authors: pranay
+tags: [release]
+excerpt: Drawings that follow their dimensions, blocks that stretch, quick measurements and Musa CAD in Spanish. Happy New Year!
+---
+
+**Happy New Year!** 🎉 It is a few days early, but this one could not wait. Thank you for drawing with Musa CAD, for reporting what broke and for asking for what was missing. A lot of this release started as one of your messages.
+
+Musa CAD 0.12.0 is the biggest release so far, for **Windows, Linux and Mac**.
+
+## Quick answers in Properties
+
+Select a rectangle and [Properties](/reference/commands/properties/) shows its length, width, perimeter and area. Lines, arcs, circles, polylines, ellipses, splines, hatches and regions show their measurements too. Select several objects to get the total length and area.
+
+A circle can be resized from there: type its diameter, circumference or area.
+
+## Drawings that change with you
+
+- **Constraints.** Keep lines parallel, circles concentric or points together with [GEOMCONSTRAINT](/reference/commands/geomconstraint/). With [DIMCONSTRAINT](/reference/commands/dimconstraint/) a dimension drives the drawing, by a value or an expression such as `width/2`.
+- **Dynamic blocks.** One door block for every width. Stretch, flip, rotate or array a block by its grips, or choose what it shows.
+- **Associative arrays.** Change the rows, items and spacing after [ARRAY](/reference/commands/array/) with [ARRAYEDIT](/reference/commands/arrayedit/).
+- **Regions.** Join areas or cut them out of each other with [UNION](/reference/commands/union/), [SUBTRACT](/reference/commands/subtract/) and [INTERSECT](/reference/commands/intersect/).
+- **Your own coordinate system.** [UCS](/reference/commands/ucs/) lets you draw straight on a part that sits at an angle.
+
+## Text and annotation
+
+- Annotative text and dimensions keep one size on paper at every scale.
+- Multiline text has columns, fractions, tolerances, bullets, indents and background masks.
+- Fields show an object's area or length, or work out a formula.
+- [SPELL](/reference/commands/spell/) checks the spelling of the drawing.
+
+## Sharing and output
+
+- Export PNG, JPEG and SVG pictures, and DXF in any version from R12 to 2018.
+- Plot style tables (`.ctb`) say how each color plots.
+- [ETRANSMIT](/reference/commands/etransmit/) packs a drawing with the files it needs, and [COMPARE](/reference/commands/compare/) shows what changed between two drawings.
+- **Open** reads DXF files directly, and DWG files with a converter set up.
+
+## Scripts and other programs
+
+- [SCRIPT](/reference/commands/script/) runs the commands in a `.scr` file. `musacad --script` does it without a window.
+- `musacad` works in your terminal after installing.
+- A C library and a Python module read, make and check drawings.
+
+## In Spanish, and maybe in your language
+
+Musa CAD now speaks Spanish. The texts are new, so corrections are welcome. You can add your own language in the browser, [on Weblate](https://hosted.weblate.org/projects/musacad/musacad/).
+
+## Install or update
+
+Get the Windows installer, Linux AppImage or Flatpak bundle, or Mac DMG from the [0.12.0 release](https://github.com/MusaCAD/MusaCAD/releases/tag/v0.12.0). Linux users can also install from [Flathub](https://flathub.org/apps/org.musacad.MusaCAD), which publishes updates separately.
+
+Version 0.12.0 opens older drawings and saves **native format 52**, which 0.11.0 can't open. Keep a copy before saving a drawing that still needs to open in 0.11.0. See [Updating Musa CAD](/get-started/updating/) and the [full release notes](https://github.com/MusaCAD/MusaCAD/blob/v0.12.0/docs/release-notes/v0.12.0.md).
+
+Happy drafting in 2027!

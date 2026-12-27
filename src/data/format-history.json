@@ -1,6 +1,6 @@
 {
-  "current": 51,
-  "from": "v0.11.0",
+  "current": 52,
+  "from": "v0.12.0",
   "history": [
     {
       "version": 1,
@@ -317,7 +317,7 @@
         "MLEADEREDIT's added leaders, by their arrowheads",
         "the HATCH just written does not follow its boundary",
         "the block unit",
-        "the generation flags, 2 backwards, 4 upside down",
+        "the generation flags, 2 backwards, 4 upside down; 8 vertical",
         "POINTMODE pdmode pdsize and LIMITS x0 y0 x1 y1 on",
         "INSUNITS (older readers stop at 7)",
         "the layer snapshot",
@@ -405,9 +405,26 @@
     },
     {
       "version": 51,
-      "release": null,
+      "release": "0.11.0",
       "notes": [
         "table cells can contain line breaks and literal escapes"
+      ]
+    },
+    {
+      "version": 52,
+      "release": null,
+      "notes": [
+        "the number fields name an object by, a seventh value of XPROPS",
+        "CANNOSCALE factor name -- the annotation scale, when it is not 1:1",
+        "CONSTRAINTBAR 0 -- the constraints' marks are hidden. PARAMETER name value expression",
+        "DIMANNO idx -- an annotative style",
+        "the plot style table",
+        "MTMASK factor colored r g b -- the background mask of the MTEXT just written",
+        "VPSHAPE n, then x y bulge for each point, from the centre",
+        "XCLIP on|off n x y..",
+        "a dynamic block. Names travel as XREFPATH's do; a list starts with its count",
+        "UCS x y angle [name] -- the current one has no name",
+        "the number fields name the object by"
       ]
     }
   ]

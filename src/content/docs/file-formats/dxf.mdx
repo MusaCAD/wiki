@@ -4,8 +4,8 @@
 title: DXF files
 description: How Musa CAD reads and writes DXF, the exchange format most CAD programs understand. Which objects come in, which are skipped and reported, the AutoCAD R2000 files it writes, and what changes on the way out.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-27
 status: complete
 kind: reference
 sidebar:
@@ -17,7 +17,7 @@ DXF is a text format that almost every CAD program can read and write. Musa CAD 
 
 ## Open and save DXF
 
-- **Open a DXF:** choose **Import ▸ DXF…** from the application menu, or type `IMPORT`. The file opens in a new tab.
+- **Open a DXF:** choose **Open** from the File menu, or double-click the file. It opens in a new tab.
 - **Save as DXF:** choose **Export ▸ DXF…**, or type `EXPORT`.
 - **From the command line:** `musacad drawing.dxf` opens it, and `musacad --plot drawing.dxf out.pdf` plots it without opening a window.
 
@@ -47,7 +47,7 @@ Anything Musa CAD cannot read is skipped and named, never dropped silently. Ever
 Imported 412 entities on 9 layers (36 block refs over 12 definitions); skipped 3 unsupported (ACAD_TABLE, 3DSOLID).
 ```
 
-These limits apply in version 0.11.0:
+These limits apply in version 0.12.0:
 
 - **Tables** (ACAD_TABLE) are not imported. Multileaders are now read, including block content.
 - **3D objects:** 3D polylines, meshes, 3D faces, solids, regions and surfaces. Musa CAD is a 2D program.
@@ -59,7 +59,9 @@ Radial and angular dimensions, dimension text overrides, bent leader vertices an
 
 ## What goes out
 
-Musa CAD writes **AutoCAD R2000** DXF files (version AC1015). Almost every program reads that version.
+Musa CAD writes DXF in the version you choose in the Export DXF window: **R12, 2000, 2004, 2007, 2010, 2013 or 2018**. It starts with 2000, which almost every program reads, and remembers your choice.
+
+Choose R12 for CNC, laser and older programs. R12 has no splines, ellipses, hatches or multiline text, so these become polylines, lines, solids and single lines of text. Images, wipeouts and viewports are left out. The result names what was converted.
 
 ### What changes on the way out
 
@@ -68,12 +70,13 @@ DXF has no place for a few things Musa CAD can do. They are written as the close
 | In Musa CAD | In the DXF file |
 |---|---|
 | Table | Lines for its borders and text for its labels. The editable table and its data link stay in the `.musa` file. |
-| Multileader | LEADER geometry with MTEXT for text content or block references for block content. It does not remain a native MULTILEADER object in the exported R2000 file. |
+| Multileader | LEADER geometry with MTEXT for text content or block references for block content. It does not remain a native MULTILEADER object in the exported file. |
 | Jogged radius dimension | A radius dimension |
 | Arc length dimension | An aligned dimension showing the arc length as its text |
 | Datum symbol | A one-cell tolerance frame; the triangle on its leader is lost |
 | Dimension with a tolerance, prefix or suffix of its own | The dimension with that text written in; it reads back as text, not as an editable tolerance |
 | Jog line on a dimension, inspection dimension | Not written yet |
+| Region | A block reference. Musa CAD reads it back as a region. |
 | Layer states | Not written yet |
 | Embedded image | The image is saved as a file beside the DXF |
 | Several layouts | Written as one paper space |
