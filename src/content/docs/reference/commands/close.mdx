@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CLOSE"
-description: "The CLOSE command in Musa CAD: Close the drawing in front. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CLOSE command in Musa CAD closes the drawing in front, its tab, and asks whether to save first if it has unsaved changes. What happens when you close the last open drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CLOSE"
-tableOfContents: false
 ---
+
+CLOSE shuts the drawing you are looking at, without quitting Musa CAD. Use it when you have finished with a drawing and want its tab gone.
+
+## How it works
+
+Type `CLOSE` and press <kbd>Enter</kbd>. If the drawing has no unsaved changes, its tab closes at once. If it has, a window titled **Unsaved changes** asks `Save changes to` and the drawing's name, with three buttons:
+
+| Button | What happens |
+|---|---|
+| **Save** | Saves the drawing, then closes it. A drawing with no file name yet first opens the **Save Drawing As** window. If you cancel that window, the drawing stays open. |
+| **Discard** | Closes the drawing and throws the changes away. |
+| **Cancel** | Keeps the drawing open. |
+
+Another open drawing then comes to the front.
+
+## Closing the last drawing
+
+Musa CAD always keeps one drawing open. If you close the only one, it is replaced by a new empty drawing and the command line says `New drawing.` The tab is named `Drawing` and a number.
+
+## From a script
+
+A script cannot click in a window. If the drawing has changes, CLOSE asks on the command line. The default is No, so the drawing stays open unless you answer `Y`.
+
+```musacad
+Command: CLOSE
+Really want to discard all changes to drawing? [Yes/No] <N>: Y
+Drawing closed.
+```
+
+A drawing without changes closes straight away with `Drawing closed.`
+
+## Good to know
+
+- With the Block Editor open, CLOSE does not close the drawing. A window says to close the Block Editor first.
+- To close every open drawing, use [CLOSEALL](/reference/commands/closeall/).
+- Closing a drawing does not remove its file from disk.
+
+## Compared with AutoCAD
+
+CLOSE closes only the drawing in front. Musa CAD uses tabs, so the other drawings stay open.
+
+## Next
+
+- Save before you close with [QSAVE](/reference/commands/qsave/).
+- Close all the drawings with [CLOSEALL](/reference/commands/closeall/).
+- Start again with [NEW](/reference/commands/new/).

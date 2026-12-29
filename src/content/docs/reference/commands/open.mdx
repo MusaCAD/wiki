@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OPEN"
-description: "The OPEN command in Musa CAD: Open a drawing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The OPEN command in Musa CAD opens a drawing from a file (.musa, .dwg or .dxf) in a new tab, the same as Ctrl+O. What the Open Drawing window offers and what happens in a script."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "OPEN"
-tableOfContents: false
 ---
+
+OPEN loads a drawing from a file so you can work on it. The drawing opens in a new tab, so whatever you were working on stays open and unchanged.
+
+## How it works
+
+Type `OPEN` and press <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>O</kbd>, or click **Open** on the Quick Access Toolbar. The **Open Drawing** window appears. Choose a file and click **Open**. You can select several files at once. Each one opens in a tab of its own.
+
+The window lists these kinds of file:
+
+| Filter | Files shown |
+|---|---|
+| **Drawings** | `.musa`, `.dwg` and `.dxf` together. |
+| **Musa CAD** | Musa CAD's own `.musa` files. |
+| **DWG** | `.dwg` files. |
+| **DXF** | `.dxf` files. |
+| **All files** | Everything, so you can still find a drawing saved without an extension. |
+
+On Linux the filters also match capital letters, so `PLAN.DWG` is found.
+
+The tab is named after the file. Use the tab to switch back to your other drawings.
+
+## From a script
+
+A script cannot click in a window, so OPEN asks for the file name on the command line. A name with no extension gets `.musa`. A name ending `.dxf` is read as DXF.
+
+```musacad
+Command: OPEN
+Enter name of drawing to open: /home/anna/plans/ground-floor
+Opened 1 entities.
+```
+
+In a script, OPEN reads `.musa` and `.dxf` files. A `.dwg` file is not opened this way in 0.12.0, so open it with the window. A script that gives an empty name gets `A file name is required.` A file that is not there says `Cannot open file:` and its full name. A space in a script ends the line, so use names without spaces.
+
+## Good to know
+
+- OPEN never replaces the drawing you are in. It always makes a new tab.
+- If the same `.musa` file is open in another Musa CAD, possibly on another computer, a **Drawing in use** window says who has it. You can **Open Read-Only** and save your changes under another name, or **Cancel**.
+- You can also open files by dragging them onto the Musa CAD window.
+
+## Compared with AutoCAD
+
+OPEN always opens the file in a new tab, and you can pick several files in one go.
+
+## Next
+
+- Save your work with [QSAVE](/reference/commands/qsave/) or [SAVEAS](/reference/commands/saveas/).
+- Start a blank drawing with [NEW](/reference/commands/new/).
+- Read about file types in [Working with files](/user-manual/files/).

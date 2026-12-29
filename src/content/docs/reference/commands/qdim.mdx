@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "QDIM"
-description: "The QDIM command in Musa CAD: Dimension the selected geometry at once: a chain, staggered, from a baseline, ordinates, radii or diameters. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The QDIM command in Musa CAD dimensions a whole selection at once: a chain, staggered or baseline dimensions, ordinates, or radii and diameters. How to select the geometry and choose the kind."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "QDIM"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+QDIM is quick dimensioning. Select a group of objects, such as a row of holes, and QDIM adds all the dimensions for them in one go, instead of one click at a time.
+
+## How it works
+
+Type `QDIM` and press <kbd>Enter</kbd>. Select the objects, then press <kbd>Enter</kbd>. Click where the dimensions should go. The kind is **Continuous** at first. Type a letter first to choose another.
+
+```musacad
+Command: QDIM
+Select geometry to dimension: (select the three holes)
+Select geometry to dimension: ↵
+Specify dimension line position, or [Continuous/Staggered/Baseline/Ordinate/Radius/Diameter/datumPoint/Edit/seTtings] <Continuous>: B
+Specify dimension line position, or [Continuous/Staggered/Baseline/Ordinate/Radius/Diameter/datumPoint/Edit/seTtings] <Baseline>: (click above the row)
+2 dimensions created.
+```
+
+QDIM takes these points from the selection: the ends of lines, arcs and polyline segments, points, and the centres of circles. If you click above or below them, the dimensions run across and measure the horizontal distance. If you click to the left or right, they stand up and measure the vertical distance.
+
+<Figure id="cmd-qdim" alt="Three groups of three circles in a row. Above the first group, a blue chain of two dimensions reads 25.00 and 35.00 end to end. Above the second group, two blue dimensions start at the first circle: 25.00 on a line close to the circles and 60.00 on a line above it. Above the third group, three blue ordinate leaders show 0.00, 25.00 and 60.00, measured from the first circle." caption="Continuous, Baseline, and Ordinate with the datum on the first hole." />
+
+## Options
+
+The kind you choose is remembered for the next time you use QDIM.
+
+| Option | What it does |
+|---|---|
+| **Continuous** (`C`) | A chain of dimensions, each from the last point to the next, on one line. |
+| **Staggered** (`S`) | Pairs nested from the outside in: first to last, second to second last, and so on. |
+| **Baseline** (`B`) | Each dimension from the first point, stacked one above the other. |
+| **Ordinate** (`O`) | One ordinate dimension for each point, showing its X or Y value. |
+| **Radius** (`R`) | A radius dimension for every circle and arc selected, with the text towards your click. |
+| **Diameter** (`D`) | The same, with diameters. |
+| **datumPoint** (`P`) | Asks `Select new datum point:`. Baseline dimensions start there, and ordinates are measured from there. |
+| **Edit** (`E`) | Take points out or put points in before the dimensions are made. See below. |
+| **seTtings** (`T`) | Asks `Associative dimension priority [Endpoint/Intersection] <Endpoint>:`. With **Intersection**, a point where two selected objects cross is taken before an end. |
+
+Staggered and baseline dimensions are stacked one and a half text heights apart.
+
+### Edit
+
+**Edit** asks `Indicate dimension point to remove, or [Add/eXit] <eXit>:`. Click a point to remove it. Type `A` to switch to `Indicate dimension point to add, or [Remove/eXit] <eXit>:`. Each change says `One dimension point removed.` or `One dimension point added.` Press <kbd>Enter</kbd> to go back to the position prompt.
+
+## Good to know
+
+- Pressing <kbd>Enter</kbd> at the position prompt ends the command.
+- Only one point is used for each position along the row, so two holes at the same X give one dimension line.
+- With **Radius** or **Diameter** and no circle or arc in the selection: `QDIM: no circles or arcs selected.`
+- With fewer than two points: `QDIM: select geometry with at least two points to dimension.` If every point lies at the same place along the direction: `QDIM: the points are all in one place along that direction.`
+- The new dimensions use the current dimension style and are one undo step: [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The kinds, **datumPoint**, **Edit** and **seTtings** are the same as AutoCAD's. In Musa CAD the chosen kind is kept between uses.
+
+## Next
+
+- Add dimensions one at a time with [DIMLINEAR](/reference/commands/dimlinear/), [DIMCONTINUE](/reference/commands/dimcontinue/) and [DIMBASELINE](/reference/commands/dimbaseline/).
+- Show X or Y values with [DIMORDINATE](/reference/commands/dimordinate/).
+- Change how they look with [DIMSTYLE](/reference/commands/dimstyle/).

@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CENTERMARK"
-description: "The CENTERMARK (CM) command in Musa CAD: Mark the centres of circles and arcs, with centre lines. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CENTERMARK (CM) command in Musa CAD puts a centre mark on a circle or arc: a small cross at the centre with centre lines past the edge. It follows the circle when it moves. How to add, and how to stop it following."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CENTERMARK"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CENTERMARK marks the centre of a circle or arc. It adds a small cross at the centre and four centre lines, in the Center linetype, that reach a little past the edge. Use it on holes and round parts so that the centres can be seen and dimensioned to.
+
+## How it works
+
+Type `CM` and press <kbd>Enter</kbd>. Click a circle or an arc. Click another one, as many as you like. Press <kbd>Enter</kbd> to finish.
+
+```musacad
+Command: CM
+Select circle or arc to add centermark: (click the circle)
+Center mark added.
+Select circle or arc to add centermark: (click the arc)
+Center mark added.
+Select circle or arc to add centermark: ↵
+```
+
+<Figure id="cmd-centermark" alt="Three round features: a circle, a quarter-circle arc and a small circle. Each has a small blue cross at its centre, and four blue lines that start a little way out from the cross and run just past the edge of the circle. The arc has the same four lines as the circles, though it is only a quarter of a circle." caption="A circle, an arc and a small circle, each with a centre mark." />
+
+The mark is one object, not five lines. The cross is half the arrow size of the current dimension style, so it stays small on small holes.
+
+## Good to know
+
+- The mark follows its circle or arc. Move the circle and the mark moves with it.
+- Click a line or empty space and Musa CAD says `Select an arc or a circle.`
+- To stop the mark following the circle, use [CENTERDISASSOCIATE](/reference/commands/centerdisassociate/). To make it follow a different circle, use [CENTERREASSOCIATE](/reference/commands/centerreassociate/). To go back to the usual size, use [CENTERRESET](/reference/commands/centerreset/).
+- [EXPLODE](/reference/commands/explode/) turns the mark into plain lines.
+- Each mark is its own undo step: [U](/reference/commands/u/) takes back the last one.
+
+## Compared with AutoCAD
+
+The prompt and the idea of an object that follows its circle are the same as in AutoCAD's CENTERMARK.
+
+## Next
+
+- Draw the centre line between two lines with [CENTERLINE](/reference/commands/centerline/).
+- Add a centre mark and lines with the dimension tool [DIMCENTER](/reference/commands/dimcenter/).
+- Dimension the circle with [DIMDIAMETER](/reference/commands/dimdiameter/).

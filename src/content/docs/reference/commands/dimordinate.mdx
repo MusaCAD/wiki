@@ -1,15 +1,62 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMORDINATE"
-description: "The DIMORDINATE (DOR) command in Musa CAD: Create an ordinate (X or Y datum) dimension. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMORDINATE (DOR) command in Musa CAD adds an ordinate dimension: the X or Y distance of a feature from the origin, shown on a leader. How to pick the feature, choose X or Y, and place the leader."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMORDINATE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMORDINATE shows one coordinate of a point, the X value or the Y value, on a short leader. Use it on drawings of plates with many holes, where a row of single numbers reads better than a web of linear dimensions.
+
+## How it works
+
+Type `DOR` and press <kbd>Enter</kbd>. Click the feature, for example the top of a hole. Then click where the leader should end. The dimension shows the coordinate of the feature, measured from the origin, 0,0.
+
+Musa CAD chooses which coordinate to show from the direction of the leader. A leader that goes mostly up or down shows the X value. A leader that goes mostly sideways shows the Y value.
+
+```musacad
+Command: DOR
+Specify feature location: 30,26
+Specify leader endpoint or [Xdatum/Ydatum/Mtext/Text/Angle]: 30,-12
+Dimension placed.
+```
+
+<Figure id="cmd-dimordinate" alt="A rectangular plate 100 by 60 with two circular holes. Below the plate, two vertical leaders from the top of each hole end in the numbers 30.00 and 75.00, which are the X values of the holes. To the left of the plate, two horizontal leaders from the left side of each hole end in the numbers 20.00 and 40.00, the Y values. All four dimensions are blue." caption="Four ordinate dimensions on two holes. Datum at 0,0." />
+
+## Options
+
+These are offered at the leader prompt.
+
+| Option | What it does |
+|---|---|
+| **Xdatum** (`X`) | Always shows the X value, whatever the direction of the leader. |
+| **Ydatum** (`Y`) | Always shows the Y value. |
+| **Mtext** (`M`) or **Text** (`T`) | Type your own text instead of the value. Asks `Enter dimension text (<> for the measurement):`. Type `<>` where the value should go. Both keywords do the same. |
+| **Angle** (`A`) | Turns the text. Asks `Specify angle of dimension text:`. Type an angle in degrees, or `0` to put it back. |
+
+After an option, the same leader prompt comes back and you can click the end of the leader.
+
+## Good to know
+
+- The value is measured from the origin. Draw the part so that the datum edge sits on 0,0, or move the part.
+- Pick the feature itself, not the leader end, for the first point. A point on a hole edge or a line end is easy to hit with an object snap.
+- The leader and the text follow the current dimension style. Change them with [DIMSTYLE](/reference/commands/dimstyle/).
+- [DIMCONTINUE](/reference/commands/dimcontinue/) and [DIMBASELINE](/reference/commands/dimbaseline/) can add the next feature to the same datum.
+- [U](/reference/commands/u/) takes back the whole dimension in one step. <kbd>Esc</kbd> cancels without drawing.
+
+## Compared with AutoCAD
+
+The prompts and the automatic choice of X or Y from the leader direction are the same as AutoCAD's.
+
+## Next
+
+- Dimension a whole row of holes at once with [QDIM](/reference/commands/qdim/) and its **Ordinate** option.
+- Add straight dimensions with [DIMLINEAR](/reference/commands/dimlinear/).
+- Change how dimensions look with [DIMSTYLE](/reference/commands/dimstyle/).

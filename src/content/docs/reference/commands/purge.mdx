@@ -1,15 +1,72 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PURGE"
-description: "The PURGE (PU) command in Musa CAD: Remove unused layers from the drawing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PURGE (PU) command in Musa CAD removes unused named items from the drawing: layers, blocks, text and dimension styles, table styles, groups and images, plus zero-length lines and empty text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PURGE"
-tableOfContents: false
 ---
+
+PURGE cleans a drawing of things nothing uses. Drawings collect layers, blocks and styles that came from old templates or from files you pasted from. Purging them makes the lists shorter and the file smaller. Objects in the drawing are not touched, except the two kinds of useless object listed below.
+
+## How it works
+
+Type `PU` and press <kbd>Enter</kbd>. The **Purge** window opens. It lists, under `Items not used in drawing:`, everything that can go, grouped as **Blocks**, **Dimension Styles**, **Groups**, **Layers**, **Table Styles**, **Images** and **Text Styles**. Each group shows how many items it holds. When nothing is unused, the list says `(nothing unused)`.
+
+Every item has a tick box. Untick what you want to keep, then choose:
+
+| Button or box | What it does |
+|---|---|
+| **Purge Checked Items** | Removes the ticked items. |
+| **Purge All** | Removes every unused item, ticked or not. |
+| **Close** | Closes the window and removes nothing. |
+| **Confirm each item to be purged** | Asks `Purge "NAME"?` for each item before it goes. |
+| **Purge zero-length geometry** | Removes lines, arcs, polylines and other curves that have no length. The number found is shown. |
+| **Purge empty text objects** | Removes text objects that hold only spaces. The number found is shown. |
+
+Musa CAD never offers the layer `0`, the layer that is current, a layer that has objects on it, or the `Standard` styles. Anything that is still in use stays.
+
+## On the command line
+
+`-PURGE` asks the same thing as prompts. This is also the form to use in a script, where `PURGE` says that Purge is a window and there is none. Here, two layers named `OLD` and `OLD2` are left over and `WALLS` is in use:
+
+```musacad
+Command: -PURGE
+Enter type of unused objects to purge [Blocks/Dimstyles/Groups/LAyers/Tablestyles/Images/textSTyles/Zero-length geometry/Empty text objects/All] <All>: LA
+Enter name(s) to purge <*>: OLD*
+Verify each name to be purged? [Yes/No] <Y>: ↵
+Purge layer "OLD"? [Yes/No/All] <N>: Y
+Purge layer "OLD2"? [Yes/No/All] <N>: Y
+Purged 1 layer.
+Purged 1 layer.
+```
+
+| Prompt | Answers |
+|---|---|
+| Type | The first letters shown in capitals: `B`, `D`, `G`, `LA`, `T`, `I`, `ST`, `Z`, `E`, or `A` for All. |
+| Names | A name, or a name with `*` as a wild card, such as `OLD*`. Enter means all names (`*`). |
+| Verify | `Yes` asks about each name. `No` purges all the matches at once. |
+| Each name | `Yes` purges it, `No` (the default) keeps it, `All` purges this one and every one still waiting. |
+
+Zero-length geometry and empty text objects are objects, not names, so they skip the name and verify questions. When nothing can be purged, Musa CAD says `Purge: nothing to purge.` or `No unused objects found.`
+
+## Good to know
+
+- After a purge Musa CAD says what went, for example `Purged 2 layers.`
+- Purging a layer is not an undo step: [U](/reference/commands/u/) does not bring a purged layer back. Make the layer again with [LAYER](/reference/commands/layer/) if you need it.
+- A block that only another unused block uses goes too, once that other block is gone.
+- <kbd>Esc</kbd> stops `-PURGE` and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+The window is a list of unused items with **Purge Checked Items**, **Purge All** and a choice to confirm each item. The command-line form is `-PURGE`.
+
+## Next
+
+- Use the command-line form [-PURGE](/reference/commands/dash-purge/).
+- Look after layers with [LAYER](/reference/commands/layer/).
+- Check the drawing for errors with [AUDIT](/reference/commands/audit/).

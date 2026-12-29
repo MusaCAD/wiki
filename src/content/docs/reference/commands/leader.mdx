@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LEADER"
-description: "The LEADER command in Musa CAD: Draw a leader line with an arrowhead and annotation. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LEADER command in Musa CAD draws a leader: a line with an arrowhead that points at something, and a note at the other end. How to click the points, type the text and change the look of the line."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LEADER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+LEADER draws a line from a feature to a note. The arrowhead sits on the feature. Use it for short notes such as `BREAK EDGES` or `DRILL THRU`.
+
+## How it works
+
+Type `LEADER` and press <kbd>Enter</kbd>. Click the start point: this is where the arrowhead goes. Click the next point. Press <kbd>Enter</kbd> when you have enough points, then type the note. Press <kbd>Enter</kbd> on an empty line to finish.
+
+```musacad
+Command: LEADER
+Specify leader start point: 60,25
+Specify next point: 80,45
+Specify next point or [Annotation/Format/Undo] <Annotation>: ↵
+Enter first line of annotation text or <options>: BREAK EDGES
+Enter next line of annotation text: ↵
+Leader placed.
+```
+
+Two points and one line of text make a single leader object. Three or more points, or more than one line of text, make a multileader, the kind that [MLEADER](/reference/commands/mleader/) draws.
+
+<Figure id="cmd-leader" alt="A rectangle on the left with a blue leader from its right edge going up and to the right, with the text BREAK EDGES at its end. On the right, a circle with a blue leader that bends: it slants up and to the right from the top of the circle, then runs horizontally, with the two lines DRILL THRU and REAM at its end." caption="Two points and one line of text (left). Three points and two lines (right)." />
+
+## Options
+
+After the second point you can choose:
+
+| Option | What it does |
+|---|---|
+| **Annotation** (`A`) | The default. Goes on to the text. <kbd>Enter</kbd> does the same. |
+| **Format** (`F`) | Asks `Enter leader format option [Spline/STraight/Arrow/None] <Exit>:`. **Spline** draws a curved leader, **STraight** a straight one, **Arrow** puts the arrowhead on, **None** leaves it off. <kbd>Enter</kbd> goes back. |
+| **Undo** (`U`) | Takes back the last point. |
+
+Leave the first line of text empty and press <kbd>Enter</kbd> to get `Enter an annotation option [Tolerance/Copy/Block/None/Mtext] <Mtext>:`. **None** draws the leader without a note. **Mtext** asks `Enter annotation text:` for one line.
+
+## Good to know
+
+- The text height comes from the current dimension style.
+- **Tolerance**, **Copy** and **Block** are not available yet: `Tolerance, Copy and Block annotations are not available yet.`
+- For a feature control frame, use [TOLERANCE](/reference/commands/tolerance/).
+- <kbd>Esc</kbd> cancels without drawing. [U](/reference/commands/u/) removes the leader in one step.
+
+## Compared with AutoCAD
+
+The prompts are AutoCAD's. Tolerance, copy and block annotations, which AutoCAD has, are not in Musa CAD 0.12.0.
+
+## Next
+
+- Draw leaders with more control over style using [MLEADER](/reference/commands/mleader/).
+- Draw a leader with a settings window using [QLEADER](/reference/commands/qleader/).
+- Add a feature control frame with [TOLERANCE](/reference/commands/tolerance/).

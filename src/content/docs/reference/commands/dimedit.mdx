@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMEDIT"
-description: "The DIMEDIT (DED) command in Musa CAD: Put dimensions' text home, replace or rotate it, or slant their extension lines (Oblique). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMEDIT (DED) command in Musa CAD changes dimensions you have already drawn: put the text back, replace it, turn it, or slant the extension lines. How to choose the kind of edit and pick the dimensions."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMEDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMEDIT changes the text or the extension lines of dimensions that already exist, many at a time. Use it to add a note such as `TYP` to the measured value, to turn a label that is in the way, or to slant the extension lines of a dimension on a tapered part.
+
+## How it works
+
+Type `DED` and press <kbd>Enter</kbd>. Choose the kind of edit, then select the dimensions. Press <kbd>Enter</kbd> to finish the selection.
+
+```musacad
+Command: DED
+Enter type of dimension editing [Home/New/Rotate/Oblique] <Home>: R
+Specify angle for dimension text: 30
+Select objects: (click the dimension)
+Select objects: ↵
+1 dimension edited.
+```
+
+<Figure id="cmd-dimedit" alt="Four identical flat plates in a row, each with a horizontal dimension of 40.00 below it. The first is unchanged. In the second, the dimension text reads 40.00TYP. In the third, the text is turned about 30 degrees. In the fourth, the two extension lines lean to the left, slanted at 60 degrees, and the text is unchanged. Edited dimensions are blue." caption="The same dimension, unchanged, then edited with New, Rotate and Oblique." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Home** (`H`) | The default. Puts the text back where the dimension style lays it out, and at its own angle. |
+| **New** (`N`) | Replaces the text. Asks `Enter dimension text (<> for the measurement) <<>>:`. Type `<>` where the measured value should go, so `<>TYP` reads `40.00TYP`. |
+| **Rotate** (`R`) | Turns the text. Asks `Specify angle for dimension text:`. Type degrees. |
+| **Oblique** (`O`) | Slants the extension lines of linear and aligned dimensions. Asks `Enter obliquing angle (press ENTER for none):`. The measured value does not change. |
+
+## Good to know
+
+- An unknown answer at the first prompt says `Invalid option keyword.` and the command ends.
+- Oblique only works on linear and aligned dimensions. Others in the selection are left as they were.
+- The whole edit is one undo step: [U](/reference/commands/u/).
+- To move only the text along its line, use [DIMTEDIT](/reference/commands/dimtedit/). To change many settings at once, see [DIMOVERRIDE](/reference/commands/dimoverride/).
+
+## Compared with AutoCAD
+
+The four types of edit and their prompts are the same as AutoCAD's.
+
+## Next
+
+- Move or turn one dimension's text with [DIMTEDIT](/reference/commands/dimtedit/).
+- Change how a set of dimensions looks with [DIMOVERRIDE](/reference/commands/dimoverride/).
+- Draw dimensions with [DIMLINEAR](/reference/commands/dimlinear/).

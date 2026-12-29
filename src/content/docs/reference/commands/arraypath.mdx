@@ -1,15 +1,94 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ARRAYPATH"
-description: "The ARRAYPATH command in Musa CAD: Distribute copies evenly along a path curve. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ARRAYPATH command in Musa CAD spaces copies of objects along a line, arc, polyline or other curve as one array object. How to pick the path, set the spacing or the number of items, turn the items to follow the curve, and add rows."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ARRAYPATH"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ARRAYPATH puts copies of objects along a path, such as lamp posts along a road, chairs along a curved wall or rivets along an edge. The path can be a line, an arc, a circle, a polyline or a spline. It is the Path type of [ARRAY](/reference/commands/array/), started without the question about the type.
+
+## How it works
+
+Type `ARRAYPATH` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Click the path. Musa CAD spaces copies along it at once, as a preview, and asks what to change. Press <kbd>Enter</kbd> when it looks right.
+
+By default the copies are placed every one and a half times the width of the selected objects, for as many as fit on the path, with the first one at the start of the path.
+
+This example spreads 6 copies evenly over an arc, so that the first and last sit on its two ends:
+
+```musacad
+Command: ARRAYPATH
+Select objects: (click the rectangle)
+1 found.
+Select objects: ↵
+Type = Path  Associative = Yes
+Select path curve: (click the arc)
+Select grip to edit array or [ASsociative/Method/Base point/Tangent direction/Items/Rows/Levels/Align items/Z direction/eXit]<eXit>: M
+Enter path method [Divide/Measure] <Measure>: D
+Select grip to edit array or [ASsociative/Method/Base point/Tangent direction/Items/Rows/Levels/Align items/Z direction/eXit]<eXit>: I
+Enter number of items along path or [Expression] <2>: 6
+Select grip to edit array or [ASsociative/Method/Base point/Tangent direction/Items/Rows/Levels/Align items/Z direction/eXit]<eXit>: ↵
+Path array created: 6 items along the path.
+```
+
+<Figure id="cmd-arraypath" alt="Two blue arcs, one above the other, each with six black rectangles spaced evenly along it from one end to the other. On the top arc the rectangles are turned to follow the curve. On the bottom arc, all rectangles lie flat. The captions say Align items: Yes and Align items: No." caption="Six items divided over an arc. With Align items on, each copy turns to follow the curve. With it off, every copy keeps the angle it was drawn at." />
+
+The path stays in the drawing and must not be one of the selected objects. The array is one object. Change it later with [ARRAYEDIT](/reference/commands/arrayedit/), in Properties, or with its grips.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Method** (`M`) | **Measure**, the default, puts an item at every set distance from the start of the path. **Divide** spreads a number of items evenly over the whole path. On an open path the first and last items sit on its two ends. |
+| **Items** (`I`) | With Measure, asks `Specify the distance between items along path or [Expression] <12.0000>:`, then `Specify number of items or [Fill entire path/Expression] <Fill entire path>:`. **Fill entire path** (`F`) puts as many items as fit. With Divide, asks `Enter number of items along path or [Expression] <2>:`. |
+| **Align items** (`A`) | **Yes**, the default, turns each copy to follow the curve. **No** keeps every copy as drawn. |
+| **Base point** (`B`) | Asks `Specify base point or [Key point] <end of path curve>:`. The point you give on the selected objects is put on the path. See below. |
+| **Tangent direction** (`T`) | Asks `Specify first point of tangent vector or [Normal]:` and then `Specify second point of tangent vector:`. The direction you give is laid along the path, so you can say which side of the object faces forward. **Normal** leaves the selection as drawn. |
+| **Rows** (`R`) | Repeats the items alongside the path. See below. |
+| **ASsociative** (`AS`) | **No** makes separate copies instead of one array object. |
+| **Levels** (`L`), **Z direction** (`Z`) | 3D settings. They change nothing in a 2D drawing. |
+| **eXit** (`X`) | Makes the array and ends the command. <kbd>Enter</kbd> does the same. |
+
+Any number prompt also takes **Expression** (`E`). Musa CAD asks `Enter an expression:` and you can type a sum such as `100/4`.
+
+## Where the first item goes
+
+If you press <kbd>Enter</kbd> at **Base point**, the selected objects stay where they are. They are the first item, and the other items keep the same distance from the path as the original has. A circle drawn 10 units below a line gets copies 10 units below the line.
+
+If you pick a **Base point**, that point of the selection is placed on the path, and the selection moves to the first position with it. Pick a point such as the middle of the object and the copies sit on the path itself.
+
+The path has a direction: it starts where it was drawn from. The copies start from that end. To start from the other end, flip the path first with [REVERSE](/reference/commands/reverse/).
+
+## Rows
+
+**Rows** asks for the number of rows, then the distance between rows (or **Total**), then an elevation that a 2D drawing ignores. Each row is a copy of the path moved sideways by the distance between rows. A positive distance puts the row to the left of the path's direction, and a negative distance puts it to the right. **Total** gives the distance from the first row to the last, and Musa CAD divides it between the rows.
+
+For a path drawn from left to right, rows of 15 take the second row 15 units above the path, and rows of -15 take it 15 units below.
+
+## Good to know
+
+- Click the path itself. A click on nothing says `Path array: no curve under the pick.` If the path is one of the selected objects, Musa CAD says `Path array: the path curve is part of the selection. Deselect it first.`
+- In Measure, a distance of 0 or less says `Requires a positive distance.` In Divide, fewer than 2 items says `Requires an integer of 2 or more.`
+- A count must be a whole number of 1 or more, or Musa CAD says `Requires a positive integer.`
+- A path array of more than 100,000 objects is refused with `Array exceeds the limit of 100,000 objects. Reduce the item count or increase the spacing.` Nothing changes.
+- The message counts items along the path and rows, for example `Path array created: 3 items along the path, 2 rows.`
+- With **ASsociative** set to No, the message counts copies, because the original is the first item.
+- If objects are already selected when you start, ARRAYPATH skips the selection question.
+- One array is one undo step. <kbd>Esc</kbd> removes the preview and makes nothing.
+
+## Compared with AutoCAD
+
+The questions and keywords are AutoCAD's, including Divide and Measure. Levels and Z direction are accepted but do nothing in a 2D drawing.
+
+## Next
+
+- See the rectangular and polar types, and how selection works, on the [ARRAY](/reference/commands/array/) page.
+- Mark equal parts of a curve with points or blocks using [DIVIDE](/reference/commands/divide/) or [MEASURE](/reference/commands/measure/).
+- Change which end of a path is the start with [REVERSE](/reference/commands/reverse/).

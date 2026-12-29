@@ -1,15 +1,66 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PTYPE"
-description: "The PTYPE (DDPTYPE) command in Musa CAD: The point display mode and size (PDMODE and PDSIZE). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PTYPE (DDPTYPE) command in Musa CAD sets how point objects look and how big they are: a dot, a plus, a cross or a tick, optionally in a circle or a square. It sets PDMODE and PDSIZE together."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PTYPE"
-tableOfContents: false
 ---
+
+PTYPE chooses how every point in the drawing is shown. A new drawing shows points as a single dot, which is hard to see. Run PTYPE to make them a cross or a circle, and to set how big they are.
+
+## How it works
+
+Type `PTYPE` and press <kbd>Enter</kbd>. Type a number for the shape, then a size.
+
+```musacad
+Command: PTYPE
+Enter point display mode (PDMODE) <0>: 35
+Enter point size (PDSIZE) <0.0000>: 2
+PDMODE=35  PDSIZE=2.0000
+```
+
+All the points in the drawing change at once, and so do points you place later. Press <kbd>Enter</kbd> at either prompt to keep the value shown in the angle brackets.
+
+## The shape
+
+The shape is a number. Pick one of 0 to 4 for the basic mark, and add 32 to put a circle round it, or 64 to put a square round it. Add both (96) for a circle inside a square.
+
+| Number | Mark |
+|---|---|
+| 0 | A single dot |
+| 1 | Nothing: the points are hidden, but still there |
+| 2 | A plus |
+| 3 | A cross |
+| 4 | A short vertical tick |
+| +32 | Adds a circle |
+| +64 | Adds a square |
+
+For example, 3 is a cross, 35 is a cross in a circle and 66 is a plus in a square.
+
+## The size
+
+- A size above 0 is in drawing units. A size of 2 makes the mark 2 units across, so it grows and shrinks as you zoom.
+- A size of 0 or less keeps the mark the same size on screen at any zoom. The first drawing starts with 0.
+
+## Good to know
+
+- Anything that is not one of the shapes above says `Requires 0, 1, 2, 3 or 4, with 32 or 64 added for a circle or a square round it.` and cancels the command.
+- A size that is not a number says `Requires a size: drawing units, or 0 or less for a size on screen.`
+- The two values are kept in the drawing and in a DXF file.
+- To set only one of them, use [PDMODE](/reference/system-variables/pdmode/) or [PDSIZE](/reference/system-variables/pdsize/). They are also commands: type `PDMODE` or `PDSIZE`.
+- `DDPTYPE` is another name for PTYPE.
+
+## Compared with AutoCAD
+
+AutoCAD opens a window with pictures of the shapes. Musa CAD asks for the two numbers on the command line.
+
+## Next
+
+- Place points with [POINT](/reference/commands/point/).
+- Mark a curve into equal parts with [DIVIDE](/reference/commands/divide/).
+- Mark a curve at a fixed distance with [MEASURE](/reference/commands/measure/).

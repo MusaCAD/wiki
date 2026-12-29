@@ -1,15 +1,78 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLINE"
-description: "The MLINE (ML) command in Musa CAD: Draw a multiline: parallel lines along a path, in a multiline style ([Justification/Scale/STyle]). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLINE (ML) command in Musa CAD draws a multiline: two or more parallel lines along one path, such as the two faces of a wall. Choose the justification, the scale and the multiline style."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLINE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MLINE draws several parallel lines at once along a path, as one object. The standard style has two lines, which makes it quick for walls, roads and pipes drawn as double lines. The corners are joined for you.
+
+## How it works
+
+Type `ML` and press <kbd>Enter</kbd>. Click the points of the path. Press <kbd>Enter</kbd> to finish, or type `C` to close the path.
+
+```musacad
+Command: ML
+Current settings: Justification = Top, Scale = 20.00, Style = STANDARD
+Specify start point or [Justification/Scale/STyle]: 0,0
+Specify next point: 40,0
+Specify next point or [Undo]: 40,30
+Specify next point or [Close/Undo]: ↵
+```
+
+While you choose the next point, the multiline is drawn at the cursor as it will look. `Close` is offered from the third point. `Undo` (`U`) takes back the last point.
+
+## Justification, scale and style
+
+These three settings can only be changed at the first prompt, before you click a start point. After each change, Musa CAD prints the settings again.
+
+| Option | What it does |
+|---|---|
+| **Justification** (`J`) | Where the path you click falls on the multiline: `Top`, `Zero` or `Bottom`. |
+| **Scale** (`S`) | The width of the multiline. The distance between the lines is the style's spacing times the scale. A negative scale turns the multiline round, to the other side of the path. |
+| **STyle** (`ST`) | The multiline style: type its name, or `?` to list the styles. |
+
+```musacad
+Command: ML
+Specify start point or [Justification/Scale/STyle]: J
+Enter justification type [Top/Zero/Bottom] <top>: Z
+Current settings: Justification = Zero, Scale = 20.00, Style = STANDARD
+Specify start point or [Justification/Scale/STyle]: S
+Enter mline scale <20.00>: 6
+Current settings: Justification = Zero, Scale = 6.00, Style = STANDARD
+```
+
+With the standard style, a scale of 6 puts the two lines 6 units apart. With **Top** or **Bottom**, the path you click is one of the two lines. With **Zero**, it runs midway between them.
+
+<Figure id="cmd-mline" alt="Three L-shaped double lines in a row, each two parallel black lines. A thin blue line marks the path that was clicked. Labelled Top, Zero and Bottom. In Top the blue path is the inner line, in Zero it runs midway between the two lines, and in Bottom it is the outer line." caption="The same path drawn with each justification. The blue line is the path you click." />
+
+The settings are kept in [CMLJUST](/reference/system-variables/cmljust/), [CMLSCALE](/reference/system-variables/cmlscale/) and CMLSTYLE. They stay for the next MLINE. Scale starts at 20 in a new drawing.
+
+A style name that does not exist says `Cannot find multiline style "NAME".` and asks again. A scale that is not a number says `Requires a number.` To make a new style, use [MLSTYLE](/reference/commands/mlstyle/).
+
+## Good to know
+
+- A multiline is one object, however many lines it has.
+- [EXPLODE](/reference/commands/explode/) turns it into separate lines.
+- To join two multilines at a cross, a tee or a corner, or to cut or weld them, use [MLEDIT](/reference/commands/mledit/).
+- Press <kbd>Enter</kbd> after only one point and nothing is drawn.
+- Giving the same point twice in a row is ignored.
+- The colour and linetype of each line come from the multiline style, so a colour set with [COLOR](/reference/commands/color/) does not change them.
+
+## Compared with AutoCAD
+
+The prompts and options are the same as AutoCAD's.
+
+## Next
+
+- Make or change a style with [MLSTYLE](/reference/commands/mlstyle/).
+- Join and cut multilines with [MLEDIT](/reference/commands/mledit/).
+- Draw single lines with [LINE](/reference/commands/line/).

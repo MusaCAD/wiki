@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DONUT"
-description: "The DONUT (DO) command in Musa CAD: Draw a filled ring (or disc) from inside/outside diameters. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DONUT (DO) command in Musa CAD draws a filled ring or a solid disc from an inside and an outside diameter. Use it for solder pads, washers, bullets and plan symbols."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DONUT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DONUT draws a flat ring, like a washer, or a solid disc. You give the inside and outside diameter, then click where the donut goes. It is quick for solder pads, washers, dots on a plan and similar symbols.
+
+## How it works
+
+Type `DO` and press <kbd>Enter</kbd>. Give the two diameters, then click a centre for each donut you want.
+
+```musacad
+Command: DO
+Specify inside diameter of donut <0.5000>: 10
+Specify outside diameter of donut <10.0000>: 20
+Specify center of donut or <exit>: 0,0
+Specify center of donut or <exit>: 30,0
+Specify center of donut or <exit>: ↵
+```
+
+While you choose the centre, the donut follows the cursor. The command keeps placing the same donut at each click until you press <kbd>Enter</kbd>.
+
+<Figure id="cmd-donut" alt="Three blue shapes in a row. The first two are rings with a white hole, labelled inside 10, outside 20. The third is a solid blue disc, labelled inside 0, a disc." caption="Two rings made in one DONUT, and a disc made with an inside diameter of 0." />
+
+## Diameters
+
+- Type a number, or click two points: the distance between them is the diameter.
+- An inside diameter of 0 makes a solid disc.
+- The outside diameter must be bigger than the inside one. If it is not, Musa CAD says `Value must be greater than the inside diameter.` and asks again.
+- A negative inside diameter says `Enter a diameter of 0 or more.`
+- The two diameters you gave are the defaults the next time you run DONUT, until you close Musa CAD. The first time they are 0.5 and 1.
+
+## Good to know
+
+- A donut is one closed polyline made of two half circles. Its width is the thickness of the ring, so [PEDIT](/reference/commands/pedit/) and [EXPLODE](/reference/commands/explode/) treat it like any other polyline.
+- [FILLMODE](/reference/system-variables/fillmode/) decides whether it is filled. With fill off, you see only the two outlines.
+- <kbd>Esc</kbd> ends DONUT. Donuts already placed stay.
+
+## Compared with AutoCAD
+
+The prompts and the way a donut is built are the same as AutoCAD's.
+
+## Next
+
+- Draw a plain circle with [CIRCLE](/reference/commands/circle/).
+- Draw a filled triangle or quadrilateral with [SOLID](/reference/commands/solid/).
+- Turn fills on or off with [FILLMODE](/reference/system-variables/fillmode/).

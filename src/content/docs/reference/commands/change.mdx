@@ -1,15 +1,96 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHANGE"
-description: "The CHANGE (-CH) command in Musa CAD: Change lines' ends, circles' radii, texts and blocks by a point, or their properties. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CHANGE (-CH) command in Musa CAD moves the end of a line to a point, resizes a circle to pass through a point, and changes the position, style, height, angle and wording of text, or the position and angle of blocks. Its Properties option changes colour, layer and linetype."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CHANGE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CHANGE is a quick, old-style editor for a few kinds of object. Give it a point, and it pulls a line's end to that point or sizes a circle so that it passes through the point. Select text or blocks, and it asks for their new position, angle and (for text) height, style and wording. Use it for small fixes where the grips would be fiddly.
+
+## How it works
+
+Type `CHANGE` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Then click the **change point**, or type `P` for **Properties**.
+
+This example pulls a line and a circle toward one point:
+
+```musacad
+Command: CHANGE
+Select objects: ALL
+2 found.
+Select objects: ↵
+Specify change point or [Properties]: 60,25
+2 objects changed.
+```
+
+<Figure id="cmd-change" alt="A black horizontal line on the left and a small black circle on the right. A blue line now rises from the left end of the black line to a cross labelled change point, and a large blue circle has grown from the same centre as the small circle so that its edge passes through the cross." caption="The change point is the cross. The line's nearer end moved to it and the circle was resized to pass through it." />
+
+## What the change point does
+
+| Object | What happens |
+|---|---|
+| Line | The end that is nearer to the change point moves to it. The other end stays. |
+| Circle | The radius changes so that the circle passes through the change point. The centre stays. |
+| Text | The change point is not used. Musa CAD asks about the text instead. See below. |
+| Block | The change point is not used. Musa CAD asks for the new position and angle. See below. |
+| Anything else, such as an arc | Left as it is. |
+
+If you press <kbd>Enter</kbd> at the change point prompt, nothing is moved. This is how you get to the text and block questions without moving lines or circles.
+
+## Text
+
+When text is selected, CHANGE asks these questions, one after another. Press <kbd>Enter</kbd> at any of them to leave that setting as it is. The answers apply to all the selected text at once.
+
+```musacad
+Command: CHANGE
+Select objects: (click the text)
+1 found.
+Select objects: ↵
+Specify change point or [Properties]: ↵
+Specify new text insertion point <no change>: 10,10
+Enter new text style <no change>: ↵
+Specify new height <no change>: 8
+Specify new rotation angle <no change>: 30
+Enter new text <no change>: World
+1 object changed.
+```
+
+- **Insertion point:** the text moves so that its insertion point is at the new point.
+- **Style:** the name of a text style.
+- **Height:** must be greater than 0, or Musa CAD says `Requires a positive height.`
+- **Rotation angle:** in degrees. Something that is not an angle says `Requires an angle.`
+- **Text:** the new wording replaces the old.
+
+## Blocks
+
+When block references are selected, CHANGE asks `Specify new block insertion point <no change>:` and then `Specify new block rotation angle <no change>:`. Press <kbd>Enter</kbd> to leave either as it is. These apply to all the selected blocks.
+
+## Properties
+
+Type `P` at the change point prompt. CHANGE hands over to [CHPROP](/reference/commands/chprop/) and asks `Enter property to change [Color/LAyer/LType/ltScale/LWeight]:`.
+
+## Good to know
+
+- The message counts the objects it changed, for example `2 objects changed.` If nothing in the selection could change, you see `0 objects changed.`
+- Text and blocks are asked about together when you select both, after any change point.
+- If objects are already selected when you start CHANGE, it goes straight to the change point.
+- All the objects of one CHANGE are one undo step. [U](/reference/commands/u/) takes it back.
+- <kbd>Esc</kbd> cancels without changing anything.
+- To change the wording of text with a dialog, use [TEXTEDIT](/reference/commands/textedit/). To change its height by a factor, see [SCALETEXT](/reference/commands/scaletext/).
+
+## Compared with AutoCAD
+
+The questions are AutoCAD's. Musa CAD asks the text and block questions once, for all the selected objects, where AutoCAD goes through them one by one and shows each current value.
+
+## Next
+
+- Change colour, layer, linetype and lineweight with [CHPROP](/reference/commands/chprop/).
+- Change text height and justification with [SCALETEXT](/reference/commands/scaletext/) and [JUSTIFYTEXT](/reference/commands/justifytext/).
+- Lengthen or shorten a line by a set amount with [LENGTHEN](/reference/commands/lengthen/).

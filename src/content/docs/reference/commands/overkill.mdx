@@ -1,15 +1,80 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OVERKILL"
-description: "The OVERKILL (-OVERKILL) command in Musa CAD: Delete duplicate objects and combine overlapping collinear lines. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The OVERKILL command in Musa CAD cleans up a drawing by deleting duplicate objects and joining lines that overlap on the same line. How to set the tolerance, and what counts as a duplicate."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "OVERKILL"
-tableOfContents: false
 ---
+
+Drawings that have been imported, copied around or traced by several people often hold objects stacked on top of each other: the same line drawn twice, or two lines covering the same stretch. You cannot see them, but they plot twice, add to counts and make snapping unreliable. OVERKILL finds them. It deletes the exact duplicates and joins lines that overlap on the same line into one.
+
+## How it works
+
+Type `OVERKILL` and press <kbd>Enter</kbd>. Select the objects to clean, for example by typing `ALL`, and press <kbd>Enter</kbd>. Musa CAD shows its current settings. Press <kbd>Enter</kbd> to go ahead.
+
+This drawing has a line from 0,0 to 40,0 drawn twice (once the other way round), a second line from 20,0 to 60,0 overlapping it, a line from 60,0 to 80,0 that only touches it, and a circle drawn twice:
+
+```musacad
+Command: OVERKILL
+Select objects: ALL
+6 found.
+Select objects: ↵
+Current settings: Tolerance=1e-06, Combine partial overlap=Yes, Combine end to end=No
+Enter an option to change [Done/tOlerance/combine parTial overlap/combine Endtoend] <done>: ↵
+2 duplicates deleted, 2 overlapping objects combined.
+```
+
+Afterwards there are three objects. The first line and its reverse copy are one line, and the circle is one circle. The two overlapping lines became one line from 0,0 to 60,0. The line from 60,0 to 80,0 was left alone, because it only touches the end of the other one.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Done** (`D`) | Cleans the selected objects with the settings shown. <kbd>Enter</kbd> does the same. |
+| **tOlerance** (`O`) | Asks `Specify tolerance <0.0000>:`. Two objects count as the same when all their points are within this distance of each other. The default is 0.000001. Press <kbd>Enter</kbd> to keep the value shown. |
+| **combine parTial overlap** (`T`) | Switches the joining of overlapping lines on and off. When it is off, only duplicates are deleted. |
+| **combine Endtoend** (`E`) | Switches on joining lines that meet end to end on the same line, not only those that overlap. Turning it on also turns partial overlap on. |
+
+Each option you pick shows the settings again, so you can see what is on. The settings are kept until you close Musa CAD. A `-OVERKILL` command does the same; there is no dialog.
+
+## What counts as a duplicate
+
+Two objects are duplicates when they are the same kind of object, have the same properties (the same colour, for example), and the same geometry within the tolerance.
+
+| Object | Counts as a duplicate when |
+|---|---|
+| Point | It sits on the same spot. |
+| Line | It has the same two end points, in either direction. |
+| Circle | It has the same centre and radius. |
+| Arc | It has the same centre, radius, and the same start and end points. |
+| Polyline | It has the same vertices, widths and curved segments, and both are open or both closed. An open polyline matches its reverse. |
+| Single-line text | It has the same text, position, height, angle, style and justification. |
+
+Of two duplicates, the first one you selected stays and the others are deleted. Other objects, such as dimensions, hatches and blocks, are not touched.
+
+Lines are joined only when they lie on the same line, within the tolerance, and have the same properties. The joined line runs from the lowest to the highest end of the group.
+
+## Good to know
+
+- The message tells you the result: `2 duplicates deleted, 2 overlapping objects combined.` The second number counts the lines that were joined, so two lines joined into one count as 2.
+- A negative tolerance says `Requires a distance of 0 or more.`
+- Lines with different colours or other properties are never treated as duplicates. Check with [LIST](/reference/commands/list/) if OVERKILL leaves something you expected it to remove.
+- A tolerance that is too big can join lines that you meant to keep apart. Start with the default.
+- If objects are already selected when you start, OVERKILL goes straight to the settings.
+- Everything one OVERKILL does is one undo step. [U](/reference/commands/u/) takes it back.
+- <kbd>Esc</kbd> cancels without changing anything.
+
+## Compared with AutoCAD
+
+AutoCAD's OVERKILL opens a dialog with an Ignore property list and polyline options. Musa CAD 0.12.0 has no dialog: the settings are the three options above, and it does not optimise polylines or ignore properties.
+
+## Next
+
+- Join objects that meet end to end into a polyline or longer line with [JOIN](/reference/commands/join/).
+- Remove unused names and objects from the drawing with [PURGE](/reference/commands/purge/).
+- Look at what an object holds with [LIST](/reference/commands/list/).

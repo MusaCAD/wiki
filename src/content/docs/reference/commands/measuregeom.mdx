@@ -1,15 +1,115 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MEASUREGEOM"
-description: "The MEASUREGEOM (MEA) command in Musa CAD: Measure Distance, Radius, Angle, ARea or Volume, or click objects in Quick mode. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MEASUREGEOM (MEA) command in Musa CAD measures a distance, a radius, an angle between two lines, an area or a volume, or reports what an object measures when you click it in Quick mode."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MEASUREGEOM"
-tableOfContents: false
 ---
+
+MEASUREGEOM is a menu of measurements in one command: distance, radius, angle, area and volume. Choose what to measure, take the reading, and choose another without starting again. It only reports; nothing in the drawing changes.
+
+## How it works
+
+Type `MEA` and press <kbd>Enter</kbd>. Type the first letters of what you want to measure, or press <kbd>Enter</kbd> for the default, Distance.
+
+```musacad
+Command: MEA
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode] <Distance>: ↵
+Specify first point: 0,0
+Specify second point: 30,40
+Distance = 50.0000,  Angle in XY Plane = 53,  Angle from XY Plane = 0
+Delta X = 30.0000,  Delta Y = 40.0000,  Delta Z = 0.0000
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode/eXit] <eXit>: R
+Select arc or circle: (click the circle)
+Radius = 20.0000
+Diameter = 40.0000
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode/eXit] <eXit>: ↵
+```
+
+After the first reading, the default changes to **eXit**, so pressing <kbd>Enter</kbd> ends the command.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Distance** (`D`) | Asks for two points and prints the same report as [DIST](/reference/commands/dist/): the distance, the angle and the X and Y differences. |
+| **Radius** (`R`) | Asks `Select arc or circle:` and prints `Radius` and `Diameter`. Anything else says `Select an arc or circle.` |
+| **Angle** (`A`) | Measures the angle between two lines. See below. |
+| **ARea** (`AR`) | Measures an area. See below. |
+| **Volume** (`V`) | Measures an area and multiplies it by a height. See below. |
+| **Quick** (`Q`) | Switches to Quick mode. See below. |
+| **Mode** (`M`) | Asks `Enter a mode [Quick/Standard] <Standard>:` and sets the mode. |
+| **eXit** (`X`) | Ends the command. |
+
+## Angle
+
+Type `A`. Click the first line, then the second. Musa CAD prints the angle between them. In 0.12.0 Angle works on two lines. The prompt also names arcs, circles and a vertex, but those do not give an angle here.
+
+```musacad
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode/eXit] <eXit>: A
+Select arc, circle, line, or <specify vertex>: (click the first line)
+Select second line: (click the second line)
+Angle = 90
+```
+
+The angle is shown in the drawing's angle format. See [UNITS](/reference/commands/units/).
+
+## Area and volume
+
+**ARea** works as [AREA](/reference/commands/area/) does: pick corner points, or choose **Object** and click an object. After one reading you come back to the option prompt.
+
+**Volume** does the same and then asks for a height. The volume is the area times that height.
+
+```musacad
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode/eXit] <eXit>: V
+Specify first corner point or [Object/Add area/Subtract area] <Object>: O
+Select objects: (click the circle)
+Specify height: 5
+Area = 314.1593,  Circumference = 62.8319
+Volume = 1570.7963
+```
+
+The height must be more than 0. Otherwise Musa CAD says `Enter a positive height.` and asks again.
+
+## Quick mode
+
+In Quick mode you just click objects and each one tells you what it measures. Type `Q`, or choose **Quick** with **Mode**. The prompt becomes `Click an object to measure, or [Distance/Radius/Angle/ARea/Volume/Mode/eXit] <eXit>:`.
+
+| You click | You get |
+|---|---|
+| A line | `Length` and `Angle`. |
+| A circle | `Radius`, `Diameter`, `Area` and `Circumference`. |
+| An arc | `Radius`, `Length` and `Angle`, the angle the arc spans. |
+| A closed shape, such as a closed polyline | `Area` and `Perimeter`. |
+| An open shape, such as an open polyline | `Length`. |
+
+```musacad
+Command: MEA
+Enter an option [Distance/Radius/Angle/ARea/Volume/Quick/Mode] <Distance>: Q
+Click an object to measure, or [Distance/Radius/Angle/ARea/Volume/Mode/eXit] <eXit>: (click the circle)
+Radius = 10.0000,  Diameter = 20.0000,  Area = 314.1593,  Circumference = 62.8319
+Click an object to measure, or [Distance/Radius/Angle/ARea/Volume/Mode/eXit] <eXit>: ↵
+```
+
+## Good to know
+
+- A click that misses every object says `MEASUREGEOM: no object found at that point.`
+- All figures use the drawing's units. Change them with [UNITS](/reference/commands/units/).
+- MEASUREGEOM changes nothing, so it adds no undo step.
+- <kbd>Esc</kbd> ends the command and says `*Cancel*`.
+- Anything else you type at the option prompt says `Enter Distance, Radius, Angle, ARea, Volume, Quick, Mode or eXit.`
+
+## Compared with AutoCAD
+
+Musa CAD drawings are flat, so the distance report always shows 0 for Z and the volume is always an area times a height you type.
+
+## Next
+
+- Measure just a distance with [DIST](/reference/commands/dist/).
+- Measure an area and its perimeter with [AREA](/reference/commands/area/).
+- See everything about an object with [LIST](/reference/commands/list/).

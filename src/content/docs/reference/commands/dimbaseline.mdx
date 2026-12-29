@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMBASELINE"
-description: "The DIMBASELINE (DBA) command in Musa CAD: Stack dimensions from a common first extension line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMBASELINE (DBA) command in Musa CAD stacks dimensions that all start from the same first extension line, each one a little further out. How to add them, set the gap between them and pick the base dimension."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMBASELINE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMBASELINE adds dimensions that all measure from the same starting edge. Each new dimension reaches further than the one before and sits on its own line, a little further out. Use it to give every hole or step on a part its distance from one datum edge.
+
+## How it works
+
+First draw one dimension with [DIMLINEAR](/reference/commands/dimlinear/). Its first extension line is the starting edge. Then type `DBA` and press <kbd>Enter</kbd>. Click the next point to measure to. A new dimension is added from the starting edge to that point, one gap outside the last one. Keep clicking for more.
+
+To finish, press <kbd>Enter</kbd> twice. The first <kbd>Enter</kbd> asks which dimension to stack from, the second ends the command.
+
+```musacad
+Command: DBA
+Specify a second extension line origin or [Select/Offset/Undo] <Select>: 60,0
+Baseline dimension added.
+Specify a second extension line origin or [Select/Offset/Undo] <Select>: 100,0
+Baseline dimension added.
+Specify a second extension line origin or [Select/Offset/Undo] <Select>: ↵
+Select base dimension: ↵
+```
+
+<Figure id="cmd-dimbaseline" alt="A rectangle 100 wide and 20 high with two vertical lines inside it at 30 and 60 from the left. Under it, three horizontal dimensions start at the left edge and stack downwards: 30.00 closest to the part in black, then 60.00 and 100.00 in blue, each one gap further out." caption="One DIMLINEAR (black), then two picks with DIMBASELINE (blue)." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Select** (`S`) | Asks `Select base dimension:` so you can stack from a dimension you pick. <kbd>Enter</kbd> does the same. Click the dimension near the extension line you want to start from. <kbd>Enter</kbd> at that prompt ends the command. |
+| **Offset** (`O`) | Sets the gap between the dimension lines. Asks `Specify the baseline offset distance <3.7500>:`. Type a number, or press <kbd>Enter</kbd> to keep the one shown. |
+| **Undo** (`U`) | Takes back the last dimension you added in this run. |
+
+The gap you are offered at the start is one and a half times the text height of the dimension style. With the Standard style that is 3.75.
+
+## Good to know
+
+- You can stack from a linear, aligned, angular or ordinate dimension. A new dimension takes the style, overrides and layer of the one it stacks from, so it matches.
+- A negative offset is refused: `Requires a distance of zero or more.`
+- With no dimension in the drawing, a pick says `DIMBASELINE: no previous dimension to stack from; select a base dimension.`
+- At **Select base dimension**, a click on empty space says `No dimension found.`
+- Each dimension you add is its own undo step.
+- The text of a dimension in a stack can cross the extension lines of the ones before it, as the `60.00` does in the picture. Move it with [DIMTEDIT](/reference/commands/dimtedit/).
+
+## Compared with AutoCAD
+
+The prompts follow AutoCAD's, and the extension line nearer your click is the one used when you select a base dimension. The **Offset** option sets the gap from the command itself.
+
+## Next
+
+- Chain dimensions end to end with [DIMCONTINUE](/reference/commands/dimcontinue/).
+- Dimension a whole row of holes in one go with [QDIM](/reference/commands/qdim/).
+- Even out the gaps afterwards with [DIMSPACE](/reference/commands/dimspace/).

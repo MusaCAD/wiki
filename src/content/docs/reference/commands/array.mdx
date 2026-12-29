@@ -5,7 +5,7 @@ title: "ARRAY"
 description: "The ARRAY (AR) command in Musa CAD makes many copies of selected objects in a pattern: rows and columns, around a centre, or along a path. How to choose the type, change counts and spacing, and finish the array."
 tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "ARRAY"
@@ -157,12 +157,12 @@ If objects are already selected when you start ARRAY, it uses them and goes stra
 
 - A count must be a whole number of 1 or more, or Musa CAD says `Requires a positive integer.` A distance that is not a number says `Requires a number.`
 - A fill angle of 0, or more than 360 either way, is refused with `Requires an angle between -360 and 360, not 0.`
-- On a full circle, the **Fill angle** question shows the default as `<0>`. Pressing <kbd>Enter</kbd> there keeps the full circle.
+- On a full circle, the **Fill angle** question shows the default as `<360>`. Pressing <kbd>Enter</kbd> there keeps the full circle.
 - In Measure, a distance of 0 or less says `Requires a positive distance.` In Divide, fewer than 2 items says `Requires an integer of 2 or more.`
 - A polar array goes round one base point for the whole selection: the **Base point** you give, or else the centre of the selection. Items that are not rotated keep their arrangement. In a rectangular array, **Base point** changes nothing.
 - An array of more than 100,000 objects, counting every source object and row, is refused with `Array exceeds the limit of 100,000 objects. Reduce the item count or increase the spacing.` The preview uses the same limit, and the drawing, the selection and the undo history stay as they were. A polar array with too many items says `Too many array items. Increase the angle between items.`
 - Nothing is remembered between runs. Every array starts from the defaults.
-- A 1 by 1 rectangular array adds nothing and says `Array: a 1x1 array adds nothing.` A polar array of 1 item says `Polar array: need at least two items.`
+- A 1 by 1 rectangular array adds no copies. An associative one is still made and says `Array created: 1 column, 1 row.`; with **ASsociative** set to No it says `Array: a 1x1 array adds nothing.` A polar array of 1 item says `Polar array: need at least two items.`
 - For a path array, clicking where there is no curve says `Path array: no curve under the pick.` Selecting the path itself says `Path array: the path curve is part of the selection. Deselect it first.`
 - One array is one undo step. <kbd>Esc</kbd> removes the preview and makes nothing.
 - Objects on layers that are off, frozen or locked cannot be selected.

@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CENTERLINE"
-description: "The CENTERLINE (CL) command in Musa CAD: Draw the centre line between two lines. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CENTERLINE (CL) command in Musa CAD draws the centre line between two lines, in the Center linetype. It follows the lines when they change. How to pick the two lines."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CENTERLINE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CENTERLINE draws the line that runs midway between two lines, such as the two sides of a slot or a shaft. The new line is a centre line, in the Center linetype, and it stays between the two lines when you change them.
+
+## How it works
+
+Type `CL` and press <kbd>Enter</kbd>. Click the first line, then the second line.
+
+```musacad
+Command: CL
+Select first line: (click the upper line)
+Select second line: (click the lower line)
+Center line created.
+```
+
+<Figure id="cmd-centerline" alt="On the left, two parallel horizontal lines and a blue centre line midway between them that is a little longer than both. On the right, two lines that are not parallel, a horizontal one below and a sloping one above, with a blue centre line that slopes half as much, midway between them." caption="Centre lines between parallel lines and between lines that taper." />
+
+The centre line starts at the midpoint of the start points of the two lines, and ends at the midpoint of their end points. It reaches 3.5 units beyond each end. 
+## Good to know
+
+- Both picks must be lines. If one is not, Musa CAD says `Select two lines.`
+- The centre line follows the two lines. Move one and the centre line moves to stay between them.
+- To stop following, use [CENTERDISASSOCIATE](/reference/commands/centerdisassociate/). To choose other lines, use [CENTERREASSOCIATE](/reference/commands/centerreassociate/). To bring back the usual extension, use [CENTERRESET](/reference/commands/centerreset/).
+- [EXPLODE](/reference/commands/explode/) turns it into a plain line.
+
+## Compared with AutoCAD
+
+The prompts and the idea of a centre line that follows its lines are the same as in AutoCAD's CENTERLINE.
+
+## Next
+
+- Mark the centre of a circle or arc with [CENTERMARK](/reference/commands/centermark/).
+- Draw lines to pick with [LINE](/reference/commands/line/).
+- Change how long the dashes are with [LTSCALE](/reference/commands/ltscale/).

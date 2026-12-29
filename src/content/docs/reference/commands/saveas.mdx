@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SAVEAS"
-description: "The SAVEAS (SAVE) command in Musa CAD: Save the drawing under a name you choose. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SAVEAS (SAVE) command in Musa CAD saves the drawing under a new name or in a new folder as a .musa file, and the drawing then carries that name. The Save Drawing As window and script form."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SAVEAS"
-tableOfContents: false
 ---
+
+SAVEAS saves the drawing under a name you choose. Use it to save a new drawing for the first time, to keep a copy under another name before a big change, or to move the drawing to another folder.
+
+## How it works
+
+Type `SAVEAS` and press <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, or click **Save As** on the Quick Access Toolbar. The **Save Drawing As** window opens. Type a name, choose a folder and click **Save**.
+
+The window offers one file type, **Musa CAD (\*.musa)**. If you leave `.musa` off the name, Musa CAD adds it. The name it first suggests is the drawing's own name, or `Drawing` for a drawing that has never been saved.
+
+When the save works, the drawing takes the new name. The tab shows it, and later saves with [QSAVE](/reference/commands/qsave/) go to that file. The file you saved from before is left as it was.
+
+## From a script
+
+A script cannot click in a window, so SAVEAS asks for the path on the command line. A name with no extension gets `.musa`.
+
+```musacad
+Command: SAVEAS
+Save drawing as: /home/anna/plans/ground-floor-v2
+Saved 128 entities.
+```
+
+An empty name says `A file name is required.` A folder that does not exist says `Cannot write file:` and the file's full name. In a script, a name that already has an extension is used as typed: `SAVEAS plan.dxf` writes a file called `plan.dxf`, but the contents are in Musa CAD's own format, not DXF. Use [EXPORT](/reference/commands/export/) to write a real DXF file.
+
+## Good to know
+
+- SAVEAS always writes Musa CAD's own `.musa` format. For DXF use [EXPORT](/reference/commands/export/). For DWG use [DWGOUT](/reference/commands/dwgout/).
+- In the Flatpak version, a name typed without `.musa` is saved exactly as typed, and Musa CAD says so. The sandbox only lets it write the name chosen in the window.
+- With the Block Editor open, saving is refused until you close it with [BCLOSE](/reference/commands/bclose/).
+
+## Compared with AutoCAD
+
+In Musa CAD 0.12.0 the Save Drawing As window offers only `.musa`. Write DXF and DWG files with their own commands.
+
+## Next
+
+- Save again under the same name with [QSAVE](/reference/commands/qsave/).
+- Write a DXF file with [EXPORT](/reference/commands/export/).
+- Read about drawing files in [The .musa format](/file-formats/musa-format/).

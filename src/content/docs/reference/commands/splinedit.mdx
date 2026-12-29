@@ -1,15 +1,79 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SPLINEDIT"
-description: "The SPLINEDIT (SPE) command in Musa CAD: Edit a spline: its control points, reverse it, or make it a polyline. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SPLINEDIT (SPE) command in Musa CAD edits a spline: add, delete or move its control points, reverse its direction, or convert it to a polyline. How to reshape a smooth curve without drawing it again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SPLINEDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A spline is a smooth curve pulled by **control points**. The curve follows the control points but usually does not pass through them, apart from the two ends. SPLINEDIT lets you reshape a spline by adding, deleting or moving those points, so you can tune a curve without drawing it again. It can also reverse the spline or turn it into a polyline.
+
+## How it works
+
+Type `SPE` and press <kbd>Enter</kbd>. Click the spline. Then choose what to do from the list of options. After each edit the list comes back, so you can make several changes. Press <kbd>Enter</kbd> to finish.
+
+This example moves the middle control point of a spline drawn with five control points from 20,0 to 20,-14:
+
+```musacad
+Command: SPE
+Select spline: (click the spline)
+Enter an option [Close/Join/Fit data/Edit vertex/convert to Polyline/Reverse/Undo/eXit] <eXit>: E
+Enter a vertex editing option [Add/Delete/Elevate order/Move/Weight/eXit] <eXit>: M
+Specify control point to move: 20,0
+Specify new location: 20,-14
+Control point moved.
+Enter a vertex editing option [Add/Delete/Elevate order/Move/Weight/eXit] <eXit>: ↵
+Enter an option [Close/Join/Fit data/Edit vertex/convert to Polyline/Reverse/Undo/eXit] <eXit>: ↵
+```
+
+<Figure id="cmd-splinedit" alt="Two curves with a shape like the letter M, one inside the other. The black one is the spline as drawn, with its five control points marked by small crosses: two above, and three on the baseline. The blue one is the edited spline: its middle dip is deeper, pulled toward a blue cross below the baseline that marks the new position of the middle control point." caption="The black spline as drawn, and the blue one after its middle control point was moved down." />
+
+Click the spline itself, not near it. A spline's end points lie on the curve, so they are the easiest places to click.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Edit vertex** (`E`) | Edits the control points. See below. |
+| **convert to Polyline** (`P`) | Asks `Specify a precision <10>:` and replaces the spline with a polyline that follows its shape. The precision is a number from 0 to 99. A number outside that says `Requires a precision from 0 to 99.` The command ends afterwards. |
+| **Reverse** (`R`) | Turns the spline round, so that it starts where it ended. Musa CAD says `Spline reversed.` |
+| **Undo** (`U`) | Takes back the last edit made in this command, one at a time. With nothing to take back it says `Nothing to undo.` |
+| **eXit** (`X`) | Ends the command. <kbd>Enter</kbd> does the same. |
+| **Close**, **Join**, **Fit data** | Not available in 0.12.0. Musa CAD says `That option is not available yet: Edit vertex, convert to Polyline, Reverse and Undo are.` |
+
+## Edit vertex
+
+Edit vertex asks which edit to make. Each edit changes the spline at once.
+
+| Option | What it does |
+|---|---|
+| **Add** (`A`) | Asks `Specify a control point location on the spline <exit>:`. Click where the new control point should go. It is put into the control polygon on the nearest leg, and the spline is pulled toward it. Musa CAD says `Control point added.` and asks for another. Press <kbd>Enter</kbd> to stop adding. |
+| **Delete** (`D`) | Asks `Specify control point <exit>:`. Click near the control point to delete. Musa CAD says `Control point deleted.` and asks for another. A spline of degree 3 keeps at least 4 control points: asking for more says `A spline of degree 3 keeps 4 control points.` |
+| **Move** (`M`) | Asks `Specify control point to move:` and then `Specify new location:`. Musa CAD says `Control point moved.` |
+| **Elevate order**, **Weight** | Not available in 0.12.0. Musa CAD says `Elevate order and Weight are not available yet.` |
+| **eXit** (`X`) | Goes back to the main list. <kbd>Enter</kbd> does the same. |
+
+You choose the control point to delete or move by clicking near it. The nearest control point is used.
+
+## Good to know
+
+- Each add, delete, move and reverse is its own step. **Undo** inside SPLINEDIT takes back one of them. [U](/reference/commands/u/) after the command does the same, one step at a time.
+- To know where the control points are, draw the spline with the **Method** option of [SPLINE](/reference/commands/spline/) set to CV. The points you click are then its control points.
+- <kbd>Esc</kbd> ends the command and keeps the edits made so far.
+
+## Compared with AutoCAD
+
+The option list is AutoCAD's. In Musa CAD 0.12.0 only Edit vertex (Add, Delete and Move), convert to Polyline, Reverse and Undo work. Close, Join, Fit data, Elevate order and Weight do not yet.
+
+## Next
+
+- Draw a spline with [SPLINE](/reference/commands/spline/).
+- Edit polylines with [PEDIT](/reference/commands/pedit/).
+- Turn a spline's direction around, without the command's list, with [REVERSE](/reference/commands/reverse/).

@@ -1,15 +1,75 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "JUSTIFYTEXT"
-description: "The JUSTIFYTEXT command in Musa CAD: Change the justification of the selected text without moving it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The JUSTIFYTEXT command in Musa CAD changes the justification of text, the point the text is placed by, without moving the text on the screen. Pick left, centre, right, middle or any of nine positions for single-line and multiline text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "JUSTIFYTEXT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+Every line of text has a **justification**: the point of the text that sits at its insertion point. With left justification the insertion point is the lower left of the text. With middle centre it is the middle. You see it when you move, rotate or scale the text, or snap to it, because they work about that point. JUSTIFYTEXT changes the justification without moving the text, so you can pick a more useful anchor, such as the centre of a label that you want to centre on a room.
+
+## How it works
+
+Type `JUSTIFYTEXT` and press <kbd>Enter</kbd>. Select the text and press <kbd>Enter</kbd>. Type the justification you want.
+
+```musacad
+Command: JUSTIFYTEXT
+Select objects: (click the text)
+1 found.
+Select objects: ↵
+Enter a justification option [Left/Align/Fit/Center/Middle/Right/TL/TC/TR/ML/MC/MR/BL/BC/BR] <Left>: MC
+1 text justified Middle center.
+```
+
+The text does not move on the screen. Only the point that it is placed by changes. Plot the drawing before and after and the pictures are the same.
+
+<Figure id="cmd-justifytext" alt="Nine copies of the word Pump in a grid of three rows and three columns, each with a small cross and a label under it: TL, TC, TR in the top row, ML, MC, MR in the middle row, and BL, BC, BR in the bottom row. The cross is at the top left of the word in the TL copy, above its middle in the TC copy, at its top right in TR, and so on, down to the bottom right of the word in the BR copy." caption="Where the cross, the point the text is placed by, sits on the text for each of the nine justifications." />
+
+## Options
+
+| Option | The text is placed by |
+|---|---|
+| **Left** (`L`) | The left end of the text, on its baseline. |
+| **Center** (`C`) | The middle of the text, on its baseline. |
+| **Right** (`R`) | The right end of the text, on its baseline. |
+| **Middle** (`M`) | The middle of the text, both across and up. |
+| **TL**, **TC**, **TR** | The top left, top centre or top right. |
+| **ML**, **MC**, **MR** | The middle left, middle centre or middle right. |
+| **BL**, **BC**, **BR** | The bottom left, bottom centre or bottom right. |
+| **Align** (`A`), **Fit** (`F`) | For single-line text only. These two justifications are normally set by two points. |
+
+<kbd>Enter</kbd> alone uses the default shown in the prompt. The default is the last justification you used with this command, and it starts as Left.
+
+## Single-line and multiline text
+
+For single-line text, the text stays exactly where it is.
+
+For multiline text, the text stays in its box and lines up inside it, so the lines may shift within the box. For example, a multiline text in a box 30 wide changed to **BR** moves to the bottom right corner of its box.
+
+## Good to know
+
+- The message says what was done: `1 text justified Middle center.` or `3 texts justified Left.`
+- A word that is not a justification says `Invalid option keyword.`
+- If nothing in the selection can be changed, Musa CAD says `JUSTIFYTEXT: no text in the selection.` Align and Fit do not apply to multiline text, so a multiline text alone gives this message for them.
+- Other objects in the selection are left as they are.
+- If objects are already selected when you start, JUSTIFYTEXT goes straight to the justification question.
+- All the text of one JUSTIFYTEXT is one undo step. [U](/reference/commands/u/) takes it back.
+- <kbd>Esc</kbd> cancels without changing anything.
+- To set the justification of text you are about to write, use the **Justify** option of [TEXT](/reference/commands/text/).
+
+## Compared with AutoCAD
+
+The justification keywords are AutoCAD's.
+
+## Next
+
+- Change the size of text about a point with [SCALETEXT](/reference/commands/scaletext/).
+- Write single-line text with [TEXT](/reference/commands/text/), or multiline text with [MTEXT](/reference/commands/mtext/).
+- Edit the wording of text with [TEXTEDIT](/reference/commands/textedit/).
