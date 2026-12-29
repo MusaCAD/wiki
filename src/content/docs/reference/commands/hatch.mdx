@@ -4,8 +4,8 @@
 title: "HATCH"
 description: "The HATCH (H) command in Musa CAD fills a closed area with a pattern, a solid colour or a gradient. How to pick inside an area or select closed objects, choose the pattern, scale and angle, and undo a fill."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "HATCH"
@@ -36,7 +36,7 @@ A closed polyline or circle inside the area is left clear, as an island. All the
 
 | Option | What it does |
 |---|---|
-| **Select objects** (`S`) | Instead of clicking inside, select closed objects: closed polylines, circles, whole ellipses or closed splines. Press <kbd>Enter</kbd> to fill them. An object inside another one becomes a hole. |
+| **Select objects** (`S`) | Instead of clicking inside, select closed objects: closed polylines, circles, whole ellipses, closed splines or [regions](/reference/commands/region/). A region with holes is hatched with its holes left clear. Press <kbd>Enter</kbd> to fill them. An object inside another one becomes a hole. |
 | **Undo** (`U`) | Takes back the last fill made in this HATCH. If there is none, Musa CAD says `Nothing to undo.` |
 | **seTtings** (`T`) | Sets the pattern, then its scale and angle. See below. |
 | <kbd>Enter</kbd> | Ends the command. |
@@ -75,6 +75,7 @@ A name that is not built in is looked for in the `.pat` pattern files in the dra
 - <kbd>Esc</kbd> ends HATCH. The fills you already made stay.
 - A new hatch follows its boundary. Move, rotate or scale the boundary, or drag its grips, and the hatch goes with it. Set [HPASSOC](/reference/system-variables/hpassoc/) to 0 to make new hatches stay as they are drawn.
 - How big a new hatch's pattern is drawn also depends on [MEASUREMENT](/reference/system-variables/measurement/). With 1 (metric), the standard patterns are drawn 25.4 times as large as with 0 (imperial).
+- To keep a hatch's pattern one size on paper at every annotation scale, select the hatch and turn on **Annotative** in [Properties](/reference/commands/properties/). See [CANNOSCALE](/reference/system-variables/cannoscale/).
 - If hatches do not show at all, check [FILLMODE](/reference/system-variables/fillmode/). When it is off, hatches are hidden.
 - When only hatches are selected, the ribbon shows the **Hatch Editor** tab, where you can change their pattern, scale and angle, or use **Pick Points** to add areas to the selected hatch.
 

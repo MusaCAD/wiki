@@ -4,8 +4,8 @@
 title: "TEXT"
 description: "The TEXT (DT) command in Musa CAD places single-line text, line after line, at the height and angle you give. How to justify it, pick a text style, and type symbols such as the degree, plus-minus and diameter signs."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "TEXT"
@@ -110,13 +110,16 @@ For example, `%%c25 %%p0.05` shows as ⌀25 ±0.05, and `45%%d` shows as 45°.
 
 The text keeps the codes as you typed them. When you edit it later, you see the codes, not the symbols. A code Musa CAD does not know stays as typed. `\U+` needs exactly four hex digits after it.
 
-Text can also show live values called fields, such as `%<Date>%`, `%<Time>%`, `%<Filename>%` and `%<Login>%`. See [FIELD](/reference/commands/field/).
+Text can also show live values called fields, such as the date, the file name, or the area or layer of an object. See [FIELD](/reference/commands/field/).
 
 ## Good to know
 
 - The height, rotation and justification you use are remembered for the next TEXT. The height is the [TEXTSIZE](/reference/system-variables/textsize/) setting.
 - The remembered justification shows at the end of the first line, for example `Justify: Middle center`, and the first point you give uses it. Type `L` at the first prompt to go back to Left.
 - If the text style has a fixed height, Musa CAD does not ask for the height.
+- With an **Annotative** text style, the first line says `Annotative: Yes` and the height prompt becomes `Specify paper height`. Give the height the text should have on paper. Musa CAD sizes it in model space for the current annotation scale, [CANNOSCALE](/reference/system-variables/cannoscale/). See [Annotation](/user-manual/annotation/).
+- With a **Vertical** style, the letters are written one under another, and the rotation offered is 270. Only the built-in font and `.shx` fonts can do this. See [STYLE](/reference/commands/style/).
+- With a [UCS](/reference/commands/ucs/) set, the point, the angle and the direction of the lines are in that system, so `0` runs along its X axis.
 - Each line is its own object and its own undo step. [U](/reference/commands/u/) after TEXT removes the last line only.
 - A height of 0 or less is refused with `Value must be positive and nonzero.`
 - A style name that does not exist gets `Cannot find text style "NAME".` (with the name you typed).

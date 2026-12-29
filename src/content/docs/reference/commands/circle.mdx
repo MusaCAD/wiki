@@ -4,8 +4,8 @@
 title: "CIRCLE"
 description: "The CIRCLE (C) command in Musa CAD draws a circle from a centre and a radius or diameter, through two or three points, or touching two or three objects. How each method works, with its prompts and messages."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "CIRCLE"
@@ -66,6 +66,7 @@ The **Circle** list on the ribbon also has **Tan, Tan, Tan**: click three object
 - Pressing <kbd>Enter</kbd> at the radius prompt before you have drawn any circle says `Requires numeric distance or second point.`
 - **3P** with three points in a straight line, or **2P** with the same point twice, says `Circle does not exist.`
 - For **Ttr** and **Tan, Tan, Tan**: if no circle can touch the objects, Musa CAD says `Circle does not exist.` A click with no object under it says `No object at the pick point. Circle does not exist.` Any other kind of object says `The object must be a line, circle, arc, construction line or polyline. Circle does not exist.`
+- To change a circle later by its diameter, circumference or area, select it and type the new value in [Properties](/reference/commands/properties/).
 - <kbd>Esc</kbd> cancels the command. Nothing is drawn.
 
 ## Compared with AutoCAD

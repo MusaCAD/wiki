@@ -4,8 +4,8 @@
 title: Dynamic Input
 description: Dynamic Input lets you type commands, answer prompts, pick options and enter exact lengths, angles and coordinates right next to the cursor in Musa CAD. How it works, every key, and every setting.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -109,6 +109,8 @@ Wherever Musa CAD asks for a point, the cursor's position is shown next to it.
 - Put `#` in front for an **absolute** point on the drawing, for example `#10,5`.
 - Put `@` in front to make a point relative either way.
 - `50<45` means 50 units at 45 degrees.
+
+If you have set your own coordinate system with [UCS](/reference/commands/ucs/), the fields and the points you type follow it.
 
 Two settings change this. `DYNPICOORDS` set to `1` makes second points absolute too. `DYNPIFORMAT` set to `1` shows the next point as `x,y` instead of `distance<angle`.
 

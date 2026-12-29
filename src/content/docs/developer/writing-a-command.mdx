@@ -4,8 +4,8 @@
 title: Writing a command
 description: Add a command to Musa CAD. One row in the command table, one small state machine, a test, and a line in the docs. The ribbon tooltip, autocomplete and the wiki page follow by themselves.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: developer
 sidebar:
@@ -24,7 +24,7 @@ Every command implements `ICommand` (`include/musacad/command/command.hpp`). The
 - `cancel(ctx)` runs on Esc.
 - `done()` tells the processor the command has finished.
 
-The `CommandContext` is how a command talks to the rest of the program: `set_prompt()` shows a prompt, `echo()` prints a line, `submit()` sends a change to the geometry thread (commands never touch the drawing directly), and `units()`, `last_point()` and the rest read the current state.
+The `CommandContext` is how a command talks to the rest of the program: `set_prompt()` shows a prompt, `echo()` prints a line, `submit()` sends a change to the geometry thread (commands never touch the drawing directly), and `units()`, `ucs()`, `last_point()` and the rest read the current state.
 
 ID, which reports a point's coordinates, is a complete command (`src/command/commands.cpp`):
 
@@ -37,7 +37,8 @@ void IdCommand::start(CommandContext& ctx) {
 void IdCommand::input(CommandContext& ctx, const std::string& text) {
     if (const auto p = read_point(ctx, text)) {
         const core::DrawingUnits u = ctx.units();
-        ctx.echo("X = " + core::units::format_length(p->x, u) + "     Y = " + core::units::format_length(p->y, u) +
+        const core::Vec2 at = ctx.ucs().to_ucs(*p);
+        ctx.echo("X = " + core::units::format_length(at.x, u) + "     Y = " + core::units::format_length(at.y, u) +
                  "     Z = " + core::units::format_length(0.0, u));
         ctx.set_last_point(*p);
         done_ = true;
@@ -50,7 +51,7 @@ void IdCommand::cancel(CommandContext& ctx) {
 }
 ```
 
-Its class goes in `include/musacad/command/commands.hpp`. Commands that select objects say so with `wants_selection()` and `in_selection_phase()`, and the drawing area then runs the normal `Select objects:` gestures for them: picks, windows, crossings and lassos.
+Its class goes in `include/musacad/command/commands.hpp`. The point you read from `read_point()` is a point in the world. If the command shows a coordinate or stands something up, convert it with `ctx.ucs()`, as ID does, so the command follows the user's [UCS](/reference/commands/ucs/). Commands that select objects say so with `wants_selection()` and `in_selection_phase()`, and the drawing area then runs the normal `Select objects:` gestures for them: picks, windows, crossings and lassos.
 
 **Prompts follow AutoCAD's wording and options exactly**, because that is what users' hands know. Write them from Musa CAD's behaviour, never by copying Autodesk's documentation.
 
@@ -74,7 +75,7 @@ From this one row:
 
 ## 3. A place on the ribbon (optional)
 
-Ribbon buttons are built in `src/ui/ribbon_layout.cpp` with helpers that take a label and an alias, such as `small(panel, column, QStringLiteral("ID Point"), "ID")`. Put a tool where AutoCAD has it. A tool Musa CAD does not have yet can stand in its place as a disabled placeholder.
+Ribbon buttons are built in `src/ui/ribbon_layout.cpp` with helpers that take a label, an alias and an optional fallback icon name, such as `small(util, col, QStringLiteral("ID Point"), "ID", "id-point")`. Put a tool where AutoCAD has it. A tool Musa CAD does not have yet can stand in its place as a disabled placeholder.
 
 ## 4. A test
 
@@ -99,7 +100,7 @@ A new test file goes in `tests/` and in the `_musacad_test_files` list in `tests
 
 ## 5. Saving it (only if the command adds a new kind of object)
 
-A new kind of object needs a record in the native format: add it to `include/musacad/core/io/document.hpp` and `src/core/io/native_format.cpp`, raise `kFormatVersion`, and keep reading every older version. Add it to `src/core/io/dxf.cpp` too, or state plainly that DXF does not carry it.
+A new kind of object needs a record in the native format: add it to `include/musacad/core/io/document.hpp` and `src/core/io/native_format.cpp`, raise `kFormatVersion` (52 in 0.12.0), and keep reading every older version. Add it to `src/core/io/dxf.cpp` too, or state plainly that DXF does not carry it.
 
 ## 6. The docs
 

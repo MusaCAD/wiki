@@ -4,8 +4,8 @@
 title: "MATCHPROP"
 description: "The MATCHPROP (MA, PAINTER) command in Musa CAD copies the layer, colour, linetype, lineweight and other properties of one object onto others. What it copies between which kinds of object, and how to choose with Settings."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "MATCHPROP"
@@ -45,7 +45,7 @@ Some properties are copied between any two objects. Others are copied only betwe
 | Kind of property | What it covers | Copied between |
 |---|---|---|
 | Basic | Colour, layer, linetype, linetype scale, lineweight and transparency. A ByLayer setting is copied as ByLayer. | Any objects |
-| Text | Height, justification, font, text style, width factor, line spacing and attachment; for leaders, the arrowhead type and size and the label colour. | Single-line text, MTEXT, leaders and multileaders |
+| Text | Height, justification, font, text style, width factor, line spacing and attachment; for MTEXT, also its columns and background mask; for leaders, the arrowhead type and size and the label colour. | Single-line text, MTEXT, leaders and multileaders |
 | Dimension | Arrowhead type and size, dimension line colour, extension line colour, text height, text colour, text placement, precision and text fit. | Dimensions |
 | Hatch | Pattern, scale and angle. | Hatches |
 | Polyline | The width of all segments. | Polylines |

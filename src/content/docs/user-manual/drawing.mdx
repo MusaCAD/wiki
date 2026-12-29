@@ -4,8 +4,8 @@
 title: Drawing
 description: How drawing works in Musa CAD. Starting commands, answering prompts and options, and the tools for lines, polylines, circles, arcs, rectangles, curves, hatches, construction lines and points.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -75,6 +75,14 @@ For a fill made from repeated blocks or images, use [SUPERHATCH](/reference/comm
 Construction lines run forever in one or both directions. They are useful as guides while you lay out a drawing. Points mark positions, and can be shown as a dot, a cross or other shapes.
 
 <CommandList label="Construction and marking commands" names={['XLINE', 'RAY', 'POINT', 'DIVIDE', 'MEASURE', 'CENTERLINE', 'CENTERMARK']} />
+
+## Regions
+
+A **region** is a flat area, with holes if it has them. Make one from closed outlines with [REGION](/reference/commands/region/). Then join regions with [UNION](/reference/commands/union/), cut one out of another with [SUBTRACT](/reference/commands/subtract/), or keep only where they overlap with [INTERSECT](/reference/commands/intersect/). Lines and arcs stay exact, and [AREA](/reference/commands/area/) measures the result.
+
+## Your own coordinate system
+
+For a part that sits at an angle, [UCS](/reference/commands/ucs/) moves and turns the coordinate system to fit it. Typed points, ORTHO, SNAP, the grid, rectangles, texts and dimensions all follow it. You can save systems by name.
 
 ## Next
 

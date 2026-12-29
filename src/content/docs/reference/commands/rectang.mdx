@@ -4,8 +4,8 @@
 title: "RECTANG"
 description: "The RECTANG (REC) command in Musa CAD draws a rectangle as one closed polyline from two opposite corners. How to give an exact size or area, rotate it, and round or bevel its corners with Fillet and Chamfer."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "RECTANG"
@@ -57,7 +57,7 @@ Once the size is fixed, your last click only chooses which way the rectangle goe
 | **Width** (`W`) | First prompt. How wide the rectangle's lines are drawn: `Specify line width for rectangles <0.0000>:`. |
 | **Area** (`A`) | Second prompt. Give the area (`Enter area of rectangle in current units <100.0000>:`), then answer `Calculate rectangle dimensions based on [Length/Width] <Length>:` and give that side. Musa CAD works out the other side. |
 | **Dimensions** (`D`) | Second prompt. Give the length (along X) and the width (along Y), as shown above. |
-| **Rotation** (`R`) | Second prompt. Turns the rectangle about the first corner: `Specify rotation angle or [Pick points] <0>:`. Type an angle in degrees, or click a point to aim it. **Pick points** (`P`) asks for two points and uses the angle of the line between them. |
+| **Rotation** (`R`) | Second prompt. Turns the rectangle about the first corner: `Specify rotation angle or [Pick points] <0>:`. Type an angle in degrees, or click a point to aim it. **Pick points** (`P`) asks for two points and uses the angle of the line between them. Then the far corner is the point you click or type. |
 
 ## Settings that stay
 
@@ -76,6 +76,7 @@ When a chamfer, elevation, fillet, thickness or width is set, RECTANG says so as
 - **Area** means the area of the finished shape, after the corners are rounded or cut.
 - At a length, width or area prompt, anything that is not a positive number takes you back to `Specify other corner point or [Area/Dimensions/Rotation]:` without changing anything.
 - A negative chamfer, fillet or width is refused with `Enter a distance of zero or more.`, `Enter a radius of zero or more.` or `Enter a width of zero or more.`
+- With a [UCS](/reference/commands/ucs/) set, the corners you type and the **Rotation** angle are in that system.
 - To work on the four sides as separate lines, use [EXPLODE](/reference/commands/explode/).
 - <kbd>Esc</kbd> cancels the command. Nothing is drawn.
 

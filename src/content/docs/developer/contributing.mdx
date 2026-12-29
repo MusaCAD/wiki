@@ -4,8 +4,8 @@
 title: Contributing
 description: How to help with Musa CAD and this wiki. Reporting bugs and asking for features, sending changes, the licence header every file carries, commit style, and getting credited.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: developer
 sidebar:
@@ -28,6 +28,10 @@ If Musa CAD crashed, attach the crash report it offers to save the next time it 
 
 When Musa CAD does something differently from AutoCAD, say what AutoCAD does in your own words. Please do not paste text from Autodesk's documentation.
 
+## Translate
+
+You can translate the interface in your browser [on Weblate](https://hosted.weblate.org/projects/musacad/musacad/), with no programming. The [translation guide](https://github.com/MusaCAD/MusaCAD/blob/main/translations/README.md) has the rules, and says how to work on the files instead.
+
 ## Community and private reports
 
 The repository has [contributing guidelines](https://github.com/MusaCAD/MusaCAD/blob/main/CONTRIBUTING.md) and a [code of conduct](https://github.com/MusaCAD/.github/blob/main/CODE_OF_CONDUCT.md).
@@ -39,7 +43,7 @@ For a security vulnerability, follow the [security policy](https://github.com/Mu
 1. Open an issue first for anything bigger than a small fix, so the approach can be agreed before you spend time on it.
 2. Fork the repository and make your change on a branch.
 3. Build with the `dev` preset and run the tests (`ctest --preset dev`). Add a test for what you changed. See [Tests](/developer/tests/).
-4. Update `docs/COMMANDS.md` for a command change, and add an entry to `CHANGELOG.md`.
+4. Update `docs/COMMANDS.md` for a command change, and add an entry to `CHANGELOG.md` for anything a user will notice. If your change adds or edits a message, run the `message_catalog` test, which checks the list of messages the translators get.
 5. Open a pull request and describe what changed and why.
 
 ### Every file carries its licence

@@ -2,17 +2,51 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: "BEDIT"
-description: "The BEDIT (BE) command in Musa CAD: Open the Block Editor on a block: its objects to edit, the rest of the drawing hidden. How to start it, where it is on the ribbon, and what it asks first."
+description: "The BEDIT (BE) command in Musa CAD opens the Block Editor on a block: its objects to edit, the rest of the drawing hidden. How to choose the block, what the Block Editor tab holds, how to save, and how to make a block dynamic."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "BEDIT"
 ---
 
-BEDIT opens a block definition on its own so you can edit its objects without the rest of the drawing in the way. Save changes with [BSAVE](/reference/commands/bsave/) or close the editor with [BCLOSE](/reference/commands/bclose/).
+import Screenshot from '../../../../components/Screenshot.astro';
+import beditWindow from '../../../../assets/screenshots/bedit-window.png';
 
-Use **Test Block** on the ribbon, or [BTESTBLOCK](/reference/commands/btestblock/), to try the current contents before saving. **Close Test Block** returns to the editor and discards test edits.
+BEDIT opens a block definition on its own so you can edit its objects without the rest of the drawing in the way. Use it to change a block once and have every copy of it change too. It is also where a block is made dynamic.
 
-Saving preserves the block's insertion units. Closing a drawing or quitting waits for the Block Editor to close, so its save choice is not skipped.
+## How it works
+
+Type `BE` and press <kbd>Enter</kbd>. The **Edit Block Definition** window opens. Choose the block under **Block to edit:** and click **OK**.
+
+<Screenshot src={beditWindow} alt="The Edit Block Definition window: Block to edit, with the block TAG chosen in a list, and OK and Cancel." caption="Choose the block to edit." capturedWith="0.12.0" />
+
+```musacad
+Command: BE
+(choose HOUSE and click OK)
+Block Editor: "HOUSE" is open. BCLOSE saves or discards it; BSAVE saves it.
+```
+
+The block's objects stay on screen and the rest of the drawing is hidden. Edit them with any command. The Block Editor tab appears on the ribbon with **Edit Block**, **Save Block**, **Test Block**, **Parameter**, **Action**, **Visibility States**, **Make Invisible**, **Make Visible** and **Close Block Editor**.
+
+Save the changes with [BSAVE](/reference/commands/bsave/) and keep working, or close the editor with [BCLOSE](/reference/commands/bclose/), which asks whether to save. Every copy of the block follows the saved definition. Attribute values the copies already have are kept.
+
+If the drawing has no blocks, the window says `The drawing has no blocks.` Blocks whose names start with `*`, which Musa CAD makes for copies of dynamic blocks, are not listed. To name the block at the command line, for example in a script, use [-BEDIT](/reference/commands/dash-bedit/).
+
+## Dynamic blocks
+
+In the Block Editor you can give the block parameters that each copy sets for itself, such as a width that can be 60, 90 or 120.
+
+- [BPARAMETER](/reference/commands/bparameter/) adds a parameter: a point, a distance, an angle, a flip or a visibility parameter.
+- [BACTION](/reference/commands/baction/) says what a parameter does: move, stretch, scale, array, rotate or flip.
+- [BVSTATE](/reference/commands/bvstate/), [BVHIDE](/reference/commands/bvhide/) and [BVSHOW](/reference/commands/bvshow/) set up the visibility states.
+
+Try the block with **Test Block** or [BTESTBLOCK](/reference/commands/btestblock/) before you save it. Each copy then has grips for its parameters, and [RESETBLOCK](/reference/commands/resetblock/) puts a copy back to the block's own values.
+
+## Good to know
+
+- Saving keeps the block's insertion units.
+- Closing a drawing or quitting waits for the Block Editor to close, so its save choice is not skipped.
+- If the Block Editor is already open, BEDIT says `The Block Editor is open: BCLOSE it first.`
+- An xref cannot be edited here. Edit its own drawing, then reload it with [XREF](/reference/commands/xref/).

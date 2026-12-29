@@ -4,8 +4,8 @@
 title: Modifying
 description: How to select objects and change them in Musa CAD. Clicking, windows, crossings and lasso, grips, moving and copying, trimming and filleting, the Properties palette, and undo.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -23,12 +23,12 @@ You can select first and then start a command, or start a command and select whe
 
 | To select | Do this |
 |---|---|
-| One object | Click it. Each click adds to the selection. |
+| One object | Click it. With no command running, a click selects that object and drops the rest of the selection. At a `Select objects:` prompt, each click adds. |
 | Everything inside an area | Click an empty spot, then click a second corner to the **right**. Only objects completely inside the box are selected (a **window**). |
 | Everything the area touches | Click an empty spot, then click a second corner to the **left**. Objects inside the box or crossing its edge are selected (a **crossing**). |
 | Inside a freehand shape | Press the mouse button on an empty spot and drag around the objects. This draws a **lasso**: dragged to the right it selects like a window, to the left like a crossing. Press <kbd>Space</kbd> while dragging to switch between window, crossing and fence. |
 | Everything | <kbd>Ctrl</kbd>+<kbd>A</kbd> with no command running. |
-| Less | <kbd>Shift</kbd>+click a selected object to remove it. |
+| More, or less | <kbd>Shift</kbd>+click adds an object to the selection, or takes it out if it is already selected. [PICKADD](/reference/system-variables/pickadd/) changes this. |
 | Nothing | <kbd>Esc</kbd>. |
 
 As the cursor passes over an object, it is highlighted, so you can see what a click will pick. If you prefer to drag boxes instead of clicking two corners, set [PICKDRAG](/reference/system-variables/pickdrag/) to `1`. Musa CAD remembers this setting between sessions.
@@ -53,6 +53,8 @@ These commands select objects, then ask for a base point and a second point. The
 
 ARRAY refuses results of more than 100,000 objects and leaves the drawing as it was.
 
+An array is **associative** by default: it is one object, and you can change its rows, items and spacing later in Properties, with its grips or with [ARRAYEDIT](/reference/commands/arrayedit/). Set `ARRAYASSOCIATIVITY` to `0` to get separate copies instead.
+
 <CommandList label="Commands that move and copy" names={['MOVE', 'COPY', 'ROTATE', 'SCALE', 'MIRROR', 'STRETCH', 'ARRAY', 'ALIGN', 'MOCORO', 'ERASE', 'OOPS']} />
 
 ## Change shapes
@@ -66,10 +68,15 @@ TRIM and EXTEND are the two you will use most. Both start in **Quick** mode, whe
 Every object has a layer, a colour, a linetype, a lineweight and more. Usually these come from its layer ("ByLayer").
 
 - The **Properties** palette (`PR`) shows the properties of the selection and lets you change any of them.
+- Properties also shows measurements: the length, width, perimeter and area of a rectangle, and the lengths, areas, angles and sizes of lines, arcs, circles, polylines, ellipses, splines, hatches and regions. Select several objects to see their total length and total area. You can resize a circle there by its diameter, circumference or area.
 - **Match Properties** (`MA`) copies properties from one object to others.
 - To move objects to another layer, select them and change **Layer** in the Properties palette, or use [LAYMCH](/reference/commands/laymch/) to match the layer of an object you pick.
 
 <CommandList label="Property commands" names={['PROPERTIES', 'MATCHPROP', 'CHPROP', 'CHANGE', 'COPYTOLAYER', 'DRAWORDER']} />
+
+## Keep objects related
+
+Constraints keep a relation between objects while you edit. [GEOMCONSTRAINT](/reference/commands/geomconstraint/) keeps lines parallel or perpendicular, circles concentric, points together and more. [DIMCONSTRAINT](/reference/commands/dimconstraint/) gives a distance, radius, diameter or angle a value, or an expression such as `width/2`, and [PARAMETERS](/reference/commands/parameters/) lists the names. [AUTOCONSTRAIN](/reference/commands/autoconstrain/) finds what already holds. Everything constrained follows when you change one object. The commands are also on the Parametric tab.
 
 ## Undo and redo
 

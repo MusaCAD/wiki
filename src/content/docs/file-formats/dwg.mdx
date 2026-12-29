@@ -4,8 +4,8 @@
 title: DWG files
 description: How to open and save AutoCAD DWG files in Musa CAD. Set up the free ODA File Converter in one click, or use LibreDWG; how the conversion works, the AutoCAD 2018 files it saves, and the Flatpak on Wayland.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -21,7 +21,7 @@ DWG is AutoCAD's own file format. Musa CAD opens and saves DWG files with the he
 
 <Steps>
 
-1. Choose **DWG Setup…** from the application menu (the Musa CAD logo at the top left).
+1. Choose **DWG Setup…** from the **File** menu (the Musa CAD logo with the word File, at the top left, or <kbd>Alt</kbd>+<kbd>F</kbd>).
 2. Click **Download ODA File Converter…** and Musa CAD downloads the free converter from the Open Design Alliance website. It sets it up for you.
 3. Musa CAD confirms where it installed the converter. DWG files work from now on.
 
@@ -40,7 +40,8 @@ Musa CAD finds a converter on your `PATH`. Or click **Browse…** in DWG Setup a
 
 ## Open and save DWG
 
-- **Open a DWG:** choose **Import ▸ DWG…** from the application menu, or type `DWGIN`. It opens in a new tab.
+- **Open a DWG:** choose **Open…** and pick the `.dwg` file, as for any other drawing. You can also double-click the file, or drop it on the Musa CAD window. It opens in a new tab.
+- **Import a DWG:** choose **Import ▸ DWG…** from the File menu, or type `DWGIN`. It also opens in a new tab.
 - **Save as DWG:** choose **Export ▸ DWG…**, or type `DWGOUT`.
 
 ## How it works
@@ -49,7 +50,9 @@ Opening a DWG takes two steps. The converter turns the DWG into a DXF file, and 
 
 So a DWG keeps exactly what a DXF keeps. [DXF files](/file-formats/dxf/) lists what comes in, what is skipped, and what changes on the way out.
 
-After an import, Musa CAD lists what it skipped, and saves that list in a log beside the file, such as `plan.dwg.import.log`.
+After you open or import a DWG, Musa CAD lists what it skipped. **Import** also saves that list in a log beside the file, such as `plan.dwg.import.log`. **Open** leaves nothing beside your drawing and shows the list on the command line.
+
+When you save the opened drawing, Musa CAD offers a `.musa` file beside the DWG. The DWG itself stays as it is.
 
 ### Why the converter is separate
 

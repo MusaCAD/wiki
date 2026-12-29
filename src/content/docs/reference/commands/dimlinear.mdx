@@ -4,8 +4,8 @@
 title: "DIMLINEAR"
 description: "The DIMLINEAR (DLI) command in Musa CAD draws a horizontal, vertical or rotated dimension between two points or across an object. How to place it, fix its direction and change its text."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "DIMLINEAR"
@@ -67,6 +67,7 @@ Once you choose **Horizontal**, **Vertical** or **Rotated**, the direction is fi
 - The value on the dimension follows the current dimension style, not the drawing units. The Standard style shows two decimal places, so 80 reads `80.00`. Change this with [DIMSTYLE](/reference/commands/dimstyle/).
 - When you pick an object, Musa CAD checks it as you place the dimension. If there was no line, arc, circle or polyline under the pick, it says `Could not dimension that object -- select a line, circle, or arc.` and draws nothing.
 - Typing `O` (or `Object`) at the first prompt also asks you to select an object, the same as <kbd>Enter</kbd>.
+- In a coordinate system of your own (see [UCS](/reference/commands/ucs/)), horizontal and vertical mean along the X and Y axes of that system, and the angle for **Rotated** is counted from its X axis.
 - New dimensions go on the current layer, or on the layer named in [DIMLAYER](/reference/system-variables/dimlayer/).
 - With [DIMASSOC](/reference/system-variables/dimassoc/) at its default of 2, a dimension follows the objects its points are on when you move or change them.
 - <kbd>Esc</kbd> cancels without drawing anything. [U](/reference/commands/u/) removes the whole dimension in one step.

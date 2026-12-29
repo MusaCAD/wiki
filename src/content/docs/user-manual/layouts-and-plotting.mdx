@@ -4,8 +4,8 @@
 title: Layouts, viewports and plotting
 description: Turning a Musa CAD drawing into sheets. Model space and layouts, viewports at a scale, per-viewport layers, page setups, the Plot window, PDF output, batch plotting to one PDF, and plotting from the command line.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -33,6 +33,8 @@ A **viewport** is a window on a layout that shows model space at a scale you cho
 
 Each viewport can hide layers of its own with VPLAYER, or with the **VP Freeze** column of the Layer Properties Manager while you work inside it. Use it to show dimensions in one viewport but not another.
 
+A viewport can have any shape. [MVIEW](/reference/commands/mview/) **Polygonal** and **Object** make a round detail view or an L-shaped one, [VPCLIP](/reference/commands/vpclip/) changes the boundary of a viewport later, and MVIEW **Lock** keeps its scale. Annotative text and dimensions show in each viewport at that viewport's scale.
+
 In model space itself, VPORTS splits the window into tiles that each show the drawing from their own view. That is for working, not for plotting.
 
 <CommandList label="Layout and viewport commands" names={['LAYOUT', 'MODEL', 'MVIEW', 'MSPACE', 'PSPACE', 'VPLAYER', 'VPSCALE', 'VPSYNC', 'VPORTS', 'VIEW', 'ALIGNSPACE', 'LAYOUTMERGE']} />
@@ -52,18 +54,23 @@ Type `PLOT`, or press <kbd>Ctrl</kbd>+<kbd>P</kbd>. The Plot window sets:
 | **Printer/plotter** | PDF, or a printer on your computer. |
 | **Paper size** | ISO A4, A3, A2, A1 and A0, ANSI A (Letter) and ANSI B (Tabloid). |
 | **Plot area** | **Display** (what is on screen), **Extents** (everything), or **Window** (a rectangle you pick). A layout plots its sheet. |
-| **Scale** | **Fit to paper**, or an exact scale such as 1 mm to 5 units. **Center the plot**, or an **Offset**. |
-| **Plot style (CTB)** | In colour, **Monochrome (all black)**, or **Grayscale**. |
+| **Scale** | **Fit to paper**, or an exact scale such as 1 mm to 5 units, in mm or inches. **Center the plot**, or an **Offset**. |
+| **Plot style (CTB)** | **None** (in colour), **Monochrome (all black)**, **Grayscale**, or a plot style table (`.ctb` file) that says how each colour plots. **Edit...** opens [STYLESMANAGER](/reference/commands/stylesmanager/), where you can make, edit and import tables. |
+| **Copies** | How many copies to print. |
 | **Plot object lineweights** | Lines plot at their lineweights. Untick it for thin lines everywhere. |
 | **Orientation** | **Portrait** or **Landscape**. |
 
-Click **Preview…** to see the page before you plot. PDFs are real vector files, so lines stay sharp at any zoom.
+Click **Preview…** to see the page before you plot. PDFs are real vector files, so lines stay sharp at any zoom. Images you attached are plotted too.
 
 A **page setup** saves these settings under a name, so every plot of a layout comes out the same. PAGESETUP manages them. Its Page Setup Manager can also import named setups from another `.musa` drawing: select one or several, and confirm before matching names are replaced. New, changed, deleted and imported setups can be undone.
 
 If a plot comes out wrong, see [A plot or PDF looks wrong](/troubleshooting/plot-looks-wrong/).
 
 <CommandList label="Plot commands" names={['PLOT', 'PREVIEW', 'PAGESETUP', 'EXPORTPDF', 'PUBLISH']} />
+
+## Save the drawing as a picture
+
+For a picture instead of a page, use **Image...** (PNG or JPEG) or **SVG...** in the **Export** menu on the Output tab, or the **Export ▸** menu of the File menu, or type [PNGOUT](/reference/commands/pngout/), [JPGOUT](/reference/commands/jpgout/) or [SVGOUT](/reference/commands/svgout/). Choose the area, the size, the resolution and a white, dark or transparent background. An SVG file is in millimeters, so a laser cutter or Inkscape opens it at the right size.
 
 ## Many sheets at once
 
@@ -73,7 +80,7 @@ PUBLISH plots the model and any layouts you choose into one PDF, one page each. 
 for f in *.musa; do musacad --plot "$f" "${f%.musa}.pdf" --paper A3; done
 ```
 
-[The command line](/scripting/command-line/) lists every plot option, such as `--scale 1:50`, `--window` and `--monochrome`.
+[The command line](/scripting/command-line/) lists every plot option, such as `--scale 1:50`, `--window`, `--monochrome` and `--plot-style`. It writes PNG, JPEG and SVG files too. A script file can plot with `-PLOT`; see [SCRIPT](/reference/commands/script/).
 
 ## Dashes in viewports
 

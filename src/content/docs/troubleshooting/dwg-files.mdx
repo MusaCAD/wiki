@@ -4,8 +4,8 @@
 title: DWG files do nothing or fail
 description: Musa CAD says No DWG converter found, the converter times out or exits with an error, or a DWG opens with parts missing. How DWG support works and how to fix each case, including the Flatpak on Wayland.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: troubleshooting
 symptom:
@@ -22,7 +22,7 @@ Musa CAD does not include a DWG reader of its own. It hands DWG files to a free 
 
 No converter is installed yet. This is the quickest fix:
 
-1. Choose **DWG Setup…** from the application menu (the Musa CAD logo at the top left).
+1. Choose **DWG Setup…** from the **File** menu (the Musa CAD logo with the word File, at the top left).
 2. Click **Download ODA File Converter…** and Musa CAD downloads the free converter from the Open Design Alliance. It sets it up for you.
 3. Open your DWG again.
 
@@ -56,7 +56,7 @@ Musa CAD tells you what it could not bring in. Every import ends with a summary 
 Imported 412 entities on 9 layers (36 block refs over 12 definitions); skipped 3 unsupported (ACAD_TABLE, MULTILEADER).
 ```
 
-For a DWG, Musa CAD saves that summary in a log next to the file, named like `plan.dwg.import.log`, and the command line says where. In the Flatpak the summary appears in the command line instead. The object types named after "skipped" are not supported yet. [DXF support](/file-formats/dxf/) lists what comes across.
+When you choose **Open** for a DWG, the summary appears on the command line. When you choose **Import ▸ DWG…** (or type `DWGIN`), Musa CAD also saves it in a log next to the file, named like `plan.dwg.import.log`, and the command line says where. In the Flatpak the summary appears in the command line instead. The object types named after "skipped" are not supported yet. [DXF support](/file-formats/dxf/) lists what comes across.
 
 ## A DWG you saved looks different in AutoCAD
 

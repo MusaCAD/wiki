@@ -4,8 +4,8 @@
 title: "DIST"
 description: "The DIST (DI) command in Musa CAD measures the distance and angle between two points, with the X and Y differences. How to read its report and add up a path of several points with Multiple points."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "DIST"
@@ -67,6 +67,7 @@ If you type `M` at the second prompt instead, the point you already gave is the 
 ## Good to know
 
 - DIST works only from the points you give. It does not look at objects, so use object snaps to measure exactly between ends, centres or crossings.
+- With a coordinate system of your own (see [UCS](/reference/commands/ucs/)), the points you type are counted from it, but the report is worked out in the drawing's own axes. **Angle in XY Plane** and the two deltas do not turn with the UCS.
 - DIST changes nothing, so it adds no undo step.
 - A typed point is echoed back on the next line, so you can check what Musa CAD understood.
 - <kbd>Esc</kbd> ends the command.
@@ -77,6 +78,7 @@ DIST prints the same report as AutoCAD, the Z figures included. They are always 
 
 ## Next
 
+- Read the length of a line, or the radius, diameter and area of a circle, without picking points: select it and look in [Properties](/reference/commands/properties/).
 - Find the coordinates of a single point with [ID](/reference/commands/id/).
 - Measure an area and its perimeter with [AREA](/reference/commands/area/).
 - Measure distances, radii, angles and areas in one command with [MEASUREGEOM](/reference/commands/measuregeom/).
