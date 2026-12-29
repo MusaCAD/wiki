@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TXTEXP"
-description: "The TXTEXP command in Musa CAD: Turn text into polylines: the strokes of its letters, or their outlines in a TrueType font. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TXTEXP command in Musa CAD explodes text into polylines: the strokes of its letters in the built-in font, or closed outlines of the letters in a TrueType font. Use it to cut or engrave letters, or to send a drawing without its fonts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TXTEXP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TXTEXP turns text into lines. After it, the letters are polylines, not text. Use it when the letters must be real geometry: for a laser cutter or an engraver, for a shape you want to offset, or for a drawing that must look the same on a computer without your fonts.
+
+## How it works
+
+Type `TXTEXP` and press <kbd>Enter</kbd>. Select the text and press <kbd>Enter</kbd>.
+
+```musacad
+Command: TXTEXP
+Select objects: (click the text)
+1 found.
+Select objects: ↵
+1 text exploded into 10 polylines.
+```
+
+If text is already selected when you start TXTEXP, it is exploded at once.
+
+What you get depends on the font:
+
+- **The built-in font** is drawn with strokes, so each letter becomes one or more open polylines that follow the strokes.
+- **A TrueType font** is drawn with filled shapes, so each letter becomes closed polylines round its outline. A letter with a hole, such as O, A or D, gets one polyline for the outside and one for the hole.
+
+<Figure id="cmd-txtexp" alt="Two columns. On the left, labelled Before, the words Musa CAD written twice: first in the built-in stroke font, in thin black lines, and below it in a TrueType font, in solid black letters. On the right, labelled After TXTEXP, the same words in blue. The built-in font line looks the same as before. The TrueType line is now only the outlines of the letters, with the inside empty." caption="The strokes of the built-in font stay as they look. The solid letters of the TrueType font become outlines." />
+
+## Good to know
+
+- TXTEXP works on single-line text, multiline text and attribute definitions. Other objects in the selection are left alone. If there is no text, Musa CAD says `No text selected.`
+- The new polylines have the layer, colour, linetype and lineweight of the text. The text is as it is drawn: the width factor, the slant, **Backwards** and **Upside down** of its style are all included, and so are an underline or an overline.
+- The original text is removed. The new polylines are selected, so you can change them at once, for example with [CHPROP](/reference/commands/chprop/).
+- Musa CAD says how many it made: `1 text exploded into 5 polylines.` or `2 texts exploded into 10 polylines.` Blank text draws nothing and is left as it is.
+- The curves of a TrueType letter are made of short straight segments.
+- Once exploded, it cannot be edited as text. [TEXTEDIT](/reference/commands/textedit/), [FIND](/reference/commands/find/) and [TCASE](/reference/commands/tcase/) no longer see it. Keep a copy of the text if you may need to change the words.
+- The whole command is one undo step. [U](/reference/commands/u/) brings the text back.
+
+## Compared with AutoCAD
+
+TXTEXP is an Express Tools command in AutoCAD.
+
+## Next
+
+- Change the exploded letters with [OFFSET](/reference/commands/offset/) or [HATCH](/reference/commands/hatch/).
+- Make text with [TEXT](/reference/commands/text/) or [MTEXT](/reference/commands/mtext/).
+- Explode other objects with [EXPLODE](/reference/commands/explode/).

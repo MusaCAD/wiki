@@ -1,15 +1,66 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-LAYERSTATE"
-description: "The -LAYERSTATE command in Musa CAD: Named layer states at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -LAYERSTATE command in Musa CAD saves, restores, renames, deletes, imports and exports named layer states at the command line, without a window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-LAYERSTATE"
-tableOfContents: false
 ---
+
+-LAYERSTATE works on named layer states by typing. A layer state is a snapshot of how every layer is set: on or off, frozen, locked, colour, linetype, lineweight and plot. It is the command-line form of [LAYERSTATE](/reference/commands/layerstate/), which opens a window.
+
+## How it works
+
+Type `-LAYERSTATE` and press <kbd>Enter</kbd>. Choose an option. After each one, Musa CAD asks for the next option. Press <kbd>Enter</kbd> to end.
+
+```musacad
+Command: -LAYERSTATE
+Enter an option [?/Save/Restore/Delete/Name/Import/EXport]: S
+Enter new layer state name: Plan
+Layer state "Plan" saved.
+Enter an option [?/Save/Restore/Delete/Name/Import/EXport]: ↵
+Command: LAYOFF
+Select an object on the layer to be turned off: (click a wall)
+Layer "Walls" has been turned off.
+Select an object on the layer to be turned off or [Undo]: ↵
+Command: -LAYERSTATE
+Enter an option [?/Save/Restore/Delete/Name/Import/EXport]: R
+Enter name of layer state to restore or [?]: Plan
+Layer state "Plan" restored.
+```
+
+## Options
+
+| Option | What it asks | What it does |
+|---|---|---|
+| `?` | Nothing | Lists the states, with how many layers each holds and its current layer. With none saved, it says `No layer states saved.` |
+| **Save** (`S`) | `Enter new layer state name:` | Saves every layer's settings and the current layer. Says `Layer state "Plan" saved.` |
+| **Restore** (`R`) | `Enter name of layer state to restore or [?]:` | Puts the layers back as the state has them. |
+| **Delete** (`D`) | `Enter name of layer state to delete or [?]:` | Deletes the state. The layers do not change. |
+| **Name** (`N`) | `Enter name of layer state to rename or [?]:` then `Enter new layer state name:` | Renames a state. |
+| **Import** (`I`) | `Enter file name to import:` | Reads a state from a `.las` file. |
+| **EXport** (`EX`) | `Enter name of layer state to export or [?]:` then `Enter file name to export <Plan.las>:` | Writes a state to a `.las` file. <kbd>Enter</kbd> takes the name shown. |
+
+Typing `?` at the restore, delete, name or export prompt lists the states and asks again. State names are not case sensitive: `plan` finds `Plan`.
+
+## Good to know
+
+- Messages you can meet: `Cannot find layer state "Nope".`, `A layer state named "Review" already exists.` (on rename), `Cannot open <file>.` (on import), `Invalid option keyword.`
+- Importing a state whose name is already saved replaces it: `Layer state "Plan" replaced from <file>.` A new one says `imported from`.
+- Restoring sets, for each layer in the state: on, frozen, locked, colour, linetype, lineweight, plot and the new-viewport freeze setting, and makes the saved current layer current. Layers made after saving are left alone.
+- The states are saved with the drawing.
+- Restoring can be taken back with [LAYERP](/reference/commands/layerp/).
+
+## Compared with AutoCAD
+
+The options are AutoCAD's, except that AutoCAD's `-LAYERSTATE` also has an **Edit** option. Musa CAD does not. A state always restores the same settings, and you cannot choose which layer properties to restore.
+
+## Next
+
+- Manage the states in a window with [LAYERSTATE](/reference/commands/layerstate/).
+- Take back the last layer change with [LAYERP](/reference/commands/layerp/).
+- Change layers at the command line with [-LAYER](/reference/commands/dash-layer/).

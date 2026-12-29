@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCHORIZONTAL"
-description: "The GCHORIZONTAL command in Musa CAD: Keep a line, or two points, horizontal. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCHORIZONTAL command in Musa CAD keeps a line horizontal, or two points at the same height. Pick a line, or choose 2Points and pick two points."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCHORIZONTAL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCHORIZONTAL keeps a line level. Use it for a floor line, or to keep the top of a shape flat while you change the rest.
+
+## How it works
+
+Type `GCHORIZONTAL` and press <kbd>Enter</kbd>. Click the line.
+
+```musacad
+Command: GCHORIZONTAL
+Select an object or [2Points] <2Points>: (click the line)
+```
+
+The line turns level. A line with nothing else holding it turns about its middle, so both ends move the same distance.
+<Figure id="cmd-gchorizontal" alt="On the left, a sloping line labelled Before. On the right, a blue level line at the middle height of the first, labelled After GCHORIZONTAL." caption="The line turns level about its middle." />
+
+## Two points
+
+Press <kbd>Enter</kbd> or type `2P` at the prompt to level two points instead. Click near each point, on its object.
+
+```musacad
+Command: GCHORIZONTAL
+Select an object or [2Points] <2Points>: ↵
+Specify first point: (click near the end of one line)
+Specify second point: (click near the end of another line)
+```
+
+The first point stays. The second moves up or down to the first point's height. The objects do not need to be lines: any point of a line, arc, circle or polyline will do.
+
+## Good to know
+
+- A segment of a polyline can be picked like a line.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Horizontal.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCVERTICAL](/reference/commands/gcvertical/) and [GCPARALLEL](/reference/commands/gcparallel/).

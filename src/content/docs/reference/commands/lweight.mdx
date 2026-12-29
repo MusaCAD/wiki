@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LWEIGHT"
-description: "The LWEIGHT (LW, LINEWEIGHT) command in Musa CAD: The lineweight new objects take, and whether lineweights show: Lineweight Settings. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LWEIGHT (LW) command in Musa CAD opens the Lineweight Settings window to choose the lineweight, how thick a line prints, that new objects take, and to show or hide lineweights on the screen."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LWEIGHT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import lweightWindow from '../../../../assets/screenshots/lweight-window.png';
+
+A lineweight is how thick a line is printed. LWEIGHT opens the Lineweight Settings window. Use it to choose the thickness that the objects you draw next will have, for example 0.5 mm for an outline, and to turn the thickness on the screen on or off.
+
+## How it works
+
+Type `LW` and press <kbd>Enter</kbd>. The **Lineweight Settings** window opens.
+
+<Screenshot src={lweightWindow} alt="The Lineweight Settings window. On the left a list of lineweights: ByLayer (selected), Default, 0.00 mm, 0.05 mm and up. On the right, Units for Listing with Millimeters (mm) chosen and Inches (in), a ticked Display Lineweight box, Default: 0.25 mm, and OK and Cancel." caption="The Lineweight Settings window." capturedWith="0.12.0" />
+
+- The list on the left has **ByLayer**, **Default** and the 24 standard lineweights, from 0.00 mm to 2.11 mm. The one new objects take now is selected when the window opens. Click another to choose it.
+- **Units for Listing** lists the weights in millimetres (**Millimeters (mm)**, the start choice) or in inches (**Inches (in)**). It changes only how the list is written, not the weights.
+- **Display Lineweight** shows lineweights on the screen. It is the same switch as [LWDISPLAY](/reference/system-variables/lwdisplay/) and the **LWT** button on the status bar.
+- The window says `Default: 0.25 mm`.
+
+Click **OK** to use your choice, or **Cancel** to keep what was set. Draw something, and its lines have that weight. **Display Lineweight** is applied when you click **OK**.
+
+<Figure id="sysvar-celweight" alt="Five horizontal lines one above the other, each with a label above it: CELWEIGHT 0, 25, 50, 100 and 211. The lines get thicker from top to bottom. The first is a hairline, the last is a heavy bar about eight times as thick as the 25 line." caption="Lines drawn with the lineweights 0, 0.25, 0.50, 1.00 and 2.11 mm, as they print." />
+
+## The choices
+
+| Choice | New objects are |
+|---|---|
+| **ByLayer** | As thick as their layer says. This is the value a new drawing starts with. |
+| **Default** | 0.25 mm. |
+| A weight | That thickness. The standard weights are 0.00, 0.05, 0.09, 0.13, 0.15, 0.18, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.53, 0.60, 0.70, 0.80, 0.90, 1.00, 1.06, 1.20, 1.40, 1.58, 2.00 and 2.11 mm. |
+
+## Good to know
+
+- LWEIGHT changes only objects you draw after it. Objects that are already in the drawing keep their lineweight. To change them, use [CHPROP](/reference/commands/chprop/) or the Properties palette.
+- The window has no ByBlock choice. To make new objects take the weight of the block they end up in, use [-LWEIGHT](/reference/commands/dash-lweight/) or [CELWEIGHT](/reference/system-variables/celweight/) and type `BYBLOCK` or `-2`.
+- The choice is the system variable [CELWEIGHT](/reference/system-variables/celweight/). It is not saved with the drawing and not kept between sessions. Display Lineweight (LWDISPLAY) is not saved either.
+- Lineweights show on the screen only when Display Lineweight is on. Plots have them either way.
+- Typing `-LW` asks for the weight at the command line. See [-LWEIGHT](/reference/commands/dash-lweight/).
+
+## Compared with AutoCAD
+
+The window has the same lists and the same Units for Listing and Display Lineweight as AutoCAD's Lineweight Settings. It has no Adjust Display Scale slider and no choice for the default lineweight: the default is always 0.25 mm.
+
+## Next
+
+- Choose the weight at the command line with [-LWEIGHT](/reference/commands/dash-lweight/).
+- Choose the colour and linetype of new objects with [COLOR](/reference/commands/color/) and [LINETYPE](/reference/commands/linetype/).
+- Change the weight of objects already drawn with [CHPROP](/reference/commands/chprop/).

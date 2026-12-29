@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COPYCLIP"
-description: "The COPYCLIP command in Musa CAD: Copy the selected objects to the clipboard (Ctrl+C), for this drawing, another one, or another program as a picture. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COPYCLIP command in Musa CAD copies the selected objects to the clipboard (Ctrl+C), so you can paste them into this drawing, another drawing, another Musa CAD window, or another program as a picture."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COPYCLIP"
-tableOfContents: false
 ---
+
+COPYCLIP copies objects to the clipboard. The originals stay where they are. Then [PASTECLIP](/reference/commands/pasteclip/) puts a copy where you click. Use it to repeat a detail in the same drawing, or to take a part of one drawing into another.
+
+## How it works
+
+Select the objects first, then press <kbd>Ctrl</kbd>+<kbd>C</kbd>. Nothing else is asked. You can also type `COPYCLIP`. If nothing is selected, Musa CAD asks for objects, as in this example:
+
+```musacad
+Command: COPYCLIP
+Select objects: (click the first line)
+1 found.
+Select objects: (click the second line)
+1 found, 2 total.
+Select objects: ↵
+2 copied to clipboard.
+```
+
+The copy is not shown anywhere in the drawing. Paste it with <kbd>Ctrl</kbd>+<kbd>V</kbd> or [PASTECLIP](/reference/commands/pasteclip/).
+
+## The base point
+
+A paste needs a point to hold the copy by. COPYCLIP uses the lower-left corner of the box around the copied objects. When you paste, that corner goes where you click. To hold the copy by another point, use [COPYBASE](/reference/commands/copybase/).
+
+## Where the copy goes
+
+One COPYCLIP puts the objects on the system clipboard in two forms:
+
+- **As Musa CAD objects.** [PASTECLIP](/reference/commands/pasteclip/) in another tab or in another Musa CAD window pastes real objects, with their layers, dimension styles, blocks and fonts.
+- **As a picture.** A document, an email or an image editor can paste it as an image. The picture is drawn on white, and white lines come out black, as on paper. Its longer side is about 1600 pixels.
+
+## Good to know
+
+- COPYCLIP does not change the drawing, so it is not an undo step.
+- Objects on a layer that is off, frozen or locked, and hidden objects, are not selected, so they are not copied.
+- To copy and remove the originals in one go, use [CUTCLIP](/reference/commands/cutclip/).
+
+## Compared with AutoCAD
+
+Like AutoCAD, <kbd>Ctrl</kbd>+<kbd>C</kbd> asks for objects when nothing is selected.
+
+## Next
+
+- Paste what you copied with [PASTECLIP](/reference/commands/pasteclip/).
+- Copy by a point of your choice with [COPYBASE](/reference/commands/copybase/).
+- Copy objects inside one drawing, without the clipboard, with [COPY](/reference/commands/copy/).

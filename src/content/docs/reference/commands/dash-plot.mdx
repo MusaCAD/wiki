@@ -1,15 +1,72 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-PLOT"
-description: "The -PLOT command in Musa CAD: Plot to a file at the command line: the layout, a page setup and the file name. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -PLOT command in Musa CAD plots to a file at the command line, with no window: you give the layout, a saved page setup and the file name. Writes PDF, SVG, PNG or JPEG. Made for scripts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-PLOT"
-tableOfContents: false
 ---
+
+-PLOT plots at the command line. It asks three short questions and writes a file, without opening the Plot window. Use it in a [script](/reference/commands/script/) to plot a batch of drawings, or when you want a plot without clicking.
+
+The window version is [PLOT](/reference/commands/plot/).
+
+## How it works
+
+Type `-PLOT` and press <kbd>Enter</kbd>. Musa CAD asks for the layout, a page setup and the file:
+
+```musacad
+Command: -PLOT
+Enter a layout name, Model, or <the one in front>: Layout1
+Enter a page setup name <none>: ↵
+Enter file name (.pdf, .svg, .png or .jpg) <same name as the drawing, .pdf>: /home/you/out/plan-sheet1
+Plotted to /home/you/out/plan-sheet1.pdf.
+```
+
+| Prompt | What to type |
+|---|---|
+| Layout | The name of a layout, or `Model`. <kbd>Enter</kbd> plots the space you are in. |
+| Page setup | The name of a page setup saved in the drawing (see [PAGESETUP](/reference/commands/pagesetup/)). <kbd>Enter</kbd> uses none. |
+| File name | Where to write. The ending picks the kind of file: `.pdf`, `.svg`, `.png` or `.jpg`. A name with no ending gets `.pdf`. <kbd>Enter</kbd> writes a PDF beside the drawing, with the drawing's name. |
+
+Musa CAD checks the layout and the page setup after you have answered all three. A layout name can be typed in upper or lower case.
+
+## What gets plotted
+
+- **A layout** plots its own sheet: its paper size, the whole sheet, at 1:1. Musa CAD goes to the layout for the plot, then returns to where you were and says `Model space.` when that is the model.
+- **The model with a page setup** uses that setup: its paper, orientation, area, scale or **Fit to paper**, and the other plot settings.
+- **The model with no page setup** is an A4 sheet with the whole drawing fitted to it. The sheet turns to portrait for a tall drawing. With a landscape drawing it stays landscape.
+- A **PNG** or **JPEG** is written at 300 dpi at the paper size. An **SVG** has the paper size in millimetres.
+
+## Messages
+
+| Message | Cause |
+|---|---|
+| `Plotted to <file>.` | Done. |
+| `there is no layout named NAME.` | No such layout. |
+| `there is no page setup named NAME.` | No such page setup in this drawing. |
+| `a file name is required: the drawing has none yet.` | You gave no file name and the drawing has not been saved. |
+| `there is nothing to plot.` | The drawing is empty. |
+
+In a script, a message like these stops the script, and it names the line.
+
+## Good to know
+
+- Layers that are off or frozen are not plotted. See [PLOT](/reference/commands/plot/) for the other rules.
+- -PLOT plots to a file only. To send a plot to a printer, use [PLOT](/reference/commands/plot/).
+- Plotting without any drawing window at all, from a terminal, is `musacad --plot`. See [The command line](/scripting/command-line/).
+- A drawing that is not saved has no name to write beside, so give the file name.
+
+## Compared with AutoCAD
+
+AutoCAD's -PLOT asks about every setting in turn, such as the printer, the paper and the scale. Musa CAD asks three questions, and the rest comes from a page setup.
+
+## Next
+
+- Save the settings first with [PAGESETUP](/reference/commands/pagesetup/).
+- Plot in a window with [PLOT](/reference/commands/plot/).
+- Run commands from a file with [SCRIPT](/reference/commands/script/).

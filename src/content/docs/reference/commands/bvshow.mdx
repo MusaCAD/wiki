@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BVSHOW"
-description: "The BVSHOW command in Musa CAD: Show objects hidden in the current visibility state of the block, or in every one. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BVSHOW command in Musa CAD makes objects that are hidden in a block's visibility state visible again, in the current state or in every state, in the Block Editor. How to select hidden objects and choose where to show them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BVSHOW"
-tableOfContents: false
 ---
+
+BVSHOW is the opposite of [BVHIDE](/reference/commands/bvhide/). It makes objects that a visibility state hides show again in that state, or in all states.
+
+BVSHOW works in the Block Editor, on a block with a visibility parameter. Without one, Musa CAD says `The block has no visibility parameter (BPARAMETER Visibility first).`
+
+## How it works
+
+Hidden objects cannot be picked, so BVSHOW first shows everything that is hidden in the current state. Then you select the ones to keep visible.
+
+```musacad
+Command: BVSHOW
+Select objects to make visible: (click the two chairs) ↵
+Make visible for current state or all visibility states [Current/All] <Current>: ↵
+2 objects shown in Two chairs.
+```
+
+The objects you did not select go back into hiding when the command ends. If you press <kbd>Esc</kbd>, or press <kbd>Enter</kbd> with nothing selected, nothing changes, and the state is shown as it was.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Current** (`C`, the default) | Shows the objects in the current state only. |
+| **All** (`A`) | Shows them in every state of the block. The message says `2 objects shown in every visibility state.` |
+
+## Good to know
+
+- It only takes objects out of the hidden lists of the states. An object that was never hidden is unchanged.
+- In the ribbon, BVSHOW is **Make Visible** on the **Visibility** panel of the **Block Editor** tab.
+- Outside the Block Editor, Musa CAD says `** BEDIT needed: this command works in the Block Editor. **`
+
+## Next
+
+- Hide objects with [BVHIDE](/reference/commands/bvhide/).
+- Make and switch states with [BVSTATE](/reference/commands/bvstate/).
+- Do it at the command line with [-BVSTATE](/reference/commands/dash-bvstate/).

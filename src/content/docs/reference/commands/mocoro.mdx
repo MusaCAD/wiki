@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MOCORO"
-description: "The MOCORO command in Musa CAD: Move, rotate and scale the selection in one command, with copies if asked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MOCORO command in Musa CAD moves, rotates and scales the selected objects in one command, from one base point, with copies if you want them. Short for Move, Copy, Rotate, Scale."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MOCORO"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MOCORO does the work of MOVE, COPY, ROTATE and SCALE in one command. You choose the objects and a base point once, then keep moving, turning and scaling them without starting a new command each time. Use it to place a part where it belongs: shift it, turn it to the right angle and size it.
+
+## How it works
+
+Type `MOCORO` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Give the base point. Then give the second point, which moves the objects. To rotate or scale, switch mode first.
+
+```musacad
+Command: MOCORO
+Select objects: (click the rectangle)
+1 found.
+Select objects: ↵
+Base point: 0,0
+Second point or [Copy/Base/Rotate/Scale/Undo] <eXit>: 80,0
+Second point or [Copy/Base/Rotate/Scale/Undo] <eXit>: R
+Rotation angle or [Copy/Base/Move/Scale/Undo] <eXit>: 30
+Rotation angle or [Copy/Base/Move/Scale/Undo] <eXit>: S
+Scale factor or [Copy/Base/Move/Rotate/Undo] <eXit>: 1.5
+Scale factor or [Copy/Base/Move/Rotate/Undo] <eXit>: ↵
+```
+
+<Figure id="cmd-mocoro" alt="On the left, a black rectangle labelled Start. On the right, a larger blue rectangle, turned about 30 degrees and one and a half times as big, with its lower corner 80 units to the right of the start corner, labelled moved by 80, turned 30, scaled 1.5." caption="One command: moved 80 units, turned 30 degrees and scaled 1.5 times, all from the same base point." />
+
+The command starts in **move** mode. The prompt always names the mode you are in, and the others are in the brackets. The prompt repeats after each change, so you can carry on. Press <kbd>Enter</kbd> to finish.
+
+## Modes
+
+| Mode | Prompt | What you give |
+|---|---|---|
+| Move | `Second point or [Copy/Base/Rotate/Scale/Undo] <eXit>:` | A point. The objects move from the base point to that point. The base point goes with them, so the next move starts from where they are. |
+| Rotate | `Rotation angle or [Copy/Base/Move/Scale/Undo] <eXit>:` | An angle in degrees, or a point. A point gives the angle of the line from the base point to it. The objects turn about the base point. |
+| Scale | `Scale factor or [Copy/Base/Move/Rotate/Undo] <eXit>:` | A factor, or a point. A point gives the distance from the base point to it as the factor. The objects scale about the base point. The factor must be more than 0: `Requires a positive scale factor.` |
+
+Switch mode by typing `M`, `R` or `S`.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Copy** (`C`) | Turns copy mode on or off. Say `Copy mode on: the next ones are copies.` With it on, each move, rotation or scaling makes a copy of the objects and leaves the originals where they are. |
+| **Base** (`B`) | Asks `Base point:` again, to use a new base point. |
+| **Undo** (`U`) | Takes back the last move, rotation or scaling. With none, it says `Nothing to undo.` |
+| **eXit** (`X`, or <kbd>Enter</kbd>) | Ends the command. |
+
+## Good to know
+
+- You can select the objects before you start the command.
+- Each move, rotation or scaling is a step of its own, and **Undo** takes back the last one.
+- In the picture, the black rectangle is drawn after the command to show where the blue one started.
+- A typed angle or factor is a plain number. A point you click or type with a comma, such as `0,10`, is read as a point.
+
+## Compared with AutoCAD
+
+AutoCAD offers MOCORO in its Express Tools.
+
+## Next
+
+- Do one step at a time with [MOVE](/reference/commands/move/), [ROTATE](/reference/commands/rotate/) and [SCALE](/reference/commands/scale/).
+- Make copies with [COPY](/reference/commands/copy/).
+- Line up objects with [ALIGN](/reference/commands/align/).

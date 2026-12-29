@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BATTMAN"
-description: "The BATTMAN command in Musa CAD: Block Attribute Manager: edit, reorder, remove a block's attribute definitions and sync its references. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BATTMAN command in Musa CAD opens the Block Attribute Manager: choose a block, then edit its attribute definitions (tag, prompt, default value, modes, text height), reorder or remove them, and carry the change to the copies already in the drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BATTMAN"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import battmanWindow from '../../../../assets/screenshots/battman-window.png';
+
+BATTMAN is the place to change the attributes of a block that already exists. Use it to correct a prompt, change a default value, make an attribute Invisible, or take one out, without redrawing the block. The copies of the block in the drawing can follow the change.
+
+## How it works
+
+Type `BATTMAN` and press <kbd>Enter</kbd>. The **Block Attribute Manager** window opens. It asks for nothing at the command line.
+
+<Screenshot src={battmanWindow} alt="The Block Attribute Manager for the block TAG. A table lists two attributes with Tag, Prompt, Default, Modes and Height: PART, Part-number, P-100, 2.5, and MAKER, Maker, ACME, 2.5. Beside it are Move Up, Move Down and Remove. Under the table: References in the active space: 3, and a ticked box to apply changes to existing references. OK, Cancel and Apply at the bottom." caption="The Block Attribute Manager for a block with two attributes." capturedWith="0.12.0" />
+
+At the top, **Block** is a list of the blocks in the drawing that have attributes. Choose one. The table shows its attribute definitions, one row each:
+
+| Column | What it is |
+|---|---|
+| **Tag** | The attribute's name. |
+| **Prompt** | The question INSERT asks for the value. |
+| **Default** | The value a new copy starts with. For a Constant attribute, its fixed value. |
+| **Modes** | Letters for the modes that are on: `I` Invisible, `C` Constant, `V` Verify, `P` Preset. An empty cell means no mode is on. |
+| **Height** | The text height. |
+
+Click in a cell to edit it. **Move Up** and **Move Down** change the order of the selected row. **Remove** deletes the selected row. Under the table, a line tells you how many copies of the block the current space holds: `References in the active space: 3`.
+
+Below that, the box **Apply changes to existing references (sync values by tag)** is ticked at first. With it ticked, every copy keeps the value it has for each attribute whose tag is still in the list. When you click **OK** or **Apply**, the copies follow the new list.
+
+- **OK** applies the changes and closes the window.
+- **Apply** applies them and keeps the window open.
+- **Cancel** closes the window and applies nothing.
+
+## Good to know
+
+- The window lists only blocks that have attributes. If the drawing has none, a message says `This drawing has no blocks with attributes.`
+- Copies are matched by tag. If you rename a tag, Musa CAD sees an old attribute that is gone and a new one that has appeared. Each copy then gets the new attribute's default, and the old value is lost.
+- A new attribute cannot be added in this window. Add one in the Block Editor with [ATTDEF](/reference/commands/attdef/) or redefine the block with [ATTREDEF](/reference/commands/attredef/).
+- Every row needs a tag. An empty tag says `BATTMAN: every attribute needs a tag.` and nothing changes.
+- An attribute whose tag you keep also keeps where its text sits in the block and how it looks. Only the height can change here.
+- With the sync box unticked, the copies are left alone. They can then be out of step with the block, and [ATTSYNC](/reference/commands/attsync/) brings them in line.
+
+## Compared with AutoCAD
+
+The window has the same main parts as AutoCAD's Block Attribute Manager, but it is smaller. It has no **Select block** button, no Settings, and no Edit window with Text Options or Properties. The cells are edited in the table.
+
+## Next
+
+- Change the values on one copy with [EATTEDIT](/reference/commands/eattedit/) or [ATTEDIT](/reference/commands/attedit/).
+- Redefine a block from new objects with [ATTREDEF](/reference/commands/attredef/).
+- Put copies back in line with the block with [ATTSYNC](/reference/commands/attsync/).

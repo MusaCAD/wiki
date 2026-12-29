@@ -1,15 +1,100 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-GROUP"
-description: "The -GROUP (-G) command in Musa CAD: Group options from the command line: ?, Order, Add, Remove, Explode, REName, Selectable, Create. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -GROUP (-G) command in Musa CAD works with groups at the command line: list them, create one, add or remove objects, rename, reorder, explode, or make a group selectable or not."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-GROUP"
-tableOfContents: false
 ---
+
+-GROUP does everything to groups from the command line, with no window. It is [GROUP](/reference/commands/group/) with more options: it can also add objects to a group, take them out, rename or break up a group, and set whether a click selects it.
+
+## How it works
+
+Type `-G` and press <kbd>Enter</kbd>. Choose an option, or press <kbd>Enter</kbd> for the default, **Create**.
+
+```musacad
+Command: -G
+Enter a group option [?/Order/Add/Remove/Explode/REName/Selectable/Create] <Create>: ↵
+Enter a group name or [?]: PLATE
+Enter a group description: Two lines
+Select objects: (click the first line)
+1 found.
+Select objects: (click the second line)
+1 found, 2 total.
+Select objects: ↵
+Group "PLATE" has been created.
+```
+
+## Options
+
+| Option | What it asks and does |
+|---|---|
+| **?** | Lists every group, with whether it is selectable, how many objects it holds, and its description. With none, it says `No groups defined.` |
+| **Create** (`C`) | Asks for a name (press <kbd>Enter</kbd> for an automatic one such as `*A1`), a description, then `Select objects:`. Makes the group. |
+| **Add** (`A`) | Asks for the group name, then `Select objects to add to group:`. |
+| **Remove** (`R`) | Asks for the group name, then `Select objects to remove from group:`. A group with no objects left is deleted. |
+| **REName** (`RE`) | Asks for the group name, then `Enter a new name for the group:`. |
+| **Explode** (`E`) | Asks for the group name and dissolves the group. The objects stay in the drawing. |
+| **Selectable** (`S`) | Asks for the group name, then whether to change its selectable state. See below. |
+| **Order** (`O`) | Asks for the group name, then moves a member to another place in the group's order. See below. |
+
+At any name prompt, type `?` to see the list of groups.
+
+Typing the name of a group that does not exist says `No group named "NAME".`
+
+### Add and Remove
+
+```musacad
+Command: -G
+Enter a group option [?/Order/Add/Remove/Explode/REName/Selectable/Create] <Create>: A
+Enter a group name or [?]: PLATE
+Select objects to add to group: (click the circle)
+1 found.
+Select objects to add to group: ↵
+1 object(s) added to group "PLATE".
+```
+
+A click on an object that is in a group selects the whole group, while [PICKSTYLE](/reference/system-variables/pickstyle/) is on. So to take one object out of a group, first set PICKSTYLE to `0`, or press <kbd>Ctrl</kbd>+<kbd>H</kbd> to turn group selection off.
+
+### Selectable
+
+A group that is selectable is selected as a whole by a click on any member. A group that is not selectable is not. Its objects are picked one at a time.
+
+The prompt is `This group is selectable. Do you want to change it? [Yes/No] <N>:`. Answer `Y` and the group becomes not selectable: `Group "PLATE" is not selectable.` Answer `N`, or press <kbd>Enter</kbd>, and it becomes selectable: `Group "PLATE" is selectable.` The prompt reads the same whatever the group's state is now.
+
+### Order
+
+Each member of a group has a position number, starting at 0. Order moves one member to a new position.
+
+```musacad
+Command: -G
+Enter a group option [?/Order/Add/Remove/Explode/REName/Selectable/Create] <Create>: O
+Enter a group name or [?]: PLATE
+Enter object position number to reorder (0 is first): 0
+Enter new position number for the object: 1
+Member 0 of group "PLATE" moved to 1.
+```
+
+A number past the last member is refused. For a group of two objects, Musa CAD says `Positions run from 0 to 1.`
+
+## Good to know
+
+- Groups are saved with the drawing. Changes to groups are not undo steps.
+- A name is needed for every option except Create. Pressing <kbd>Enter</kbd> there says `A group name is needed.`
+- A name that is already used says `Group "PLATE" already exists.`
+- A group's description shows only in the `?` list.
+
+## Compared with AutoCAD
+
+The options and their order are the same as AutoCAD's -GROUP.
+
+## Next
+
+- Make a group with [GROUP](/reference/commands/group/).
+- Change a group from the pick of a member with [GROUPEDIT](/reference/commands/groupedit/).
+- Dissolve a group with [UNGROUP](/reference/commands/ungroup/).

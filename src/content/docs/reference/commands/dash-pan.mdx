@@ -1,15 +1,45 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-PAN"
-description: "The -PAN (-P) command in Musa CAD: Move the view by a displacement: a base point and a second point. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -PAN (-P) command in Musa CAD moves the view by an exact amount that you give with two points or a displacement, instead of dragging with the mouse."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-PAN"
-tableOfContents: false
 ---
+
+-PAN moves the view by a distance you choose, with two points or a typed displacement. It is the command-line form of [PAN](/reference/commands/pan/), which pans by dragging. Use it when you want an exact shift, for example to bring the area 50 units to the left of the screen into view.
+
+## How it works
+
+Type `-P` and press <kbd>Enter</kbd>. Give a base point and a second point. The drawing moves on screen by the distance and direction from the first point to the second.
+
+```musacad
+Command: -P
+Specify base point or displacement: 0,0
+Specify second point: 50,20
+```
+
+Here the drawing moves 50 units to the right and 20 up. The points can be typed or clicked.
+
+If you press <kbd>Enter</kbd> instead of giving a second point, the first point is taken as the displacement. So `50,20` followed by <kbd>Enter</kbd> does the same as the example above.
+
+## Good to know
+
+- Only the view moves. The drawing does not change, and the zoom stays the same.
+- The view you had before is remembered. **Previous** in [ZOOM](/reference/commands/zoom/) goes back to it.
+- Panning is not an edit, so [U](/reference/commands/u/) does not undo it.
+- To pan by dragging, or with the mouse wheel button, use [PAN](/reference/commands/pan/).
+
+## Compared with AutoCAD
+
+The base point or displacement works as it does in AutoCAD. Musa CAD does not show the Enter choice in the second prompt, but it works.
+
+## Next
+
+- Pan by dragging with [PAN](/reference/commands/pan/).
+- Make things bigger or smaller with [ZOOM](/reference/commands/zoom/).
+- Save the view you like with [-VIEW](/reference/commands/dash-view/).

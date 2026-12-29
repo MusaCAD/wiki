@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VPSYNC"
-description: "The VPSYNC command in Musa CAD: Line layout viewports up with a master viewport, at its scale. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VPSYNC command in Musa CAD lines up layout viewports with a master viewport: they take its scale and show the model as if the viewports were windows in one view. For viewports side by side."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VPSYNC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+VPSYNC makes other viewports match a **master** viewport. They take its scale. They also move their view so that the model looks continuous across them, as if you looked through several windows in a wall at one picture. Use it for a long drawing spread over two or three viewports.
+
+## How it works
+
+Go to a layout with at least two viewports. Set up the master first, with the scale and the part of the model you want. Then type `VPSYNC` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: VPSYNC
+Select master viewport: (click the frame of the master viewport)
+Select viewports to be aligned to master viewport: (click the frame of the other viewport)
+1 found.
+(press Enter to finish)
+1 viewport aligned to the master.
+```
+
+<Figure id="cmd-vpsync" alt="A sheet with four viewports in two rows. In the top row, labelled before, the left viewport shows the left part of a long rectangle with a diagonal line and a circle, and the right viewport shows the whole rectangle small, at a different scale. In the bottom row, labelled after VPSYNC, the left viewport is the same and the right viewport shows the rest of the rectangle at the same scale, so that the diagonal line carries on across the gap." caption="Before and after. The right viewport takes the left one's scale and continues the picture." />
+
+Each viewport you pick is changed so that it shows the model at the master's scale, in the place where it would be if the master's view went on across the sheet.
+
+## Good to know
+
+- Click the **frame** of the master, not inside it. A click that misses says `Select a viewport for the master.`
+- The viewports to align are chosen like any selection: click frames, or use a window. If none of what you picked can be aligned, Musa CAD says `Select the viewports to line up with the master.`
+- A **locked** viewport is skipped. See [MVIEW](/reference/commands/mview/) **Lock**.
+- Each change can be undone with [U](/reference/commands/u/).
+- To read a viewport's scale, use [VPSCALE](/reference/commands/vpscale/).
+
+## Compared with AutoCAD
+
+AutoCAD offers VPSYNC in its Express Tools.
+
+## Next
+
+- Make and scale viewports with [MVIEW](/reference/commands/mview/).
+- Read a viewport's scale with [VPSCALE](/reference/commands/vpscale/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

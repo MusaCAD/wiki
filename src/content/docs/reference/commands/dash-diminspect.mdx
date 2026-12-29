@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-DIMINSPECT"
-description: "The -DIMINSPECT command in Musa CAD: Add or remove inspection data on dimensions from the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -DIMINSPECT command in Musa CAD adds or removes inspection data on dimensions at the command line: the shape of the frame, a label and an inspection rate. It is the command-line form of DIMINSPECT, with no window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-DIMINSPECT"
-tableOfContents: false
 ---
+
+-DIMINSPECT does what [DIMINSPECT](/reference/commands/diminspect/) does, but it asks at the command line instead of opening the **Inspection Dimension** window. Use it in a script, or when you would rather type. An inspection dimension has a frame, a label and an inspection rate round the value, for example `A | 60.00 | 100%`.
+
+## How it works
+
+Type `-DIMINSPECT` and press <kbd>Enter</kbd>. Select the dimensions and press <kbd>Enter</kbd>. Then answer the questions.
+
+```musacad
+Command: -DIMINSPECT
+Select dimensions: (click the dimension, then press Enter)
+1 found.
+Add inspection data or [Remove] <Add>: ↵
+Enter shape option [Round/Angular/None] <Round>: A
+Enter label data or <None>: B
+Enter inspection rate <100%>: 75%
+1 inspection dimension.
+```
+
+## Options
+
+| Prompt | What you can type |
+|---|---|
+| `Add inspection data or [Remove] <Add>:` | <kbd>Enter</kbd> or `A` to add. `R` to take the inspection data off the selected dimensions. |
+| `Enter shape option [Round/Angular/None] <Round>:` | `R`, `A` or `N`, or the whole word. <kbd>Enter</kbd> keeps the shape shown. |
+| `Enter label data or <None>:` | The label. <kbd>Enter</kbd> keeps the one shown. A single `.` leaves it out. |
+| `Enter inspection rate <100%>:` | The rate, such as `75%`. <kbd>Enter</kbd> keeps the one shown. A single `.` leaves it out. |
+
+**Remove** goes straight to the work and asks nothing more. It says `Inspection removed from 1 dimension.`
+
+The shapes are the same as in the window: **Round** has a frame with round ends, **Angular** a frame with pointed ends, and **None** no frame. See the picture on the [DIMINSPECT](/reference/commands/diminspect/) page.
+
+## Good to know
+
+- The shape, the label and the rate you gave are offered again the next time, in this command and in the window. Until you change it, a new session starts with Round, no label and `100%`.
+- Type the label and the rate without spaces. A space ends the answer at these prompts in 0.12.0.
+- An answer that is not a shape, or not Add or Remove, says `Invalid option keyword.`
+- If none of the objects you selected is a dimension, Musa CAD says `No dimensions selected.`
+- It is one undo step.
+
+## Next
+
+- Use the window with [DIMINSPECT](/reference/commands/diminspect/).
+- Draw dimensions with [DIM](/reference/commands/dim/).
+- Change a dimension's text with [DIMEDIT](/reference/commands/dimedit/).

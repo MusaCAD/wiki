@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ADDSELECTED"
-description: "The ADDSELECTED command in Musa CAD: Draw an object of the kind picked, on its layer and with its colour, linetype and lineweight. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ADDSELECTED command in Musa CAD starts the drawing command for the kind of object you click, on that object's layer and with its colour, linetype and lineweight. Draw more of the same."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ADDSELECTED"
-tableOfContents: false
 ---
+
+ADDSELECTED draws another object of the same kind as one you point at, and gives it the same layer, colour, linetype and lineweight. Click a red dashed line on the layer `Hidden`, and the next line you draw is a red dashed line on `Hidden`. You do not have to set the layer and colour by hand first.
+
+## How it works
+
+Type `ADDSELECTED` and press <kbd>Enter</kbd>. Click the object to copy the look of.
+
+```musacad
+Command: ADDSELECTED
+Select object: (click a dashed red line)
+Command: LINE
+Specify first point: (click the start)
+Specify next point or [Undo]: (click the end)
+Specify next point or [Undo]: ↵
+```
+
+Musa CAD starts the command that draws that kind of object. Here it is [LINE](/reference/commands/line/). You use it the usual way. What you draw takes the layer, colour, linetype and lineweight of the object you clicked. When the command ends, or you press <kbd>Esc</kbd>, the current layer and properties you had before come back.
+
+## Which commands it starts
+
+| You click | ADDSELECTED starts |
+|---|---|
+| Line | LINE |
+| Polyline | PLINE |
+| Circle | CIRCLE |
+| Arc | ARC |
+| Ellipse | ELLIPSE |
+| Spline | SPLINE |
+| Point | POINT |
+| Text | TEXT |
+| Multiline text | MTEXT |
+| Hatch | HATCH |
+| Dimension | DIM |
+| Leader | LEADER |
+| Multileader | MLEADER |
+| Block reference | INSERT |
+| Construction line | XLINE |
+| Table | TABLE |
+
+## Good to know
+
+- Only the layer, colour, linetype and lineweight are copied. Other settings of the object are not: a text keeps using the current text style and a hatch uses the current pattern.
+- If the layer of the object you clicked is frozen, the current layer stays as it was and only the properties are taken.
+- A click on any other kind of object says `ADDSELECTED does not draw that kind of object.` A click on nothing says `No object found.` Then you can click again.
+- Press <kbd>Enter</kbd> at `Select object:` to end the command without drawing.
+- The object has to be under the cursor when you click.
+
+## Compared with AutoCAD
+
+The command and its idea are the same as AutoCAD's: draw with the look of an object you point to.
+
+## Next
+
+- Copy the look of an object onto other objects with [MATCHPROP](/reference/commands/matchprop/).
+- Change an object's layer, colour or linetype with [PROPERTIES](/reference/commands/properties/).
+- Draw lines with [LINE](/reference/commands/line/).

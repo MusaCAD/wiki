@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMREASSOC"
-description: "The DIMREASSOC command in Musa CAD: Take the text overrides off dimensions so they show their measurements again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMREASSOC command in Musa CAD takes the typed text off dimensions, so each one shows its measured value again. Use it after you have replaced a dimension's number with your own text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMREASSOC"
-tableOfContents: false
 ---
+
+When you type your own text for a dimension, it shows your text and not the measurement. DIMREASSOC takes that text away. The dimension goes back to showing the number it measures, and the number stays right when the dimension changes.
+
+## How it works
+
+Type `DIMREASSOC` and press <kbd>Enter</kbd>. Select the dimensions and press <kbd>Enter</kbd>.
+
+```musacad
+Command: DIMREASSOC
+Select dimension objects: (click the dimension)
+1 found.
+1 dimension edited.
+```
+
+For example, a dimension whose text was typed as `H7` shows `H7`. After DIMREASSOC it shows `100.00` again.
+
+The name is not about linking dimensions to objects. For that, use [DIMREASSOCIATE](/reference/commands/dimreassociate/).
+
+## Good to know
+
+- Only the text is changed. The dimension keeps its points, its style and its other settings.
+- Text that was written around the measurement with `<>`, for example `<>H7`, is also taken off.
+- The message counts the dimensions that were selected, for example `2 dimensions edited.` If none of the objects you selected is a dimension, Musa CAD says `No dimensions selected.`
+- If you have already selected dimensions before you type the command, DIMREASSOC uses them and does not ask.
+- It is one undo step.
+- To type text for a dimension in the first place, use the **Text** option of the dimension commands such as [DIMLINEAR](/reference/commands/dimlinear/), or [DIMEDIT](/reference/commands/dimedit/).
+
+## Next
+
+- Change the text of a dimension with [DIMEDIT](/reference/commands/dimedit/).
+- Link a dimension to objects with [DIMREASSOCIATE](/reference/commands/dimreassociate/).
+- Draw a dimension with [DIMLINEAR](/reference/commands/dimlinear/).

@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BSAVE"
-description: "The BSAVE command in Musa CAD: Save the block in the Block Editor, which stays open. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BSAVE command in Musa CAD saves the block you are editing in the Block Editor and leaves the editor open, so you can keep working. Use it to keep your changes safe part-way through editing a block."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BSAVE"
-tableOfContents: false
 ---
+
+BSAVE writes your changes to the block definition, and the Block Editor stays open. Use it every now and then while you edit a block, the way you would save a drawing, so that you can carry on and still go back to the last saved version.
+
+## How it works
+
+Open a block with [BEDIT](/reference/commands/bedit/) (or [-BEDIT](/reference/commands/dash-bedit/) to type its name), make your changes, then type `BSAVE` and press <kbd>Enter</kbd>. BSAVE asks nothing.
+
+```musacad
+Command: -BEDIT
+Enter block name or [?]: TAG
+Block Editor: "TAG" is open. BCLOSE saves or discards it; BSAVE saves it.
+(draw something new in the block)
+Command: BSAVE
+Block Editor: "TAG" is open. BCLOSE saves or discards it; BSAVE saves it.
+```
+
+The block now holds your changes. The message after BSAVE is the same as the one you got when the editor opened, because the editor is opened again on the saved block. The editor is still open and the drawing is still hidden behind it.
+
+## Good to know
+
+- With no Block Editor open, Musa CAD says `The Block Editor is not open (BEDIT first).`
+- While a block test is open (see [BTESTBLOCK](/reference/commands/btestblock/)), BSAVE says `Close the block test (BCLOSETEST) before editing or saving the definition.` Use [BCLOSETEST](/reference/commands/bclosetest/) first.
+- To save and leave the editor, use [BCLOSE](/reference/commands/bclose/) and answer **Yes**.
+- Saving is not final. [BCLOSE](/reference/commands/bclose/) with **No** after a BSAVE throws away only what you did since the BSAVE.
+
+## Next
+
+- Open a block to edit with [BEDIT](/reference/commands/bedit/).
+- Close the editor with [BCLOSE](/reference/commands/bclose/).
+- Try the block before you save it with [BTESTBLOCK](/reference/commands/btestblock/).

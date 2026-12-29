@@ -1,15 +1,38 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "JPGOUT"
-description: "The JPGOUT command in Musa CAD: Save the drawing, a part of it or the layout in front as a JPEG image. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The JPGOUT command in Musa CAD saves the drawing, a part of it, or the layout in front as a JPEG picture. How to set the area, the width, the resolution and the background, and why a JPEG cannot be transparent."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "JPGOUT"
-tableOfContents: false
 ---
+
+JPGOUT saves a picture of the drawing as a JPEG file. JPEG files are small, which suits email and web pages. For sharp lines, PNG is better.
+
+## How it works
+
+Type `JPGOUT` and press <kbd>Enter</kbd>. It opens the same **Export Image** window as [PNGOUT](/reference/commands/pngout/), set to JPEG. Choose the **Area**, the **Width** in millimetres, the **Resolution** in dpi and the **Background**, and click **Export…**. Then choose a file name.
+
+```musacad
+Command: JPGOUT
+(set the options, click Export…, and choose a name)
+Exported /home/you/pictures/plate.jpg.
+```
+
+[PNGOUT](/reference/commands/pngout/) explains each option. The same window can also switch **Format** between PNG and JPEG.
+
+## Good to know
+
+- A JPEG has no transparent background. If **Transparent** is chosen, the window says `JPEG has no transparent background` and **Export…** stays grey. Choose **White** or **Dark**, or use PNG.
+- A name with no extension gets `.jpg`. A name ending in `.jpeg` is kept.
+- In a script, JPGOUT asks `Enter name of image file <same name as the drawing>:` and writes the model's extents, 200 mm wide at 300 dpi, on white. An empty answer writes beside the drawing with the drawing's name and `.jpg`.
+
+## Next
+
+- Save a PNG with [PNGOUT](/reference/commands/pngout/).
+- Save a scalable drawing with [SVGOUT](/reference/commands/svgout/).
+- Save a PDF with [EXPORTPDF](/reference/commands/exportpdf/).

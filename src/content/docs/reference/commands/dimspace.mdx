@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMSPACE"
-description: "The DIMSPACE command in Musa CAD: Space parallel dimensions evenly from a base dimension, or line them up with it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMSPACE command in Musa CAD spaces parallel linear or aligned dimensions evenly from a base dimension, or puts them all on one line. How to set the distance, use Auto, and line dimensions up with a distance of 0."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMSPACE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+When you dimension a part from one edge, the dimension lines end up stacked at uneven distances. DIMSPACE fixes that. You pick one dimension to stay where it is, and the others are placed one after another out from it, the same distance apart.
+
+## How it works
+
+Type `DIMSPACE` and press <kbd>Enter</kbd>. Click the base dimension: the one that stays. Select the dimensions to space, and press <kbd>Enter</kbd>. Then type the distance, or press <kbd>Enter</kbd> for **Auto**.
+
+```musacad
+Command: DIMSPACE
+Select base dimension: (click the dimension line of the first dimension)
+Select dimensions to space: (select the other dimensions, then press Enter)
+3 found.
+Enter value or [Auto] <Auto>: 10
+2 dimensions distributed.
+```
+
+<Figure id="cmd-dimspace" alt="Two sets of three stacked horizontal dimensions, labelled before and after. In both, the dimensions read 100.00, 70.00 and 22.00 from top to bottom, all measured from the same left edge. Before, the dimension lines are at uneven distances, and the lowest is far below the others. After, the three lines are the same distance apart, 10 units." caption="Three stacked dimensions before DIMSPACE and after it, with a distance of 10." />
+
+The others are put on the same side of the part as the base, one after another, away from the part. The one that was nearest the base stays nearest. The base can be in the selection or not. Only the others move.
+
+## The distance
+
+| You type | Result |
+|---|---|
+| A number of 0 or more, such as `10` | The dimension lines are that far apart, from the base outwards. |
+| `A` or <kbd>Enter</kbd> (**Auto**) | The distance is twice the text height of the base dimension. |
+| `0` | The dimensions are put on the same line as the base. They are lined up, not spaced. Musa CAD says, for example, `2 dimensions aligned.` |
+
+A value below 0 or a word that is not Auto says `Requires a distance of 0 or more, or Auto.` and asks again.
+
+## Good to know
+
+- DIMSPACE works on parallel linear and aligned dimensions. Musa CAD says how many dimensions it moved, for example `2 dimensions distributed.`
+- The whole change is one undo step.
+- [DIM](/reference/commands/dim/) does the same with its **Distribute** and **aliGn** options, and can also space dimensions evenly between the outer two.
+
+## Compared with AutoCAD
+
+The prompts, the **Auto** option and the 0 that lines dimensions up are the same as AutoCAD's.
+
+## Next
+
+- Stack dimensions from one base with [DIMBASELINE](/reference/commands/dimbaseline/).
+- Chain dimensions end to end with [DIMCONTINUE](/reference/commands/dimcontinue/).
+- Draw dimensions one after another with [DIM](/reference/commands/dim/).

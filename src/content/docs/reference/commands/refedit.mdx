@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REFEDIT"
-description: "The REFEDIT command in Musa CAD: Edit a block definition in place: its members become a working set until REFCLOSE. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REFEDIT command in Musa CAD edits a block in place: pick a block reference, change its objects with any command, then save them back into the block with REFCLOSE. Every copy of the block updates."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REFEDIT"
-tableOfContents: false
 ---
+
+REFEDIT lets you change a block where it stands in the drawing. You pick a copy of the block. Its parts turn into ordinary objects at the same place, and you change them with any command: [MOVE](/reference/commands/move/), [TRIM](/reference/commands/trim/), [LINE](/reference/commands/line/) and so on. When you are done, [REFCLOSE](/reference/commands/refclose/) puts them back into the block. Every copy of the block in the drawing changes with it.
+
+Use REFEDIT when you want to see the block next to the rest of the drawing: to move a hole so it lines up with a wall, for example. To edit a block on its own, use [BEDIT](/reference/commands/bedit/).
+
+## How it works
+
+Type `REFEDIT` and press <kbd>Enter</kbd>. Click the block. Make your changes. Then close the edit.
+
+```musacad
+Command: REFEDIT
+Select reference: (click the block)
+Reference "FRAME" open for editing: 4 object(s) in the working set. REFSET adds or removes objects; REFCLOSE saves or discards.
+Command: LINE
+(draw a line across the frame)
+Command: REFSET
+Enter an option [Add/Remove] <Add>: ↵
+Select objects: (click the new line) ↵
+1 object(s) added to the working set.
+Command: REFCLOSE
+Enter option [Save/Discard reference changes] <Save>: ↵
+Reference "FRAME" saved with 5 object(s).
+```
+
+The objects that came out of the block are the **working set**. Only the working set goes back into the block when you save. Objects you draw while editing are not in it. They stay in the drawing as ordinary objects, unless you add them with [REFSET](/reference/commands/refset/).
+
+## Good to know
+
+- Only one reference can be edited at a time. Another REFEDIT says `A reference is already being edited; REFCLOSE it first.`
+- While a reference is open, [BEDIT](/reference/commands/bedit/) will not open a block. Musa CAD says `A reference is being edited: REFCLOSE it first.`
+- Click on one of the block's objects, not on empty space. A click that finds no block says `REFEDIT: select a block reference.`
+- The reference needs a positive scale that is the same in X and Y. Otherwise Musa CAD says `REFEDIT needs a reference with a positive, uniform scale.`
+- A block that has parameters, and whose copy has values of its own, is edited with BEDIT: `REFEDIT: this is the dynamic block "WINDOW" with values of its own. BEDIT edits the block.`
+- Nested blocks stay blocks. An attribute shows as its definition while you edit.
+- Saving is one step in the undo list. [U](/reference/commands/u/) takes back the whole save.
+- The rest of the drawing is not faded while you edit.
+
+## Compared with AutoCAD
+
+AutoCAD's REFEDIT opens a dialog. Musa CAD asks only for the reference, and it does not fade the rest of the drawing.
+
+## Next
+
+- Add or remove objects of the working set with [REFSET](/reference/commands/refset/).
+- Save or discard the changes with [REFCLOSE](/reference/commands/refclose/).
+- Edit a block on its own with [BEDIT](/reference/commands/bedit/).

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VPCLIP"
-description: "The VPCLIP command in Musa CAD: Another boundary for a layout viewport: a closed object or a polygon; Delete for a rectangle. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VPCLIP command in Musa CAD gives a layout viewport a new boundary: a closed shape you draw, a circle, or a polygon with arcs. Delete puts the plain rectangle back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VPCLIP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+VPCLIP changes the outline of a viewport. A viewport is a rectangle at first. With VPCLIP it can be a circle, an L shape, or any closed outline, so only that part of the model shows on the sheet. Use it for a round detail, or to cut a viewport round something else on the sheet.
+
+## How it works
+
+Go to a layout that has a viewport. Draw the shape you want on the sheet, for example a circle. Then type `VPCLIP` and press <kbd>Enter</kbd>. Click the viewport's frame, then the shape.
+
+```musacad
+Command: VPCLIP
+Select viewport to clip: (click the frame of the viewport)
+Select clipping object or [Polygonal/Delete] <Polygonal>: (click the circle)
+Viewport clipped to the boundary.
+```
+
+<Figure id="cmd-vpclip" alt="A sheet with two viewports of the same size and scale. The left one is a plain rectangle, labelled as drawn. The right one has a circular boundary, labelled clipped to a circle, and the walls of the floor plan are cut off where they cross the circle." caption="The same viewport as a rectangle, and clipped to a circle." />
+
+What the viewport shows stays where it was on the sheet. Only the part inside the new outline remains.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A closed object | The object becomes the viewport's boundary, and the object itself is used up. It can be a closed polyline, a circle, an ellipse or a closed spline. Anything else says `Select a closed polyline, circle, ellipse or closed spline.` |
+| **Polygonal** (`P`, or <kbd>Enter</kbd>) | Draws the boundary as you go, with the same prompts as MVIEW **Polygonal**: `Specify start point:`, then `Specify next point or [Arc/Undo]:`. A closed shape with straight and curved sides. |
+| **Delete** (`D`) | Puts the plain rectangle back. Says `The viewport is a rectangle again.` On a viewport that is a rectangle already, it says `VPCLIP: that viewport is a rectangle already.` |
+
+At `Select viewport to clip:`, click the viewport's **frame**. A click that misses says `VPCLIP: select a viewport.` A shape that crosses itself says `The boundary must have an area and not cross itself.`
+
+## Good to know
+
+- VPCLIP works on a layout. In model space it says `VPCLIP works on a layout: pick a layout tab (or LAYOUT Set) first.`
+- The boundary is saved with the drawing.
+- [MVIEW](/reference/commands/mview/) **Object** and **Polygonal** make a new viewport with such a boundary from the start.
+- VPCLIP can be undone with [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The prompts and options are AutoCAD's.
+
+## Next
+
+- Make a viewport with [MVIEW](/reference/commands/mview/).
+- Set its scale with [MVIEW](/reference/commands/mview/) **Scale**, or check it with [VPSCALE](/reference/commands/vpscale/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

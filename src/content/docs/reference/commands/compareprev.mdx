@@ -1,15 +1,37 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COMPAREPREV"
-description: "The COMPAREPREV (COMPAREPREVIOUS) command in Musa CAD: Zoom to the change before of a comparison. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COMPAREPREV (COMPAREPREVIOUS) command in Musa CAD zooms to the change before the current one in a drawing comparison made with COMPARE. How it chooses the change and what it says when there is no comparison."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COMPAREPREV"
-tableOfContents: false
 ---
+
+COMPAREPREV zooms to the change before the one you are looking at, in a comparison. It is the way back after [COMPARENEXT](/reference/commands/comparenext/).
+
+## How it works
+
+Work in the comparison drawing that [COMPARE](/reference/commands/compare/) made. Type `COMPAREPREV` and press <kbd>Enter</kbd>. The view zooms to a change, and Musa CAD says which one:
+
+```musacad
+Command: COMPAREPREV
+Change 3 of 3.
+```
+
+If a change is in view, you go to the one before it, and before the first you come round to the last. If none is in view, you go to the last change.
+
+## Good to know
+
+- Changes are numbered from the top of the drawing down.
+- In a drawing with no comparison, Musa CAD says `There are no changes to go to. COMPARE shows them.`
+- Each change is a named view, so [VIEW](/reference/commands/view/) lists them.
+
+## Next
+
+- Start a comparison with [COMPARE](/reference/commands/compare/).
+- Go on to the next change with [COMPARENEXT](/reference/commands/comparenext/).
+- Restore a view with [VIEW](/reference/commands/view/).

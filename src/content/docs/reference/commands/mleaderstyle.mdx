@@ -1,15 +1,86 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLEADERSTYLE"
-description: "The MLEADERSTYLE (MLS) command in Musa CAD: Open the Multileader Style Manager: the styles new multileaders take. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLEADERSTYLE (MLS) command in Musa CAD opens the Multileader Style Manager, where you make, change and choose the styles that new multileaders take: arrowhead, leader type, landing, text height and content."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLEADERSTYLE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import mleaderstyleWindow from '../../../../assets/screenshots/mleaderstyle-window.png';
+
+A multileader style is a named set of choices for how multileaders look: the arrowhead, how many points the leader has, the landing, and the text. [MLEADER](/reference/commands/mleader/) draws every new multileader in the current style. MLEADERSTYLE opens the window where you make and change these styles.
+
+## How it works
+
+Type `MLS` and press <kbd>Enter</kbd>. The **Multileader Style Manager** opens and the command ends. Pick a style in the list, then use the buttons. When you are done, click **Close**.
+
+<Screenshot src={mleaderstyleWindow} alt="The Multileader Style Manager. A list holds Standard, selected. Beside it are Set Current, New..., Modify... and Delete, and Close. Under the list: Current multileader style: Standard." caption="The Multileader Style Manager." capturedWith="0.12.0" />
+
+```musacad
+Command: MLS
+(select Standard, click New..., type Notes and click OK)
+(set Text height to 4 and Arrowhead size to 3, then click OK)
+Multileader style "Notes" added.
+(click Set Current)
+"Notes" is now the current multileader style.
+```
+
+The window has no command-line form. To change the settings of one multileader only, use the **Options** of [MLEADER](/reference/commands/mleader/) when you draw it.
+
+## The Multileader Style Manager
+
+The window shows the list of styles, and a line that says `Current multileader style:` and the name. It has these buttons:
+
+| Button | What it does |
+|---|---|
+| **Set Current** | Makes the selected style current. Musa CAD says `"Notes" is now the current multileader style.` with that name. |
+| **New...** | Asks `New style name (starting from Standard):` and suggests `Copy of Standard`. Type a name, click **OK**, then set the style up in the editor. The new style starts as a copy of the one that was selected. |
+| **Modify...** | Opens the selected style in the editor. Double-clicking a style does the same. |
+| **Delete** | Deletes the selected style. |
+| **Close** | Closes the window. |
+
+You can also choose the current style from the **Multileader Style** list in the Leaders panel of the Annotate tab, and open the window from the small arrow of that panel.
+
+## The style editor
+
+**New...** and **Modify...** open the editor, titled **New Multileader Style:** or **Modify Multileader Style:** and the name. All the settings are in one form. Click **OK** to keep your changes or **Cancel** to drop them.
+
+| Setting | What it does |
+|---|---|
+| **Leader type:** | **Straight**, **Spline** or **None**. **Straight** draws straight segments, **Spline** a smooth curve, and **None** no leader line. |
+| **Arrowhead symbol:** | **Closed filled**, **Architectural tick**, **Open** or **Dot**. |
+| **Arrowhead size:** | How big the arrowhead is. |
+| **Maximum leader points:** | How many points the leader has, counting the arrowhead and the landing location. A number up to 99, or **No limit** (0), which lets you add points until you press <kbd>Enter</kbd> when drawing. |
+| **Automatically include landing** | Whether there is a short horizontal landing between the leader and the note. |
+| **Landing distance:** | How long the landing is. |
+| **Multileader type:** | The content: **Mtext** (a note), **Block** (a block in place of the note) or **None** (no content). |
+| **Source block:** | For **Block**: the block to use. It offers the standard tag blocks (`_TagCircle`, `_TagBox` and the others) and the blocks of the drawing. You can type a name. It is not available for the other content types. |
+| **Text height:** | How tall the text is. |
+| **Landing gap:** | The space between the landing and the text. |
+
+Standard starts with a straight leader, a closed filled arrowhead of size 2.5, 2 points, a landing of 5, text of height 2.5 and a gap of 1.25.
+
+## Good to know
+
+- Multileaders follow the style they were drawn with. When you click **OK** in **Modify...**, every multileader of that style changes at once. Musa CAD says, for example, `Multileader style "Notes" changed. 3 multileaders updated.`
+- Standard cannot be deleted. Its settings can be changed.
+- A style cannot be deleted while it is the current style, or while multileaders are drawn with it. Musa CAD says `Multileader style "Notes" cannot be deleted: it is Standard or the current style.` or `... cannot be deleted: multileaders are drawn with it.`
+- A name already in use says `Multileader style "Notes" already exists.` A style with no name says `A multileader style needs a name.`
+- Styles are saved with the drawing.
+- To use a block as the content and ask for its values, see **Block content** on the [MLEADER](/reference/commands/mleader/) page.
+
+## Compared with AutoCAD
+
+AutoCAD's multileader style editor has three tabs: Leader Format, Leader Structure and Content. Musa CAD puts the settings it has in one form. It does not have all of AutoCAD's settings, for example constraints on leader angles.
+
+## Next
+
+- Draw a multileader in the current style with [MLEADER](/reference/commands/mleader/).
+- Add leaders to one with [MLEADEREDIT](/reference/commands/mleaderedit/).
+- Set the look of dimensions with [DIMSTYLE](/reference/commands/dimstyle/).

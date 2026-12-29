@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCCOINCIDENT"
-description: "The GCCOINCIDENT command in Musa CAD: Keep two points together, or a point on an object. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCCOINCIDENT command in Musa CAD keeps two points together, or a point on an object. Use it to join the ends of lines."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCCOINCIDENT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCCOINCIDENT keeps two points at the same place, or keeps a point on an object. Use it to join the ends of two lines into a corner.
+
+## How it works
+
+Type `GCCOINCIDENT` and press <kbd>Enter</kbd>. Click near the point on the first object, then near the point on the second.
+
+```musacad
+Command: GCCOINCIDENT
+Specify first point or [Object] <Object>: (click near the end of the first line)
+Specify second point or [Object] <Object>: (click near the end of the second line)
+```
+
+The second point moves to the first.
+<Figure id="cmd-gccoincident" alt="On the left, a horizontal line and a sloping line with a gap between them, labelled Before. On the right, the same lines in blue joined at a corner, labelled After GCCOINCIDENT." caption="The end of the second line moves to the end of the first." />
+
+## A point on an object
+
+Press <kbd>Enter</kbd> at either prompt to choose **Object**. You can pick a point first and then the object, or the object first and then the point:
+
+```musacad
+Command: GCCOINCIDENT
+Specify first point or [Object] <Object>: (click near the end of a line)
+Specify second point or [Object] <Object>: ↵
+Select object: (click the other line)
+```
+
+The point stays on the object. A line counts as endless, so the point may lie on its extension. Two objects cannot both be given as objects.
+
+When two objects already meet at a corner, click the corner twice. Musa CAD uses one object for each click.
+
+## Good to know
+
+- A circle's point is its centre, so click on its outline to choose the centre.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Coincident.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCTANGENT](/reference/commands/gctangent/) and [GCFIX](/reference/commands/gcfix/).

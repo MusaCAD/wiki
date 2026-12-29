@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "RSCRIPT"
-description: "The RSCRIPT command in Musa CAD: Run the last script again from its start. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The RSCRIPT command in Musa CAD runs the last script again from its first line. How it works, why a mended file is not picked up, and when to use SCRIPT instead."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "RSCRIPT"
-tableOfContents: false
 ---
+
+RSCRIPT runs the last [script](/reference/commands/script/) again, from its first line. Use it when you want the same steps once more: in a new drawing you opened after the first run, or after you took back what the script did with [U](/reference/commands/u/).
+
+## How it works
+
+Type `RSCRIPT` and press <kbd>Enter</kbd>. Musa CAD runs the commands of the last script again, from the top, on the drawing that is open.
+
+```musacad
+Command: RSCRIPT
+Command: CIRCLE
+  = 20, 20
+Circle: radius 5.0000
+...
+```
+
+If the script drew a circle, you now have a second circle in the same place. RSCRIPT does not undo anything first. A script that stopped at an error stops again at the same line, unless something in the drawing has changed.
+
+## RSCRIPT uses the text it already has
+
+Musa CAD reads the file once, when `SCRIPT` starts it. RSCRIPT runs that text again. It does not read the file a second time. If you mend a mistake in the file and then type `RSCRIPT`, the old text runs and the script stops at the old mistake. To use the mended file, run [SCRIPT](/reference/commands/script/) and choose the file again.
+
+## Good to know
+
+- With no script run yet, RSCRIPT says `No script has been run yet.`
+- To go on from the place where a script stopped, use [RESUME](/reference/commands/resume/) instead.
+- A script file can contain `RSCRIPT`, but then the script starts over every time it reaches that line and never ends. Press <kbd>Esc</kbd> to stop it.
+
+## Compared with AutoCAD
+
+RSCRIPT has the same name and purpose as in AutoCAD.
+
+## Next
+
+- Run a file with [SCRIPT](/reference/commands/script/).
+- Go on after a stop with [RESUME](/reference/commands/resume/).
+- Take back what a script drew with [U](/reference/commands/u/).

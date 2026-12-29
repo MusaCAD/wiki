@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PASTEORIG"
-description: "The PASTEORIG command in Musa CAD: Paste copied objects at the coordinates they had. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PASTEORIG command in Musa CAD pastes copied objects at the coordinates they had, with nothing to click. Use it to put a copy in the same place in another drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PASTEORIG"
-tableOfContents: false
 ---
+
+PASTEORIG pastes the clipboard at the coordinates the objects were copied from. It asks nothing. Use it to carry objects from one drawing to another and keep them in the same place, for example a site outline or a column grid that must line up.
+
+## How it works
+
+Copy the objects with [COPYCLIP](/reference/commands/copyclip/). Switch to the other drawing's tab. Type `PASTEORIG` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: PASTEORIG
+```
+
+The objects appear at once, where they were in the first drawing. They are selected, and the whole paste is one undo step.
+
+Layers, dimension styles, text fonts and blocks are matched by name, as with [PASTECLIP](/reference/commands/pasteclip/). If the two drawings use different drawing units, the objects are scaled to the units of the drawing you paste into.
+
+## Good to know
+
+- In the same drawing, PASTEORIG puts the copy exactly on top of the originals. You will not see it. It is easy to make duplicates this way. Use [PASTECLIP](/reference/commands/pasteclip/) to place a copy in the same drawing.
+- The base point of [COPYBASE](/reference/commands/copybase/) does not matter to PASTEORIG.
+- PASTEORIG only pastes drawing objects. If the clipboard holds a picture or text from another program, Musa CAD says `PASTEORIG pastes objects copied from a drawing; the clipboard holds something else.`
+
+## Compared with AutoCAD
+
+PASTEORIG does the same as AutoCAD's: it pastes at the original coordinates.
+
+## Next
+
+- Paste at a point you click with [PASTECLIP](/reference/commands/pasteclip/).
+- Paste as one block with [PASTEBLOCK](/reference/commands/pasteblock/).
+- Copy objects with [COPYCLIP](/reference/commands/copyclip/).

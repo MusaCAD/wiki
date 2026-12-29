@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTDISP"
-description: "The ATTDISP command in Musa CAD: Attribute visibility: Normal (each attribute's own mode), ON or OFF for all. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTDISP command in Musa CAD shows or hides the attribute values of all blocks in the drawing: Normal (each attribute's own Invisible mode), ON for all, or OFF for all. Use it to check hidden attributes or to clear a crowded drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTDISP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ATTDISP decides which attribute values are visible in the whole drawing. Attributes are the text fields that blocks carry, such as part numbers. Some are made Invisible on purpose. Use ATTDISP to look at those, or to hide every attribute so that a busy drawing is easier to read.
+
+## How it works
+
+Type `ATTDISP` and press <kbd>Enter</kbd>. Type the setting you want, or press <kbd>Enter</kbd> for Normal.
+
+```musacad
+Command: ATTDISP
+Enter attribute visibility setting [Normal/ON/OFF] <Normal>: ON
+Attributes: all on.
+```
+
+<Figure id="cmd-attdisp" alt="A rectangle with two blue lines of text inside it: P-117 and ACME. A label above says ATTDISP ON: both attributes show. A label below says MAKER is an Invisible attribute." caption="With ATTDISP ON, the Invisible attribute MAKER shows next to the visible one." />
+
+## Options
+
+| Setting | What it does | Message |
+|---|---|---|
+| **Normal** (`N`, or <kbd>Enter</kbd>) | Each attribute follows its own Invisible mode. This is how a drawing starts. | `Attributes: normal (each attribute's own visibility).` |
+| **ON** | Every attribute shows, even the Invisible ones. | `Attributes: all on.` |
+| **OFF** | No attribute shows. | `Attributes: all off.` |
+
+Anything else says `Enter Normal, ON or OFF.`
+
+## Good to know
+
+- ATTDISP changes how attributes are drawn, not the attributes. Their values are not changed, and nothing is lost.
+- The setting is saved with the drawing, and it is used when you plot.
+- It applies to every block in the drawing at once. To hide or show one attribute only, change its Invisible mode in [BATTMAN](/reference/commands/battman/).
+
+## Compared with AutoCAD
+
+The three settings and the prompt are the same as AutoCAD's.
+
+## Next
+
+- Make an attribute Invisible when you define it with [ATTDEF](/reference/commands/attdef/).
+- Change a value with [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+- Change every attribute definition of a block with [BATTMAN](/reference/commands/battman/).

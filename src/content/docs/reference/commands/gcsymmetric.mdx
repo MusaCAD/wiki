@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCSYMMETRIC"
-description: "The GCSYMMETRIC command in Musa CAD: Keep two objects or points symmetric about a line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCSYMMETRIC command in Musa CAD keeps two objects or two points symmetric about a line, as if the line were a mirror."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCSYMMETRIC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCSYMMETRIC keeps two objects as mirror images of each other about a line. Use it for the two halves of a shape.
+
+## How it works
+
+Type `GCSYMMETRIC` and press <kbd>Enter</kbd>. Click the first object, the second, and the line that is the mirror.
+
+```musacad
+Command: GCFIX
+Specify point or [Object] <Object>: ↵
+Select object: (click the mirror line)
+Command: GCSYMMETRIC
+Select first object or [2Points] <2Points>: (click the left circle)
+Select second object: (click the right circle)
+Select symmetry line: (click the mirror line)
+```
+
+The second circle moves to the mirror position of the first, and takes the same radius.
+<Figure id="cmd-gcsymmetric" alt="On the left, a vertical line with a large circle on its left and a small circle on its right at a different height, labelled Before. On the right, the same in blue with two equal circles at one height on each side of the line, labelled After GCSYMMETRIC." caption="The right circle mirrors the left one about the fixed line." />
+
+## Two points
+
+Press <kbd>Enter</kbd> or type `2P` at the first prompt to mirror two points. Then `Specify first point:`, `Specify second point:` and `Select symmetry line:`.
+
+## Fix the mirror line first
+
+The symmetry line is not held in place. Musa CAD may move or turn it a little as it satisfies the rule. If it must stay, fix it first with [GCFIX](/reference/commands/gcfix/), as in the transcript above.
+
+## Good to know
+
+- The two objects must be of one kind: two points, two lines or two circles or arcs. The third pick must be a line.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Symmetric.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCFIX](/reference/commands/gcfix/) and [GCEQUAL](/reference/commands/gcequal/).

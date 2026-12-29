@@ -1,15 +1,79 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMBREAK"
-description: "The DIMBREAK command in Musa CAD: Break a dimension's lines where objects cross them, or take the breaks away. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMBREAK command in Musa CAD breaks a dimension line or extension line where another object crosses it, so the lines stay easy to read. How to break automatically, at an object you pick, or between two points, and how to take the breaks away."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMBREAK"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMBREAK cuts a small gap in a dimension line, or in an extension line, where something else crosses it. Use it when a centre line or another dimension runs through a dimension and the two are hard to tell apart.
+
+## How it works
+
+Type `DIMBREAK` and press <kbd>Enter</kbd>. Click the dimension. Then click the object that crosses it. The dimension is cut where the two meet. You can click more crossing objects, one after another. Press <kbd>Enter</kbd> to finish.
+
+```musacad
+Command: DIMBREAK
+Select dimension to add/remove break or [Multiple]: (click the dimension)
+Select object to break dimension or [Auto/Manual/Remove] <Auto>: (click the centre line)
+1 object modified.
+Select object to break dimension: ↵
+```
+
+<Figure id="cmd-dimbreak" alt="Two copies of a rectangular plate with a round hole, each with a vertical centre line through the hole that runs on below the plate. Below each plate is a horizontal dimension reading 60.00. On the left the centre line crosses the dimension line and its text. On the right, the blue dimension line has a small gap where the centre line crosses it." caption="Before and after: the dimension line is broken where the centre line crosses it." />
+
+The gap is one and a half times the arrow size of the dimension, centred on the crossing. It belongs to the dimension, but it stays at the place where you made it. If you move the dimension to somewhere else, the gap does not move with it, so run DIMBREAK again.
+
+## Options
+
+After you click the dimension, DIMBREAK asks `Select object to break dimension or [Auto/Manual/Remove] <Auto>:`.
+
+| Option | What it does |
+|---|---|
+| An object | Breaks the dimension where that object crosses its lines. Then DIMBREAK asks `Select object to break dimension:` again, so you can break it at more objects. <kbd>Enter</kbd> ends. |
+| **Auto** (`A`) or <kbd>Enter</kbd> | Breaks the dimension everywhere another object crosses it. |
+| **Manual** (`M`) | Breaks it between two points you click. See below. |
+| **Remove** (`R`) | Takes all the breaks off the dimension. |
+
+### Break between two points
+
+**Manual** asks for the two ends of the gap. Both points are moved onto the line of the dimension that is nearest to the first one.
+
+```musacad
+Command: DIMBREAK
+Select dimension to add/remove break or [Multiple]: (click the dimension)
+Select object to break dimension or [Auto/Manual/Remove] <Auto>: M
+Specify first break point: (click on the dimension line)
+Specify second break point: (click further along the line)
+1 object modified.
+```
+
+### Several dimensions at once
+
+Type `M` at the first prompt. Select the dimensions, then answer `Enter an option [Auto/Remove] <Auto>:`. **Auto** breaks each one wherever other objects cross it. **Remove** takes the breaks off all of them.
+
+## Good to know
+
+- DIMBREAK breaks the dimension line and the extension lines. It does not break dimension text, and it ignores text objects that cross.
+- **Auto** breaks at every object that crosses the dimension, including other dimensions. To break at one object only, click that object. To make one gap exactly where you want it, use **Manual**.
+- The message says how many dimensions changed, for example `1 object modified.` If nothing crossed the dimension, it says `0 objects modified.`
+- If what you clicked at the first prompt was not a dimension, Musa CAD says `Select a dimension.` once you choose what to do. If what you click as the crossing object is the dimension itself, or nothing, it says `Select an object that crosses the dimension.`
+- Each use of DIMBREAK is one undo step.
+- Breaks are saved in a Musa CAD drawing (.musa). They are not written to DXF in 0.12.0, so a DXF file shows the dimension unbroken.
+
+## Compared with AutoCAD
+
+The prompts and the options are the same as AutoCAD's. The size of the gap follows the arrow size of the dimension, in proportion, and there is no separate setting for it.
+
+## Next
+
+- Add a jog to a dimension line with [DIMJOGLINE](/reference/commands/dimjogline/).
+- Move a dimension's text with [DIMTEDIT](/reference/commands/dimtedit/).
+- Change how dimensions look with [DIMSTYLE](/reference/commands/dimstyle/).

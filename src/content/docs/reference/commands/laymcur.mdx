@@ -1,15 +1,41 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYMCUR"
-description: "The LAYMCUR command in Musa CAD: Make the layer of the object picked the current layer. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYMCUR command in Musa CAD makes the layer of an object you click the current layer, so what you draw next goes on that layer."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYMCUR"
-tableOfContents: false
 ---
+
+LAYMCUR sets the current layer by pointing at an object. The current layer is the one new objects are drawn on. Click a wall, and the next line you draw goes on the same layer as the wall.
+
+## How it works
+
+Type `LAYMCUR` and press <kbd>Enter</kbd>. Click an object. Its layer becomes the current layer and the command ends.
+
+```musacad
+Command: LAYMCUR
+Select object whose layer will become current: (click a wall)
+Walls is now the current layer.
+```
+
+## Good to know
+
+- You can click only what you can see. A click with nothing under it says `No object found.` and the command ends.
+- The current layer is also shown in the Layer Properties Manager with a dot in front of its name. See [LAYER](/reference/commands/layer/).
+- By name, use the **Set** option of [-LAYER](/reference/commands/dash-layer/). It also takes `<select object>` when you press <kbd>Enter</kbd>.
+- Changing the current layer is not an undo step: [U](/reference/commands/u/) does not go back to the old one. [LAYERP](/reference/commands/layerp/) does.
+
+## Compared with AutoCAD
+
+AutoCAD's LAYMCUR also makes the layer of the object you pick current.
+
+## Next
+
+- Move objects to the current layer with [LAYCUR](/reference/commands/laycur/).
+- Move objects to the layer of another object with [LAYMCH](/reference/commands/laymch/).
+- Isolate a layer with [LAYISO](/reference/commands/layiso/).

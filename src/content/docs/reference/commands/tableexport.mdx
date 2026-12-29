@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TABLEEXPORT"
-description: "The TABLEEXPORT command in Musa CAD: Write a table's cells to a CSV file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TABLEEXPORT command in Musa CAD writes the text of a table to a CSV file that Excel, LibreOffice and other spreadsheet programs open. Pick the table and choose a file name."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TABLEEXPORT"
-tableOfContents: false
 ---
+
+TABLEEXPORT saves the contents of a table as a CSV file. CSV means comma-separated values: a plain text file with one line per row, which any spreadsheet program can open. Use it to send a parts list to someone, or to work on it in a spreadsheet.
+
+## How it works
+
+Type `TABLEEXPORT` and press <kbd>Enter</kbd>. Click the table. A **Save As** window asks for the file name. Type a name, such as `parts.csv`, and save.
+
+```musacad
+Command: TABLEEXPORT
+Select a table: (click the table)
+(choose a file name in the window)
+Table exported to parts.csv.
+```
+
+Where there is no file window, as in a script file, Musa CAD asks `Enter file name:` at the command line instead. Type the name with its `.csv`: Musa CAD uses the name exactly as you type it.
+
+Each row of the table is a line in the file. The title and header rows come first, as the table has them. Each cell's text goes in its place in the line. A cell with no text gives an empty entry, so a table with 4 rows and 3 empty columns gives:
+
+```
+,,
+,,
+,,
+,,
+```
+
+## Good to know
+
+- Click on the table, not on a particular cell. A click on something that is not a table says `That is not a table.`
+- If the file cannot be written, for example because its folder does not exist, Musa CAD says `Could not write NAME.`
+- Pressing <kbd>Enter</kbd> with no file name ends the command with nothing written.
+- The table in the drawing does not change.
+- To keep a table in step with a spreadsheet, link it with [DATALINK](/reference/commands/datalink/) instead. [DATALINKUPDATE](/reference/commands/datalinkupdate/) can write a linked table back to its file.
+- To get a CSV file of block attributes or object properties without making a table first, use [DATAEXTRACTION](/reference/commands/dataextraction/).
+
+## Next
+
+- Make a table with [TABLE](/reference/commands/table/).
+- Link a table to a file with [DATALINK](/reference/commands/datalink/).
+- Count blocks and objects with [DATAEXTRACTION](/reference/commands/dataextraction/).

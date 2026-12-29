@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COLOR"
-description: "The COLOR (COL, COLOUR) command in Musa CAD: The colour new objects take: the Select Color window. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COLOR (COL) command in Musa CAD opens the Select Color window to choose the colour that new objects take: an index colour from 1 to 255, a true colour, or ByLayer. Existing objects are not changed."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COLOR"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import colorWindow from '../../../../assets/screenshots/color-window.png';
+
+COLOR opens a window where you pick the colour for the objects you draw next. With the start choice, **ByLayer**, a new object has the colour of its layer. Pick a colour here when what you draw next should stand out from its layer, for example red for a first sketch.
+
+## How it works
+
+Type `COL` and press <kbd>Enter</kbd>. The **Select Color** window opens with two tabs.
+
+<Screenshot src={colorWindow} alt="The Select Color window on its Index Color tab: a grid of the 255 index colours, a ByLayer button under it, the line Color: ByLayer at the foot, and OK and Cancel. A second tab is True Color." caption="The Select Color window, Index Color tab." capturedWith="0.12.0" />
+
+- **Index Color** shows the 255 index colours as small squares, laid out the usual way: 10 to 249 in columns of ten, then 1 to 9 and the greys 250 to 255 on the bottom row. Rest the pointer on a square to see its number and its red, green and blue values. The **ByLayer** button below them chooses ByLayer again.
+- **True Color** is a colour picker for any colour, from red, green and blue values or by clicking in the colour field.
+
+The line at the foot of the window shows your choice: `Color: ByLayer`, `Color: 5  (index 5)`, or `Color: 10,20,30` for a colour that is not one of the 255. Click **OK** to use it, or **Cancel** to keep the old colour. Draw something, and it has the new colour.
+
+Index colours 1 to 7 have names: 1 red, 2 yellow, 3 green, 4 cyan, 5 blue, 6 magenta and 7 white.
+
+## Good to know
+
+- COLOR changes only objects you draw after it. Objects that are already in the drawing keep their colour. To recolour them, use [CHPROP](/reference/commands/chprop/) or the Properties palette.
+- The window offers ByLayer but not ByBlock. To make new objects take the colour of the block they end up in, use [-COLOR](/reference/commands/dash-color/) or [CECOLOR](/reference/system-variables/cecolor/) and type `BYBLOCK`.
+- The choice is the system variable [CECOLOR](/reference/system-variables/cecolor/). It is not saved with the drawing and not kept between sessions. A new drawing starts at ByLayer.
+- Typing `-COLOR` asks for the same thing at the command line. See [-COLOR](/reference/commands/dash-color/).
+- A colour that has no name or number shows in the prompts of -COLOR and CECOLOR as `r,g,b`, such as `10,20,30`.
+
+## Compared with AutoCAD
+
+The Select Color window has an Index Color tab and a True Color tab, as in AutoCAD. It has no Color Books tab, because Musa CAD has no colour books.
+
+## Next
+
+- Choose the colour at the command line with [-COLOR](/reference/commands/dash-color/).
+- Set the linetype and lineweight of new objects with [LINETYPE](/reference/commands/linetype/) and [LWEIGHT](/reference/commands/lweight/).
+- Change the colour of objects that are already drawn with [CHPROP](/reference/commands/chprop/).

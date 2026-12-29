@@ -1,15 +1,62 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-MTEXT"
-description: "The -MTEXT (-T) command in Musa CAD: Multiline text at the command line, line by line until an empty line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -MTEXT command in Musa CAD places multiline text from the command line: you pick the box, then type the text line by line at the prompt, and no editor window opens."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-MTEXT"
-tableOfContents: false
 ---
+
+-MTEXT is the command-line form of [MTEXT](/reference/commands/mtext/). You pick the text box and type the text at the prompt, one line at a time. Use it in scripts.
+
+## How it works
+
+Type `-MTEXT` and press <kbd>Enter</kbd>. Pick the first corner and the opposite corner. Then type the text.
+
+```musacad
+Command: -MTEXT
+Current text style:  "Standard"  Text height:  2.5000  Annotative:  No
+Specify first corner: 0,0
+Specify opposite corner or [Height/Justify/Line spacing/Rotation/Style/Width/Columns]: 60,-20
+MText: First line of the note
+MText: Second line of the note
+MText: ↵
+MText placed.
+```
+
+The command keeps asking for `MText:` until you send an empty line. If the first line is empty, nothing is placed.
+
+## Options
+
+The options are the same as in MTEXT.
+
+| Option | What it does |
+|---|---|
+| **Height** | Sets the text height. It must be positive: `Requires a positive value.` |
+| **Justify** | Sets where the text sits in the box: TL, TC, TR, ML, MC, MR, BL, BC or BR. Anything else says `Enter TL, TC, TR, ML, MC, MR, BL, BC or BR.` |
+| **Line spacing** | Sets the spacing between lines. **Exactly** says `Exactly is not available yet: the lines are spaced At least.` |
+| **Rotation** | Sets the angle. A wrong answer says `Requires an angle.` |
+| **Style** | Picks a text style. An unknown name says `Cannot find text style "NAME".` |
+| **Width** | Sets the width of the box. The text is then placed without a second corner. |
+| **Columns** | Sets up columns, as in MTEXT. |
+
+## Good to know
+
+- Text wraps at the width of the box.
+- Type `\P` for a new paragraph inside one line. This works when the text has no other MTEXT format codes.
+- `%%p` gives the plus-minus sign, as in other text.
+- The text is placed in one go. To change it later, use [TEXTEDIT](/reference/commands/textedit/).
+
+## Compared with AutoCAD
+
+-MTEXT is the way to type the text at the prompt, for example in a script.
+
+## Next
+
+- [MTEXT](/reference/commands/mtext/): the version with the editor.
+- [TEXTEDIT](/reference/commands/textedit/): change text you placed.
+- [TXT2MTXT](/reference/commands/txt2mtxt/): combine single-line texts into one multiline text.

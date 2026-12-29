@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CUTBASE"
-description: "The CUTBASE command in Musa CAD: Cut the selected objects to the clipboard with a base point to paste them by. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CUTBASE command in Musa CAD cuts the selected objects to the clipboard with a base point you choose, so a paste holds them by that point and they leave the drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CUTBASE"
-tableOfContents: false
 ---
+
+CUTBASE is [CUTCLIP](/reference/commands/cutclip/) with a base point, or [COPYBASE](/reference/commands/copybase/) that also removes the originals. The objects leave the drawing. When you paste them, the base point sits under the cursor.
+
+## How it works
+
+Type `CUTBASE` and press <kbd>Enter</kbd>. Give the base point, then select the objects.
+
+```musacad
+Command: CUTBASE
+Specify base point: (click the corner of the frame)
+Select objects: ALL
+2 found.
+Select objects: ↵
+2 cut to clipboard.
+```
+
+Then paste with <kbd>Ctrl</kbd>+<kbd>V</kbd> or [PASTECLIP](/reference/commands/pasteclip/), and click where the base point should go. This is a way to move a group of objects to another drawing, keeping their position relative to a point you picked.
+
+If objects are already selected when you start CUTBASE, it asks only for the base point.
+
+## Good to know
+
+- The cut is one undo step. [U](/reference/commands/u/) puts the objects back.
+- The clipboard holds only the last copy or cut.
+- [OOPS](/reference/commands/oops/) does not bring back what CUTBASE removed. It only knows about [ERASE](/reference/commands/erase/).
+- [PASTEORIG](/reference/commands/pasteorig/) ignores the base point and pastes at the original coordinates.
+
+## Compared with AutoCAD
+
+The order of the prompts is the same as AutoCAD's: base point first, then the objects.
+
+## Next
+
+- Paste with [PASTECLIP](/reference/commands/pasteclip/).
+- Copy and keep the originals with [COPYBASE](/reference/commands/copybase/).
+- Move inside one drawing with [MOVE](/reference/commands/move/).

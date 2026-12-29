@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "AIMLEADEREDITADD"
-description: "The AIMLEADEREDITADD command in Musa CAD: Add Leader: another leader for a multileader, to its landing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The AIMLEADEREDITADD command in Musa CAD is the Add Leader button of the ribbon: it adds another leader line to a multileader, running from a new arrowhead to the same landing. The same as MLEADEREDIT, starting in its adding mode."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "AIMLEADEREDITADD"
-tableOfContents: false
 ---
+
+AIMLEADEREDITADD adds leader lines to a multileader that is already drawn. It is the command behind the **Add Leader** button in the Leaders panel of the Annotate tab. It does the same as [MLEADEREDIT](/reference/commands/mleaderedit/), which starts in the same mode.
+
+## How it works
+
+Click **Add Leader**, or type `AIMLEADEREDITADD` and press <kbd>Enter</kbd>. Click the multileader. Then click where each new arrowhead should point. Press <kbd>Enter</kbd> when you have finished.
+
+```musacad
+Command: AIMLEADEREDITADD
+Select a multileader: (click the leader line)
+Specify leader arrowhead location or [Remove leaders]: (click what the note should also point at)
+Specify leader arrowhead location or [Remove leaders]: ↵
+```
+
+Each click adds one leader, running straight from the new arrowhead to the landing of the note. See the picture on the [MLEADEREDIT](/reference/commands/mleaderedit/) page.
+
+## Good to know
+
+- If what you click first is not a multileader, Musa CAD says `Select a multileader.`
+- You can type `R` at the arrowhead prompt to switch to removing leaders. The prompt then becomes `Specify leaders to remove or [Add leaders]:`.
+- AIMLEADEREDITREMOVE is the same command starting in removing mode: [AIMLEADEREDITREMOVE](/reference/commands/aimleadereditremove/).
+- <kbd>Esc</kbd> ends the command. The leaders you have already added stay.
+
+## Compared with AutoCAD
+
+AIMLEADEREDITADD is the command that AutoCAD's **Add Leader** button runs.
+
+## Next
+
+- Take a leader away with [AIMLEADEREDITREMOVE](/reference/commands/aimleadereditremove/).
+- Use both modes from one command with [MLEADEREDIT](/reference/commands/mleaderedit/).
+- Draw a multileader with [MLEADER](/reference/commands/mleader/).

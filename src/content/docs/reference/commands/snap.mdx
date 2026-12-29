@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SNAP"
-description: "The SNAP (SN) command in Musa CAD: Set the snap spacing, or turn grid snap on or off (F9). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SNAP (SN) command in Musa CAD sets the grid snap spacing and turns grid snap on or off (F9), so the cursor jumps in even steps. Aspect, polar snap, isometric style."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SNAP"
-tableOfContents: false
 ---
+
+SNAP makes the cursor jump in fixed steps, such as every 5 units, instead of moving smoothly. Points you click then fall on a regular pattern, which makes it easy to draw things at round sizes. This is **grid snap**. It is different from object snap, which catches points on objects. See [OSNAP](/reference/commands/osnap/) for that.
+
+## How it works
+
+Press <kbd>F9</kbd>, or click **SNAP** on the status bar, to turn grid snap on and off. To set the step, type `SN` and press <kbd>Enter</kbd>, then the spacing.
+
+```musacad
+Command: SN
+Specify snap spacing or [ON/OFF/Aspect/Legacy/Style/Type] <1.0000>: 5
+```
+
+A new spacing turns snap on. The spacing at the start is 1. The number in the brackets is the spacing now.
+
+SNAP does not print a confirmation. The status bar button shows whether snap is on.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A number | The spacing, for both directions. It must be more than 0. Otherwise Musa CAD says `Requires a positive spacing, ON, OFF or an option.` |
+| **ON**, **OFF** | Turns grid snap on or off, keeping the spacing. |
+| **Aspect** (`A`) | Asks `Specify horizontal spacing <1.0000>:` and then `Specify vertical spacing <1.0000>:`, for different steps across and up. Turns snap on. |
+| **Type** (`T`) | Asks `Enter snap type [Polar/Grid] <Grid>:`. **Grid** snaps to the grid steps. **Polar** snaps to steps along the polar tracking lines, set with [POLARDIST](/reference/system-variables/polardist/). See [SNAPTYPE](/reference/system-variables/snaptype/). |
+| **Style** (`S`) | Asks `Enter snap grid style [Standard/Isometric] <S>:`. See below. |
+| **Legacy** (`L`) | Asks `Enter new value for legacy snap behavior [Yes/No] <No>:`. Legacy behaviour is not available. If you say yes, Musa CAD says `Legacy snap behaviour is not available; the cursor snaps only at a point prompt.` |
+
+## Isometric style
+
+**Style** then **Isometric** asks `Specify vertical spacing <1.0000>:`. It turns on isometric drafting and snap, with that spacing. The cursor then snaps to the isometric lattice. **Standard** goes back to the ordinary square pattern and turns isometric drafting off. To choose the plane, see [ISODRAFT](/reference/commands/isodraft/) and [ISOPLANE](/reference/commands/isoplane/).
+
+## Good to know
+
+- Snap acts on the cursor. Coordinates you type are used as typed.
+- Pressing <kbd>F9</kbd> writes `<Snap on>` or `<Snap off>` in the command window.
+- With a turned [UCS](/reference/commands/ucs/), the snap steps run along the UCS axes.
+- The snap spacing is also set in the **Snap and Grid** tab of the Drafting Settings window. See [OSNAP](/reference/commands/osnap/).
+- The grid you see is separate from the snap steps. [GRID](/reference/commands/grid/) sets it. `GRID` with the option **Snap** sets the grid spacing to the snap spacing as it is now.
+- Snap is not saved with the drawing.
+
+## Next
+
+- Show a grid to see the steps with [GRID](/reference/commands/grid/).
+- Catch points on objects with [OSNAP](/reference/commands/osnap/).
+- Read about all the precision aids in [Precision and drafting aids](/user-manual/precision/).

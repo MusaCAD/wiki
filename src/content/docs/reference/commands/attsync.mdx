@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTSYNC"
-description: "The ATTSYNC command in Musa CAD: Give a block's references its attributes as they are now; the values they have are kept. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTSYNC command in Musa CAD synchronizes the copies of a block with the attributes the block has now. Copies keep the values they have, get the default for an attribute they lack, and lose values the block no longer has."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTSYNC"
-tableOfContents: false
 ---
+
+ATTSYNC brings the copies of a block in line with the block's attribute list. Use it when some copies show too few or too many attributes after the block's definition was changed.
+
+## How it works
+
+Type `ATTSYNC` and press <kbd>Enter</kbd>. Pick a block by name, or click a copy of it, and confirm.
+
+```musacad
+Command: ATTSYNC
+Enter an option [?/Name/Select] <Select>: N
+Enter name of block to sync or [?]: TAG
+ATTSYNC block TAG? [Yes/No] <Yes>: ↵
+ATTSYNC complete.
+```
+
+Every copy of the block keeps the attribute values it already has, in order. If the block now has more attributes than a copy, the copy gets the default value for each missing one. If the block has fewer, the extra values at the end are dropped.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Select** (`S`, or <kbd>Enter</kbd>) | Asks `Select a block:`. Click a block reference, and its block is synchronized. |
+| **Name** (`N`) | Asks `Enter name of block to sync or [?]:`. Type a block name. The name is not case sensitive. A `*` or `?` in the name synchronizes every block it matches, and does not ask you to confirm. |
+| `?` | Lists the blocks that have attributes, then says `1 block(s) with attributes.` or `No block has attributes.` |
+
+## Good to know
+
+- A name that is not a block says `Block "NAME" does not exist.` A block with no attributes says `Block "NAME" has no attributes.` A name with a `*` that matches nothing says `Block "Z*" not found.`
+- A click that is not on a block reference says `ATTSYNC: that is not a block reference.`
+- Answering `No` at the confirmation ends the command and changes nothing.
+- Musa CAD already carries the values by tag when you redefine a block with [BLOCK](/reference/commands/block/), [ATTREDEF](/reference/commands/attredef/) or the Block Editor. ATTSYNC is for copies that are out of step in another way, such as after [BATTMAN](/reference/commands/battman/) with **Apply changes to existing references** switched off.
+
+## Compared with AutoCAD
+
+The three options and the confirmation question follow AutoCAD's ATTSYNC. ATTSYNC here matches values by their place in the attribute list, not by tag. To follow the tags, use [ATTREDEF](/reference/commands/attredef/) or [BATTMAN](/reference/commands/battman/).
+
+## Next
+
+- Change a block's attribute definitions with [BATTMAN](/reference/commands/battman/).
+- Redefine a block and keep the values by tag with [ATTREDEF](/reference/commands/attredef/).
+- Change one value on every copy with [GATTE](/reference/commands/gatte/).

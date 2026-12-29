@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEXTTOFRONT"
-description: "The TEXTTOFRONT command in Musa CAD: Draw the drawing's text, dimensions or leaders over everything else. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TEXTTOFRONT command in Musa CAD brings all the text, dimensions or leaders of the drawing in front of every other object, so that filled shapes, hatches and wipeouts no longer hide them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TEXTTOFRONT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+When two objects overlap, the one that was drawn later is on top. A filled shape drawn after a note can hide the note. TEXTTOFRONT puts all the text, all the dimensions or all the leaders in front, in one command, without selecting anything. Use it to clean up a drawing in which labels are lost behind hatches and fills.
+
+## How it works
+
+Type `TEXTTOFRONT` and press <kbd>Enter</kbd>. Choose what to bring to the front. <kbd>Enter</kbd> alone takes **All**.
+
+```musacad
+Command: TEXTTOFRONT
+Bring to front [Text/Dimensions/Leaders/All] <All>: T
+2 objects brought to front.
+```
+
+Here is a drawing before. The text PUMP ROOM was written first, and the yellow solid was drawn over it. Only the first three letters show.
+
+<Figure id="cmd-texttofront" alt="The words PUMP ROOM written in black, with a yellow rectangle drawn over the end of them. Only the letters PUM, to the left of the rectangle, are visible. The label above reads Before TEXTTOFRONT." caption="Before: the solid, drawn later, hides most of the text." />
+
+After TEXTTOFRONT, the text is on top of the solid.
+
+<Figure id="cmd-texttofront-after" alt="The same yellow rectangle and the words PUMP ROOM, now complete: the letters P, R, O, O and M that were hidden show in black on top of the yellow. The label above reads After TEXTTOFRONT." caption="After: the text is drawn over the solid." />
+
+## Options
+
+| Option | What it brings to the front |
+|---|---|
+| **Text** (`T`) | All single-line text, multiline text and attribute definitions. |
+| **Dimensions** (`D`) | All dimensions. |
+| **Leaders** (`L`) | All leaders and multileaders. |
+| **All** (`A`) | All of the above. This is what <kbd>Enter</kbd> gives. |
+
+## Good to know
+
+- It works on the whole drawing, not on a selection. The objects chosen are moved in front of everything else, and they keep their order among themselves.
+- Musa CAD says how many objects it moved, as `1 object brought to front.` or `3 objects brought to front.` If there are none of the kind, it says `No text, dimensions or leaders to bring to the front.`
+- Another answer says `Invalid option keyword.` and asks again.
+- The objects you draw after TEXTTOFRONT are on top of the text again. Run it again when you need to.
+- The result is one undo step. [U](/reference/commands/u/) takes it back.
+- On the ribbon, the buttons **Bring Text to Front**, **Bring Dimensions to Front**, **Bring Leaders to Front** and **Bring All Annotations to Front** run this command with the option already typed.
+- To send hatches to the back instead, use [HATCHTOBACK](/reference/commands/hatchtoback/).
+- To move chosen objects, use [DRAWORDER](/reference/commands/draworder/).
+
+## Compared with AutoCAD
+
+The prompt and the four choices follow AutoCAD's TEXTTOFRONT.
+
+## Next
+
+- Send hatches to the back with [HATCHTOBACK](/reference/commands/hatchtoback/).
+- Change the order of chosen objects with [DRAWORDER](/reference/commands/draworder/).
+- Hide what is under text with [TEXTMASK](/reference/commands/textmask/).

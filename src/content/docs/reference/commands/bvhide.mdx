@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BVHIDE"
-description: "The BVHIDE command in Musa CAD: Hide objects in the current visibility state of the block, or in every one. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BVHIDE command in Musa CAD hides objects of a block in the current visibility state, or in every state, in the Block Editor. How to select the objects and choose where they are hidden."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BVHIDE"
-tableOfContents: false
 ---
+
+BVHIDE hides objects of a block in a visibility state. The objects are not deleted. They stay in the block, and other states can still show them. Use it to build states such as a table with no chairs: make the state, then hide the chairs in it.
+
+BVHIDE works in the Block Editor, on a block with a visibility parameter. Add one with [BPARAMETER](/reference/commands/bparameter/) and make states with [BVSTATE](/reference/commands/bvstate/). Without a visibility parameter, Musa CAD says `The block has no visibility parameter (BPARAMETER Visibility first).`
+
+## How it works
+
+Make the state you want to change current, then type `BVHIDE` and press <kbd>Enter</kbd>. Select the objects, press <kbd>Enter</kbd>, and say where to hide them.
+
+```musacad
+Command: BVHIDE
+Select objects to hide: (click the four chairs) ↵
+Hide for current state or all visibility states [Current/All] <Current>: ↵
+4 objects hidden in Table only.
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Current** (`C`, the default) | Hides the objects in the current state only. |
+| **All** (`A`) | Hides them in every state of the block. The message says `1 object hidden in every visibility state.` |
+
+## Good to know
+
+- Hidden objects disappear from the Block Editor. You cannot pick them any more. To see them again, use [BVSHOW](/reference/commands/bvshow/).
+- Press <kbd>Esc</kbd> to cancel. Nothing is hidden.
+- An object hidden in a state stays hidden in it when you switch away and back.
+- In the ribbon, BVHIDE is **Make Invisible** on the **Visibility** panel of the **Block Editor** tab.
+- Outside the Block Editor, Musa CAD says `** BEDIT needed: this command works in the Block Editor. **`
+
+## Next
+
+- Show hidden objects again with [BVSHOW](/reference/commands/bvshow/).
+- Make and switch states with [BVSTATE](/reference/commands/bvstate/).
+- Close the editor and keep the states with [BCLOSE](/reference/commands/bclose/).

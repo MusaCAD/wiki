@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TCASE"
-description: "The TCASE command in Musa CAD: Change the case of the selected text: Sentence, lower, UPPER, Title or tOGGLE. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TCASE command in Musa CAD changes the case of text: Sentence, lower, UPPER, Title or tOGGLE. It works on single-line text, multiline text, leaders, tables and attribute values, and keeps their formatting."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TCASE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TCASE changes the capital and small letters of text that is already written. Use it when notes were typed in capitals and should read normally, or when labels must all be in capitals. You do not retype anything. The letters change, and the formatting stays.
+
+## How it works
+
+Type `TCASE` and press <kbd>Enter</kbd>. Select the text and press <kbd>Enter</kbd>. Choose the case.
+
+```musacad
+Command: TCASE
+Select objects: (select the notes)
+3 found.
+Select objects: ↵
+Enter case [Sentence/Lower/Upper/Title/tOggle] <Upper>: S
+3 text objects changed.
+```
+
+If text is already selected when you start TCASE, it asks for the case at once. Press <kbd>Enter</kbd> alone to take the one in brackets, **Upper**.
+
+<Figure id="cmd-tcase" alt="Six rows inside a frame. The label on the left of each row is Before, Sentence, Lower, Upper, Title or tOggle. On the right, the first row, in black, reads: the quick brown fox. it jumps over THE dog. The other five rows, in blue, show the same words changed: Sentence has capitals at the start of each sentence and the rest small, Lower has all small letters, Upper has all capitals, Title has a capital on each word, and tOggle has every capital made small and every small letter made a capital." caption="The same line before, and after each of the five choices." />
+
+## Options
+
+| Option | What it does | Example |
+|---|---|---|
+| **Sentence** (`S`) | A capital at the start of each sentence, and small letters elsewhere. A sentence starts at the beginning, after a full stop, `!` or `?`, and on a new line. | `The quick brown fox. It jumps over the dog` |
+| **Lower** (`L`) | All small letters. | `the quick brown fox. it jumps over the dog` |
+| **Upper** (`U`) | All capitals. | `THE QUICK BROWN FOX. IT JUMPS OVER THE DOG` |
+| **Title** (`T`) | A capital at the start of each word, small letters elsewhere. | `The Quick Brown Fox. It Jumps Over The Dog` |
+| **tOggle** (`O`) | Each capital becomes small, and each small letter becomes a capital. | `THE QUICK BROWN FOX. IT JUMPS OVER the DOG` |
+
+## Good to know
+
+- TCASE works on single-line text, multiline text, leaders and multileaders, tables, the values of block attributes, and the text that replaces a dimension's measurement. Other objects in the selection are left alone.
+- Formatting codes in multiline text, such as a change of colour or height, are left as they are. Only the letters you can see change.
+- Musa CAD says how many objects changed, as `1 text object changed.` or `3 text objects changed.` Text that already has the wanted case does not count. When nothing changes, it says `No text changed.`
+- Another answer at the case prompt says `Enter Sentence, Lower, Upper, Title or tOggle.` and asks again.
+- The change is one undo step. [U](/reference/commands/u/) takes it back.
+- Title makes every word start with a capital, small words such as "of" and "the" too.
+- To change the words themselves, use [TEXTEDIT](/reference/commands/textedit/) or [FIND](/reference/commands/find/).
+
+## Compared with AutoCAD
+
+TCASE is an Express Tools command in AutoCAD. Here it is built in. The five choices are the same as in AutoCAD's TCASE.
+
+## Next
+
+- Edit text by retyping it with [TEXTEDIT](/reference/commands/textedit/).
+- Find and replace words with [FIND](/reference/commands/find/).
+- Change how text looks with [STYLE](/reference/commands/style/).

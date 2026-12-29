@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYERPMODE"
-description: "The LAYERPMODE command in Musa CAD: Whether LAYERP keeps track of layer changes. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYERPMODE command in Musa CAD switches on or off the tracking that lets LAYERP put back earlier layer settings."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYERPMODE"
-tableOfContents: false
 ---
+
+LAYERPMODE decides whether Musa CAD keeps a list of your layer changes for [LAYERP](/reference/commands/layerp/). It is on when you start. Turn it off if you do not want the list.
+
+## How it works
+
+Type `LAYERPMODE` and press <kbd>Enter</kbd>. Type `ON` or `OFF`. Press <kbd>Enter</kbd> alone to see the current state.
+
+```musacad
+Command: LAYERPMODE
+Enter LAYERP mode [ON/OFF]: OFF
+LAYERPMODE is off: layer changes are not tracked.
+```
+
+## Options
+
+| Answer | What it does |
+|---|---|
+| `ON` | Starts tracking. The message is `LAYERPMODE is on: LAYERP takes back layer changes.` |
+| `OFF` | Stops tracking. |
+| <kbd>Enter</kbd> | Changes nothing and says whether it is on or off. |
+
+Anything else says `Enter ON or OFF.`
+
+## Good to know
+
+- Turning it off throws the list away. Turning it on again starts a new, empty list, so [LAYERP](/reference/commands/layerp/) says `*No previous layer state*` until you change a layer.
+- With it off, LAYERP says `LAYERP is not tracking layer changes (LAYERPMODE is off).`
+- The setting belongs to the running program. It is not saved in the drawing.
+
+## Compared with AutoCAD
+
+As in AutoCAD, LAYERP has a LAYERPMODE switch that is on by default. In Musa CAD you set it with this command and answer `ON` or `OFF`.
+
+## Next
+
+- Put the layers back with [LAYERP](/reference/commands/layerp/).
+- Save named sets of layer settings with [LAYERSTATE](/reference/commands/layerstate/).

@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UNISOLATEOBJECTS"
-description: "The UNISOLATEOBJECTS (UNHIDEOBJECTS) command in Musa CAD: Show the objects ISOLATEOBJECTS or HIDEOBJECTS hid. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UNISOLATEOBJECTS (UNHIDEOBJECTS) command in Musa CAD shows again all the objects that ISOLATEOBJECTS or HIDEOBJECTS hid, and says how many it brought back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UNISOLATEOBJECTS"
-tableOfContents: false
 ---
+
+UNISOLATEOBJECTS ends what [ISOLATEOBJECTS](/reference/commands/isolateobjects/) or [HIDEOBJECTS](/reference/commands/hideobjects/) did. Every hidden object comes back.
+
+## How it works
+
+Type `UNISOLATEOBJECTS` and press <kbd>Enter</kbd>. `UNHIDEOBJECTS` does the same. There is nothing to answer.
+
+```musacad
+Command: UNISOLATEOBJECTS
+2 object(s) shown again.
+```
+
+If no object is hidden, Musa CAD says `No hidden objects.`
+
+You can also right-click in the drawing and choose **Isolate**, then **End Object Isolation**. That choice is only available while objects are hidden.
+
+## Good to know
+
+- It shows all hidden objects, in both spaces. There is no way to show only some of them.
+- Showing objects again is not an undo step.
+- Objects on a layer that is off or frozen stay hidden by their layer. UNISOLATEOBJECTS only undoes what HIDEOBJECTS and ISOLATEOBJECTS did.
+- The hidden state is saved with the drawing, so after you reopen a drawing that was saved with hidden objects, this command shows them.
+
+## Compared with AutoCAD
+
+UNISOLATEOBJECTS is AutoCAD's name for it.
+
+## Next
+
+- Hide the selected objects with [HIDEOBJECTS](/reference/commands/hideobjects/).
+- Hide everything except a selection with [ISOLATEOBJECTS](/reference/commands/isolateobjects/).
+- Turn layers on again with [LAYUNISO](/reference/commands/layuniso/).

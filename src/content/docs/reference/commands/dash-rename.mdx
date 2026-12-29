@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-RENAME"
-description: "The -RENAME (-REN) command in Musa CAD: Change the name of a named object, on the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -RENAME (-REN) command in Musa CAD renames a layer, block, text style, dimension style, table style or view from the command line, one prompt at a time."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-RENAME"
-tableOfContents: false
 ---
+
+-RENAME gives a named item a new name. [RENAME](/reference/commands/rename/) has no window in Musa CAD, so the two commands ask the same questions. The hyphen form is there for scripts and for AutoCAD habits. `-REN` is its short form.
+
+## How it works
+
+Type `-REN` and press <kbd>Enter</kbd>. Say what kind of item it is, then give the old name and the new name.
+
+```musacad
+Command: -REN
+Enter object type to rename [Block/Dimstyle/LAyer/LType/Material/multileadeRstyle/Plotstyle/textStyle/Tablestyle/Ucs/VPort/View]: LA
+Enter old layer name: OLD
+Enter new layer name: WALLS
+Layer "OLD" renamed to "WALLS".
+```
+
+In a [script](/reference/commands/script/), each answer goes on its own line:
+
+```
+-RENAME
+LA
+OLD
+WALLS
+```
+
+| Type | Letters | What is renamed |
+|---|---|---|
+| **Block** | `B` | A block definition. |
+| **Dimstyle** | `D` | A dimension style. |
+| **LAyer** | `LA` | A layer. |
+| **textStyle** | `S` | A text style. |
+| **Tablestyle** | `T` | A table style. |
+| **View** | `V` | A saved view. |
+
+## Messages
+
+- `Layer "OLD" renamed to "WALLS".` The rename worked.
+- `Layer "NOPE" was not renamed: there is none by that name, "X" is taken, or it keeps its name.` Check the old name, and that the new name is not in use.
+- `Invalid option keyword.` The type was not one of the list.
+
+## Good to know
+
+- Press <kbd>Enter</kbd> at any prompt to stop without renaming.
+- Layer `0` and the `Standard` text and dimension styles cannot be renamed.
+- Type the old name exactly as it is written.
+- [RENAME](/reference/commands/rename/) lists what each type does in more detail, including the types that have nothing to rename in 0.12.0.
+
+## Next
+
+- The same command without a hyphen is [RENAME](/reference/commands/rename/).
+- Manage layers with [LAYER](/reference/commands/layer/).
+- Remove unused items with [-PURGE](/reference/commands/dash-purge/).

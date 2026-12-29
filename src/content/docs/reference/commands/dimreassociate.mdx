@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMREASSOCIATE"
-description: "The DIMREASSOCIATE (DRE) command in Musa CAD: Dimensions follow the objects they measure again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMREASSOCIATE (DRE) command in Musa CAD links dimensions to the objects they measure again, or moves a dimension's points onto other objects. It asks for each point in turn, and you press Enter to keep the one there."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMREASSOCIATE"
-tableOfContents: false
 ---
+
+DIMREASSOCIATE ties a dimension to objects so that it follows them. Use it to bring back a link that [DIMDISASSOCIATE](/reference/commands/dimdisassociate/) cut, to link a dimension that was drawn on bare points, or to move a dimension onto a different line or circle.
+
+## How it works
+
+Type `DRE` and press <kbd>Enter</kbd>. Select the dimensions and press <kbd>Enter</kbd>. Musa CAD then goes through them one at a time and asks for each point of each dimension. A small rubber band runs from the point the dimension has now. For every point, either click a new place or press <kbd>Enter</kbd> to keep the point it has.
+
+```musacad
+Command: DRE
+Select dimensions to reassociate: (click the dimension)
+1 found.
+Specify first extension line origin or [Select object] <next>: ↵
+Specify second extension line origin <next>: (click the new end of the part)
+Dimension reassociated.
+```
+
+A point you click is tied to the object that is there. Click the end of a line and the dimension follows that end. At the end, the dimension is linked again, and its number shows the new length.
+
+## What it asks
+
+The prompts depend on the kind of dimension. At each one, <kbd>Enter</kbd> keeps the current point and goes on.
+
+| Dimension | Prompts |
+|---|---|
+| Linear and aligned | `Specify first extension line origin or [Select object] <next>:`, then `Specify second extension line origin <next>:` |
+| Angular | `Specify angle vertex <next>:`, then `Specify first angle endpoint <next>:` and `Specify second angle endpoint <next>:` |
+| Radius, diameter and jogged | `Select arc or circle <next>:` |
+| Arc length | `Select arc <next>:` |
+| Ordinate | `Specify feature location <next>:` |
+
+For a linear or aligned dimension, type `S` at the first prompt to choose **Select object**. Click a line or an arc and Musa CAD takes both end points from it. The prompt is then `Select object <next>:`.
+
+## Good to know
+
+- <kbd>Enter</kbd> at every prompt keeps the dimension as it is.
+- If you select several dimensions, Musa CAD asks about the first one, then the next, and so on.
+- Giving back a link is one undo step.
+- If you have already selected dimensions before you type the command, DRE uses them and does not ask.
+- Use [DIMDISASSOCIATE](/reference/commands/dimdisassociate/) to cut the link again.
+
+## Compared with AutoCAD
+
+The prompts follow AutoCAD's, one point at a time with `<next>` to keep it.
+
+## Next
+
+- Cut the link with [DIMDISASSOCIATE](/reference/commands/dimdisassociate/).
+- Choose whether new dimensions are linked with [DIMASSOC](/reference/system-variables/dimassoc/).
+- Draw a dimension with [DIMLINEAR](/reference/commands/dimlinear/).

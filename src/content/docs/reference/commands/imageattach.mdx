@@ -1,15 +1,77 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "IMAGEATTACH"
-description: "The IMAGEATTACH (IAT, -IMAGEATTACH) command in Musa CAD: Attach a raster image (PNG, JPEG, BMP, ...): file, embed or reference, insertion point, scale, rotation. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The IMAGEATTACH (IAT) command in Musa CAD places a raster picture (PNG, JPG and similar) in the drawing, either embedded in the file or referenced from its folder."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "IMAGEATTACH"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+IMAGEATTACH puts a picture in your drawing. Use it for a scanned plan, a photo of the site, or a logo. You choose the file, say where it goes, how big it is and how it is turned.
+
+## How it works
+
+Type `IAT` and press <kbd>Enter</kbd>. Give the file name, or type `~` to open the file dialog.
+
+```musacad
+Command: IAT
+Enter image file name (~ for the file dialog): pic.png
+Keep a copy of the image inside the drawing? [Yes/No] <No>: Y
+Specify insertion point <0,0>: 0,0
+Base image size: Width: 1.000000, Height: 0.666667, Millimeters
+Specify scale factor <1>: 60
+Specify rotation angle <0>: 0
+Image attached: 300 x 200 pixels, embedded in the drawing.
+```
+
+<Figure id="cmd-imageattach" alt="Two copies of the same picture, a landscape rectangle with a diagonal line and a circle. The left one is large, labelled Scale 60, rotation 0. The right one is half as wide and turned anticlockwise, labelled Scale 30, rotation 20." caption="One picture of 300 by 200 pixels attached twice. At scale 60 it is 60 wide and 40 high. At scale 30 and rotation 20 it is half as wide and tilted." />
+
+| Prompt | What to give |
+|---|---|
+| File name | The path of the picture. `~` or <kbd>Enter</kbd> opens the file dialog. |
+| Keep a copy inside the drawing | `Yes` stores the picture in the drawing file. `No` (the default) keeps only its name and finds it again from the drawing's folder. |
+| Insertion point | The lower-left corner of the picture. <kbd>Enter</kbd> means `0,0`. |
+| Scale factor | A number above 0. You can also click a point: the distance from the insertion point is the scale. |
+| Rotation angle | An angle in degrees, or a point. |
+
+## What the scale means
+
+At scale 1 the picture is one unit wide when the file does not record a resolution, so the scale you give is the width. Musa CAD says the size at scale 1 in `Base image size`. When the file records its resolution and the drawing has a unit, the picture has its real size at scale 1.
+
+## Embedded or referenced
+
+- **Embedded** pictures travel with the drawing. The limit is 8 MB for one picture.
+- **Referenced** pictures are found again by their name, from the folder of the drawing. Keep the picture next to the drawing, or it shows as missing.
+
+Musa CAD says which one it did: `Image attached: 300 x 200 pixels, embedded in the drawing.` or `Image attached: 300 x 200 pixels, referenced as "pic.png".`
+
+Two cases make Musa CAD embed even if you chose No:
+
+- `The drawing is unsaved: the image is embedded so it stays with the drawing.`
+- `The image is outside the drawing's folder: embedding it instead.`
+
+If the file cannot be read, Musa CAD says `IMAGEATTACH: cannot read "..."`.
+
+## Good to know
+
+- To clip a picture to a smaller area, use [IMAGECLIP](/reference/commands/imageclip/).
+- To hide or show the frame round pictures, use [IMAGEFRAME](/reference/system-variables/imageframe/).
+- A picture that nothing uses can be removed with [PURGE](/reference/commands/purge/), in the **Images** group.
+- In a [script](/reference/commands/script/), give the file name on the next line.
+- The attached picture is one undo step.
+
+## Compared with AutoCAD
+
+The command-line prompts follow AutoCAD's `-IMAGEATTACH`, with the extra question about keeping a copy inside the drawing.
+
+## Next
+
+- Clip the picture with [IMAGECLIP](/reference/commands/imageclip/).
+- Show or hide its frame with [IMAGEFRAME](/reference/system-variables/imageframe/).
+- Plot the drawing with [PLOT](/reference/commands/plot/).

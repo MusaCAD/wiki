@@ -1,15 +1,107 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-LINETYPE"
-description: "The -LINETYPE (-LT) command in Musa CAD: Linetypes on the command line: ? lists them, Load brings them from a .lin file, Create makes one, Set makes one current. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -LINETYPE (-LT) command in Musa CAD lists, loads, creates and sets linetypes at the command line. Load dashed, centre and phantom linetypes from Musa CAD's own set or a .lin file, make your own pattern, and choose the linetype new objects take."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-LINETYPE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A linetype is the pattern a line is drawn with: solid, dashed, a centre line and so on. -LINETYPE is the typed form of [LINETYPE](/reference/commands/linetype/). Use it to see which linetypes the drawing has, to load more, to make one of your own, and to choose the one new objects get. It works in scripts, where a window cannot open.
+
+## How it works
+
+Type `-LT` and press <kbd>Enter</kbd>. Choose one of four options. After an option is done, Musa CAD asks again, so you can load several and then set one. Press <kbd>Enter</kbd> alone to finish.
+
+```musacad
+Command: -LT
+Enter an option [?/Create/Load/Set]: L
+Enter linetype(s) to load: PHANTOM
+Enter name of linetype file to search <musacad.lin>: ↵
+Linetype PHANTOM loaded.
+Enter an option [?/Create/Load/Set]: S
+Specify linetype name or [?] <BYLAYER>: PHANTOM
+```
+
+Every object you draw after this has the Phantom linetype, until you set another.
+
+<Figure id="cmd-linetype" alt="Seven horizontal lines one above the other inside a frame, each with a label above it. Continuous is solid. Dashed has long dashes. Center has long dashes with short ones between. Hidden has short dashes. PHANTOM (loaded) has a long dash and two short dashes, repeating. GAS_LINE (loaded, has text) is a solid line broken by the word GAS at regular distances. MYDASH (made with Create) has a dash, a dot, a dash and so on." caption="The four linetypes a new drawing has, then PHANTOM and GAS_LINE loaded, and MYDASH made with Create." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **?** | Lists linetypes. Musa CAD asks `Enter linetype(s) to list <*>:`. Press <kbd>Enter</kbd> for all, or type a name with `*` or `?` in it, such as `D*`. Each line shows the name and a description. |
+| **Load** (`L`) | Brings linetypes into the drawing. See below. |
+| **Create** (`C`) | Makes a linetype from a pattern you type. See below. |
+| **Set** (`S`) | Chooses the linetype for new objects. |
+
+## Load
+
+Musa CAD asks `Enter linetype(s) to load:`. Type a name, or a name with `*` in it, such as `PHANTOM*` or `*` for all. Then it asks which file to look in:
+
+```musacad
+Enter name of linetype file to search <musacad.lin>: ↵
+```
+
+- Press <kbd>Enter</kbd> to take the linetypes Musa CAD has of its own. These are BORDER, CENTER, DASHDOT, DASHED, DIVIDE, DOT, HIDDEN and PHANTOM, each also in a half-size (`2`, for example `PHANTOM2`) and a double-size (`X2`, for example `PHANTOMX2`) version, ACAD_ISO02W100 to ACAD_ISO15W100, and GAS_LINE, HOT_WATER_SUPPLY, FENCELINE1, FENCELINE2, TRACKS, BATTING and ZIGZAG. Their sizes are those of AutoCAD's `acad.lin`, or of `acadiso.lin` when [MEASUREMENT](/reference/system-variables/measurement/) is 1.
+- Type `acad.lin` or `acadiso.lin` to take Musa CAD's own set at that size.
+- Type the name of a `.lin` file, with its path or as it is in the drawing's folder or the `support` folder, to read the linetypes from that file. An AutoCAD `.lin` file works as it is. A name that is found nowhere says `Cannot find a linetype file NAME.` and asks again.
+
+Musa CAD says `Linetype NAME loaded.` for each one. A name that matches nothing says `No linetype matching NAME found.`
+
+A linetype can already be there. `Continuous` is always loaded: Musa CAD says `Linetype Continuous is already loaded.` `Dashed`, `Center` and `Hidden` are loaded in every drawing too, and for those, and for any you loaded before, Musa CAD asks `Linetype NAME is already loaded.  Reload it? <Y>:`. **Yes** takes the definition from the file, **No** keeps the old one.
+
+A linetype stays in the drawing you loaded it into, and is saved with it. A new drawing starts with only Continuous, Dashed, Center and Hidden. A drawing has room for 252 loaded linetypes.
+
+## Create
+
+```musacad
+Command: -LT
+Enter an option [?/Create/Load/Set]: C
+Enter name of linetype to create: MYDASH
+Descriptive text: Dash, gap, dot, gap
+Enter linetype pattern (on next line):
+A,10,-5,0,-5
+Linetype MYDASH created and loaded.
+```
+
+After `A,` type the lengths separated by commas. A positive number is a dash, a negative number is a gap, and `0` is a dot. The pattern repeats along the line. This one is a dash 10 long, a gap of 5, a dot, and a gap of 5. The lengths are at LTSCALE 1; see [LTSCALE](/reference/commands/ltscale/).
+
+The name cannot be one of the built-in four: `Linetype Hidden is built in.` A name with a space or one of `, * ? < > / \ " : ; | = ` in it says `Invalid linetype name.` A pattern with no lengths says `Enter the dash (positive), gap (negative) and dot (0) lengths, separated by commas.` Each asks again.
+
+## Set
+
+```musacad
+Command: -LT
+Enter an option [?/Create/Load/Set]: S
+Specify linetype name or [?] <BYLAYER>: ?
+Linetypes: BYLAYER, Continuous, Dashed, Center, Hidden
+Specify linetype name or [?] <BYLAYER>: Dashed
+```
+
+You can type `BYLAYER` (new objects follow their layer), `BYBLOCK` (they follow the block they end up in), or the name of a loaded linetype. A name that is not loaded says `Linetype NAME is not loaded: Continuous, Dashed, Center or Hidden.` with every loaded linetype in the list, and asks again.
+
+This is the same setting as [CELTYPE](/reference/system-variables/celtype/). Objects already in the drawing keep their linetype. Change them with [CHPROP](/reference/commands/chprop/) or the Properties palette.
+
+## Good to know
+
+- Linetypes that have letters in them, such as GAS_LINE and HOT_WATER_SUPPLY, are drawn with those letters, in Musa CAD's own font. FENCELINE1, FENCELINE2, TRACKS, BATTING and ZIGZAG are drawn with their shapes.
+- The chosen linetype is not saved with the drawing and not kept between sessions. The linetypes you loaded are.
+- How long the dashes are depends on [LTSCALE](/reference/commands/ltscale/) and [CELTSCALE](/reference/system-variables/celtscale/).
+
+## Compared with AutoCAD
+
+The four options are the same as in AutoCAD's -LINETYPE, and AutoCAD's `acad.lin` file loads as it is. You do not need AutoCAD's files, because Musa CAD has its own set to load.
+
+## Next
+
+- Pick the linetype in a window with [LINETYPE](/reference/commands/linetype/).
+- Set the scale of the dashes with [LTSCALE](/reference/commands/ltscale/).
+- Set the colour and lineweight of new objects with [-COLOR](/reference/commands/dash-color/) and [-LWEIGHT](/reference/commands/dash-lweight/).

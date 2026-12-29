@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "NAVBAR"
-description: "The NAVBAR command in Musa CAD: Show or hide the navigation bar: Pan and the Zoom tools at the drawing's right edge. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The NAVBAR command in Musa CAD shows or hides the navigation bar, a column of buttons at the right edge of the drawing for Pan and the Zoom tools."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "NAVBAR"
-tableOfContents: false
 ---
+
+NAVBAR shows or hides the **navigation bar**, a column of buttons at the right edge of the drawing. The buttons start the Pan and Zoom commands, so you can reach them with one click.
+
+## How it works
+
+Type `NAVBAR` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: NAVBAR
+Enter an option [ON/OFF] <ON>: ↵
+```
+
+<kbd>Enter</kbd> and `ON` show the bar. `OFF` hides it. Anything else says `Enter ON or OFF.`
+
+You can also click **Navigation Bar** in the **Viewport Tools** panel of the **View** tab.
+
+## The buttons
+
+From the top:
+
+| Button | What it does |
+|---|---|
+| **Pan** | Starts [PAN](/reference/commands/pan/). |
+| **Zoom Extents** | Fits the whole drawing on screen. |
+| **Zoom Window** | Asks for two corners and fills the screen with that rectangle. |
+| **Zoom Object** | Fits the selected objects. |
+| **Zoom Previous** | Goes back to the previous view. |
+| **Zoom In** | Makes everything look twice as big. |
+| **Zoom Out** | Makes everything look half as big. |
+
+Each button runs [ZOOM](/reference/commands/zoom/) with the matching option, so the command line shows what it did.
+
+## Next
+
+- Zoom by typing with [ZOOM](/reference/commands/zoom/).
+- Move the view with [PAN](/reference/commands/pan/).
+- Read about the rest of the window in [A tour of the interface](/get-started/interface-tour/).

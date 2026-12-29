@@ -1,15 +1,77 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DATAEXTRACTION"
-description: "The DATAEXTRACTION (DX, EATTEXT) command in Musa CAD: Count blocks by their attributes, or objects by their properties, into a table or a CSV file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DATAEXTRACTION (DX, EATTEXT) command in Musa CAD counts blocks and reads their attributes, or lists objects with their properties, into a table in the drawing, a CSV file or both. Use it for parts lists, bills of materials and quantity counts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DATAEXTRACTION"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import dataextractionWindow from '../../../../assets/screenshots/dataextraction-window.png';
+
+DATAEXTRACTION collects information from the drawing and puts it in a table. Use it to count how many of each block you have, with their attribute values, for a parts list. Or use it to list objects with their layer, length and area, for a quantity take-off. The result can be a table in the drawing, a CSV file for a spreadsheet, or both.
+
+## How it works
+
+Type `DX` and press <kbd>Enter</kbd>. The **Data Extraction** window opens. It shows the rows as you choose what to extract. Click **OK**, then click where the table goes.
+
+<Screenshot src={dataextractionWindow} alt="The Data Extraction window. On the left: From The whole drawing, Objects Blocks, and a list of properties to tick, such as Layer, Color, Length, Area and Position X. On the right, a preview table with the columns Count, Name, PART and MAKER, and three rows for the block TAG with the values P-100, P-117 and P-204. Under it are the boxes Block attributes, Count equal rows as one, Place a table in the drawing and Write a CSV file, then Save Settings..., Load Settings..., OK and Cancel." caption="Data Extraction with a preview of the block attributes." capturedWith="0.12.0" />
+
+```musacad
+Command: DX
+(the Data Extraction window opens; choose what to extract, click OK)
+Specify insertion point: (click a point)
+3 rows extracted into a table.
+```
+
+The picture on the [TABLE](/reference/commands/table/) page shows a table made this way, from a block with two attributes.
+
+## The Data Extraction window
+
+| Part of the window | What it does |
+|---|---|
+| **From** | **The whole drawing** or **The selected objects**. The second choice is available when objects were selected before you started. |
+| **Objects** | **Blocks** lists the block references: their names and their attributes. **All objects** lists every object, by kind, such as Line or Circle. |
+| **Properties** | The properties to list as columns. Tick the ones you want: Layer, Color, Linetype, Lineweight, Length, Area, Radius, Diameter, Position X, Position Y, Rotation, Scale X, Scale Y, Text, Style, Height and Pattern. With **All objects**, Layer, Length and Area are ticked for you if nothing is. |
+| **Block attributes** | Adds a column for each attribute tag of the blocks. On to start with. |
+| **Count equal rows as one** | Joins rows that are the same into one row with a **Count**. Lengths and areas of the joined rows are added up. On to start with. |
+| The grid on the right | A preview of the table, as you change the settings. It shows the first 200 rows. Below it, the number of rows, or `Nothing to extract.` |
+| **Place a table in the drawing** | Asks for an insertion point after **OK** and puts the table there. |
+| **Write a CSV file** and **Browse...** | Also writes the rows to a CSV file. |
+| **Save Settings...** and **Load Settings...** | Keep your choices in a `.json` file, to use in another drawing or give to someone. |
+
+**OK** needs at least one row, and either the table or the CSV file ticked. Without either, Musa CAD says `Choose a table, a CSV file, or both.`
+
+Your choices are remembered for next time.
+
+## What is in the table
+
+- The first row holds the column names: **Count** (if equal rows are joined), **Name**, then the properties you chose, then one column for each attribute tag.
+- For blocks, **Name** is the block's name. A dynamic block counts under its original name. Blocks whose name starts with `*` are left out.
+- For all objects, **Name** is the kind of object, and the rows are sorted by it.
+- Rows are joined when their name, their attribute values and the properties that are not added up are the same. Length and Area are added up, and do not keep rows apart.
+- A table of the result has a header row and no title row.
+- A table in the drawing can have up to 65,535 rows and columns, counting the header row. If the result is bigger, no table is made and Musa CAD says so: `no table created because the result exceeds 65,535 rows or columns`. A CSV file is still written. Choose the CSV file, or extract fewer objects.
+
+## Good to know
+
+- With no blocks in the drawing, **Blocks** shows `Nothing to extract.` Use **All objects** to list other objects.
+- Extracting changes nothing in the drawing, except for the new table.
+- A table made this way is a normal table. Edit it with [TABLEEDIT](/reference/commands/tableedit/) or export it with [TABLEEXPORT](/reference/commands/tableexport/).
+- The table uses the current table style. See [TABLESTYLE](/reference/commands/tablestyle/).
+- The command in a script file or at the command line is [-DATAEXTRACTION](/reference/commands/dash-dataextraction/).
+
+## Compared with AutoCAD
+
+AutoCAD's extraction template files (`.dxe`) are not used. **Save Settings...** and **Load Settings...** keep your choices in a `.json` file of Musa CAD's own.
+
+## Next
+
+- Do the same at the command line with [-DATAEXTRACTION](/reference/commands/dash-dataextraction/).
+- Put attributes in a block with [ATTDEF](/reference/commands/attdef/).
+- Insert an empty table with [TABLE](/reference/commands/table/).

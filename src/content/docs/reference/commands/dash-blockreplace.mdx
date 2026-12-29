@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-BLOCKREPLACE"
-description: "The -BLOCKREPLACE command in Musa CAD: Replace every reference of one block by another, at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -BLOCKREPLACE command in Musa CAD replaces every copy of one block with another block by typing the two block names at the command line, with no window. The copies keep their place, size, angle and attribute values."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-BLOCKREPLACE"
-tableOfContents: false
 ---
+
+-BLOCKREPLACE does what [BLOCKREPLACE](/reference/commands/blockreplace/) does, but you type the names of the blocks instead of choosing them from lists. Use it in scripts, or when you know the names. The rules for what is kept and what changes are the same, and are described there.
+
+## How it works
+
+Type `-BLOCKREPLACE` and press <kbd>Enter</kbd>. Type the name of the block to be replaced, then the name of the block that replaces it.
+
+```musacad
+Command: -BLOCKREPLACE
+Enter the name of the block to be replaced: SQ
+Enter the name of the replacement block: RND
+3 references of "SQ" replaced by "RND".
+```
+
+Every copy of `SQ` in the drawing becomes a copy of `RND`, at the same insertion point, scale and angle, with the same layer and colour. Copies inside other blocks are replaced as well. See the picture on the [BLOCKREPLACE](/reference/commands/blockreplace/) page.
+
+## Good to know
+
+- <kbd>Enter</kbd> with nothing typed at either prompt ends the command.
+- Names are not case sensitive: `sq` finds `SQ`.
+- A name that is not a block says `Block "NOPE" not found.` Both names are checked after you give the second one.
+- The same name twice says `A block cannot replace itself.`
+- With fewer than two blocks in the drawing, Musa CAD says `The drawing needs two blocks for one to replace the other.` before it asks anything.
+- A one-copy result reads `1 reference of "DOT" replaced by "TAG".` and no copies reads `0 references of "SQ" replaced by "RND".`
+- The old block stays in the drawing, unused.
+
+## Next
+
+- Choose the blocks from lists with [BLOCKREPLACE](/reference/commands/blockreplace/).
+- Type a block's name to edit it with [-BEDIT](/reference/commands/dash-bedit/).
+- Place blocks with [INSERT](/reference/commands/insert/).

@@ -1,15 +1,131 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SELECT"
-description: "The SELECT command in Musa CAD: Select objects with AutoCAD's keywords (Window, Crossing, Fence, WPolygon, ALL, Last, Previous ...); the set stays for the next command. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SELECT command in Musa CAD selects objects with every selection method: click, window, crossing, fence, polygon, lasso, ALL, Last, Previous and Group. The selected set stays ready for the next command."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SELECT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SELECT chooses objects and leaves them selected, ready for the next command. Most commands that change objects, such as [MOVE](/reference/commands/move/) or [ERASE](/reference/commands/erase/), ask `Select objects:` themselves. That prompt takes exactly the same methods. So this page is also the guide to selecting in Musa CAD.
+
+## How it works
+
+Type `SELECT` and press <kbd>Enter</kbd>. Choose objects as often as you like, in any mix of methods. Press <kbd>Enter</kbd> when you have enough.
+
+```musacad
+Command: SELECT
+Select objects: (click a line)
+1 found.
+Select objects: W
+Specify first corner: (click)
+Specify opposite corner: (click)
+1 found, 2 total.
+Select objects: ↵
+```
+
+`found` counts what the last step found. `total` is what is selected now. The objects stay selected. Start [MOVE](/reference/commands/move/) next and it uses them without asking.
+
+## Selecting with the mouse
+
+You do not have to type a keyword. At the `Select objects:` prompt, and also with no command running, you can do this with the mouse.
+
+**Click.** Click one object. The object has to be within a few pixels of the cursor. That distance is [PICKBOX](/reference/system-variables/pickbox/). If several objects lie on top of each other, a small list can offer them all. See [SELECTIONCYCLING](/reference/system-variables/selectioncycling/).
+
+**Window.** A window selects the objects that lie completely inside it. An object that is only partly inside is left out.
+
+**Crossing.** A crossing box selects the objects inside it and also every object it touches.
+
+**Lasso.** Press on empty space and drag. By default ([PICKDRAG](/reference/system-variables/pickdrag/) is `2`) you draw a freehand shape. When you let go, it closes. If you drag to the right at first, it is a window lasso. If you drag to the left, it is a crossing lasso. While you draw, press <kbd>Space</kbd> to change between window, crossing and fence. A fence is a line, and it selects only what it crosses.
+
+**Two clicks.** Click on empty space, move the cursor and click again at the opposite corner. The rectangle is a window if the second corner is to the right of the first, and a crossing box if it is to the left. This needs [PICKAUTO](/reference/system-variables/pickauto/) to be `1`, which is the starting value. Set PICKDRAG to `0` or `1` and pressing and dragging draws the same rectangle.
+
+<Figure id="cmd-select" alt="Two copies of the same drawing: a circle, a short line under it, a long horizontal line that runs out through the right side of a red rectangle, and a small rectangle outside. On the left, a window: the circle and the short line, which lie completely inside the red rectangle, are blue, and the long line and the small rectangle are black. On the right, a crossing box: the circle, the short line and the long line that crosses the rectangle's edge are blue, and the small rectangle is black." caption="The same frame as a window selects two objects. As a crossing box it also selects the line that only touches it." />
+
+With the mouse, <kbd>Shift</kbd> and [PICKADD](/reference/system-variables/pickadd/) decide whether a click adds to what is selected or starts again. <kbd>Esc</kbd> cancels a box or lasso you have started. With no command running, <kbd>Ctrl</kbd>+<kbd>A</kbd> selects everything and <kbd>Esc</kbd> clears the selection.
+
+## Keywords you can type
+
+Type one of these at `Select objects:`. The letters in brackets are the short forms.
+
+| Keyword | What it does |
+|---|---|
+| **Window** (`W`) | Asks `Specify first corner:` and `Specify opposite corner:`. Selects what is completely inside. |
+| **Crossing** (`C`) | The same two corners. Selects what is inside or touched. |
+| **BOX** | The same two corners. It is a window if the second corner is to the right of the first, and a crossing box if it is to the left. |
+| **ALL** | Selects every object you can select. |
+| **Fence** (`F`) | Click points to draw a line through the objects, and press <kbd>Enter</kbd>. Selects what the line crosses. Type `U` to take back the last point. |
+| **WPolygon** (`WP`) | Click the corners of a shape with three or more sides, and press <kbd>Enter</kbd>. Selects what is completely inside. |
+| **CPolygon** (`CP`) | The same, but selects what is inside or touched. |
+| **Group** (`G`) | Asks `Enter group name:` and selects every member of that group. See [GROUP](/reference/commands/group/). |
+| **Last** (`L`) | Selects the newest object in the drawing. |
+| **Previous** (`P`) | Selects the set the last command that changed objects worked on. See below. |
+| **Add** (`A`) | Goes back to adding objects. This is how every selection starts. |
+| **Remove** (`R`) | The prompt becomes `Remove objects:`. What you select now is taken out of the selection. |
+| **Undo** (`U`) | Takes back the last selection step and prints how many are selected, for example `2 total.` With no steps left it says `Nothing to undo.` |
+| **SIngle** (`SI`) | The next selection, one pick or one window, ends the prompt at once, without <kbd>Enter</kbd>. |
+| **Multiple** (`M`), **AUto** (`AU`) | Accepted, and they change nothing. Selecting several times is already the way it works. |
+| A point, like `5,3` | Picks the object at that point, as a click does. |
+| <kbd>Enter</kbd> | Ends the selection. |
+
+Both a full word and a short form work, and capital letters do not matter. A word Musa CAD does not know says `Expects a point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Add/Remove/Multiple/Previous/Undo/AUto/SIngle`.
+
+### Window, crossing and polygon by typing
+
+```musacad
+Command: SELECT
+Select objects: CP
+First polygon point or pick/drag cursor: (click the first corner)
+Specify endpoint of line or [Undo]: (click the second corner)
+Specify endpoint of line or [Undo]: (click the third corner)
+Specify endpoint of line or [Undo]: ↵
+2 found.
+Select objects: ↵
+```
+
+For a fence, the prompts are `Specify first fence point or pick/drag cursor:` and `Specify next fence point or [Undo]:`. A fence needs two points. A polygon needs three. Fewer points select nothing.
+
+### Taking objects out
+
+```musacad
+Command: SELECT
+Select objects: ALL
+4 found.
+Select objects: R
+Remove objects: (click the circle)
+1 found, 1 removed, 3 total.
+Select objects: ↵
+```
+
+You can remove with a click, Window, Crossing, Fence, a polygon, Group or Last. In 0.12.0, ALL and Previous add objects even after `R`.
+
+### What Previous means
+
+Previous is the set the last command that changed objects worked on, as it is after the change. After [ERASE](/reference/commands/erase/), which leaves nothing selected, it is what ERASE removed.
+
+## What cannot be selected
+
+Objects on a layer that is off, frozen or locked cannot be selected, whatever the method. Neither can hidden objects (see [HIDEOBJECTS](/reference/commands/hideobjects/)) or objects in the other space. If you are in model space, the objects on a layout are not selectable, and the other way round.
+
+## Good to know
+
+- A click on one object of a group selects the whole group, while [PICKSTYLE](/reference/system-variables/pickstyle/) is on.
+- Selecting before you start a command works when [PICKFIRST](/reference/system-variables/pickfirst/) is `1`.
+- [SELECTIONPREVIEW](/reference/system-variables/selectionpreview/) shows what a box would select before you finish it.
+- Press <kbd>Esc</kbd> at `Select objects:` to cancel the command.
+
+## Compared with AutoCAD
+
+The keywords are the ones AutoCAD uses. A press-and-drag on empty space draws a freehand lasso by default, as in recent AutoCAD, and PICKDRAG changes that.
+
+## Next
+
+- Select by type and property in a window with [QSELECT](/reference/commands/qselect/).
+- Select everything that matches what you already selected with [SELECTSIMILAR](/reference/commands/selectsimilar/).
+- Tie objects together into one with [GROUP](/reference/commands/group/).

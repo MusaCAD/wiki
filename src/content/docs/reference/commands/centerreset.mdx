@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CENTERRESET"
-description: "The CENTERRESET command in Musa CAD: Give center marks and centerlines their usual size again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CENTERRESET command in Musa CAD gives centre marks and centre lines their usual size again: a mark is half the arrow size of the current dimension style, and a centre line reaches 3.5 units past its lines."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CENTERRESET"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A centre mark is sized from the arrow size of the dimension style at the moment you make it. If you change the arrow size later, the marks that are already there keep their old size. CENTERRESET resizes the ones you select to the size they would get now.
+
+## How it works
+
+Type `CENTERRESET` and press <kbd>Enter</kbd>. Select the centre marks or centre lines and press <kbd>Enter</kbd>.
+
+```musacad
+Command: DIMASZ
+Enter new value for DIMASZ <10.0000>: 4
+DIMASZ set in "Standard".
+Command: CENTERRESET
+Select center marks or centerlines to reset: (select the marks, then press Enter)
+2 found.
+1 object reset.
+```
+
+<Figure id="cmd-centerreset" alt="Two circles of the same size, labelled before and after, each with a centre mark and four centre lines. On the left the cross and the gaps are large, made with an arrow size of 10. On the right the cross is much smaller and the lines are closer to the edge, after the arrow size was changed to 4 and CENTERRESET was used." caption="The mark on the right was made with an arrow size of 10 and then reset with an arrow size of 4." />
+
+## What the usual size is
+
+| Object | Usual size |
+|---|---|
+| Centre mark | The cross is half the arrow size of the current dimension style, each way from the centre. The centre lines start one arrow size out and reach half an arrow size past the edge. |
+| Centre line | It reaches 3.5 units past each end. |
+
+Only centre marks and centre lines are reset. If you select anything else with them, it is left alone, and the message counts only those that were reset, for example `1 object reset.` or `0 objects reset.`
+
+If you have already selected objects before you type the command, CENTERRESET uses them and does not ask.
+
+## Good to know
+
+- The marks keep following their objects. Only the size changes.
+- The size comes from the arrow size of the current style when you run the command, set with [DIMASZ](/reference/system-variables/dimasz/) or in [DIMSTYLE](/reference/commands/dimstyle/).
+- Each use is one undo step.
+- It does not change [DIMCENTER](/reference/commands/dimcenter/) marks. Those are plain lines.
+
+## Compared with AutoCAD
+
+The prompt and the idea are the same as AutoCAD's.
+
+## Next
+
+- Add a centre mark with [CENTERMARK](/reference/commands/centermark/).
+- Cut the link to the circle with [CENTERDISASSOCIATE](/reference/commands/centerdisassociate/).
+- Draw a centre line with [CENTERLINE](/reference/commands/centerline/).

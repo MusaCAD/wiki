@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYOUT"
-description: "The LAYOUT (LO) command in Musa CAD: Layouts (paper space sheets): Copy, Delete, New, Rename, Set, ?. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYOUT (LO) command in Musa CAD makes, copies, renames, deletes and switches layouts, the paper space sheets you put viewports, title blocks and notes on before plotting."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYOUT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A **layout** is a sheet of paper. You draw the model at full size in model space, then lay it out on a layout: add a border, a title block, notes, and viewports that show the model at a scale. LAYOUT makes and manages these sheets. A layout is also called paper space.
+
+## How it works
+
+The tabs under the drawing area switch between **Model** and your layouts. Click a tab to go there. Right-click the tabs for **New layout**, **Rename** and **Delete**.
+
+At the command line, type `LO` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: LO
+Enter layout option [Copy/Delete/New/Rename/Set/?] <Set>: N
+Enter new layout name: Plan
+Layout "Plan" created.
+Command: LO
+Enter layout option [Copy/Delete/New/Rename/Set/?] <Set>: S
+Enter layout to make current (or Model) <Layout1>: Plan
+Layout "Plan".
+```
+
+A new drawing has two layouts, `Layout1` and `Layout2`. A layout you make is empty, with an A4 landscape sheet (297 by 210 mm). Add a viewport with [MVIEW](/reference/commands/mview/).
+
+<Figure id="cmd-layout" alt="A sheet with a thick border. Inside is a rectangular viewport that shows a floor plan: a rectangle with a dividing line, a blue small rectangle and a blue circle. Below the viewport is the title Floor plan, level 1, and a note that this is layout Plan, A4 landscape, and that the box is a viewport onto model space." caption="A layout called Plan: the sheet border, a title, and a viewport onto the model." />
+
+## Options
+
+| Option | Asks | What it does |
+|---|---|---|
+| **Set** (`S`, or <kbd>Enter</kbd>) | `Enter layout to make current (or Model) <Layout1>:` | Switches to that layout, or to `Model`. The name is not case sensitive. An unknown name says `No such layout.` The default is the first layout. |
+| **New** (`N`) | `Enter new layout name:` | Makes an empty layout. Says `Layout "Plan" created.` |
+| **Copy** (`C`) | `Enter name of layout to copy:` then `Enter layout name for copy:` | Makes a copy with everything on the sheet, the viewports too. Says `Layout "B" copied from "Plan" (3 object(s)).` |
+| **Rename** (`R`) | `Enter name of layout to rename:` then `Enter new layout name:` | Says `Layout "Layout1" renamed to "Plan".` |
+| **Delete** (`D`) | `Enter name of layout to delete:` | Deletes a layout with nothing on it. Says `Layout "Plan" deleted.` |
+| `?` | | Lists them: `Layouts: Model, Layout1, Layout2`. The prompt comes back. |
+
+## Messages
+
+- A name that is empty, is `Model`, or is used by another layout says `LAYOUT: a new layout needs a name no other layout (or Model) has.` Copy and Rename say the same in their own words.
+- A drawing holds at most 15 layouts: `LAYOUT: a drawing holds at most 15 layouts.`
+- A name that does not exist says `LAYOUT: no layout named "x".`
+- A layout with objects cannot be deleted: `LAYOUT: "Plan" holds 1 object(s); erase them first.` A viewport counts as an object, so erase the viewports too.
+- A drawing always keeps one layout: `LAYOUT: a drawing keeps at least one layout.`
+
+## Good to know
+
+- The layout names are shown on the tabs and saved in the drawing, with the sheet size.
+- Musa CAD saves which space was current, model or a layout. When you plot with `musacad --plot`, it plots that one, so set the layout you want, save, and then plot.
+- To get from the model into a viewport and back, see [MSPACE](/reference/commands/mspace/) and [PSPACE](/reference/commands/pspace/). To go back to the model, type [MODEL](/reference/commands/model/).
+- [LAYOUTMERGE](/reference/commands/layoutmerge/) moves the objects of one layout onto another.
+- The sheet's size and plot settings belong to the layout's page setup. See [PAGESETUP](/reference/commands/pagesetup/).
+
+## Compared with AutoCAD
+
+The options are AutoCAD's, minus **Template** and **SAveas**. In Musa CAD, **Delete** refuses a layout that has objects on it, and a new layout starts empty, with no viewport.
+
+## Next
+
+- Add a viewport to the sheet with [MVIEW](/reference/commands/mview/).
+- Plot the sheet with [PLOT](/reference/commands/plot/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

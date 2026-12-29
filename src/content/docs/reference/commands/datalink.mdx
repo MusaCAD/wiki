@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DATALINK"
-description: "The DATALINK (DL) command in Musa CAD: Open the Data Link Manager: links from tables to CSV files of data. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DATALINK (DL) command in Musa CAD opens the Data Link Manager, where you link a table in the drawing to a CSV file or an Excel workbook, so the table can be filled from the spreadsheet and updated when the spreadsheet changes."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DATALINK"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import datalinkWindow from '../../../../assets/screenshots/datalink-window.png';
+
+A data link is a name for a file of data: a CSV file or an Excel workbook. DATALINK makes and manages these links. A table made from a link takes its rows and columns from the file, so you keep the numbers in the spreadsheet and show them on the sheet as a table. Use it for a parts list, a schedule or a revision list that someone else maintains.
+
+## How it works
+
+1. Type `DL` and press <kbd>Enter</kbd>. The **Data Link Manager** opens.
+2. Press **New Data Link...**, type a name and choose the file. Set the link options and close the window.
+3. Type `TB`. In the **Insert Table** window, choose **From a data link**, pick your link in the list and click **OK**. Click where the table goes. See [TABLE](/reference/commands/table/).
+4. When the file changes, run [DATALINKUPDATE](/reference/commands/datalinkupdate/) to read it again.
+
+<Screenshot src={datalinkWindow} alt="The Data Link Manager: an empty list headed Data links (Excel workbooks and CSV files), and the buttons New Data Link..., Change File..., Link Options..., Delete and Close." caption="The Data Link Manager before any link is made." capturedWith="0.12.0" />
+
+The links belong to the drawing and are saved in the `.musa` file.
+
+## The Data Link Manager
+
+The window lists the data links of the drawing. Under the list it shows the file of the selected link, its sheet and its cells.
+
+| Button | What it does |
+|---|---|
+| **New Data Link...** | Asks for a name, then for the file, then for the link options. A name already in use says `There is a data link named "NAME" already.` |
+| **Change File...** | Points the selected link at another file, then asks for the link options again. |
+| **Link Options...** | Changes the sheet and the cells of the selected link. |
+| **Delete** | Removes the selected link. Tables made from it keep their cells, but are no longer linked. |
+
+The file window shows `.xlsx` and `.csv` files, and also text files and all files. A CSV file is what a spreadsheet program saves with **Save As > CSV**.
+
+**Link Options** ask what part of the file to use:
+
+- For an Excel workbook, **Select the Excel sheet to link to**. The first sheet is the default.
+- **Link entire sheet** (or **Link entire file** for a CSV file) uses all the cells.
+- **Link to range** uses only the cells you give, such as `A1:D10`.
+
+The command line says `Data link "NAME": PATH.` when you make or change a link, and `Data link "NAME" deleted.` when you delete one.
+
+## Good to know
+
+- A CSV file can be UTF-8 with or without a byte order mark. Empty rows are kept, and a quoted cell can hold line breaks.
+- A linked table can have up to 65,535 rows and columns. A file or a range that is bigger says `Data link "NAME": the table exceeds 65,535 rows or columns. Choose a smaller linked range.` and the table is not made or changed.
+- A table that cannot be read says `Data link "NAME": cannot read PATH.`
+- A CSV file with a bad line leaves the existing table as it was.
+- Writing a table back, with the **Write data link** option of DATALINKUPDATE, works only for a whole CSV file. A workbook, or a link to a range of cells, is read only.
+- A table made from a link is a table like any other, and you can edit its cells. The next update puts the file's text back.
+
+## Next
+
+- Insert a table from a link with [TABLE](/reference/commands/table/).
+- Read the files again with [DATALINKUPDATE](/reference/commands/datalinkupdate/).
+- Write a table to a new CSV file with [TABLEEXPORT](/reference/commands/tableexport/).

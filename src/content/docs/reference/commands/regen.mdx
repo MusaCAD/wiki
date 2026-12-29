@@ -1,15 +1,39 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REGEN"
-description: "The REGEN (DIMREGEN, RE, REA, REGENALL, R, REDRAW, RA, REDRAWALL) command in Musa CAD: Redraw the dimensions (with the drawing). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REGEN (RE) command in Musa CAD rebuilds and redraws the drawing on screen from the drawing data. REGENALL, REDRAW, REDRAWALL and DIMREGEN do the same."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REGEN"
-tableOfContents: false
 ---
+
+REGEN rebuilds everything you see from the data in the drawing and draws it again. Musa CAD already updates the picture as you work, so you will seldom need it. Try it if something on screen looks out of date.
+
+## How it works
+
+Type `RE` and press <kbd>Enter</kbd>. There is nothing to answer.
+
+```musacad
+Command: RE
+Regenerating model.
+```
+
+## Good to know
+
+- REGEN only redraws. It does not change the drawing, so there is nothing for [U](/reference/commands/u/) to undo.
+- These commands all run the same regeneration: `REGENALL`, `REDRAW`, `REDRAWALL` and `DIMREGEN`. `REA`, `R` and `RA` are short names for them too.
+- It does not change the view. To change the view, use [ZOOM](/reference/commands/zoom/).
+- Changing the linetype scale with [LTSCALE](/reference/commands/ltscale/) already regenerates the drawing and says the same message.
+
+## Compared with AutoCAD
+
+In AutoCAD, REGEN, REGENALL and REDRAW are different commands. In Musa CAD they are one command.
+
+## Next
+
+- Change the view with [ZOOM](/reference/commands/zoom/) or [PAN](/reference/commands/pan/).
+- Change how dashed lines look with [LTSCALE](/reference/commands/ltscale/).

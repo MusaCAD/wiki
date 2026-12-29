@@ -1,15 +1,45 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TABLEEDIT"
-description: "The TABLEEDIT command in Musa CAD: Edit the text of a table cell. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TABLEEDIT command in Musa CAD edits the text of one table cell. Pick the cell and type its new text in the Edit Table Cell window. Double-clicking a cell does the same."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TABLEEDIT"
-tableOfContents: false
 ---
+
+TABLEEDIT changes the text in one cell of a table. Use it to fill in a table you just placed with [TABLE](/reference/commands/table/), or to correct a part number.
+
+## How it works
+
+Type `TABLEEDIT` and press <kbd>Enter</kbd>. Click inside the cell. The **Edit Table Cell** window opens with the cell's text in a box. Type the new text and click **OK**.
+
+```musacad
+Command: TABLEEDIT
+Pick a table cell: (click the cell)
+(the Edit Table Cell window opens; type the text and click OK)
+Table cell edited.
+```
+
+A quicker way is to double-click the cell when no command is running. It opens the same window.
+
+The box takes several lines. Press <kbd>Enter</kbd> in it to start a new line in the same cell. A row grows to fit the lines in its cells. If you made the row taller yourself, it stays that tall.
+
+The text of a cell can use the usual codes, such as `%%d` for the degree sign, `%%p` for the plus-minus sign and `%%c` for the diameter sign, and it can hold a [field](/reference/commands/field/).
+
+## Good to know
+
+- Only the cell you click changes. The other cells, the column widths and the table style stay as they are.
+- A click on the table's border and not in any cell says `Pick inside a cell to edit it.` A click on nothing editable says `No editable text there.`
+- <kbd>Esc</kbd>, or **Cancel** in the window, leaves the cell as it was.
+- One edit is one undo step. [U](/reference/commands/u/) takes it back.
+- TABLEEDIT works only in the window. A script file cannot answer it: Musa CAD stops with `"Edit Table Cell" is a window, and there is none here.` To put text in a table from a script, make the table with [DATAEXTRACTION](/reference/commands/dash-dataextraction/) or from a data link.
+
+## Next
+
+- Insert a table with [TABLE](/reference/commands/table/).
+- Fill a table from your blocks with [-DATAEXTRACTION](/reference/commands/dash-dataextraction/).
+- Save a table as a spreadsheet file with [TABLEEXPORT](/reference/commands/tableexport/).

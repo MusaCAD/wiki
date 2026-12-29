@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PLAN"
-description: "The PLAN command in Musa CAD: The drawing seen from above, its extents in view. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PLAN command in Musa CAD shows the drawing from above with all of it in view. In a 2D drawing it fits everything on screen, the same as ZOOM Extents."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PLAN"
-tableOfContents: false
 ---
+
+PLAN looks at the drawing from straight above and brings all of it into view. Musa CAD drawings are flat, so you are always looking from above, and PLAN does the same as **Extents** in [ZOOM](/reference/commands/zoom/).
+
+## How it works
+
+Type `PLAN` and press <kbd>Enter</kbd>, then an option or <kbd>Enter</kbd>.
+
+```musacad
+Command: PLAN
+Enter an option [Current ucs/Ucs/World] <Current>: ↵
+```
+
+The view then fits everything in the drawing on screen.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Current ucs** (`C`) | The default. Fits the drawing in the view. |
+| **Ucs** (`U`) | Fits the drawing too, and says `The view stays level: it does not turn to a turned UCS.` |
+| **World** (`W`) | Fits the drawing in the view. |
+
+All three give the same view. Anything else says `Invalid option keyword.`
+
+## Good to know
+
+- The view never turns. If you have set a turned [UCS](/reference/commands/ucs/), the drawing stays level on screen.
+- Like ZOOM, PLAN only changes the view. It does not edit the drawing.
+
+## Compared with AutoCAD
+
+In AutoCAD, PLAN turns the view to face a 3D UCS. Musa CAD has no 3D view, so the options are there for compatibility and do not turn anything.
+
+## Next
+
+- Fit the drawing, a window, or the last view with [ZOOM](/reference/commands/zoom/).
+- Set your own coordinate system with [UCS](/reference/commands/ucs/).

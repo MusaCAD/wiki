@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FLATTEN"
-description: "The FLATTEN command in Musa CAD: Set the elevation and thickness of the selected polylines to 0. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The FLATTEN command in Musa CAD sets the elevation and thickness of selected polylines to zero, so that they lie flat in the drawing plane."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "FLATTEN"
-tableOfContents: false
 ---
+
+FLATTEN makes polylines flat. A polyline can sit above the drawing plane (its **elevation**) or have a height (its **thickness**). Use FLATTEN when a drawing from elsewhere has these, and you want everything at zero before you plot, measure or send it on.
+
+## How it works
+
+Type `FLATTEN` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Answer the question about hidden lines. Musa CAD says how many objects it changed.
+
+```musacad
+Command: FLATTEN
+Select objects to convert to 2d: (click the rectangle)
+1 found.
+Select objects to convert to 2d: ↵
+Remove hidden lines? <No>: ↵
+1 object flattened.
+```
+
+Here the rectangle was drawn with an elevation of 12 and a thickness of 5. [LIST](/reference/commands/list/) showed `elevation 12.0000` and `thickness 5.0000` before, and neither line after.
+
+If you select objects before you start FLATTEN, it uses them at once.
+
+## Options
+
+| Question | Answers |
+|---|---|
+| `Remove hidden lines? <No>:` | `No` or <kbd>Enter</kbd> flattens only. `Yes` also says `The drawing has no hidden lines to remove; everything stays.` Nothing is removed, because Musa CAD has no hidden lines to take out. Anything else says `Enter Yes or No.` |
+
+## Good to know
+
+- FLATTEN changes polylines. Other objects stay as they are.
+- Run it again on the same polyline and Musa CAD says `0 objects flattened.`, because nothing is left to change.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+- Make a polyline with an elevation or thickness with the **Elevation** and **Thickness** options of [RECTANGLE](/reference/commands/rectang/) and [PLINE](/reference/commands/pline/).
+
+## Next
+
+- Look at an object's elevation and thickness with [LIST](/reference/commands/list/).
+- Change properties of selected objects with [PROPERTIES](/reference/commands/properties/).
+- Clean up the drawing with [PURGE](/reference/commands/purge/).

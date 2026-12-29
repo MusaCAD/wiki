@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "XLIST"
-description: "The XLIST command in Musa CAD: List an object nested in a block reference or xref: what it is, the block, its layer, colour and linetype. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The XLIST command in Musa CAD lists an object that is inside a block reference or xref: what kind of object it is, the block it belongs to, and its layer, colour and linetype, without exploding the block."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "XLIST"
-tableOfContents: false
 ---
+
+XLIST tells you about one object inside a block or an xref. [LIST](/reference/commands/list/) on a block reference only describes the reference. XLIST looks inside it, so you can find out which layer a line of the block is on, or what colour it has, without exploding the block.
+
+## How it works
+
+Type `XLIST` and press <kbd>Enter</kbd>. Click the object inside the block.
+
+```musacad
+Command: XLIST
+Select nested xref or block object to list: (click a line of the block)
+Object: Line  Block name: UNIT  Layer: WALLS  Color: 255,0,0  Linetype: BYLAYER
+```
+
+The line has these parts:
+
+| Part | Meaning |
+|---|---|
+| **Object** | The kind of object: `Line`, `Circle`, `Arc`, `Polyline`, `Text`, `MText` or `Block Reference`. Other kinds say `Object`. |
+| **Block name** | The block that holds it. For an object inside an xref, this is the xref's name. |
+| **Layer** | The layer the object is on inside the block. |
+| **Color** | `BYLAYER`, or the red, green and blue numbers of its own colour, such as `255,0,0`. |
+| **Linetype** | `BYLAYER`, or the name of its own linetype. |
+
+The block is not changed. The object is not selected or copied.
+
+## Good to know
+
+- Click on the object, as you would to select it. A click on empty space, or on something that is not a block reference or an xref, says `Select an object inside a block reference.`
+- Press <kbd>Enter</kbd> or <kbd>Esc</kbd> to end the command without a click.
+- To copy an object out of a block, use [NCOPY](/reference/commands/ncopy/).
+
+## Next
+
+- Describe a whole object with [LIST](/reference/commands/list/).
+- Copy a nested object with [NCOPY](/reference/commands/ncopy/).
+- Change a block's objects in place with [REFEDIT](/reference/commands/refedit/).

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TXT2MTXT"
-description: "The TXT2MTXT command in Musa CAD: Convert the selected single-line text to one multiline text. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TXT2MTXT command in Musa CAD joins several single-line texts into one multiline text, the top line first. Use it to turn a stack of separate lines into one paragraph that you can edit, move and wrap as a whole."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TXT2MTXT"
-tableOfContents: false
 ---
+
+TXT2MTXT turns several single-line texts into one multiline text. Use it when a note was typed as a row of separate lines, one TEXT after another, and you want it to be one paragraph that you can edit, move and copy in one piece.
+
+## How it works
+
+Type `TXT2MTXT` and press <kbd>Enter</kbd>. Select the single-line texts and press <kbd>Enter</kbd>.
+
+```musacad
+Command: TXT2MTXT
+Select objects: (select the three lines)
+3 found.
+Select objects: ↵
+3 texts converted to 1 multiline text.
+```
+
+If texts are already selected when you start TXT2MTXT, it converts them at once.
+
+The lines go into the new text from the top of the drawing down, whatever order you made or selected them in. Two lines at the same height go left to right. Each line becomes one line of the new text.
+
+## What the new text looks like
+
+The new text is made from the **top** line, the one that is highest on the page:
+
+- It starts where the top line's top left corner was, and its first line is where the top line was.
+- It has the top line's height, its angle, its width factor, its layer, colour and other properties, and its font.
+- Its width is the width of the longest line.
+
+The lines below take their size from the top line, so lines that had other heights now have the same height.
+
+## Good to know
+
+- Only single-line text is joined. Other objects in the selection, such as lines or multiline text, are left as they are and stay selected. If the selection has no single-line text, Musa CAD says `TXT2MTXT: no single-line text in the selection.`
+- One text alone is converted to a multiline text. Musa CAD says `1 text converted to 1 multiline text.`
+- The single-line texts are removed and the multiline text takes their place.
+- The change is one undo step. [U](/reference/commands/u/) brings the separate lines back.
+- To edit the new text, use [TEXTEDIT](/reference/commands/textedit/).
+
+## Compared with AutoCAD
+
+TXT2MTXT is an Express Tools command in AutoCAD.
+
+## Next
+
+- Write paragraph text from the start with [MTEXT](/reference/commands/mtext/).
+- Change text already written with [TEXTEDIT](/reference/commands/textedit/).
+- Change the case of text with [TCASE](/reference/commands/tcase/).

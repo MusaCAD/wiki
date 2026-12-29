@@ -1,15 +1,41 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYULK"
-description: "The LAYULK command in Musa CAD: Unlock the layer of the object picked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYULK command in Musa CAD unlocks the layer of an object you click, so its objects can be selected and changed again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYULK"
-tableOfContents: false
 ---
+
+LAYULK unlocks the layer of an object you click. Use it when you locked a layer with [LAYLCK](/reference/commands/laylck/) and now need to edit its objects.
+
+## How it works
+
+Type `LAYULK` and press <kbd>Enter</kbd>. Click an object on the locked layer. The command unlocks that layer and ends.
+
+```musacad
+Command: LAYULK
+Select an object on the layer to be unlocked: (click a wall)
+Layer "Walls" has been unlocked.
+```
+
+## Good to know
+
+- An object on a locked layer can be clicked here, even though you cannot select it for editing. A layer that is off or frozen cannot be reached this way, because its objects are hidden.
+- A click with nothing under it says `No object found.`
+- It unlocks one layer each time. To unlock several, run it again, or use the **Unlock** option of [-LAYER](/reference/commands/dash-layer/) with a list of names.
+- Unlocking is a layer setting, not a drawing change, so [U](/reference/commands/u/) does not undo it. Use [LAYLCK](/reference/commands/laylck/) or [LAYERP](/reference/commands/layerp/).
+
+## Compared with AutoCAD
+
+AutoCAD's LAYULK also unlocks the layer of the object you pick.
+
+## Next
+
+- Lock a layer with [LAYLCK](/reference/commands/laylck/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).
+- Put the layer settings back as they were with [LAYERP](/reference/commands/layerp/).

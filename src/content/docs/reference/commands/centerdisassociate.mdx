@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CENTERDISASSOCIATE"
-description: "The CENTERDISASSOCIATE command in Musa CAD: Center marks and centerlines no longer follow the objects they are of. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CENTERDISASSOCIATE command in Musa CAD stops centre marks and centre lines from following the circle, arc or lines they were made for. The mark stays where it is when you move the object."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CENTERDISASSOCIATE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A centre mark made with [CENTERMARK](/reference/commands/centermark/), or a centre line made with [CENTERLINE](/reference/commands/centerline/), follows its object. Move the circle and the mark moves with it. CENTERDISASSOCIATE cuts that link. The mark or line stays as it is, even when the object moves or changes. Use it when a mark should stay at a fixed place.
+
+## How it works
+
+Type `CENTERDISASSOCIATE` and press <kbd>Enter</kbd>. Select the centre marks or centre lines and press <kbd>Enter</kbd>.
+
+```musacad
+Command: CENTERDISASSOCIATE
+Select center marks or centerlines to disassociate: (click the mark, then press Enter)
+1 found.
+1 object disassociated.
+```
+
+<Figure id="cmd-centerdisassociate" alt="Two circles that were both moved down by the same distance. The left circle has its centre mark with it, in the circle. The right circle was disassociated first, so its centre mark and centre lines were left behind at the old place, above the circle." caption="Both circles were moved down. The mark of the left one followed. The mark of the right one was disassociated and stayed." />
+
+You can select anything. Only centre marks and centre lines that follow their object are changed, and the message counts those. If none were, it says `0 objects disassociated.`
+
+If you have already selected objects before you type the command, CENTERDISASSOCIATE uses them and does not ask.
+
+## Good to know
+
+- The mark is still one object, and still has its usual look. It only stops following.
+- To make it follow again, use [CENTERREASSOCIATE](/reference/commands/centerreassociate/).
+- To give a mark back its usual size, use [CENTERRESET](/reference/commands/centerreset/).
+- Each use is one undo step.
+- A circle or line that has no centre mark is not affected.
+
+## Compared with AutoCAD
+
+The prompt and the idea are the same as AutoCAD's.
+
+## Next
+
+- Make it follow a circle again with [CENTERREASSOCIATE](/reference/commands/centerreassociate/).
+- Add a centre mark with [CENTERMARK](/reference/commands/centermark/).
+- Draw a centre line between two lines with [CENTERLINE](/reference/commands/centerline/).

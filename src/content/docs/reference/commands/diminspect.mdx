@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMINSPECT"
-description: "The DIMINSPECT command in Musa CAD: Make the selected dimensions inspection dimensions: a frame, a label and an inspection rate. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMINSPECT command in Musa CAD makes dimensions into inspection dimensions: it puts a frame, a label and an inspection rate round the value. How to add and remove them in the Inspection Dimension window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMINSPECT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+An inspection dimension tells the shop that this size must be checked. DIMINSPECT marks a dimension that way. It writes a frame round the value, a label on the left of it and an inspection rate on the right, for example `A | 60.00 | 100%`. The rate says how many of the parts are checked.
+
+## How it works
+
+Type `DIMINSPECT` and press <kbd>Enter</kbd>. Select the dimensions and press <kbd>Enter</kbd>. The **Inspection Dimension** window opens. Choose a shape, type a label and a rate, and click **OK**.
+
+```musacad
+Command: DIMINSPECT
+Select dimensions: (click the dimension, then press Enter)
+(in the Inspection Dimension window choose Round, tick Label and type A, tick Inspection rate and type 100%, then click OK)
+1 inspection dimension.
+```
+
+<Figure id="cmd-diminspect" alt="Four horizontal dimensions, each reading 60.00. The first is labelled Round: its value sits in a frame with round ends and a divider on each side, with the label A on the left and 100% on the right. The second, labelled Angular, has a frame with pointed ends, with the label B and 75%. The third, labelled None, has no frame: C, 60.00 and 50% sit side by side. The fourth is a plain dimension for comparison." caption="The three shapes, and an ordinary dimension for comparison." />
+
+## The Inspection Dimension window
+
+| Part | What it does |
+|---|---|
+| **Shape** | **Round** (a frame with round ends), **Angular** (a frame with pointed ends) or **None** (no frame, the parts sit side by side). |
+| **Label** | Tick it and type a label. It is written on the left of the value. |
+| **Inspection rate** | Tick it and type a rate, such as `100%`. It is written on the right of the value. |
+| **Remove Inspection** | Takes the inspection data off the selected dimensions and closes the window. |
+| **OK** and **Cancel** | **OK** applies the settings. **Cancel** changes nothing. |
+
+A part whose box is not ticked is left out. A framed dimension has a divider between its parts.
+
+The window shows the settings you used last, so the next time it opens with the same shape, label and rate.
+
+## Good to know
+
+- Without a window, for example in a script, use [-DIMINSPECT](/reference/commands/dash-diminspect/), which asks the same questions at the command line.
+- If you have already selected dimensions before you type the command, DIMINSPECT uses them and does not ask.
+- If none of the objects you selected is a dimension, Musa CAD says `No dimensions selected.`
+- Making or removing inspection data is one undo step.
+- Inspection data is saved in a Musa CAD drawing (.musa). It is not written to DXF in 0.12.0, so a DXF file shows the ordinary dimension.
+
+## Compared with AutoCAD
+
+The window has the same parts as AutoCAD's: a shape, a label, an inspection rate and **Remove Inspection**.
+
+## Next
+
+- Do the same at the command line with [-DIMINSPECT](/reference/commands/dash-diminspect/).
+- Change how a dimension's text reads with [DIMEDIT](/reference/commands/dimedit/).
+- Draw dimensions with [DIM](/reference/commands/dim/).

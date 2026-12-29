@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "WBLOCK"
-description: "The WBLOCK (W) command in Musa CAD: Write a block, or the whole drawing, to a .musa file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The WBLOCK (W) command in Musa CAD writes a block, or the whole drawing, to a .musa file of its own. Use it to share a symbol between drawings or to save a copy of the drawing. How to name the block and the file."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "WBLOCK"
-tableOfContents: false
 ---
+
+WBLOCK saves a block from the drawing as a file of its own, which you can open or insert into other drawings. Use it to build a library of symbols, such as doors and bolts, or to save a copy of the whole drawing under another name.
+
+## How it works
+
+Type `W` and press <kbd>Enter</kbd>. Type the name of a block, or press <kbd>Enter</kbd> for the whole drawing. Then type the name of the file to write.
+
+```musacad
+Command: W
+Enter name of existing block or [?/* (whole drawing)] <*>: HOUSE
+Specify output file (.musa): /home/user/symbols/house.musa
+Wrote 4 objects to /home/user/symbols/house.musa.
+```
+
+You can then bring the file into any drawing with [INSERT](/reference/commands/insert/): type its path at the block name prompt, or `~` to choose it in a window.
+
+WBLOCK does not open a window. Type the whole file name, with `.musa` at the end. The file is written with exactly the name you type.
+
+## Options
+
+| Answer | What it does |
+|---|---|
+| A block name | Writes that block. The name is not case sensitive. |
+| `*` or <kbd>Enter</kbd> | Writes the whole drawing. |
+| `?` | Lists the blocks in the drawing, such as `Blocks: "DOOR" "HOUSE"`, or says `No blocks defined.` The prompt then asks again. |
+
+## Good to know
+
+- For a block, the block's base point becomes the origin of the new file. When you insert the file, that point lands on the insertion point.
+- The count in the message is the objects written. For the whole drawing it is every object in the drawing.
+- A block name that is not in the drawing says `Block "NAME" not found.`
+- An empty file name says `A file name is required.` and asks again.
+- A file that cannot be written says `Wblock: could not write` followed by the path and the reason.
+- The drawing itself does not change. A block you write is still a block in the drawing.
+- A block that holds other blocks takes their definitions with it, so the file is complete on its own.
+- The block's layers go with it.
+
+## Compared with AutoCAD
+
+WBLOCK here has no window, and no option to write selected objects. Make a block of them first with [BLOCK](/reference/commands/block/), then write that. It writes `.musa` files, Musa CAD's own format. To save the whole drawing under a new name, use [SAVEAS](/reference/commands/saveas/).
+
+## Next
+
+- Make the block first with [BLOCK](/reference/commands/block/).
+- Bring a file into a drawing with [INSERT](/reference/commands/insert/).
+- Set the base point of a drawing with [BASE](/reference/commands/base/).

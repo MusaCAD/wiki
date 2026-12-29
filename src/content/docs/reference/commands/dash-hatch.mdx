@@ -1,15 +1,124 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-HATCH"
-description: "The -HATCH (-H) command in Musa CAD: Hatch at the command line: an internal point or the selected boundaries, with Properties. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -HATCH (-H) command in Musa CAD fills closed areas with a pattern, solid colour or gradient from the command line. It adds options that HATCH does not have: draw a boundary, a gap tolerance, island style, hatch origin, colour and layer."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-HATCH"
-tableOfContents: false
 ---
+
+-HATCH does the same job as [HATCH](/reference/commands/hatch/): it fills an area with a pattern. It also gives you more control. You can set a gap tolerance so an area that is not quite closed can still be filled, draw a boundary just for the hatch, choose how islands are treated, move the pattern's origin, and give the new hatch its own colour and layer. Use it when HATCH is not enough.
+
+## How it works
+
+Type `-H` and press <kbd>Enter</kbd>. Click inside a closed area. Click inside more areas if you like, then press <kbd>Enter</kbd> to finish.
+
+```musacad
+Command: -H
+Specify internal point or [Properties/Select objects/draW boundary/remove Boundaries/Advanced/DRaw order/Origin/ANnotative/hatch COlor/LAyer/Transparency]: P
+Enter a pattern name or [?/Solid/User defined/Gradient] <ANSI31>: ANSI37
+Specify a scale for the pattern <1.0000>: 2
+Specify an angle for the pattern <0>: 30
+Specify internal point or [Properties/Select objects/draW boundary/remove Boundaries/Advanced/DRaw order/Origin/ANnotative/hatch COlor/LAyer/Transparency]: (click inside the shape)
+Hatch created.
+Specify internal point or [Properties/Select objects/draW boundary/remove Boundaries/Advanced/DRaw order/Origin/ANnotative/hatch COlor/LAyer/Transparency]: ↵
+```
+
+The pattern, scale and angle work as they do in HATCH, so see its page for the list of patterns. `Solid` says `Solid hatch created.` instead of `Hatch created.` 
+If closed objects are selected when you start, -HATCH fills them at once and ends, as HATCH does.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Properties** (`P`) | Asks for the pattern, then its scale and angle. The same questions as **seTtings** in HATCH. |
+| **Select objects** (`S`) | Select closed objects to fill instead of clicking inside an area. Press <kbd>Enter</kbd> to fill them. |
+| **draW boundary** (`W`) | Draw a boundary point by point and fill it. See below. |
+| **remove Boundaries** (`B`) | Take an island out of the hatch you made last. See below. |
+| **Advanced** (`A`) | Island style, gap tolerance and other settings. See below. |
+| **Origin** (`O`) | Where the pattern starts from. See below. |
+| **hatch COlor** (`CO`) | Asks `Enter new color for new hatch objects or [. (use current)] <use current>:`. Type a colour number from 1 to 255. `BYLAYER`, `.` or <kbd>Enter</kbd> goes back to the current colour. A wrong value says `Enter a colour number from 1 to 255, BYLAYER or . for the current one.` |
+| **LAyer** (`LA`) | Asks `Enter layer name or [. (use current)] <use current>:`. New hatches go on that layer. `.` or <kbd>Enter</kbd> means the current layer. |
+| **Gradient** (`G`) | Asks for the gradient shape, second colour and angle. See [GRADIENT](/reference/commands/gradient/). |
+| **DRaw order**, **ANnotative**, **Transparency** | Listed for compatibility, but they only say `That option is not available yet.` Use [HATCHEDIT](/reference/commands/hatchedit/) to change a hatch's draw order or transparency afterwards. |
+| **Undo** (`U`) | Not shown in the prompt, but it works: it takes back the last fill made in this command. With none, Musa CAD says `Nothing to undo.` |
+
+## Drawing a boundary
+
+Type `W` when you want to hatch an area that no objects outline.
+
+```musacad
+Specify internal point or [Properties/Select objects/draW boundary/remove Boundaries/Advanced/DRaw order/Origin/ANnotative/hatch COlor/LAyer/Transparency]: W
+Retain polyline boundary? [Yes/No] <N>: Y
+Specify start point: 0,0
+Specify next point or [Arc/Length/Undo]: 40,0
+Specify next point or [Arc/Close/Length/Undo]: 40,25
+Specify next point or [Arc/Close/Length/Undo]: C
+Specify start point for new boundary or <Accept>: ↵
+Hatch created.
+```
+
+Click or type the corners. `Close` (`C`) or <kbd>Enter</kbd> ends the boundary once it has three points; fewer says `A boundary needs three points or more.` `Length` asks `Specify length of line:` and goes on in the direction of the last segment. `Undo` takes back the last point, or says `All segments already undone.` The **Arc** option is listed, but it says `Arc segments are not available in a drawn boundary yet; its sides are straight.`
+
+At `Specify start point for new boundary or <Accept>:` you can start another boundary, such as an island inside the first, or press <kbd>Enter</kbd> to make the hatch. **Retain polyline boundary** `Yes` leaves the drawn boundary in the drawing as a polyline. `No` uses it only for the hatch.
+
+## Removing boundaries
+
+Type `B` after you made a hatch with islands, such as a rectangle with a circle in it.
+
+```musacad
+Select objects or [Add boundaries]: (click the circle)
+1 boundary removed.
+Select objects or [Add boundaries/Undo]: ↵
+```
+
+The hatch then fills the island too. `Undo` takes back the last removal. `Add boundaries` (`A`) or <kbd>Enter</kbd> goes back to the main prompt.
+
+## Advanced
+
+Type `A` to see the list. Each option asks its question and comes back to the list. Press <kbd>Enter</kbd> at the list to go back to the main prompt.
+
+`Enter an option [Boundary set/Retain boundary/Island detection/Style/Associativity/Gap tolerance/separate Hatches]:`
+
+| Option | What it does |
+|---|---|
+| **Boundary set** (`B`) | Asks `Specify candidate set for boundary [New/Everything]`. **Everything** looks at all the objects in the drawing. **New** asks you to select the objects to look at, so only they can form a boundary. |
+| **Retain boundary** (`R`) | `Retain derived boundaries? [Yes/No]`. **Yes** leaves the boundary Musa CAD found in the drawing as a polyline. |
+| **Island detection** (`I`) | `Do you want island detection? [Yes/No]`. With **No**, objects inside the area are not left clear. It then asks the ray casting type, `[Nearest/+X/-X/+Y/-Y/Angle]`. |
+| **Style** (`S`) | `Enter hatching style [Ignore/Outer/Normal]`. **Normal** leaves each island clear, but fills what is inside the next island again, and so on. **Outer** fills only the outermost ring and leaves everything inside the first island clear. **Ignore** fills right across all islands. |
+| **Associativity** (`A`) | `Do you want associativity? [Yes/No]`. This sets [HPASSOC](/reference/system-variables/hpassoc/). |
+| **Gap tolerance** (`G`) | `Specify a boundary gap tolerance value`. A number from 0 to 5000. A gap in the boundary no wider than this is bridged. 0 means the area must be closed. |
+| **separate Hatches** (`H`) | `Create separate hatches? [Yes/No]`. This sets [HPSEPARATE](/reference/system-variables/hpseparate/). With **No**, the areas picked in one command make one hatch. |
+
+A wrong gap tolerance says `Requires a value from 0 to 5000.`
+
+## Origin
+
+The pattern's lines are laid out from an origin, which is 0,0 unless you change it. Type `O`:
+
+`[Use current origin/Set new origin/Default to boundary extents] <Use current origin>:`
+
+- **Set new origin** asks `Specify origin point:`. Click a point or type one.
+- **Default to boundary extents** asks `[Bottomleft/bottomRight/topLeft/topRight/Center] <Bottomleft>:` and starts the pattern from that corner of the hatch's boundary.
+- **Use current origin** goes back to 0,0.
+
+## Good to know
+
+- `Valid hatch boundary not found.` means the area is not closed. Raise the gap tolerance under **Advanced**, or look for the gap.
+- Each fill is its own undo step. [U](/reference/commands/u/) after -HATCH takes back the last one.
+- <kbd>Esc</kbd> ends the command. The fills you already made stay.
+- The pattern, the colour, the layer and the Advanced settings are kept for the next -HATCH until you close Musa CAD.
+
+## Compared with AutoCAD
+
+The prompts follow AutoCAD's -HATCH. Three of its options, DRaw order, ANnotative and Transparency, do not work in -HATCH yet.
+
+## Next
+
+- Hatch without the extra options with [HATCH](/reference/commands/hatch/).
+- Fill with a gradient using [GRADIENT](/reference/commands/gradient/).
+- Change a hatch afterwards with [HATCHEDIT](/reference/commands/hatchedit/).

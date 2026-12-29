@@ -1,15 +1,36 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MODEL"
-description: "The MODEL command in Musa CAD: Switch to model space. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MODEL command in Musa CAD switches back to model space, the place where you draw at full size, from a layout or from inside a layout viewport."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MODEL"
-tableOfContents: false
 ---
+
+MODEL takes you back to **model space**, where you draw the drawing itself at its real size. Use it when you are on a layout (a sheet of paper) and want to get back to the drawing.
+
+## How it works
+
+Type `MODEL` and press <kbd>Enter</kbd>. There is nothing to answer.
+
+```musacad
+Command: MODEL
+Model space.
+```
+
+You can also click the **Model** tab under the drawing area.
+
+## Good to know
+
+- If you are inside a viewport, after [MSPACE](/reference/commands/mspace/), MODEL first leaves it, as [PSPACE](/reference/commands/pspace/) does, so the viewport keeps the view you were looking at. Then it goes to model space. Clicking the **Model** tab instead does not keep that view.
+- If you are in model space already, MODEL says `Model space.` and nothing changes.
+- To go the other way, use [PSPACE](/reference/commands/pspace/) for the first layout, or [LAYOUT](/reference/commands/layout/) **Set** for one by name.
+
+## Next
+
+- Make and switch sheets with [LAYOUT](/reference/commands/layout/).
+- Read how model space and layouts fit together in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

@@ -1,15 +1,69 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-PURGE"
-description: "The -PURGE command in Musa CAD: Purge from the command line: the type, the names (wild cards), and Verify each name. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -PURGE command in Musa CAD removes unused layers, blocks, styles and other named items from the command line, by name or with wild cards, so it works in scripts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-PURGE"
-tableOfContents: false
 ---
+
+-PURGE is the command-line form of [PURGE](/reference/commands/purge/). It asks one question at a time and does not open a window, so you can use it in a [script](/reference/commands/script/). In a script, `PURGE` stops with a message that it is a window.
+
+## How it works
+
+Type `-PURGE` and press <kbd>Enter</kbd>. Choose what to purge, then the names. Here the layers `OLD` and `OLD2` are not used by anything:
+
+```musacad
+Command: -PURGE
+Enter type of unused objects to purge [Blocks/Dimstyles/Groups/LAyers/Tablestyles/Images/textSTyles/Zero-length geometry/Empty text objects/All] <All>: LA
+Enter name(s) to purge <*>: OLD*
+Verify each name to be purged? [Yes/No] <Y>: N
+Purged 2 layers.
+```
+
+Answer `Yes` at the verify question to be asked about each name, with `Yes`, `No` or `All`:
+
+```musacad
+Verify each name to be purged? [Yes/No] <Y>: ↵
+Purge layer "OLD"? [Yes/No/All] <N>: Y
+Purge layer "OLD2"? [Yes/No/All] <N>: N
+Purged 1 layer.
+```
+
+| Prompt | Answers |
+|---|---|
+| Type | The first letters shown in capitals: `B`, `D`, `G`, `LA`, `T`, `I`, `ST`, `Z`, `E`, or `A` for All. |
+| Names | A name, or a name with `*` as a wild card, such as `OLD*`. <kbd>Enter</kbd> means all (`*`). |
+| Verify | `Yes` asks about each name. `No` purges all matches at once. |
+| Each name | `Yes` purges it, `No` (the default) keeps it, `All` purges this one and every one still waiting. |
+
+Zero-length geometry and empty text objects are objects, not names, so they skip the name and verify questions.
+
+## Messages
+
+| Message | When |
+|---|---|
+| `Purged 2 layers.` | After a purge. It names the kind and the count. |
+| `Purge: nothing to purge.` | Nothing of that kind was unused. |
+| `Purged 1 zero-length object.` | After `Z`, when a zero-length line or curve was found. |
+| `Enter Blocks, Dimstyles, Groups, LAyers, Tablestyles, Images, textSTyles, Zero-length geometry, Empty text objects or All.` | The type was not one of the list. |
+
+## Good to know
+
+- A block is purged only when nothing refers to it. After [BLOCK](/reference/commands/block/) turns objects into a block, the objects stay in the drawing as a reference to it. [ERASE](/reference/commands/erase/) the reference first.
+- Musa CAD never purges layer `0`, the current layer, a layer with objects on it, or the `Standard` styles.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+The command-line form is `-PURGE`, as in AutoCAD. The window form is [PURGE](/reference/commands/purge/).
+
+## Next
+
+- The window form is [PURGE](/reference/commands/purge/).
+- Rename a layer or block with [-RENAME](/reference/commands/dash-rename/).
+- Check the drawing for errors with [AUDIT](/reference/commands/audit/).

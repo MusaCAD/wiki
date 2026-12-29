@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMCENTER"
-description: "The DIMCENTER (DCE) command in Musa CAD: Mark the centre of an arc or circle, with centre lines if asked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMCENTER (DCE) command in Musa CAD marks the centre of a circle or arc with a small cross, and with centre lines if you ask. How to add the mark, how to turn the lines on, and how the size is set."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMCENTER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMCENTER marks the centre of a circle or an arc. It draws a small cross at the centre. If you ask, it also draws four centre lines that reach past the edge. Use it on holes and round parts so that the centre can be seen and picked.
+
+## How it works
+
+Type `DCE` and press <kbd>Enter</kbd>. Click a circle or an arc. The mark is drawn and the command ends.
+
+```musacad
+Command: DCE
+Select arc or circle or [Lines] <mark only>: (click the circle)
+Center mark added.
+```
+
+<Figure id="cmd-dimcenter" alt="Two circles of the same size. The left circle, labelled mark only, has a small cross at its centre. The right circle, labelled with lines, has the same small cross, and four lines that start a little way out from the cross and run past the edge of the circle." caption="The same circle with a centre mark only, and with centre lines." />
+
+The cross is half the arrow size of the current dimension style, each way from the centre. There is no separate setting for it. Change the arrow size with [DIMASZ](/reference/system-variables/dimasz/) or in [DIMSTYLE](/reference/commands/dimstyle/) and new marks follow.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Lines** (`L`) | Turns the centre lines on or off. Musa CAD says `Center lines on.` or `Center lines off.` and asks again. |
+
+With the lines on, the prompt reads `Select arc or circle or [Lines] <with center lines>:`, and the mark has four lines. They start one arrow size out from the centre, and end half an arrow size past the edge of the circle.
+
+```musacad
+Command: DCE
+Select arc or circle or [Lines] <mark only>: L
+Center lines on.
+Select arc or circle or [Lines] <with center lines>: (click the circle)
+Center mark and center lines added.
+```
+
+The setting is kept until you close Musa CAD. Every later DIMCENTER starts with it. <kbd>Enter</kbd> at the prompt ends the command without drawing anything.
+
+## Good to know
+
+- The mark is made of ordinary lines on the current layer, in the current colour and linetype. They are not tied to the circle. If you move the circle, the mark stays. For a mark that follows its circle, use [CENTERMARK](/reference/commands/centermark/).
+- Click something that is not a circle or an arc and Musa CAD says `Select an arc or a circle.`
+- Each use is one undo step.
+
+## Compared with AutoCAD
+
+The prompt is the same idea as AutoCAD's. AutoCAD decides between a mark and lines with the DIMCEN variable. Musa CAD has no DIMCEN. You choose with the **Lines** option instead, and the size follows the arrow size.
+
+## Next
+
+- Add a centre mark that follows its circle with [CENTERMARK](/reference/commands/centermark/).
+- Dimension the circle with [DIMDIAMETER](/reference/commands/dimdiameter/) or [DIMRADIUS](/reference/commands/dimradius/).
+- Place dimensions one after another with [DIM](/reference/commands/dim/).

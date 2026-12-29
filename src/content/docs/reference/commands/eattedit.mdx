@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "EATTEDIT"
-description: "The EATTEDIT command in Musa CAD: Enhanced Attribute Editor: pick a block reference and edit its attribute values in a dialog. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The EATTEDIT command in Musa CAD opens the Enhanced Attribute Editor: pick a block reference, or double-click it, and edit all its attribute values in one window. Changes are applied as one undo step."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "EATTEDIT"
-tableOfContents: false
 ---
+
+EATTEDIT opens a window with every attribute value of one block reference, so you can read them and change them together. It is the easiest way to fill in a title block. For a quick change with a few words at the command line, use [ATTEDIT](/reference/commands/attedit/).
+
+## How it works
+
+Type `EATTEDIT` and press <kbd>Enter</kbd>. Click a block that has attributes.
+
+```musacad
+Command: EATTEDIT
+Select a block reference: (click the block)
+```
+
+The **Enhanced Attribute Editor** window opens. At the top it names the block and the attribute that is selected, such as `Block: TAG    Tag: PART`. Below it is a table with one row for each attribute and three columns: **Tag**, **Prompt** and **Value**.
+
+- Click a row, then type the new value in the **Value** box at the bottom. The table follows what you type. You can also edit the **Value** cell in the table itself.
+- **OK** applies every change and closes the window. <kbd>Enter</kbd> in the **Value** box does the same.
+- **Apply** applies the changes and keeps the window open.
+- **Cancel** closes the window and changes nothing.
+
+You can also double-click a block reference that has attributes to open the same window, without typing the command.
+
+## Good to know
+
+- The tag and the prompt are shown for reference. Only the value changes here. To change tags, prompts or modes, use [BATTMAN](/reference/commands/battman/).
+- The value of a Constant attribute cannot be edited here. It always shows the default. Change it with BATTMAN.
+- A click that is not on a block with attributes says `No block reference with attributes there.` Something typed at the prompt that is not a point says `Pick a block reference that has attributes.`
+- Each time the values are applied is one undo step: **OK** once, or each press of **Apply**.
+
+## Compared with AutoCAD
+
+The window has the Attribute tab of AutoCAD's Enhanced Attribute Editor only. There are no Text Options or Properties tabs, and you cannot pick a different block from inside the window.
+
+## Next
+
+- Change one value at the command line with [ATTEDIT](/reference/commands/attedit/).
+- Change the attribute definitions of a block with [BATTMAN](/reference/commands/battman/).
+- Change one attribute on every copy with [GATTE](/reference/commands/gatte/).

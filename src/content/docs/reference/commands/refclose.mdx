@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REFCLOSE"
-description: "The REFCLOSE command in Musa CAD: Save the working set back into the block definition, or discard the changes. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REFCLOSE command in Musa CAD ends an in-place block edit started with REFEDIT: save the working set back into the block, so every copy updates, or discard the changes."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REFCLOSE"
-tableOfContents: false
 ---
+
+REFCLOSE finishes a [REFEDIT](/reference/commands/refedit/). You choose to save your changes into the block, or to throw them away. The block comes back as one reference in the same place.
+
+Without a reference open for editing, Musa CAD says `No reference is being edited (REFEDIT first).`
+
+## How it works
+
+Type `REFCLOSE` and press <kbd>Enter</kbd>. Press <kbd>Enter</kbd> again to save, or type `D` to discard.
+
+```musacad
+Command: REFCLOSE
+Enter option [Save/Discard reference changes] <Save>: ↵
+Reference "FRAME" saved with 5 object(s).
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Save** (`S`, the default) | Puts the objects of the working set into the block definition. Every copy of the block in the drawing changes. The message says how many objects the block has, such as `Reference "FRAME" saved with 5 object(s).` |
+| **Discard** (`D`) | Throws the changes away. The original reference comes back, and the objects from the working set are removed. The message is `Reference "FRAME" changes discarded.` |
+
+Any other answer says `Enter Save or Discard.` and asks again.
+
+## What goes into the block
+
+Only the working set. See [REFSET](/reference/commands/refset/). Objects that are not in it stay in the drawing.
+
+- An object that you removed from the working set with REFSET is not saved. It stays in the drawing as an ordinary object.
+- An object that you added with REFSET is saved into the block. If you discard, it stays in the drawing as an ordinary object.
+- An object that cannot go into a block is left where it is, and the message adds how many, such as `(1 unsupported left in place)`. See [BLOCK](/reference/commands/block/) for what a block can hold.
+
+## Good to know
+
+- Saving is one undo step. [U](/reference/commands/u/) takes back the whole save.
+
+## Next
+
+- Start with [REFEDIT](/reference/commands/refedit/).
+- Add or remove objects with [REFSET](/reference/commands/refset/).
+- To edit a block on its own, use [BEDIT](/reference/commands/bedit/).

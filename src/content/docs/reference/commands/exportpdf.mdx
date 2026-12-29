@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "EXPORTPDF"
-description: "The EXPORTPDF command in Musa CAD: Save the layout in front, or the model, as a PDF file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The EXPORTPDF command in Musa CAD saves the layout in front, or the model, as a PDF file without opening the Plot window. Which paper and area it uses, and how to run it from a script."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "EXPORTPDF"
-tableOfContents: false
 ---
+
+EXPORTPDF makes a PDF file of what you are looking at: the layout in front, or the model. It skips the Plot window, so it is the quick way to get a PDF.
+
+## How it works
+
+Type `EXPORTPDF` and press <kbd>Enter</kbd>. The **Plot to PDF** window asks for a file name. Type one and click **Save**. Musa CAD adds `.pdf` if you leave it off.
+
+```musacad
+Command: EXPORTPDF
+(choose a name in the Plot to PDF window)
+Plotted to PDF: /home/you/drawings/plate.pdf
+```
+
+What goes on the page depends on where you are:
+
+- **In a layout,** the sheet is plotted as the layout has it: its own paper size, the whole sheet, at 1:1. Whatever the viewports show comes with it.
+- **In the model,** the settings of your last [PLOT](/reference/commands/plot/) are used: paper, area, scale or **Fit to paper**, lineweights and plot style. If you have not plotted yet, it is an A4 sheet with the drawing fitted to it. The paper turns to match the shape of the drawing, so a tall drawing gets a portrait sheet. This stays even if your last plot was to a printer: EXPORTPDF always makes a PDF.
+
+The PDF is vector output, so lines stay sharp when you zoom in.
+
+## In a script
+
+In a script, EXPORTPDF asks for the name at the command line:
+
+```musacad
+Command: EXPORTPDF
+Enter name of PDF file <same name as the drawing>: /home/you/out/plate
+Plotted to /home/you/out/plate.pdf.
+```
+
+A name with no extension gets `.pdf`. An empty answer writes beside the drawing, with the drawing's name. In the model, a script always makes an A4 landscape sheet, with the whole drawing fitted to it.
+
+## Good to know
+
+- An empty model says `there is nothing to plot.` in a script. In the window, Musa CAD says `Nothing to plot.`
+- Layers that are off or frozen are not plotted. See [PLOT](/reference/commands/plot/) for the other rules, such as lines that are white plotting black.
+- To put several layouts in one PDF, use [PUBLISH](/reference/commands/publish/).
+- To choose the paper, scale or area first, use [PLOT](/reference/commands/plot/) or [-PLOT](/reference/commands/dash-plot/).
+
+## Compared with AutoCAD
+
+EXPORTPDF asks for nothing but the file name. There are no PDF presets and no options window.
+
+## Next
+
+- Print or set every plot option with [PLOT](/reference/commands/plot/).
+- Plot several sheets into one PDF with [PUBLISH](/reference/commands/publish/).
+- Save a picture with [PNGOUT](/reference/commands/pngout/).

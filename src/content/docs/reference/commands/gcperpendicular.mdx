@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCPERPENDICULAR"
-description: "The GCPERPENDICULAR command in Musa CAD: Keep two lines at a right angle. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCPERPENDICULAR command in Musa CAD keeps two lines at a right angle. Pick the first line, then the second, and the second turns to meet the first at 90 degrees."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCPERPENDICULAR"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCPERPENDICULAR keeps two lines at a right angle. Use it for the corner of a frame, or a rib standing on a plate.
+
+## How it works
+
+Type `GCPERPENDICULAR` and press <kbd>Enter</kbd>. Click the line that stays, then the one that turns.
+
+```musacad
+Command: GCPERPENDICULAR
+Select first object: (click the first line)
+Select second object: (click the second line)
+```
+
+The second line turns to 90 degrees from the first. The lines do not have to touch. To make them meet at a corner, add [GCCOINCIDENT](/reference/commands/gccoincident/).
+<Figure id="cmd-gcperpendicular" alt="On the left, two lines at an odd angle labelled Before. On the right, the same lines in blue at a right angle, labelled After GCPERPENDICULAR." caption="The second line turns to a right angle with the first." />
+
+## Good to know
+
+- Both objects must be lines or polyline segments.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Perpendicular.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCPARALLEL](/reference/commands/gcparallel/) and [GCVERTICAL](/reference/commands/gcvertical/).

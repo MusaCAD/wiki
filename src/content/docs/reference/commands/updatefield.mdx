@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UPDATEFIELD"
-description: "The UPDATEFIELD command in Musa CAD: Work out the fields in the selected objects again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UPDATEFIELD command in Musa CAD works out the fields in the objects you select again, so the date, file name and object properties they show are up to date. It reports how many fields it found."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UPDATEFIELD"
-tableOfContents: false
 ---
+
+UPDATEFIELD works out the fields in the objects you select again and tells you how many there were. A field is text such as the date, the file name or the area of an object, placed with [FIELD](/reference/commands/field/). Musa CAD already works a field out every time it draws it, and again on [REGEN](/reference/commands/regen/). So the fields are current without this command. Use it to run the update on some objects by hand, or to count the fields in a selection.
+
+## How it works
+
+Type `UPDATEFIELD` and press <kbd>Enter</kbd>. Select the objects with the fields, then press <kbd>Enter</kbd>.
+
+```musacad
+Command: UPDATEFIELD
+Select objects: (select the title block text)
+2 found.
+4 field(s) found. 4 field(s) updated.
+```
+
+The command looks in single-line text, multiline text, the attributes of block references and table cells. Other objects add nothing to the count. Text without a field adds nothing to the count either. With no field at all, it says `0 field(s) found. 0 field(s) updated.`
+
+If objects are already selected when you start, the command uses them and does not ask.
+
+## Good to know
+
+- The number of fields found and the number updated are always the same.
+- UPDATEFIELD does not change the objects, so there is nothing to undo.
+- A field whose object is erased shows `####`.
+- Type `ALL` at `Select objects:` to take every object in the drawing.
+
+## Next
+
+- Place a field with [FIELD](/reference/commands/field/).
+- Redraw everything with [REGEN](/reference/commands/regen/).
+- Update the tables linked to files with [DATALINKUPDATE](/reference/commands/datalinkupdate/).

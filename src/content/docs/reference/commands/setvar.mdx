@@ -1,15 +1,94 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SETVAR"
-description: "The SETVAR (SET) command in Musa CAD: Change a system variable by its name. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SETVAR (SET) command in Musa CAD changes a system variable by its name: how to look one up, how to set it from the command line or from a script, and which variables it knows."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SETVAR"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A system variable is a named setting, such as `PDMODE` for the look of points or `LTSCALE` for the size of dashes. SETVAR changes one of them when you give its name. It is the one way that works the same at the keyboard and in a [script](/reference/commands/script/), so it is the command to use when a script has to set things up before it draws.
+
+## How it works
+
+Type `SET` and press <kbd>Enter</kbd>. Type the name of the variable. The variable then asks for its new value in its own words, with the value it has now in angle brackets. Press <kbd>Enter</kbd> alone to keep it.
+
+```musacad
+Command: SET
+Enter variable name or [?]: PDMODE
+Enter new value for PDMODE <0>: 35
+PDMODE=35  PDSIZE=0.0000
+```
+
+The names are not case sensitive. Pressing <kbd>Enter</kbd> at the name prompt ends the command.
+
+## Finding a name
+
+Type `?` at the name prompt to list every variable SETVAR knows, in alphabetical order, on one line:
+
+```musacad
+Enter variable name or [?]: ?
+3DOSMODE, ARRAYASSOCIATIVITY, ATTDISP, AUTOSNAP, CECOLOR, CELTSCALE, CELTYPE, CELWEIGHT, ...
+```
+
+In 0.12.0 the list holds 73 names. A name that is not in it says `Unknown variable name.  Type SETVAR ? for a list of variables.`
+
+Some variables are not in the list, for example the dimension variables such as `DIMTAD`. Type their own name as a command instead: `DIMTAD`. The [system variable reference](/reference/system-variables/) has a page for each variable and says what it does and what values it takes. [SYSVDLG](/reference/commands/sysvdlg/) opens a window where you can search the variables and change them.
+
+## Using SETVAR in a script
+
+In a script, the name and the value are two answers, so a line such as `SETVAR PDMODE 35` works. This script sets three variables, draws three points and two lines, and writes a label:
+
+```text
+; setvar.scr - change three variables, then draw
+SETVAR PDMODE 35
+SETVAR PDSIZE 6
+SETVAR LTSCALE 0.5
+POINT 20,20
+POINT 60,20
+POINT 100,20
+SETVAR CELTYPE Dashed
+LINE 0,40 120,40
+
+SETVAR CELTYPE ByLayer
+LINE 0,0 120,0
+
+TEXT 0,52 4 0 PDMODE 35, PDSIZE 6, LTSCALE 0.5
+
+```
+
+<Figure id="cmd-setvar" alt="From the top: the text PDMODE 35, PDSIZE 6, LTSCALE 0.5; a long dashed line; three points drawn as a cross inside a circle; and a long continuous line." caption="The drawing that setvar.scr makes. PDMODE 35 draws each point as a cross in a circle, and CELTYPE sets the linetype of the next lines." />
+
+Run it with the output on, and each SETVAR says what it did:
+
+```musacad
+Command: SETVAR
+PDMODE=35  PDSIZE=0.0000
+Command: SETVAR
+PDMODE=35  PDSIZE=6.0000
+Command: SETVAR
+Regenerating model.
+```
+
+## Good to know
+
+- A value the variable does not accept is refused with the variable's own message, for example `Requires 0, 1, 2, 3 or 4, with 32 or 64 added for a circle or a square round it.` for PDMODE, or `Value must be positive.` for LTSCALE. In a script, that stops the script.
+- Where a variable is kept depends on the variable: with the drawing, between sessions, or only until Musa CAD closes. Each variable's page says which.
+- Most variables in the list also work as a command of their own: `PDMODE` does the same as `SETVAR` and then `PDMODE`.
+- A few variables that work as commands are not in the list, for example `POLARMODE`, `POLARDIST` and `SNAPTYPE`. Type their names as commands.
+
+## Compared with AutoCAD
+
+The prompt `Enter variable name or [?]:` and the `?` list are as in AutoCAD, but the list holds only the variables Musa CAD has, and a variable outside the list has to be typed as its own command.
+
+## Next
+
+- Look up a variable in the [system variable reference](/reference/system-variables/).
+- Search and change them in a window with [SYSVDLG](/reference/commands/sysvdlg/).
+- Run a script with [SCRIPT](/reference/commands/script/).

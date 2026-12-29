@@ -1,15 +1,90 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FIELD"
-description: "The FIELD command in Musa CAD: Place text showing the date, time, file name or login, refreshed on regen. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The FIELD command in Musa CAD places text that keeps itself up to date: the date, time, file name, author, login, a property of an object such as its area or length, or a formula. Fields refresh when the drawing is regenerated."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "FIELD"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import fieldWindow from '../../../../assets/screenshots/field-window.png';
+
+A field is text that Musa CAD works out for you. Instead of typing the date in a title block, you place a field, and it always shows the date of today. A field can also show the file name, the area of a room outline, the length of a line, or the result of a sum. When the thing changes, the field changes too.
+
+## How it works
+
+Type `FIELD` and press <kbd>Enter</kbd>. The **Field** window opens. Choose a category, pick a field name and a format, and look at the **Preview**. Click **OK**, then place the text.
+
+<Screenshot src={fieldWindow} alt="The Field window. Field category All, and the list of field names CreateDate, Date (selected), SaveDate, Author, Comments, Filename, HyperlinkBase, Keywords, Subject, Title, Object, Formula and Login. On the right, the preview of the date, the date format M/d/yyyy and a list of formats. At the bottom, the field expression and OK and Cancel." caption="The Field window with the Date field chosen." capturedWith="0.12.0" />
+
+```musacad
+Command: FIELD
+(the Field window opens; pick Date and a format, click OK)
+Specify start point: (click a point)
+Specify text height <2.5000>: 3
+Specify rotation angle <0>: ↵
+Field placed; it updates on the next regen.
+```
+
+The result is a line of text, like one made with [TEXT](/reference/commands/text/), that holds the field.
+
+## The Field window
+
+| Part of the window | What it does |
+|---|---|
+| **Field category** | **All**, **Date & Time**, **Document**, **Objects** or **Other**. It narrows the list of names. |
+| **Field names** | **Date & Time:** `CreateDate`, `Date` (today) and `SaveDate`. **Document:** `Author`, `Comments`, `Filename`, `HyperlinkBase`, `Keywords`, `Subject`, `Title`, and `CustomDP.` followed by the name of each custom property of the drawing. **Objects:** `Object` and `Formula`. **Other:** `Login`. |
+| **Preview** | What the field shows now. |
+| **Date format** | For the date fields. Pick one from the list or type your own, such as `yyyy-MM-dd`. |
+| **Format** | For the other fields. For `Filename`: file name only, path and file name, or file name without extension. For text fields: uppercase, lowercase, first capital or title case. For numbers: the drawing's units, a number of decimals, thousands, architectural, engineering or fractional. For lengths and areas there are also metric and imperial conversions. |
+| **Field expression** | The code that is stored in the text. You cannot type in it. |
+
+### An object property
+
+Choose **Object** and press **Select object**. The window closes while you click an object in the drawing, and then it opens again with the object named. Pick one of its properties, such as `Area`, `Length`, `Radius` or `Layer`, and a format.
+
+```musacad
+Select object: (click the circle)
+```
+
+The field then shows that property of that object, and it follows the object when it changes. If the object is erased, the field shows `####`.
+
+### A formula
+
+Choose **Formula** and type a sum, such as `(120 + 35) * 2`. **Insert property** puts the property of the selected object in the formula. A formula can use numbers, the operators `+ - * /`, brackets and other fields. `10/4-1` gives `1.5000`.
+
+## When fields refresh
+
+Fields are worked out again every time the drawing is redrawn after an edit, and on [REGEN](/reference/commands/regen/). The **Date** field is the date and time at that moment, not when you placed it. [UPDATEFIELD](/reference/commands/updatefield/) works them out again on objects you select and counts them.
+
+## What is stored
+
+A field is stored in the text as an expression, which you can also type yourself, for example in [TEXT](/reference/commands/text/):
+
+| Expression | Shows |
+|---|---|
+| `%<\AcVar Date \f "yyyy-MM-dd">%` | The date, for example `2026-12-29`. |
+| `%<\AcVar Filename \f "%fn1">%` | The file name without its extension. |
+| `%<\AcVar Login>%` | The name of the person logged in. |
+| `%<\AcExpr (120+35)*2>%` | The result of the sum: `310.0000` in a drawing with four decimals. |
+
+The short forms `%<Date>%`, `%<Time>%`, `%<Filename>%` and `%<Login>%` also work. A field with a name Musa CAD does not know shows `####`. An empty value such as an unset `Title` shows `----`. Fields written by AutoCAD in the same form are read.
+
+## Good to know
+
+- The multiline text editor can insert a field with the same window.
+- [FIND](/reference/commands/find/) does not search the values that fields show. It keeps the field expressions when it replaces other words in the same text.
+- Placing a field is one undo step.
+- The Field window cannot be answered from a script file. To put a field in a script, type the expression into [TEXT](/reference/commands/text/) as text.
+- Sheet set fields are not available.
+
+## Next
+
+- Refresh fields on chosen objects with [UPDATEFIELD](/reference/commands/updatefield/).
+- Write text with [TEXT](/reference/commands/text/) or [MTEXT](/reference/commands/mtext/).
+- Put a table of counted blocks in the drawing with [DATAEXTRACTION](/reference/commands/dataextraction/).

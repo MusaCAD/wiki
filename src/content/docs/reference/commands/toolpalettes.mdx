@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TOOLPALETTES"
-description: "The TOOLPALETTES (TP) command in Musa CAD: Open the Tool Palettes: commands, hatches and the drawing's blocks a click away (Ctrl+3). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TOOLPALETTES (TP) command in Musa CAD opens the Tool Palettes panel at the left, with tabs of tools you click to start a command, and palettes of your own."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TOOLPALETTES"
-tableOfContents: false
 ---
+
+Tool Palettes is a panel of buttons at the left of the drawing. Each button starts a command with one click. Use it for the commands you start most, and make palettes of your own.
+
+## How it works
+
+Type `TP` and press <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>3</kbd>. The **Tool Palettes** panel opens on the left. <kbd>Ctrl</kbd>+<kbd>3</kbd> opens it and closes it again. To close it from the command line, use [TOOLPALETTESCLOSE](/reference/commands/toolpalettesclose/).
+
+The panel has vertical tabs on its left edge.
+
+| Tab | Tools |
+|---|---|
+| **Draw** | Line, Polyline, Circle, Arc, Rectangle, Polygon, Ellipse, Spline, Point, Donut, Revision Cloud, Wipeout and more. |
+| **Modify** | The editing commands. |
+| **Annotation** | The annotation commands. |
+| **Hatches and Fills** | Hatch patterns and fills. |
+| **Blocks** | The blocks of the drawing. Click one to insert it. It starts `-INSERT` with that block. |
+
+Click a tool to start its command. You can also select a tool and press <kbd>Enter</kbd>.
+
+## Palettes of your own
+
+Right-click a tab or a blank area of the panel to see the menu.
+
+| Menu item | What it does |
+|---|---|
+| **New Palette** | Makes a new, empty palette. |
+| **Add Commands** | On a palette of your own, opens a list of commands that you can search. Choose the ones to add. |
+| **Remove Tool** | Takes the tool away from your palette. |
+| **Rename Palette** | Gives the palette a new name. |
+| **Delete Palette** | Deletes the palette. |
+
+Drag tools or tabs to put them in another order. Your palettes and their order are kept in your user profile.
+
+## Good to know
+
+- In a [script](/reference/commands/script/), TOOLPALETTES does nothing, as there is no window.
+- Workspaces remember the palettes too. See [WSSAVE](/reference/commands/wssave/).
+- More about this is in [Customising](/user-manual/customising/).
+
+## Next
+
+- Close the panel with [TOOLPALETTESCLOSE](/reference/commands/toolpalettesclose/).
+- Save a layout with [WSSAVE](/reference/commands/wssave/).
+- Give commands keys with [CUI](/reference/commands/cui/).

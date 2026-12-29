@@ -1,15 +1,66 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLEADEREDIT"
-description: "The MLEADEREDIT (MLE) command in Musa CAD: Add leaders to a multileader, or take leaders away from it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLEADEREDIT (MLE) command in Musa CAD adds more leader lines to a multileader, so one note points at several places, or removes leader lines from it. How to pick the multileader, add leaders and remove them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLEADEREDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A multileader can have more than one leader line. All the lines come from the same note. MLEADEREDIT adds leaders to a multileader that you have already drawn, or takes some away. Use it for a note such as `3HOLES` that points at three holes.
+
+## How it works
+
+Type `MLE` and press <kbd>Enter</kbd>. Click the multileader. Then click where each new arrowhead should point. Every click adds a leader that runs straight from the arrowhead to the landing of the note. Press <kbd>Enter</kbd> when you have finished.
+
+```musacad
+Command: MLE
+Select a multileader: (click the leader line)
+Specify leader arrowhead location or [Remove leaders]: (click the second hole)
+Specify leader arrowhead location or [Remove leaders]: (click the third hole)
+Specify leader arrowhead location or [Remove leaders]: ↵
+```
+
+<Figure id="cmd-mleaderedit" alt="Two copies of a plate with three round holes. On the left, a multileader with the note 3HOLES has one leader, pointing at the first hole. On the right, the same note has three blue leader lines, one to each hole, all starting at the same landing next to the text." caption="Before and after: two leaders added, so the note points at all three holes." />
+
+Click on the leader line to choose the multileader. If what you click is not a multileader, Musa CAD says `Select a multileader.`
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Remove leaders** (`R`) | Changes the prompt to `Specify leaders to remove or [Add leaders]:`. Click a leader line to take it away. |
+| **Add leaders** (`A`) | Goes back to adding. It is offered while you are removing. |
+
+Both ways go on until you press <kbd>Enter</kbd>. You can add some leaders, switch to **Remove leaders** and take one away, and switch back.
+
+### Removing a leader
+
+Click the leader line you want to take away, near the line. A multileader must keep at least one leader. These are the messages:
+
+| Message | When |
+|---|---|
+| `A multileader keeps one leader.` | You tried to remove the only leader. |
+| `No leader of the multileader there.` | Your click was not near a leader line of that multileader. |
+
+## Good to know
+
+- The new leaders use the arrowhead of the multileader and go to the same landing as the first one.
+- The ribbon has **Add Leader** and **Remove Leader** under Annotate, Leaders. They run [AIMLEADEREDITADD](/reference/commands/aimleadereditadd/) and [AIMLEADEREDITREMOVE](/reference/commands/aimleadereditremove/), which are MLEADEREDIT starting in one of its two modes.
+- <kbd>Esc</kbd> ends the command. The leaders you have already added stay.
+
+## Compared with AutoCAD
+
+The prompts are the same as AutoCAD's.
+
+## Next
+
+- Draw the multileader in the first place with [MLEADER](/reference/commands/mleader/).
+- Line up the notes of several multileaders with [MLEADERALIGN](/reference/commands/mleaderalign/).
+- Add and remove leaders directly with [AIMLEADEREDITADD](/reference/commands/aimleadereditadd/) and [AIMLEADEREDITREMOVE](/reference/commands/aimleadereditremove/).

@@ -1,15 +1,71 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TABLESTYLE"
-description: "The TABLESTYLE (TS) command in Musa CAD: Create, change and set the current table style. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TABLESTYLE (TS) command in Musa CAD opens the Table Style window, where you create, change, delete and set the current table style: the text heights, cell margin, line weight and colours that tables use."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TABLESTYLE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import tablestyleWindow from '../../../../assets/screenshots/tablestyle-window.png';
+
+A table style decides how a table looks: how big the text is in the title, header and data rows, how much space there is round the text, how thick the lines are, and what colours the grid and the text have. TABLESTYLE lets you make and change these styles. Use it to match the tables to your company standard.
+
+## How it works
+
+Type `TS` and press <kbd>Enter</kbd>. The **Table Style** window opens. It lists the table styles of the drawing and says which one is current, as `Current table style: Standard`. Select a style and use one of the buttons.
+
+<Screenshot src={tablestyleWindow} alt="The Table Style window. A list holds Standard, selected. Beside it are Set Current, New..., Modify... and Delete, and Close. Under the list: Current table style: Standard." caption="The Table Style window." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Set Current** | New tables use this style. |
+| **New...** | Asks for a name, then the settings. The new style starts as a copy of the selected one. |
+| **Modify...** | Changes the selected style. Double-clicking its name does the same. Every table that uses the style is drawn again at once. |
+| **Delete** | Removes the style. You cannot delete Standard, the current style or a style a table uses. |
+| **Close** | Closes the window. |
+
+**New** and **Modify** open a window with these settings:
+
+| Setting | What it means |
+|---|---|
+| **Title text height** | Text height in the title row. 5 in Standard. |
+| **Header text height** | Text height in the header row. 3.5 in Standard. |
+| **Data text height** | Text height in every other row. 2.5 in Standard. |
+| **Cell margin (x text height)** | The space between the text and the cell's edge, as a multiple of the text height. 0.4 in Standard. |
+| **Lineweight** | The thickness of the grid, in hundredths of a millimetre. 25 in Standard. |
+| **Grid color** | The colour of the borders and grid: `ByLayer`, or a colour you choose in the Select Color window. |
+| **Text color** | The colour of the text. The same choices. |
+
+The row height follows the text height. A row of one line is 9 units tall in the Standard style, and it is taller in the same proportion in a style with larger data text.
+
+The current style is saved with the drawing, together with the other styles. A new table uses the current style. You can also pick another style for one table in the **Table style** box of the [TABLE](/reference/commands/table/) window, or with the **Style** option of [-TABLE](/reference/commands/dash-table/).
+
+## Messages
+
+The command line reports what the window did:
+
+- `Table style "NAME" added.`
+- `Table style "NAME" changed.`
+- `"NAME" is now the current table style.`
+- `Table style "NAME" deleted.`
+- `Table style "NAME" cannot be deleted: it is Standard, the current style or in use.`
+- `Table style "NAME" already exists.` for a name that is taken.
+- `A table style needs a name.` for an empty name.
+
+## Good to know
+
+- A new drawing has one style, **Standard**.
+- Changing a style changes every table in it, so check a table that was sized by hand.
+- TABLESTYLE has no command-line form. A script file cannot answer its window.
+
+## Next
+
+- Insert a table with [TABLE](/reference/commands/table/).
+- Choose a style at the command line with [-TABLE](/reference/commands/dash-table/).
+- Fill a table from a spreadsheet with [DATALINK](/reference/commands/datalink/).

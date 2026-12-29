@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DCANGULAR"
-description: "The DCANGULAR command in Musa CAD: Drive the angle between two lines. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DCANGULAR command in Musa CAD drives the angle between two lines with a dimension. Type an angle in degrees or an expression and the lines turn to match."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DCANGULAR"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DCANGULAR fixes the angle between two lines. Use it for a slope, or for the opening of a corner.
+
+## How it works
+
+Type `DCANGULAR` and press <kbd>Enter</kbd>. Click the two lines, click where the angle arc goes, and type the angle in degrees.
+
+```musacad
+Command: DCANGULAR
+Select first line: (click the horizontal line)
+Select second line: (click the sloping line)
+Specify dimension line location: (click between the lines)
+Enter value, expression or name=value <as measured>: 60
+```
+
+The second line turns until the angle is 60 degrees. The first stays. The dimension reads `ang1=60.00°`.
+<Figure id="cmd-dcangular" alt="On the left, a horizontal line and a sloping line meeting at their left ends, labelled Before: about 27 degrees. On the right, the same lines in blue with a wider angle and an arc dimension reading ang1=60.00°, labelled After DCANGULAR, 60." caption="The angle between the lines is now 60 degrees." />
+
+## Keep the corner joined
+
+The lines turn about their own middles, not about the corner. If they meet at a corner, join them first with [GCCOINCIDENT](/reference/commands/gccoincident/) (click the corner twice) so that the corner stays together:
+
+```musacad
+Command: GCCOINCIDENT
+Specify first point or [Object] <Object>: (click the corner)
+Specify second point or [Object] <Object>: (click the corner again)
+Command: DCANGULAR
+```
+
+## Good to know
+
+- Both picks must be lines or polyline segments.
+- The value is a number, a name with a value (`width=50`) or an expression (`width/2`). See [DIMCONSTRAINT](/reference/commands/dimconstraint/) for the rules, the names (`d1`, `rad1`, `dia1`, `ang1`) and the error messages.
+- The dimension shows its name and value, such as `ang1=60.00°`. Its look follows the current dimension style ([DIMSTYLE](/reference/commands/dimstyle/)).
+- Change the value later in the [Parameters Manager](/reference/commands/parameters/), with [-PARAMETERS](/reference/commands/dash-parameters/), or by editing the dimension's text with [TEXTEDIT](/reference/commands/textedit/). The objects follow.
+- Erase the dimension to free the objects. A value of 0 or less is refused.
+- One command is one undo step: [U](/reference/commands/u/) removes the constraint and its dimension. Constraints are saved in `.musa` drawings.
+
+## Next
+
+- Choose any kind from one prompt with [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Related: [DCALIGNED](/reference/commands/dcaligned/) and [GCPERPENDICULAR](/reference/commands/gcperpendicular/).

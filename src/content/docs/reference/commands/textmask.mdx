@@ -1,15 +1,65 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEXTMASK"
-description: "The TEXTMASK command in Musa CAD: Put a wipeout behind the selected text. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TEXTMASK command in Musa CAD puts a wipeout behind selected text so that lines and hatches under the text are hidden and the text is easy to read. Set how far the mask reaches past the text with the Offset option."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TEXTMASK"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TEXTMASK makes text easy to read on a busy drawing. It puts a blank rectangle, a wipeout, behind each text you select. Lines, hatches and anything else under the text are hidden where the rectangle is, and the text stays on top. Use it for room names, notes and dimensions that cross other lines.
+
+## How it works
+
+Type `TEXTMASK` and press <kbd>Enter</kbd>. Select the text and press <kbd>Enter</kbd>.
+
+```musacad
+Command: TEXTMASK
+Current settings: Offset factor = 0.3500, Mask type = Wipeout
+Select text objects to mask or [Masktype/Offset]: (click the text)
+1 found.
+Select text objects to mask or [Masktype/Offset]: ↵
+1 text masked.
+```
+
+If text is already selected when you start TEXTMASK, the masks are made at once.
+
+<Figure id="cmd-textmask" alt="Two copies of the same drawing: a row of slanted parallel lines with the words ROOM 101 on top. On the left, labelled Before, the lines run through the letters. On the right, labelled After TEXTMASK, the text is in blue with a thin blue rectangle round it, and the lines stop at the rectangle so they no longer cross the letters." caption="The lines are hidden inside the mask. The thin blue rectangle is the frame of the wipeout." />
+
+Each mask is a rectangle round the text, a little larger than the text on every side. The mask is a normal [WIPEOUT](/reference/commands/wipeout/) object, on the layer of the text and in its colour. It is placed just below its text in the draw order, so the text is on top of it and the mask is on top of what you want to hide.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Offset** (`O`) | How far the mask reaches past the text, in text heights. The prompt is `Enter offset factor relative to text height <0.3500>:`. With the start value 0.35 and text 5 high, the mask is 1.75 larger than the text on every side. `0` makes the mask fit the text exactly. |
+| **Masktype** (`M`) | Asks `Specify object type to use for mask [Wipeout/3dface/Solid] <Wipeout>:`. Only Wipeout works. Another answer says `Only Wipeout masks are available here.` |
+
+After an option, Musa CAD shows the settings again and you select the text. The offset is kept for the next TEXTMASK until you close Musa CAD. A value below 0 says `Requires an offset of zero or more.`
+
+## Good to know
+
+- TEXTMASK works on single-line text, multiline text and attribute definitions. Other objects in the selection are left alone. If there is no text at all, Musa CAD says `No text selected.`
+- Musa CAD says `1 text masked.` or, for more, `3 texts masked.`
+- The mask is not tied to its text. If you move the text, the mask stays where it was, so select both. If you change the text, the mask keeps its size. To remove a mask, erase it. It is easy to find by its frame.
+- Running TEXTMASK again on the same text adds a second mask. Erase the extra one.
+- The mask is always an upright rectangle. For text that is turned, it is the smallest upright rectangle that holds the whole text, plus the offset.
+- The masks of one TEXTMASK are one undo step. [U](/reference/commands/u/) takes them all back.
+- The frame, the thin outline of the mask, can be turned off with the `Frames` option of [WIPEOUT](/reference/commands/wipeout/), or with [TFRAMES](/reference/commands/tframes/). Without its frame, a mask is harder to select.
+- An object drawn after the mask is on top of it and is not hidden. Use [DRAWORDER](/reference/commands/draworder/) to change that.
+
+## Compared with AutoCAD
+
+TEXTMASK is an Express Tools command in AutoCAD, and the prompts and the Offset option are the same. The Masktype prompt lists the 3D face and solid choices, but Musa CAD makes only wipeouts.
+
+## Next
+
+- Make a blank area of any shape with [WIPEOUT](/reference/commands/wipeout/).
+- Change what is drawn on top with [DRAWORDER](/reference/commands/draworder/).
+- Bring text over everything with [TEXTTOFRONT](/reference/commands/texttofront/).

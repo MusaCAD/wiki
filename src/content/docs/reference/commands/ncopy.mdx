@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "NCOPY"
-description: "The NCOPY command in Musa CAD: Copy objects out of a block reference, leaving the reference as it is. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The NCOPY command in Musa CAD copies objects that are inside a block reference out into the drawing, as separate objects, and leaves the block as it is. Use it to reuse one line, circle or text from a block without exploding it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "NCOPY"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+NCOPY copies an object that is part of a block, such as one circle in a symbol, out into the drawing. The block stays whole, and the copy is an ordinary object. Use it when you want one piece of a block, and exploding the block would be too much.
+
+## How it works
+
+Type `NCOPY` and press <kbd>Enter</kbd>. Click the objects inside the blocks that you want, one after another, and press <kbd>Enter</kbd>. Then say where the copies go, as you would for [COPY](/reference/commands/copy/).
+
+```musacad
+Command: NCOPY
+Select nested objects to copy: (click the circle in the block)
+Select nested objects to copy: ↵
+Specify base point or displacement, or [Multiple]: 0,0
+Specify second point of displacement, or <use first point as displacement>: 80,0
+1 object copied out of the block reference.
+```
+
+<Figure id="cmd-ncopy" alt="On the left, a rectangle with a small circle in its centre, labelled Block PLATE, unchanged. On the right, the same circle on its own, labelled Circle copied out." caption="The circle was copied out of the block PLATE. The block still has its circle." />
+
+The copy lands where the displacement puts it: from the base point to the second point. Place the copy exactly on top of the original by pressing <kbd>Enter</kbd> at `Specify base point or displacement, or [Multiple]:`. It is then copied in place. The copy is selected afterwards.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Multiple** (`M`) | At the base point prompt. Asks for a base point, then for second points one after another, making a copy at each, until you press <kbd>Enter</kbd>. Each copy is its own undo step. |
+| One point, then <kbd>Enter</kbd> | At the second point prompt, <kbd>Enter</kbd> uses the first point as the displacement itself. Type `0,-40` at the first prompt and press <kbd>Enter</kbd> at the second to put the copy 40 units down. |
+
+## Good to know
+
+- Click on the object itself, not on a blank part of the block. A click where nothing is found says `Select an object inside a block reference.` when the copy is made.
+- If you click several objects, all of them are copied with the same displacement.
+- An object inside a block that is nested in another block comes out as the inner block's reference, not as a single line or circle.
+- The original objects in the block are not touched. The copy is not part of any block.
+
+## Compared with AutoCAD
+
+NCOPY is one of AutoCAD's Express Tools, and the prompts are the same.
+
+## Next
+
+- Break a whole block into objects with [EXPLODE](/reference/commands/explode/) or [BURST](/reference/commands/burst/).
+- Edit the pieces of a block in place with [REFEDIT](/reference/commands/refedit/).
+- Copy ordinary objects with [COPY](/reference/commands/copy/).

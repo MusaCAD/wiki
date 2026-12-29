@@ -1,15 +1,77 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "RESUME"
-description: "The RESUME command in Musa CAD: Go on with a script that Escape or an error stopped. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The RESUME command in Musa CAD goes on with a script that Esc or an error stopped, from the next answer in the file. How it works, what happens to the rest of the line that failed, and a worked example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "RESUME"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+RESUME starts a [script](/reference/commands/script/) again after it has stopped. A script stops when one of its lines goes wrong, or when you press <kbd>Esc</kbd>. RESUME carries on from the place where it stopped, so the work done before is not repeated.
+
+## How it works
+
+A script has stopped when you see a message like one of these:
+
+```musacad
+Unknown command "REGENN".
+Script stopped: panel.scr, line 3: Unknown command "REGENN". RESUME goes on with the next entry.
+```
+
+```musacad
+Script stopped after line 2. RESUME goes on with it.
+```
+
+The first message is an error. The second appears when you press <kbd>Esc</kbd> while the script runs. Type `RESUME` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: RESUME
+Command: CIRCLE
+  = 65, 25
+Circle: radius 8.0000
+```
+
+This is the script that stopped. Line 3 has a typing mistake: `REGENN` instead of `REGEN`.
+
+```text
+RECTANGLE 0,0 90,50
+CIRCLE 25,25 8
+REGENN
+CIRCLE 65,25 8
+```
+
+<Figure id="cmd-resume" alt="Two plates side by side, each a rectangle. On the left, in black, the rectangle has one circle, labelled Stopped at REGENN. On the right, in blue, the same rectangle has two circles, labelled After RESUME." caption="The drawing when the script stops at line 3, and after RESUME has run the rest." />
+
+After an error, RESUME skips the answer that failed and goes on with the next one. Here that is `CIRCLE` on line 4. When you pressed <kbd>Esc</kbd>, it goes on with the answer that was next, so nothing is skipped.
+
+## A stop in the middle of a line
+
+RESUME goes on with the next **answer**, and an answer is one word of the file (see [the rules of a script](/reference/commands/script/#the-rules-of-a-script)). When the command that failed has more answers after it on the same line, those answers are read as commands, and they fail too. For example, with this line:
+
+```text
+CIRCEL 40,60 5
+```
+
+Musa CAD stops at `CIRCEL`. The first RESUME reads `40,60` as a command and says `Unknown command "40,60".`. The second reads `5` the same way. The third goes on with the next line. To avoid this, put a command alone on its line while you test, or mend the file and run `SCRIPT` again.
+
+## Good to know
+
+- When there is nothing to resume, RESUME says `No script is stopped.`
+- RESUME reads the text Musa CAD took from the file when the script started. If you mend the file after the stop, RESUME does not see the change. Run `SCRIPT` again to use the mended file, or use [RSCRIPT](/reference/commands/rscript/) to run the same text again from the start.
+- RESUME works in the window. A script run with `musacad --script` ends at its first error and exits with code 5; see [SCRIPT](/reference/commands/script/#running-a-script-without-a-window).
+
+## Compared with AutoCAD
+
+RESUME has the same name and purpose as in AutoCAD. In Musa CAD it also continues a script that stopped at an error.
+
+## Next
+
+- Write and run scripts with [SCRIPT](/reference/commands/script/).
+- Run the same text again from its first line with [RSCRIPT](/reference/commands/rscript/).
+- Pause a script on purpose with [DELAY](/reference/commands/delay/).

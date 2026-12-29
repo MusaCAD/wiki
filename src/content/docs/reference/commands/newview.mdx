@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "NEWVIEW"
-description: "The NEWVIEW command in Musa CAD: Save the current view under a name. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The NEWVIEW command in Musa CAD saves the view on screen under a name, together with a snapshot of the layers, so that restoring the view also puts the layers back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "NEWVIEW"
-tableOfContents: false
 ---
+
+NEWVIEW saves what you see now as a named view, and remembers which layers are on, off and frozen at the same time. Use it for a view that also needs a certain set of layers, such as a detail with the dimensions turned on.
+
+## How it works
+
+Set up the screen the way you want it, then type `NEWVIEW` and press <kbd>Enter</kbd>. Type a name.
+
+```musacad
+Command: NEWVIEW
+Enter view name: detail
+View "detail" saved.
+```
+
+To come back to the view, use **Set Current** in the [VIEW](/reference/commands/view/) window, or [-VIEW](/reference/commands/dash-view/) with **Restore**. The view comes back, and so do the layers:
+
+```musacad
+Command: -V
+Enter an option [?/Delete/Orthographic/Restore/Save/Ucs/Window]: R
+Enter view name to restore: detail
+View "detail" restored.
+Layer state "*VIEW|detail" restored.
+```
+
+## Good to know
+
+- A name already in use is replaced. Press <kbd>Enter</kbd> without a name to end the command without saving.
+- The snapshot is a layer state named `*VIEW|` followed by the view name. Deleting the view deletes its snapshot too.
+- NEWVIEW is the same as **New…** in the View Manager with **Save layer snapshot with view** ticked and **Current display** as the boundary. The window also lets you choose a category and frame a window.
+- To save a view with no layers, use **Save** in [-VIEW](/reference/commands/dash-view/).
+
+## Next
+
+- See and manage the saved views with [VIEW](/reference/commands/view/).
+- Switch layers on, off or frozen with [-LAYER](/reference/commands/dash-layer/) before you save the view.
+- Move around with [ZOOM](/reference/commands/zoom/) and [PAN](/reference/commands/pan/).

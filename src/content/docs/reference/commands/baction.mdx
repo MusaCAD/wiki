@@ -1,15 +1,92 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BACTION"
-description: "The BACTION (BACTIONTOOL) command in Musa CAD: Say what a parameter does to the block's objects: move, stretch, scale, array, rotate or flip them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BACTION (BACTIONTOOL) command in Musa CAD tells a block's parameter what to do to the block's objects: move, stretch, scale, array, rotate or flip them. How to pick the parameter, choose the action and select the objects."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BACTION"
-tableOfContents: false
 ---
+
+BACTION connects a parameter to some of the block's objects. You say, for example, that when the Width parameter gets longer, the objects on the right edge move with it. That is how a block becomes dynamic: the parameter from [BPARAMETER](/reference/commands/bparameter/) is the handle, and the action is what the handle does.
+
+BACTION works only in the Block Editor, and only when the block has a parameter other than a visibility parameter. Without a parameter, Musa CAD says `The block has no parameter to give an action (BPARAMETER first).`
+
+## How it works
+
+Type `BACTION` and press <kbd>Enter</kbd>. Pick the parameter, choose the action, then select the objects that follow it. This example stretches the right half of a block when its Width parameter gets longer.
+
+```musacad
+Command: BACTION
+Select parameter (or enter its name): Width
+Parameter: Width
+Enter action type [Array/Move/Scale/STretch/MUltiplier/Offset/Delete]: ST
+Specify first corner of stretch frame: (click below and left of the right edge)
+Specify opposite corner: (click above and right of the right edge)
+Select objects: (select the objects) ↵
+Stretch action added to Width for 2 objects.
+```
+
+To pick the parameter, click near it, or type its name. A click that is too far away says `No parameter found at that point.` A visibility parameter takes no action. If you pick one, Musa CAD says `A visibility parameter takes no action: BVHIDE and BVSHOW say what its states show.`
+
+## Actions
+
+The actions you can choose depend on the type of parameter.
+
+| Action | For | What it does to the objects |
+|---|---|---|
+| **Move** (`M`) | Point, Linear | Moves them by the change of the parameter. |
+| **STretch** (`ST`) | Point, Linear | Moves the points of the objects that lie inside a frame you give, so the objects stretch. Points outside the frame stay. |
+| **Scale** (`S`) | Linear | Scales them about the parameter's start point, in proportion to the distance. |
+| **Array** (`A`) | Linear | Repeats them along the parameter. When the distance grows by the spacing you give, another copy is added. |
+| **Rotate** (`R`) | Rotation | Turns them about the parameter's base point. This is the default. |
+| **Flip** (`F`) | Flip | Mirrors them about the parameter's line. This is the default. |
+| **Delete** (`D`) | any | Takes away every action of this parameter. |
+
+Type `S` for Scale and `ST` for Stretch. The two letters `MU` are needed for Multiplier.
+
+For Move and Stretch, two more options change how far the objects go. They ask a value and then return to the action prompt, so choose the action afterwards.
+
+| Option | Prompt | What it does |
+|---|---|---|
+| **MUltiplier** | `Enter distance multiplier <1.0000>:` | The objects follow the change times this number. With 2, they move twice as far as the parameter. |
+| **Offset** | `Enter angle offset <0>:` | The objects move in a direction turned by this angle, in degrees, from the parameter's. |
+
+## Stretch and Array
+
+**Stretch** asks for a frame first: `Specify first corner of stretch frame:` and `Specify opposite corner:`. Then it asks for the objects. Only the points of those objects that lie inside the frame move.
+
+**Array** asks for the objects, then the spacing:
+
+```musacad
+Command: BACTION
+Select parameter (or enter its name): Width
+Parameter: Width
+Enter action type [Array/Move/Scale/STretch/MUltiplier/Offset/Delete]: A
+Select objects: (select the objects) ↵
+Enter the distance between columns (|||): 15
+Array action added to Width for 1 object.
+```
+
+The spacing cannot be zero. Musa CAD says `Value must not be zero.`
+
+## Deleting actions
+
+Choose **Delete** at the action prompt. It takes away every action of that parameter and says how many, such as `2 actions of Width deleted.` The parameter stays.
+
+## Good to know
+
+- When several actions act on the same object, Move and Stretch go first, then Scale, Array, Rotate and Flip.
+- When an action takes every object of the block, the other parameters' grips go along with it. A Rotate action on the whole block turns the grips of the other parameters too.
+- Objects are selected as at any selection prompt. After the action is added, the selection is cleared.
+- The actions are saved with the block when you use [BSAVE](/reference/commands/bsave/) or [BCLOSE](/reference/commands/bclose/). [BTESTBLOCK](/reference/commands/btestblock/) lets you try them first.
+- `BACTIONTOOL` is the same command.
+
+## Next
+
+- Add the parameter with [BPARAMETER](/reference/commands/bparameter/).
+- Try the block with [BTESTBLOCK](/reference/commands/btestblock/).
+- Put a copy back to the block's own values with [RESETBLOCK](/reference/commands/resetblock/).

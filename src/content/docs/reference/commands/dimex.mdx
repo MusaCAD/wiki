@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMEX"
-description: "The DIMEX command in Musa CAD: Write dimension styles to a file, for another drawing to take in with DIMIM. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMEX command in Musa CAD writes dimension styles to a .dim file, so you can bring the same styles into another drawing with DIMIM. How to choose which styles to export, with wild cards."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMEX"
-tableOfContents: false
 ---
+
+DIMEX saves dimension styles to a file. Use it to carry your office standard from one drawing to the next. In the other drawing, read the file with [DIMIM](/reference/commands/dimim/).
+
+## How it works
+
+Type `DIMEX` and press <kbd>Enter</kbd>. Say which styles to export, or press <kbd>Enter</kbd> for all of them. Then give a file name.
+
+```musacad
+Command: DIMEX
+Dimension styles to export <*>: Mech*
+Export filename: /home/anna/styles/office
+1 dimension style exported to /home/anna/styles/office.dim.
+```
+
+If you leave out the `.dim` ending, Musa CAD adds it. When Musa CAD has a file window to use, it opens a **Save** window for the file name instead of asking at the command line. The window offers `Dimension styles (*.dim)`.
+
+## Choosing the styles
+
+At `Dimension styles to export <*>:` you can type:
+
+| You type | Result |
+|---|---|
+| <kbd>Enter</kbd> or `*` | Every dimension style in the drawing, Standard too. |
+| A name | That style. |
+| A name with `*` or `?` | Every style whose name fits. `*` stands for any run of letters and `?` for one letter. Capitals do not matter. For example `Mech*` fits `Mechanical` and `mech2`. |
+
+A name that matches nothing says, for example, `No dimension style is called "Nope*".` and no file is written.
+
+## Good to know
+
+- The message says how many styles went into the file, for example `3 dimension styles exported to` and the file name.
+- A file that cannot be written says `DIMEX: Cannot write file:` and the path, for example when the folder is not there.
+- The file is in Musa CAD's own text format. It is not the layout that AutoCAD's DIMEX writes.
+- DIMEX does not change the drawing. It does not export dimensions, only the styles.
+- To see what a style holds, use [DIMSTYLE](/reference/commands/dimstyle/) or `ST` in [-DIMSTYLE](/reference/commands/dash-dimstyle/).
+
+## Compared with AutoCAD
+
+DIMEX and DIMIM are Express Tools commands in AutoCAD. Musa CAD has them built in. The prompts are the same idea, but the files of the two programs are not interchangeable.
+
+## Next
+
+- Read the styles in another drawing with [DIMIM](/reference/commands/dimim/).
+- Make and change dimension styles in [DIMSTYLE](/reference/commands/dimstyle/).
+- Make a style at the command line with [-DIMSTYLE](/reference/commands/dash-dimstyle/).

@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DELCONSTRAINT"
-description: "The DELCONSTRAINT (DELCON) command in Musa CAD: Remove every constraint of the selected objects. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DELCONSTRAINT (DELCON) command in Musa CAD removes every constraint from the selected objects, and the dimensions that were driving them. The objects stay as they are."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DELCONSTRAINT"
-tableOfContents: false
 ---
+
+DELCONSTRAINT takes the constraints off objects. Use it when a rule is in the way, for example to move a part that was fixed. The objects themselves are not changed.
+
+## How it works
+
+Type `DELCON` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>.
+
+```musacad
+Command: DELCON
+Select objects: (window the lines)
+2 found.
+Select objects: ↵
+2 constraints removed.
+```
+
+Every constraint that involves a selected object goes, even if it also involves an object you did not select. Selected objects with none say `0 constraints removed.`
+
+If objects are already selected when you start, it works on them at once.
+
+## Dimensional constraints
+
+A dimensional constraint, made with [DIMCONSTRAINT](/reference/commands/dimconstraint/) or one of the DC commands, is removed together with its dimension. The dimension is erased and its name goes from the [Parameters Manager](/reference/commands/parameters/).
+
+## Good to know
+
+- To remove one dimensional constraint only, erase its dimension with [ERASE](/reference/commands/erase/).
+- Erasing an object removes its constraints too.
+- Removing is one undo step. [U](/reference/commands/u/) brings the constraints back.
+- You cannot use it while you edit a block in place. Musa CAD says `Constraints are for the drawing itself: close the block being edited first.`
+- If another value uses the name of a removed dimension in an expression, Musa CAD says `The constraints were not deleted:` and gives the reason, and nothing is removed.
+
+## Next
+
+- Add constraints with [GEOMCONSTRAINT](/reference/commands/geomconstraint/) or [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Add the ones a drawing already satisfies with [AUTOCONSTRAIN](/reference/commands/autoconstrain/).

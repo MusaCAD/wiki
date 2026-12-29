@@ -1,15 +1,65 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ALIASEDIT"
-description: "The ALIASEDIT command in Musa CAD: Edit your command aliases: an alias of your own for any command, kept in your PGP file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ALIASEDIT command in Musa CAD opens the Command Aliases window, where you add, change and remove short names of your own for commands, or load an acad.pgp."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ALIASEDIT"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import aliaseditWindow from '../../../../assets/screenshots/aliasedit-window.png';
+
+ALIASEDIT is where you give commands short names of your own. If you type `CC` all day to draw circles, add `CC` for `CIRCLE`. You can also load an AutoCAD `acad.pgp` file, so your old aliases keep working.
+
+## How it works
+
+Type `ALIASEDIT` and press <kbd>Enter</kbd>. The **Command Aliases** window opens. A note at the top says where your aliases are kept. Below it is a table with two columns, **Alias** and **Command**.
+
+<Screenshot src={aliaseditWindow} alt="The Command Aliases window. A note at the top says these are aliases of your own beside Musa CAD's, and that they are kept in /home/you/.config/Musa-CAD/musa_cad/musacaduser.pgp. Below is an empty table with the columns Alias and Command, the buttons Add, Remove and Load..., and OK, Cancel and Apply." caption="The Command Aliases window, before any alias of your own is added." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Add** | Adds an empty row and starts editing its alias. |
+| **Remove** | Removes the selected rows. |
+| **Load...** | Adds the aliases of another PGP file, such as an `acad.pgp`. The file is not changed. |
+| **OK** | Saves your aliases and closes the window. |
+| **Apply** | Saves your aliases and keeps the window open. |
+| **Cancel** | Closes the window and saves nothing. |
+
+Type the alias in the first column and the command in the second. If a command is not one Musa CAD has, its text turns red and the tooltip says `Not a command Musa CAD has.`
+
+When you press **OK** or **Apply**, Musa CAD writes your file and reads it again at once, then says how many aliases it read. You do not need to restart. An alias that has a space or a comma in it is left out.
+
+## The alias file
+
+Your aliases are kept in a plain text file called `musacaduser.pgp`, in your own settings folder. The window shows the exact place. Each line has the alias, a comma, and the command with a star in front. Lines that start with `;` are comments.
+
+```
+; my aliases
+CC,   *CIRCLE
+```
+
+If you edit the file by hand, type [REINIT](/reference/commands/reinit/) to read it again.
+
+## Good to know
+
+- If you give an alias that Musa CAD already has, for example `L`, your command is started instead.
+- If the same alias is in the table twice, the later one wins.
+- Your aliases work from the next time you start Musa CAD, and from the moment you press **OK** or **Apply**.
+- ALIASEDIT is a window, so a [script](/reference/commands/script/) run with `musacad --script` stops on it. Edit the file instead, and use `REINIT`.
+- More about this is in [Customising](/user-manual/customising/).
+
+## Compared with AutoCAD
+
+The file has the same form as AutoCAD's `acad.pgp`, so you can load your AutoCAD file. Musa CAD keeps your aliases in its own file and never changes the one you loaded.
+
+## Next
+
+- Read an edited alias file again with [REINIT](/reference/commands/reinit/).
+- Give commands keys of your own with [CUI](/reference/commands/cui/).
+- See [Customising](/user-manual/customising/) for workspaces and tool palettes too.

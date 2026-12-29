@@ -1,15 +1,79 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-ARRAY"
-description: "The -ARRAY command in Musa CAD: Create a rectangular or polar pattern of copies, by the classic prompts. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -ARRAY command in Musa CAD makes a rectangular or polar pattern of copies from the command line, using the classic prompts, and gives you separate objects."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-ARRAY"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+-ARRAY is the command-line form of [ARRAY](/reference/commands/array/). It asks for the pattern one prompt at a time, so it works in a [script](/reference/commands/script/) as well. The copies it makes are **separate objects**, not an associative array, so they are not edited later with [ARRAYEDIT](/reference/commands/arrayedit/).
+
+## How it works
+
+Type `-ARRAY` and press <kbd>Enter</kbd>. Select the objects, press <kbd>Enter</kbd>, then answer the questions. A rectangular array of a circle, with 3 rows and 4 columns:
+
+```musacad
+Command: -ARRAY
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+Enter the type of array [Rectangular/Polar] <R>: R
+Enter the number of rows (---) <1>: 3
+Enter the number of columns (|||) <1>: 4
+Enter the distance between rows or specify unit cell (---): 15
+Specify the distance between columns (|||): 20
+```
+
+A polar array of a small rectangle, with 6 items round a centre:
+
+```musacad
+Command: -ARRAY
+Select objects: (click the rectangle)
+1 found.
+Select objects: ↵
+Enter the type of array [Rectangular/Polar] <R>: P
+Specify center point of array or [Base]: 130,30
+Enter the number of items in the array: 6
+Specify the angle to fill (+=ccw, -=cw) <360>: ↵
+Rotate arrayed objects? [Yes/No] <Y>: Y
+```
+
+<Figure id="cmd-dash-array" alt="On the left, twelve small circles in 3 rows of 4, labelled Rectangular: 3 rows, 4 columns. On the right, six small rectangles spaced evenly round a circle and turned to face the centre, labelled Polar: 6 items, 360 degrees." caption="A rectangular array and a polar array made with -ARRAY." />
+
+## Options
+
+| Prompt | Answers |
+|---|---|
+| Type | `R` for rectangular (the default), `P` for polar. |
+| Rows, columns | Whole numbers of 1 or more. |
+| Distance between rows | A number. Give a point instead to set both distances with a unit cell (you are asked for the other corner). |
+| Distance between columns | A number. Asked only if there is more than one column. |
+| Centre point | The point the copies turn round. `B` asks first for a base point on the objects. |
+| Number of items | Whole number of 2 or more. |
+| Angle to fill | `360` is a full circle. A positive angle goes anticlockwise, a negative one clockwise. |
+| Rotate arrayed objects | `Y` turns each copy as it goes round. `N` keeps each copy facing the same way. |
+
+## Good to know
+
+- With one row and one column Musa CAD says `One-element array, nothing to do.`
+- A count that is not a whole number is refused with `Requires a positive integer within the supported range.`
+- Any other type answer says `Enter R or P.`
+- The window form ([ARRAY](/reference/commands/array/)) and [ARRAYRECT](/reference/commands/arrayrect/), [ARRAYPOLAR](/reference/commands/arraypolar/) and [ARRAYPATH](/reference/commands/arraypath/) make arrays you can edit afterwards. `-ARRAY` always makes separate objects.
+- The whole array is one undo step.
+
+## Compared with AutoCAD
+
+`-ARRAY` keeps the legacy prompts of AutoCAD's command, for example `Enter the number of rows (---) <1>:`.
+
+## Next
+
+- The window form is [ARRAY](/reference/commands/array/).
+- Edit an array afterwards with [ARRAYEDIT](/reference/commands/arrayedit/).
+- Make a path array with [ARRAYPATH](/reference/commands/arraypath/).

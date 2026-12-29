@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HATCHTOBACK"
-description: "The HATCHTOBACK command in Musa CAD: Draw every hatch under everything else. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The HATCHTOBACK command in Musa CAD sends every hatch in the drawing behind all other objects, so a solid fill no longer hides the lines and text on top of it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "HATCHTOBACK"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+HATCHTOBACK puts all the hatches in the drawing at the back, under every other object. Use it when a solid fill, which you drew after the lines and text, covers them. It asks nothing: type `HATCHTOBACK` and press <kbd>Enter</kbd>.
+
+## How it works
+
+```musacad
+Command: HATCHTOBACK
+1 hatch object sent to back.
+```
+
+The message counts the hatches it moved, such as `3 hatch objects sent to back.` If the drawing has no hatch, Musa CAD says `No hatches to send to the back.`
+
+<Figure id="cmd-hatchtoback" alt="Two copies of a rectangle, both filled with solid cyan, with the word PLAN placed inside each. On the left, labelled Before, the fill covers the word, so only the cyan shows. On the right, labelled After HATCHTOBACK, the word PLAN shows in black on top of the fill." caption="A solid fill made after the text covers it. HATCHTOBACK puts the fill behind." />
+
+## Good to know
+
+- It works on every hatch in the drawing at once. You do not select anything first. To move only some hatches, or other kinds of objects, use [DRAWORDER](/reference/commands/draworder/).
+- Hatches on a locked layer are not moved. In the picture, the left hatch is on a locked layer.
+- The hatches keep their order among themselves.
+- Whatever was selected is cleared afterwards.
+- It is one undo step. [U](/reference/commands/u/) puts the hatches back.
+- To bring text, dimensions and leaders to the front instead, use [TEXTTOFRONT](/reference/commands/texttofront/).
+
+## Next
+
+- Choose exactly what goes where with [DRAWORDER](/reference/commands/draworder/).
+- Bring text, dimensions and leaders to the front with [TEXTTOFRONT](/reference/commands/texttofront/).
+- Make a hatch with [HATCH](/reference/commands/hatch/).

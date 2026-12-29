@@ -1,15 +1,69 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTDEF"
-description: "The ATTDEF (ATT, -ATTDEF) command in Musa CAD: Define a block attribute: modes, tag, prompt, default value and text placement. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTDEF (ATT, -ATTDEF) command in Musa CAD defines a block attribute: a tag, a prompt and a default value that become a text field in a block. How to set the modes (Invisible, Constant, Verify, Preset), the text height and where the text goes."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTDEF"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ATTDEF makes an attribute definition: a piece of text that has a name (the tag), a question to ask (the prompt) and a starting value. Put it in a block, and every copy of the block can carry its own value, such as a part number or a room name. Use it for title blocks, door tags and equipment labels.
+
+## How it works
+
+Type `ATT` and press <kbd>Enter</kbd>. Press <kbd>Enter</kbd> to skip the modes, then give the tag, the prompt and the default value. Click where the text goes, then give its height and angle.
+
+```musacad
+Command: ATT
+Current attribute modes: Invisible=N Constant=N Verify=N Preset=N
+Enter an option to change [Invisible/Constant/Verify/Preset] <done>: ↵
+Enter attribute tag name: PART
+Enter attribute prompt: Part number
+Enter default attribute value: P-001
+Specify start point: (click where the text goes)
+Specify height <2.5000>: 3
+Specify rotation angle of text <0>: ↵
+```
+
+The attribute shows its tag (here `PART`) until you make a block from it. Select it together with the rest of the block's objects when you run [BLOCK](/reference/commands/block/). After that, [INSERT](/reference/commands/insert/) asks for the value each time you place the block.
+
+<Figure id="cmd-attdef" alt="On the left, a rectangle with the two words PART and MAKER inside it, labelled: ATTDEF, two tags. On the right, two blue copies of the rectangle labelled: INSERT, two values. The first shows P-117 and the second shows P-204. Under them is a note that MAKER is Invisible, so it is not shown." caption="The tags are what you draw. Each copy of the block shows its own values; the Invisible attribute is kept but not shown." />
+
+## Options
+
+The modes are asked first. Type a letter to switch a mode on or off. The line `Current attribute modes:` shows the result, and the question comes back until you press <kbd>Enter</kbd>.
+
+| Mode | What it does |
+|---|---|
+| **Invisible** (`I`) | The value is stored but not shown. [ATTDISP](/reference/commands/attdisp/) can show it. |
+| **Constant** (`C`) | One fixed value for every copy. INSERT does not ask for it. The value is typed once, at `Enter attribute value:`. |
+| **Verify** (`V`) | Marks the attribute for checking. Musa CAD keeps the setting, but INSERT still asks only once. |
+| **Preset** (`P`) | INSERT does not ask for it. Every copy starts with the default value, and you can change it later with [ATTEDIT](/reference/commands/attedit/). |
+
+## Good to know
+
+- A tag cannot be empty or hold spaces: Musa CAD says `A tag is required and cannot contain spaces.` and asks again. Tags are kept in capital letters.
+- The prompt is the question INSERT asks. If you leave it empty, INSERT asks with the tag instead.
+- A mode word that is not one of the four says `Enter Invisible, Constant, Verify, Preset, or press Enter.`
+- The height must be more than 0 (`Enter a height greater than 0.`). The angle is in degrees (`Enter an angle in degrees.`). The height you give is offered next time.
+- The text is left-aligned at the start point and uses the current text style.
+- Attributes hold one line of text.
+- An attribute definition is one object. [U](/reference/commands/u/) takes it back.
+- [EXPLODE](/reference/commands/explode/) on a block copy turns its attributes back into attribute definitions, showing their tags. [BURST](/reference/commands/burst/) turns them into plain text with their values.
+- `-ATTDEF` is the same command.
+
+## Compared with AutoCAD
+
+ATTDEF and -ATTDEF are the same command here, and both ask at the command line. There is no Attribute Definition window, and no Justify, Style, Lock position or Multiple lines options.
+
+## Next
+
+- Make the block with [BLOCK](/reference/commands/block/), then place it with [INSERT](/reference/commands/insert/).
+- Change one copy's values with [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+- Edit the definitions of an existing block with [BATTMAN](/reference/commands/battman/).

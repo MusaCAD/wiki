@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REFSET"
-description: "The REFSET command in Musa CAD: Add objects to, or remove them from, the working set of the reference being edited. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REFSET command in Musa CAD adds objects to, or removes them from, the working set while you edit a block in place with REFEDIT. Only the working set is saved back into the block."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REFSET"
-tableOfContents: false
 ---
+
+REFSET changes which objects go back into the block when you finish a [REFEDIT](/reference/commands/refedit/). The **working set** is the group of objects that came out of the block. Objects you draw while editing are not in it. Use **Add** to put a new object into the block, and **Remove** to leave an object out of it.
+
+REFSET works only while a reference is open for editing. If none is, Musa CAD says `No reference is being edited (REFEDIT first).`
+
+## How it works
+
+Type `REFSET` and press <kbd>Enter</kbd>. Choose **Add** or **Remove**, then select objects.
+
+```musacad
+Command: REFSET
+Enter an option [Add/Remove] <Add>: ↵
+Select objects: (click the new line) ↵
+1 object(s) added to the working set.
+```
+
+Press <kbd>Enter</kbd> at the first prompt for **Add**. To take an object out, type `R`:
+
+```musacad
+Command: REFSET
+Enter an option [Add/Remove] <Add>: R
+Select objects: (click the line) ↵
+1 object(s) removed from the working set.
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Add** (`A`, the default) | Puts the objects into the working set. They go into the block when you save with [REFCLOSE](/reference/commands/refclose/). |
+| **Remove** (`R`) | Takes the objects out of the working set. They are no longer part of the block, and stay in the drawing as ordinary objects. |
+
+At **Select objects**, click objects, drag a window, or type `ALL`. Press <kbd>Enter</kbd> to finish. An answer that is neither option says `Enter Add or Remove.`
+
+## Good to know
+
+- Adding an object that is in the set already counts as 0: `0 object(s) added to the working set.`
+- If you discard the edit with REFCLOSE, objects you added are left in the drawing as ordinary objects.
+- Press <kbd>Enter</kbd> at **Select objects** with nothing selected, and Musa CAD says `Nothing selected.`
+
+## Next
+
+- Start editing with [REFEDIT](/reference/commands/refedit/).
+- Finish with [REFCLOSE](/reference/commands/refclose/).

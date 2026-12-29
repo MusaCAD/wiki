@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ISOPLANE"
-description: "The ISOPLANE command in Musa CAD: The isometric plane: Left, Top or Right (F5 cycles them). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ISOPLANE command in Musa CAD changes the isometric plane you draw in: Left, Top or Right. Press Enter to go to the next plane, or use F5 or Ctrl+E while you draw."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ISOPLANE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ISOPLANE chooses which face of an isometric box you are drawing on: **Left**, **Top** or **Right**. In an isometric drawing you change plane many times, so it is quicker to press <kbd>F5</kbd> than to type the command.
+
+## How it works
+
+Turn on isometric drafting with [ISODRAFT](/reference/commands/isodraft/) first. Then type `ISOPLANE` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: ISOPLANE
+Enter isometric plane setting [Left/Top/Right] <Top>: R
+Current isoplane: Right
+```
+
+The plane in the brackets is the next one after the plane you are in, in the order Left, Top, Right and back to Left. Press <kbd>Enter</kbd> alone to take it.
+
+<Figure id="cmd-isodraft" alt="An isometric box drawn with black lines, showing its top, left and right faces. A blue isometric circle, which looks like a tilted ellipse, is drawn on each face: one on the top, one on the left and one on the right." caption="One isocircle drawn in each plane. The ellipse leans the way the plane does." />
+
+| Plane | Its two axes |
+|---|---|
+| **Left** | 90 and 150 degrees |
+| **Top** | 30 and 150 degrees |
+| **Right** | 90 and 30 degrees |
+
+In the current plane, the snap, the grid and the crosshair follow its two axes, and [ORTHO](/reference/commands/ortho/) keeps the cursor to them.
+
+## Other ways to change the plane
+
+- Press <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd> to go to the next plane.
+- Click the arrow next to **ISO** on the status bar and choose **Isoplane Left**, **Isoplane Top** or **Isoplane Right**. This also turns isometric drafting on.
+
+## Good to know
+
+- ISOPLANE only changes the plane. If isometric drafting is off, it stays off. Use [ISODRAFT](/reference/commands/isodraft/) to turn it on in a plane.
+- A word it does not know says `Invalid option keyword.`
+- The plane is not saved with the drawing.
+
+## Next
+
+- Turn isometric drafting on or off with [ISODRAFT](/reference/commands/isodraft/).
+- Draw a circle in the current plane with [ELLIPSE](/reference/commands/ellipse/).
+- Set the isometric snap spacing with [SNAP](/reference/commands/snap/).

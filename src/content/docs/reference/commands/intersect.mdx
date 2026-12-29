@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "INTERSECT"
-description: "The INTERSECT (IN) command in Musa CAD: Keep only the area regions share. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The INTERSECT (IN) command in Musa CAD keeps only the area that all the selected regions share, and removes the rest."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "INTERSECT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+INTERSECT keeps only the part where regions overlap. Use it to find the shared area of two shapes, or to cut a shape to the outline of another.
+
+It works on **regions**. Make them first with [REGION](/reference/commands/region/).
+
+## How it works
+
+Type `IN` and press <kbd>Enter</kbd>. Select the regions and press <kbd>Enter</kbd>:
+
+```musacad
+Command: IN
+Select objects: (click the rectangle's edge)
+1 found.
+Select objects: (click the circle's edge)
+1 found, 2 total.
+Select objects: ↵
+Region created. Area = 353.4292,  Perimeter = 77.1239
+```
+
+The selected regions are taken away and one region with the shared area takes their place.
+
+<Figure id="cmd-intersect" alt="On the left, a rectangle with a circle that overlaps its right side, drawn in black. On the right, the same shapes after INTERSECT: only the half-disc where they overlap is left, filled with blue hatch lines, labelled INTERSECT." caption="The same rectangle and circle as for UNION. INTERSECT keeps only the part inside both, an area of 353.4292." />
+
+## When nothing is shared
+
+If the regions do not overlap, no area is left. Musa CAD says `Null region created: no area is left, and the regions are erased.` The regions you selected are gone, so use [U](/reference/commands/u/) if that was not what you wanted.
+
+## Good to know
+
+- Click the edge of a region to select it.
+- Select at least two regions. With one, Musa CAD says `At least 2 regions must be selected. REGION makes them from closed shapes.`
+- INTERSECT is one undo step.
+
+## Compared with AutoCAD
+
+UNION, SUBTRACT and INTERSECT work on the regions made by REGION and ask for the selection in the same way.
+
+## Next
+
+- Make regions with [REGION](/reference/commands/region/).
+- Join regions with [UNION](/reference/commands/union/).
+- Cut one region out of another with [SUBTRACT](/reference/commands/subtract/).

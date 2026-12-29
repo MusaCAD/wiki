@@ -1,15 +1,71 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "IMAGECLIP"
-description: "The IMAGECLIP (ICL) command in Musa CAD: Clip an image to a rectangular or polygonal boundary, or delete, switch on or off its boundary. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The IMAGECLIP (ICL) command in Musa CAD cuts an attached picture to a rectangle or a polygon, and can switch the clip on and off or delete it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "IMAGECLIP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+IMAGECLIP shows only part of a picture. You pick the picture, then draw a rectangle or a polygon. Everything outside it is hidden. The rest of the picture is still in the drawing, so you can bring it back.
+
+## How it works
+
+Type `ICL` and press <kbd>Enter</kbd>. Click the picture, then choose what to do.
+
+```musacad
+Command: ICL
+Select image to clip: (click the picture)
+Enter image clipping option [ON/OFF/Delete/New boundary] <New>: ↵
+Enter clipping type [Polygonal/Rectangular] <Rectangular>: R
+Specify first corner point: 95,8
+Specify opposite corner point: 130,36
+Image clipped.
+```
+
+For a polygon, answer `P` and click the corners. Press <kbd>Enter</kbd> or type `C` to close it. A polygon needs at least three points.
+
+```musacad
+Command: ICL
+Select image to clip: (click the picture)
+Enter image clipping option [ON/OFF/Delete/New boundary] <New>: ↵
+Enter clipping type [Polygonal/Rectangular] <Rectangular>: P
+Specify first point: 175,5
+Specify next point: 205,5
+Specify next point: 190,35
+Specify next point: ↵
+Image clipped to the polygon.
+```
+
+<Figure id="cmd-imageclip" alt="Three copies of the same picture side by side. The left one is whole and labelled Whole picture. The middle one shows only a rectangle from the middle of the picture and is labelled Rectangular clip. The right one shows only a triangle and is labelled Polygonal clip." caption="One picture shown whole, clipped to a rectangle and clipped to a triangle." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **New boundary** (the default) | Asks for the type, `Polygonal` or `Rectangular`, then the points. |
+| **ON** | Turns the clip on again. Musa CAD says `Clipping on.` |
+| **OFF** | Shows the whole picture again but keeps the boundary. Musa CAD says `Clipping off (the boundary is kept).` |
+| **Delete** | Removes the boundary. Musa CAD says `Clipping boundary deleted.` |
+
+## Good to know
+
+- Click the picture itself to select it. If nothing is there, Musa CAD says `IMAGECLIP: select an image.`
+- While you pick polygon points, type `U` to take back the last point.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+The clipping option question has ON, OFF, Delete and New boundary, as in AutoCAD. The boundary is a rectangle or a polygon.
+
+## Next
+
+- Attach a picture with [IMAGEATTACH](/reference/commands/imageattach/).
+- Show or hide the frame with [IMAGEFRAME](/reference/system-variables/imageframe/).
+- Clip a block or an external reference with [XCLIP](/reference/commands/xclip/).

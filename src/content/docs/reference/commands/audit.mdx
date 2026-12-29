@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "AUDIT"
-description: "The AUDIT command in Musa CAD: Check the drawing for bad references and structure; optionally fix them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The AUDIT command in Musa CAD checks the drawing for bad references, such as an object on a layer that does not exist, and can fix what it finds. What it checks, what Yes and No do, and the message it prints."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "AUDIT"
-tableOfContents: false
 ---
+
+AUDIT checks the drawing for damage: objects that point to a layer, style, font, block or image that is not there. Run it when a drawing from another program behaves oddly, or after a crash.
+
+## How it works
+
+Type `AUDIT` and press <kbd>Enter</kbd>. Musa CAD asks whether to repair what it finds. Answer `Y` to fix, or `N` or <kbd>Enter</kbd> to only count.
+
+```musacad
+Command: AUDIT
+Fix any errors detected? [Yes/No] <N>: Y
+Auditing Header  Auditing Tables  Auditing Entities Pass 1  Total errors found 1 fixed 1.
+```
+
+The message ends with two numbers: the errors found, and how many were fixed. With **No**, the second number is always 0 and the drawing is not changed. Run AUDIT again after a fix: a clean drawing says `Total errors found 0 fixed 0.`
+
+Anything other than yes or no says `Enter Yes or No.` and asks again.
+
+## What it checks
+
+| Problem | What **Yes** does |
+|---|---|
+| An object on a layer that does not exist | Moves the object to layer `0`. |
+| A dimension, leader, text, table or multiline that uses a style or font that does not exist | Puts it back on the default style or font. |
+| A viewport that freezes a layer that does not exist | Takes that layer out of its list. |
+| A block reference to a block that does not exist, or an image with no image definition | Erases the object. |
+| A polyline with fewer than two points, or a hatch boundary with fewer than three | Erases the object. |
+| A group that lists objects that are gone | Takes them out of the group, and drops a group that is left empty. |
+
+AUDIT does not list which objects it found. It only counts them.
+
+## Good to know
+
+- AUDIT looks at the whole drawing, not at a selection.
+- A fix marks the drawing as changed, so save it afterwards with [QSAVE](/reference/commands/qsave/).
+- To remove things that are unused but not broken, such as empty layers or unused blocks, use [PURGE](/reference/commands/purge/).
+
+## Compared with AutoCAD
+
+The prompt `Fix any errors detected? [Yes/No] <N>:` is AutoCAD's. Musa CAD prints one summary line.
+
+## Next
+
+- Remove unused layers, blocks and styles with [PURGE](/reference/commands/purge/).
+- Save with [QSAVE](/reference/commands/qsave/).
+- If a file will not open, see [A file will not open](/troubleshooting/file-will-not-open/).

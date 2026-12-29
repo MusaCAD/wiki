@@ -1,15 +1,113 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "XREF"
-description: "The XREF (XR, -XREF) command in Musa CAD: External references: attach or overlay a drawing as a block that follows its file; bind, detach, path, reload, unload, ?. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The XREF (XR, -XREF) command in Musa CAD attaches another drawing as an external reference, a block that follows its file. Attach, overlay, reload, unload, detach, bind, change the path, and list xrefs at the command line."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "XREF"
-tableOfContents: false
 ---
+
+XREF puts another drawing into this one without copying it. The drawing is attached as a block that follows its file. When the file changes, you reload it, and the block changes too. Use it for work that several people draw in separate files, such as a floor plan with a separate file for the furniture.
+
+The other drawing can be a `.musa` or a `.dxf` file. It is attached as a block named after the file, without the extension. `plate.musa` becomes a block called `plate`.
+
+## How it works
+
+Type `XR` and press <kbd>Enter</kbd>. The first option, **Attach**, is the default. Give the file, then where to place it.
+
+```musacad
+Command: XR
+Enter an option [?/Attach/Bind/Detach/Overlay/Path/pAthtype/Reload/Type/Unload] <Attach>: ↵
+Enter drawing file name (~ for the file dialog): plate.musa
+Specify insertion point <0,0>: 100,0
+Specify scale factor <1>: ↵
+Specify rotation angle <0>: ↵
+Xref "plate" attached from "plate.musa".
+```
+
+Type `~` for the file name, or press <kbd>Enter</kbd> with no name, to choose the file in a dialog. The new reference is selected.
+
+A drawing made in other units comes in scaled to this drawing's units. The drawing's own blocks come along with it, named `plate|BOLT`, so they cannot clash with yours.
+
+Attach the same file again to place another copy. A block of that name that is not an xref says `XREF: a block named "plate" already exists in this drawing.` A file that cannot be read says `XREF: cannot read "plate.musa".`
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `?` | Lists the xrefs, such as `Xrefs: plate <- plate.musa`. With none, it says `No xrefs attached.` |
+| **Attach** (`A`) | Attaches a file, as above. |
+| **Overlay** (`O`) | Attaches a file as an overlay. An overlay shows in this drawing, but is not passed on when this drawing is itself attached to another one. Use it when you need a drawing as a guide. |
+| **Detach** (`D`) | Asks `Enter xref name to detach:`. It erases all the references and takes the xref away. The message is `Xref "plate" detached (1 reference(s) erased).` |
+| **Reload** (`R`) | Asks `Enter xref name to reload <all>:`. It reads the file again. `1 xref(s) reloaded.` |
+| **Unload** (`U`) | Asks `Enter xref name to unload, or * for all:`. The references stay, but the file is not read and nothing shows. It stays unloaded until you reload it by name. |
+| **Bind** (`B`) | Makes the xref a part of this drawing. See below. |
+| **Path** (`P`) | Points an xref at another file. See below. |
+| **pAthtype** (`AT`) | Chooses how the path is kept. See below. |
+| **Type** (`T`) | Changes an xref between attachment and overlay. |
+
+Where a name is asked, `*` means all xrefs for Bind, Unload, Type and pAthtype. At Reload, an empty answer means all.
+
+An unloaded xref is not read again by a plain Reload. It says `The xrefs are unloaded. XREF Reload with a name loads one again.`
+
+## Bind
+
+**Bind** turns an xref into ordinary blocks of this drawing. After that, the file is not needed.
+
+```musacad
+Command: XREF
+Enter an option [?/Attach/Bind/Detach/Overlay/Path/pAthtype/Reload/Type/Unload] <Attach>: B
+Enter xref name to bind, or * for all: plate
+Enter bind type [Bind/Insert] <Bind>: ↵
+Bound to the drawing: plate.
+```
+
+The xref's own blocks need names in this drawing. With **Bind**, they are named `plate$0$BOLT`. With **Insert**, they keep their plain names, such as `BOLT`. They get the longer name only when the plain name is already used. An unloaded xref cannot be bound: `XREF: "plate" is unloaded. Reload or detach it first.`
+
+## Path and path type
+
+**Path** points an xref at a different file, for when it was moved or renamed:
+
+```musacad
+Enter xref name to edit its path: plate
+Enter new path (~ for the file dialog): /projects/parts/plate.musa
+Xref "plate" is now read from "/projects/parts/plate.musa".
+```
+
+**pAthtype** says how the path is kept in the drawing. Type the name, then one of:
+
+| Path type | What is kept |
+|---|---|
+| **Full** | The whole path from the root of the disk. |
+| **Relative** | The path from the folder of this drawing, such as `sub/gear.musa`. |
+| **None** | Only the file name. It works when the file is in this drawing's folder. |
+
+When you attach a file that lies in the drawing's folder or below it, Musa CAD keeps the relative path. A file elsewhere is kept with its full path. Relative and None need a saved drawing: `XREF: save the drawing first, so that it has a folder.` A file that is not in the drawing's folder keeps its path with None: `XREF: not in this drawing's folder, so the path stays: gear.`
+
+## Type
+
+**Type** asks `Enter reference type [Attachment/Overlay]:`. It changes an xref between the two. The message is `Now an overlay: plate.` or `Now an attachment: plate.`
+
+When you attach a file that is already attached, the type it has is kept: `Xref "plate" attached from "plate.musa"; it stays an attachment.`
+
+## Good to know
+
+- `-XREF` is the same command. Both ask at the command line.
+- Musa CAD reads every xref again when you open a drawing, except the unloaded ones.
+- Bind, Path, Unload and Type can be undone.
+- To change what an xref contains, edit its own file and use Reload. A block that is an xref cannot be opened in the Block Editor: `"plate" is an xref: edit its drawing, then XREF Reload.`
+- Part of an xref can be hidden with [XCLIP](/reference/commands/xclip/).
+
+## Compared with AutoCAD
+
+XREF has no window in Musa CAD. Everything is done at the command line, with the options above. Only the file and path questions can open a file dialog.
+
+## Next
+
+- Show only part of an xref with [XCLIP](/reference/commands/xclip/).
+- Check an object inside an xref or a block with [XLIST](/reference/commands/xlist/).
+- Place a block from this drawing with [INSERT](/reference/commands/insert/).

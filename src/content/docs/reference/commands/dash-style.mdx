@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-STYLE"
-description: "The -STYLE (-ST) command in Musa CAD: Text styles at the command line: name, font, height, width factor and oblique angle. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -STYLE (-ST) command in Musa CAD makes or changes a named text style at the command line: font, height, width factor, oblique angle, backwards, upside down and vertical. The style becomes current. ? lists the styles."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-STYLE"
-tableOfContents: false
 ---
+
+-STYLE makes a text style, or changes one, by answering questions at the command line. It is the typed form of [STYLE](/reference/commands/style/). A text style is a named set of settings for text, such as the font and the width of the letters. Use -STYLE in scripts, or when you want to set a style without opening a window.
+
+## How it works
+
+Type `-ST` and press <kbd>Enter</kbd>. Type a name, then answer each question. <kbd>Enter</kbd> keeps the value in brackets.
+
+```musacad
+Command: -ST
+Current text style: "Standard"
+Enter name of text style or [?] <Standard>: Notes
+New style.
+Specify full font name or font filename (TTF or SHX) <txt>: ↵
+Specify height of text or [Annotative] <0.0000>: 0
+Specify width factor <1.0000>: 0.8
+Specify obliquing angle <0.0000>: 15
+Display text backwards? [Yes/No] <N>: ↵
+Display text upside-down? [Yes/No] <N>: ↵
+Vertical? [Yes/No] <N>: ↵
+"Notes" is now the current text style.
+```
+
+If the name is already a style, Musa CAD does not say `New style.`, and the values in brackets are the style's own. You change what you want and press <kbd>Enter</kbd> for the rest. Either way, the style ends up as the current text style, and [TEXT](/reference/commands/text/) uses it next.
+
+Type `?` at the name prompt to list the styles:
+
+```musacad
+Enter name of text style or [?] <Standard>: ?
+Text styles: "Standard" "Notes"
+```
+
+## The questions
+
+| Question | What to type |
+|---|---|
+| Name | A new name, or the name of a style to change. `?` lists the styles. |
+| Font | The name of a font, such as `Arimo`, or a font file name. `txt` is Musa CAD's own built-in font, and so is <kbd>Enter</kbd> for a style that has no font set. A font that Musa CAD cannot find is drawn in the built-in font. |
+| Height | A fixed height for all text in the style, or `0` to have TEXT ask each time. Type `A` for **Annotative** to switch the style between annotative and not. Musa CAD says `The style is annotative.` or `The style is not annotative.` and asks for the height again. |
+| Width factor | A number above 0. `1` is normal, `0.6` is narrower. |
+| Obliquing angle | The slant in degrees, above -85 and below 85. A positive angle leans right. |
+| Backwards, upside-down | `Y` or `N`. |
+| Vertical | `Y` or `N`. Asked only for the built-in font or an `.shx` font. For a TrueType font the letters stay side by side and the question is skipped. |
+
+For an annotative style the height question reads `Specify paper text height or [Annotative] <0.0000>:`.
+
+## Good to know
+
+- A height below 0 says `Enter a height of 0 (not fixed) or more.`; a width factor of 0 or less says `Enter a width factor greater than 0.`; an angle outside -85 to 85 says `Enter an angle between -85 and 85 degrees.`; an answer other than Yes or No says `Enter Yes or No.` Each asks again.
+- Changing a style changes all the text that uses it.
+- Text styles are saved with the drawing, and so is the current one.
+- The window version, [STYLE](/reference/commands/style/), can also delete a style and shows all the settings at once.
+
+## Compared with AutoCAD
+
+The questions follow AutoCAD's -STYLE.
+
+## Next
+
+- Change styles in a window with [STYLE](/reference/commands/style/).
+- Write text with [TEXT](/reference/commands/text/).
+- Change the case or width of text already written with [TCASE](/reference/commands/tcase/) and [TEXTFIT](/reference/commands/textfit/).

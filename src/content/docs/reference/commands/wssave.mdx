@@ -1,15 +1,40 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "WSSAVE"
-description: "The WSSAVE command in Musa CAD: Save the palettes, the ribbon and the Quick Access Toolbar as they are, as a workspace. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The WSSAVE command in Musa CAD saves the palettes, the ribbon and the Quick Access Toolbar as they are now, as a named workspace. How the Save Workspace window works."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "WSSAVE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import wssaveWindow from '../../../../assets/screenshots/wssave-window.png';
+
+WSSAVE saves the window as it looks now, under a name, so that you can come back to it later. It keeps the palettes that are open, the ribbon layout and the Quick Access Toolbar. Set up the window the way you like it first, then run WSSAVE.
+
+## How it works
+
+Type `WSSAVE` and press <kbd>Enter</kbd>. The **Save Workspace** window opens with **Name:**. Type a new name, or choose one from the list of your saved workspaces to save over it. Click **OK**.
+
+<Screenshot src={wssaveWindow} alt="The Save Workspace window: a Name box, and OK and Cancel." caption="The Save Workspace window." capturedWith="0.12.0" />
+
+If the name is already used, Musa CAD asks `Workspace "NAME" already exists. Replace it?` Answer **Yes** to replace it. The new workspace becomes the current one.
+
+You can reach the same window from the **Workspace Switching** button on the status bar: **Save Current As…**.
+
+## Good to know
+
+- `Drafting & Annotation` is built in and cannot be replaced. Musa CAD says `"Drafting & Annotation" is built in: save the workspace under another name.`
+- An empty name saves nothing.
+- Switch between workspaces with [WORKSPACE](/reference/commands/workspace/), or the status bar button.
+- WSSAVE has no command-line form. To save a workspace in a script, use [WORKSPACE](/reference/commands/workspace/) with the **SAveas** option.
+
+## Next
+
+- Switch with [WORKSPACE](/reference/commands/workspace/).
+- Change the ribbon in [CUI](/reference/commands/cui/).
+- Open the palettes with [TOOLPALETTES](/reference/commands/toolpalettes/).

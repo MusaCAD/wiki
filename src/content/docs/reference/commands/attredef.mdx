@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTREDEF"
-description: "The ATTREDEF command in Musa CAD: Redefine a block from objects with attribute definitions; its references keep their values by tag. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTREDEF command in Musa CAD redefines an existing block from objects that include attribute definitions. The copies of the block already in the drawing take the new shape, and each keeps the attribute values it had, matched by tag."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTREDEF"
-tableOfContents: false
 ---
+
+ATTREDEF replaces the definition of a block that has attributes, and keeps the values that its copies already hold. Use it when you have redrawn a title block, or added an attribute, and you do not want to retype the values on every sheet.
+
+## How it works
+
+Draw the new version of the block next to the old one, with its attribute definitions made by [ATTDEF](/reference/commands/attdef/). Then type `ATTREDEF` and press <kbd>Enter</kbd>. Give the name of the block to replace, select the new objects, and click the new base point.
+
+```musacad
+Command: ATTREDEF
+Enter name of the block you wish to redefine: TAG
+Select objects for new Block...
+Select objects: (select the new objects) ↵
+Specify insertion base point of new Block: (click the base point)
+Block "TAG" redefined with 3 objects.
+```
+
+Every copy of the block in the drawing changes to the new shape. Each copy keeps the value of every attribute whose tag is still there. An attribute that is new gets its default value. An attribute that you left out of the new version is dropped, with its value.
+
+The objects you selected become the definition. They are taken out of the drawing, and no new copy of the block is put in their place.
+
+## Good to know
+
+- The name is not case sensitive. If the drawing has no such block, Musa CAD says `Block "TAG" does not exist.` and asks again. <kbd>Enter</kbd> at the name prompt ends the command.
+- The new objects must include at least one attribute definition. Otherwise Musa CAD says `New block has no attributes.`
+- With nothing selected, Musa CAD says `Nothing selected.` and the command ends.
+- Do not select copies of the block you are redefining.
+- The same objects can go into a block, as in [BLOCK](/reference/commands/block/): lines, circles, arcs, polylines, text, multiline text, hatches, multilines, other blocks and attribute definitions.
+- [BLOCK](/reference/commands/block/) with the name of an existing block also keeps values by tag, but it leaves a copy of the new block in the drawing. ATTREDEF leaves none.
+
+## Compared with AutoCAD
+
+The prompts follow AutoCAD's ATTREDEF.
+
+## Next
+
+- Change the attribute definitions of a block in a window with [BATTMAN](/reference/commands/battman/).
+- Bring copies that are out of step in line with [ATTSYNC](/reference/commands/attsync/).
+- Swap every copy of one block for another block with [BLOCKREPLACE](/reference/commands/blockreplace/).

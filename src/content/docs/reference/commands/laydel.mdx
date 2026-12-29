@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYDEL"
-description: "The LAYDEL (-LAYDEL) command in Musa CAD: Delete the objects on layers. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYDEL command in Musa CAD deletes the objects on the layers you choose. Pick an object on a layer or type its name, then confirm."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYDEL"
-tableOfContents: false
 ---
+
+LAYDEL erases every object on the layers you choose. Use it to remove a whole layer's content at once, such as all the dimensions of an old design. It asks you to confirm first.
+
+## How it works
+
+Type `LAYDEL` and press <kbd>Enter</kbd>. Click an object on the layer to delete, or type `N` and the layer's name. Press <kbd>Enter</kbd> when you have chosen all the layers. Then confirm.
+
+```musacad
+Command: LAYDEL
+Select object on layer to delete or [Name]: N
+Enter layer name: Doors
+Select object on layer to delete or [Name/Undo]: ↵
+******** WARNING ********
+You are about to delete layer "Doors" from this drawing.
+Do you wish to continue? [Yes/No] <No>: Y
+1 object deleted from "Doors". The empty layer stays until PURGE (so UNDO can bring the objects back).
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| Click an object | Chooses the layer of that object. |
+| **Name** (`N`) | Asks `Enter layer name:` so you can type a layer name. It then asks for more. |
+| **Undo** (`U`) | Appears once you have chosen a layer. It drops the last one you chose. |
+| <kbd>Enter</kbd> | Finishes the list and asks you to confirm. |
+
+The confirmation defaults to **No**. Press <kbd>Enter</kbd> instead of `Y` and nothing is deleted.
+
+## Good to know
+
+- Only the objects are deleted. The layer itself stays in the layer list, empty, until you run [PURGE](/reference/commands/purge/).
+- [U](/reference/commands/u/) brings all the objects back in one step.
+- Layer 0 and the current layer cannot be deleted: `Layer "0" cannot be deleted.` or `The current layer cannot be deleted.`
+- A name that does not exist says `No layers found to delete.`
+- `-LAYDEL` is the same command.
+- To keep the objects and move them to another layer, use [LAYMRG](/reference/commands/laymrg/).
+
+## Compared with AutoCAD
+
+The prompts, the warning and the **Name** and **Undo** options follow AutoCAD's LAYDEL. In Musa CAD the emptied layer stays until you purge it.
+
+## Next
+
+- Move a layer's objects to another layer with [LAYMRG](/reference/commands/laymrg/).
+- Remove unused layers with [PURGE](/reference/commands/purge/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

@@ -1,15 +1,71 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GROUP"
-description: "The GROUP (G) command in Musa CAD: Make the selected objects a named group. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GROUP (G) command in Musa CAD makes the selected objects a named group, so one click selects them all. Add a name and a description, list the groups, and see how to change or break a group up."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GROUP"
-tableOfContents: false
 ---
+
+GROUP ties objects together under a name. After that, one click on any member selects the whole group, so you can move or copy a table with its chairs as one. The objects stay separate objects, and you can still change each one.
+
+## How it works
+
+Type `G` and press <kbd>Enter</kbd>. Click the objects to include, and press <kbd>Enter</kbd>. The group is made.
+
+```musacad
+Command: G
+Select objects or [Name/Description]: N
+Enter a group name or [?]: PLATE
+Select objects or [Name/Description]: (click the first line)
+1 found.
+Select objects or [Name/Description]: (click the second line)
+1 found, 2 total.
+Select objects or [Name/Description]: ↵
+Group "PLATE" has been created.
+```
+
+If you do not give a name, Musa CAD names the group `*A1`, then `*A2`, and so on. The star marks a group nobody named.
+
+If objects are already selected when you press <kbd>Enter</kbd> at the first prompt, they go into the group. If nothing is selected, Musa CAD says `Nothing selected.` and the command ends.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Name** (`N`) | Asks `Enter a group name or [?]:`. Type `?` to list the groups that exist. |
+| **Description** (`D`) | Asks `Enter a group description:`. It is kept with the group and shown in the list. |
+| **ALL** | Selects every object. |
+| A click | Selects the object. You can select as many as you like. |
+| <kbd>Enter</kbd> | Makes the group from what is selected. |
+
+Typing `?` lists the groups like this:
+
+```musacad
+Enter a group name or [?]: ?
+Group name          Selectable  Objects  Description
+PLATE               Yes         2        Two lines
+```
+
+## Good to know
+
+- A name that is already used says `Group "PLATE" already exists.` and no group is made.
+- If you click an object that is already in a group, the whole of that group is selected, while [PICKSTYLE](/reference/system-variables/pickstyle/) is on.
+- Groups are saved with the drawing. They are not undo steps. [U](/reference/commands/u/) does not remove a group you made, and does not bring one back after [UNGROUP](/reference/commands/ungroup/).
+- To turn group selection on or off, press <kbd>Ctrl</kbd>+<kbd>H</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>. Musa CAD prints `<Group on>` or `<Group off>`. With it off, a click picks only the object you clicked.
+- Add objects to a group, take them out, or rename it with [GROUPEDIT](/reference/commands/groupedit/). The command-line version, [-GROUP](/reference/commands/dash-group/), has more options.
+- A [SELECT](/reference/commands/select/) can take a whole group by name with the **Group** keyword.
+
+## Compared with AutoCAD
+
+The prompts and the `*A1` names for groups without a name are the same as AutoCAD's.
+
+## Next
+
+- Change a group with [GROUPEDIT](/reference/commands/groupedit/).
+- Break a group up with [UNGROUP](/reference/commands/ungroup/).
+- Use every group option from the command line with [-GROUP](/reference/commands/dash-group/).

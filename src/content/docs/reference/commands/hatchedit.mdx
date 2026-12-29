@@ -1,15 +1,86 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HATCHEDIT"
-description: "The HATCHEDIT (HE) command in Musa CAD: Edit a hatch: its pattern, scale and angle, or a new boundary round it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The HATCHEDIT (HE) command in Musa CAD changes a hatch you already made: its pattern, scale and angle, its islands and boundary, its origin, colour, layer, transparency and draw order, or whether it follows its boundary."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "HATCHEDIT"
-tableOfContents: false
 ---
+
+HATCHEDIT changes a hatch after you made it. Use it when the pattern is too coarse, the lines run the wrong way, or the hatch needs to cover another area.
+
+## How it works
+
+Type `HE` and press <kbd>Enter</kbd>. Click the hatch. Musa CAD lists the options. Press <kbd>Enter</kbd> to take the default, **Properties**, which changes the pattern, its scale and its angle.
+
+```musacad
+Command: HE
+Select hatch object: (click the hatch)
+Enter hatch option [Disassociate/Style/Properties/DRaw order/ADd boundaries/Remove boundaries/recreate Boundary/ASsociative/separate Hatches/Origin/ANnotative/hatch COlor/LAyer/Transparency] <Properties>: ↵
+Enter a pattern name or [?/Solid/User defined] <unchanged>: ANSI32
+Specify a scale for the pattern <unchanged>: 3
+Specify an angle for the pattern <unchanged>: 45
+Property changed.
+Property changed.
+Property changed.
+```
+
+Each question says `<unchanged>`, so <kbd>Enter</kbd> keeps what the hatch has now. The command ends after one option. Type `HE` again to make another change.
+
+You can also use the **Hatch Editor** tab. It shows on the ribbon when only hatches are selected.
+
+## Options
+
+Type the capital letters shown, such as `AD` for **ADd boundaries**.
+
+| Option | What it does |
+|---|---|
+| **Properties** (`P`) | The pattern, scale and angle. `?` lists the patterns. **Solid** fills with the colour and asks nothing more. **User defined** asks `Specify angle for crosshatch lines`, `Specify spacing between the lines` and `Double hatch area? [Yes/No]`. A scale that is not positive says `Requires a positive scale.` |
+| **Disassociate** (`D`) | The hatch stops following its boundary. |
+| **ASsociative** (`AS`) | `Enter associativity [Yes/No] <Yes>:`. **Yes** makes the hatch follow its boundary again. **No** does the same as Disassociate. |
+| **Style** (`S`) | `Enter hatching style [Ignore/Outer/Normal] <Normal>:`. How the islands inside the hatch are treated. See [-HATCH](/reference/commands/dash-hatch/). |
+| **DRaw order** (`DR`) | Where the hatch is drawn among other objects: **do Not assign**, **send to Back**, **bring to Front**, **send beHind boundary** (the default) or **bring in front of bounDary**. |
+| **ADd boundaries** (`AD`) | `Pick internal point or [Select objects/remove Boundaries]:`. Click inside each area to add to the hatch. <kbd>Enter</kbd> ends. |
+| **Remove boundaries** (`R`) | `Select Objects or [Add boundaries]:`. Click an object that is a boundary of the hatch to take it out. The hatch always keeps at least one. <kbd>Enter</kbd> ends. |
+| **recreate Boundary** (`B`) | Draws a closed polyline (or a region) round the hatch. See below. |
+| **separate Hatches** (`H`) | If the hatch covers several areas, makes a separate hatch of each. Says, for example, `1 hatch separated.` |
+| **Origin** (`O`) | Where the pattern starts from. The same questions as in [-HATCH](/reference/commands/dash-hatch/). |
+| **hatch COlor** (`CO`) | `Enter new color for hatch objects or [. (use current)] <BYLAYER>:`. A colour number from 1 to 255, or `BYLAYER`. |
+| **LAyer** (`LA`) | `Enter layer name or [. (use current)] <use current>:`. Moves the hatch to that layer. |
+| **Transparency** (`T`) | `Enter transparency value [ByLayer/ByBlock] <ByLayer>:`. A number from 0 to 90, or `ByLayer` or `ByBlock`. Anything else says `Enter a transparency from 0 to 90, ByLayer or ByBlock.` |
+| **ANnotative** (`AN`) | Only says `Select the hatch and set Annotative in Properties to keep its pattern one size on paper.` |
+
+An option Musa CAD does not know says `Invalid option keyword.` and asks again.
+
+## Recreating the boundary
+
+A hatch may no longer have objects round it, or you may want them back. Type `B`:
+
+```musacad
+Enter hatch option [...] <Properties>: B
+Enter type of boundary object [Region/Polyline] <Polyline>: ↵
+Associate hatch with new boundary? [Yes/No] <N>: Y
+2 boundaries created.
+```
+
+Musa CAD draws a closed polyline round each loop of the hatch, one for the outline and one for each island. **Yes** makes the hatch follow the new boundary.
+
+## Good to know
+
+- Click the hatch itself. If the click is on another kind of object, Musa CAD says `The object selected is not a hatch.` and asks again.
+- A style that leaves nothing out says `The hatch has no islands that style leaves out.`
+- Each change is one undo step. [U](/reference/commands/u/) takes it back.
+
+## Compared with AutoCAD
+
+HATCHEDIT asks its questions at the command line and not in a window, with AutoCAD's option names. Its pattern prompt does not take gradient names. To change a gradient, make the hatch again with [GRADIENT](/reference/commands/gradient/).
+
+## Next
+
+- Make a hatch with [HATCH](/reference/commands/hatch/) or [-HATCH](/reference/commands/dash-hatch/).
+- Send every hatch behind other objects with [HATCHTOBACK](/reference/commands/hatchtoback/).
+- Change draw order of any objects with [DRAWORDER](/reference/commands/draworder/).

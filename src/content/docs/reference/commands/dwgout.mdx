@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DWGOUT"
-description: "The DWGOUT command in Musa CAD: Export the drawing to a DWG file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DWGOUT command in Musa CAD saves a copy of the drawing as an AutoCAD DWG file (version 2018), using a free converter program. How to set the converter up and what DWGOUT keeps."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DWGOUT"
-tableOfContents: false
 ---
+
+DWGOUT saves a copy of the drawing as a DWG file, so that AutoCAD and programs that read DWG can open it. Your `.musa` drawing stays as it is.
+
+## How it works
+
+Type `DWGOUT` and press <kbd>Enter</kbd>. The **Export DWG** window opens. Type a name and click **Save**. Musa CAD adds `.dwg` if you leave it off, and writes an AutoCAD 2018 file.
+
+```musacad
+Command: DWGOUT
+(choose a name in the Export DWG window)
+Exported DWG: /home/you/drawings/plate.dwg
+```
+
+Musa CAD does not write DWG itself. It writes a DXF file and a separate converter program, the free ODA File Converter or LibreDWG, turns that into DWG. If no converter is set up, Musa CAD says so and offers **Download ODA File Converter…** and **DWG Setup…**. You do this once. See [DWG files](/file-formats/dwg/).
+
+If the conversion fails, Musa CAD says `DWG export failed:` with the reason.
+
+## Good to know
+
+- A DWG keeps what a DXF keeps, because the DXF is the first step. [DXF files](/file-formats/dxf/) lists what changes.
+- DWGOUT has no script form. A script cannot open the window. To write a file from a script, use [EXPORT](/reference/commands/export/) for DXF.
+- If DWG files do nothing or fail, see [DWG files do nothing or fail](/troubleshooting/dwg-files/).
+
+## Compared with AutoCAD
+
+AutoCAD writes DWG as its own format. Musa CAD goes through DXF and a converter, so a few things that only Musa CAD's `.musa` format keeps are lost on the way.
+
+## Next
+
+- Open a DWG with [DWGIN](/reference/commands/dwgin/).
+- Write a DXF with [EXPORT](/reference/commands/export/).
+- Read [DWG files](/file-formats/dwg/).

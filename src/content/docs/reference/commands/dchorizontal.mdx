@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DCHORIZONTAL"
-description: "The DCHORIZONTAL command in Musa CAD: Drive the horizontal distance between two points. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DCHORIZONTAL command in Musa CAD drives the horizontal distance between two points with a dimension. Type a number or an expression and the objects change to match."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DCHORIZONTAL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DCHORIZONTAL fixes the left-to-right distance between two points, whatever their height. Use it for a width.
+
+## How it works
+
+Type `DCHORIZONTAL` and press <kbd>Enter</kbd>. Click near the two points, click where the dimension goes, and type the value.
+
+```musacad
+Command: DCHORIZONTAL
+Specify first constraint point or [Object] <Object>: (click near the start of the line)
+Specify second constraint point: (click near the end of the line)
+Specify dimension line location: (click above the line)
+Enter value, expression or name=value <as measured>: 60
+```
+
+The second point moves sideways until the two are 60 apart across. Its height does not change.
+<Figure id="cmd-dchorizontal" alt="On the left, a sloping line labelled Before: 40 across. On the right, a blue line whose far end has moved sideways, with a horizontal dimension reading d1=60.00 above it, labelled After DCHORIZONTAL, 60." caption="Only the horizontal distance changes." />
+
+## Points or an object
+
+The first prompt is `Specify first constraint point or [Object] <Object>:`. Press <kbd>Enter</kbd> to pick an object instead. Click near a point on an object, and Musa CAD takes the closest of its points: the ends and middle of a line, the centre of a circle, the ends and centre of an arc, the corners of a polyline. With **Object**, click a line to measure its two ends.
+
+## Good to know
+
+- The value is a number, a name with a value (`width=50`) or an expression (`width/2`). See [DIMCONSTRAINT](/reference/commands/dimconstraint/) for the rules, the names (`d1`, `rad1`, `dia1`, `ang1`) and the error messages.
+- The dimension shows its name and value, such as `d1=60.00`. Its look follows the current dimension style ([DIMSTYLE](/reference/commands/dimstyle/)).
+- Change the value later in the [Parameters Manager](/reference/commands/parameters/), with [-PARAMETERS](/reference/commands/dash-parameters/), or by editing the dimension's text with [TEXTEDIT](/reference/commands/textedit/). The objects follow.
+- Erase the dimension to free the objects. A value of 0 or less is refused.
+- One command is one undo step: [U](/reference/commands/u/) removes the constraint and its dimension. Constraints are saved in `.musa` drawings.
+
+## Next
+
+- Choose any kind from one prompt with [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Related: [DCVERTICAL](/reference/commands/dcvertical/) and [DCLINEAR](/reference/commands/dclinear/).

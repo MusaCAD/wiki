@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BLOCKREPLACE"
-description: "The BLOCKREPLACE command in Musa CAD: Replace every reference of one block by another. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BLOCKREPLACE command in Musa CAD replaces every copy of one block in the drawing with another block, in the same place, size and angle. Attribute values are kept by tag. Choose the two blocks from lists."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BLOCKREPLACE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BLOCKREPLACE swaps one block for another everywhere in the drawing. Use it when the symbol for a fixture changes, or when you want to switch a standard part for a different one, and the new block is already in the drawing.
+
+## How it works
+
+Type `BLOCKREPLACE` and press <kbd>Enter</kbd>. A list opens with the blocks in the drawing. Choose the block to be replaced and confirm. A second list opens with the other blocks. Choose the replacement and confirm.
+
+```musacad
+Command: BLOCKREPLACE
+(choose the block to be replaced from the first list)
+(choose its replacement from the second list)
+3 references of "SQ" replaced by "RND".
+```
+
+<Figure id="cmd-blockreplace" alt="On the left, three small black squares in a row, labelled Before: three squares. On the right, three blue circles with a cross through each, labelled After: SQ replaced by RND. The circles sit where squares of the block SQ would have been." caption="Every copy of the block SQ became a copy of the block RND, and kept its place and its colour." />
+
+Each copy is replaced where it stands. It keeps its insertion point, scale, angle, layer and colour. The new block's base point goes on the old copy's insertion point, so blocks that were drawn around different base points can end up a little off. Choose a replacement made around the same base point.
+
+## Good to know
+
+- Both blocks must already be in the drawing. To bring one in from a file, insert the file first with [INSERT](/reference/commands/insert/).
+- Copies of the block inside other blocks are replaced too, and counted in the message.
+- If the two blocks have attributes, each copy's values move over by tag. An attribute that the new block has and the old one did not gets its default. Values for tags the new block lacks are dropped.
+- The first list shows every block except those Musa CAD makes for itself (their names start with `*`). The second list leaves out the block you chose first. Cancel in either list ends the command.
+- With fewer than two blocks, Musa CAD says `The drawing needs two blocks for one to replace the other.`
+- If nothing uses the first block, the message says `0 references of "SQ" replaced by "RND".`
+- The old block stays in the drawing, unused. Remove it with [PURGE](/reference/commands/purge/) if you do not want it.
+- Names are not case sensitive. A block cannot replace itself: `A block cannot replace itself.`
+
+## Next
+
+- Do the same by typing the names with [-BLOCKREPLACE](/reference/commands/dash-blockreplace/).
+- Change a block's own objects with [BEDIT](/reference/commands/bedit/).
+- Place blocks with [INSERT](/reference/commands/insert/).

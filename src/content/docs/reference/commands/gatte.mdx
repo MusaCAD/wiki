@@ -1,15 +1,62 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GATTE"
-description: "The GATTE command in Musa CAD: Change an attribute's value on every reference of a block. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GATTE command in Musa CAD changes one attribute's value on every copy of a block at once, for example a date or a project name on all the title blocks. Name the block and the tag, type the new text. Or change it on one copy only."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GATTE"
-tableOfContents: false
 ---
+
+GATTE sets one attribute to the same text on all the copies of a block. Use it when a value is shared, such as the project name or the revision date on every sheet's title block. To change one copy by hand, use [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+
+## How it works
+
+Type `GATTE` and press <kbd>Enter</kbd>. Type `B` to name the block, then name the attribute by its tag and type the new text.
+
+```musacad
+Command: GATTE
+Select block or attribute [Block name]: B
+Enter block name: TAG
+Known tag names for block: PART MAKER
+Select attribute or type attribute name: MAKER
+Enter new text: Zeta
+3 attributes changed.
+```
+
+The count is the number of copies that changed. A copy that already has that value is not counted.
+
+To start from a copy instead of the block's name, click a copy of the block at the first prompt. The tag names are not listed then, so type the tag. GATTE then asks whether to change them all:
+
+```musacad
+Command: GATTE
+Select block or attribute [Block name]: (click a copy of the block)
+Select attribute or type attribute name: MAKER
+Enter new text: Zeta
+Process all of them? [Yes/No] <Yes>: N
+1 attribute changed.
+```
+
+With **Yes**, the attribute changes on every copy. With **No**, only the copy you clicked changes.
+
+## Good to know
+
+- Tags are not case sensitive: `maker` finds `MAKER`.
+- A block that is not in the drawing says `Block "NAME" not found.` and asks again. A click that is not on a block reference is only found out after the text: Musa CAD says `Select a block reference.` and changes nothing.
+- A tag the block does not have says `Block "TAG" has no attribute tagged "COLOR".`
+- GATTE changes the copies in the drawing. It does not change the block's default value for new copies. Change that in [BATTMAN](/reference/commands/battman/).
+- The whole change is one undo step.
+- <kbd>Enter</kbd> with nothing typed at the first prompt, the block name or the tag ends the command. Nothing typed at `Enter new text:` sets the attribute to an empty value.
+
+## Compared with AutoCAD
+
+GATTE is one of AutoCAD's Express Tools. Here you name an attribute by typing its tag. You cannot click the attribute text itself.
+
+## Next
+
+- Change one copy with [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+- Change many values from a spreadsheet with [ATTOUT](/reference/commands/attout/) and [ATTIN](/reference/commands/attin/).
+- Change the block's own attributes with [BATTMAN](/reference/commands/battman/).

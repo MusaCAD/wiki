@@ -1,15 +1,78 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VPLAYER"
-description: "The VPLAYER command in Musa CAD: Layer visibility per viewport: Freeze / Thaw layers in the current, all or a picked viewport; Reset, Newfrz, Vpvisdflt, ?. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VPLAYER command in Musa CAD freezes and thaws layers in one layout viewport, all viewports or the current one, so each viewport shows different layers. Also Reset, Newfrz and Vpvisdflt."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VPLAYER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+VPLAYER chooses which layers show in each viewport of a layout. A layer that you **freeze** in a viewport disappears from that viewport only. It stays visible in model space and in the other viewports. Use it to show furniture in one viewport and hide it in another, or to show dimensions in only one.
+
+## How it works
+
+Go to a layout. Type `VPLAYER` and press <kbd>Enter</kbd>. Choose **Freeze**, name the layer, then say which viewport.
+
+```musacad
+Command: VPLAYER
+Enter an option [?/Freeze/Thaw/Reset/Newfrz/Vpvisdflt]: F
+Enter layer name(s) to freeze or <select objects>: FURN
+Enter an option [All/Select/Current] <Current>: S
+Select viewport: (click the viewport)
+VPLAYER: froze FURN in 1 viewport(s).
+Enter an option [?/Freeze/Thaw/Reset/Newfrz/Vpvisdflt]: ↵
+```
+
+The command asks for another option after each one. Press <kbd>Enter</kbd> to end it.
+
+<Figure id="cmd-vplayer" alt="A sheet with two viewports of the same size and scale showing the same floor plan. The left one, labelled all layers shown, has the blue furniture: a rectangle and a circle. The right one, labelled FURN frozen here, shows only the black walls." caption="The layer FURN frozen in the right viewport only." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `?` | Lists what each viewport has frozen: `Frozen per viewport -- viewport 1 (Layout1): FURN.` |
+| **Freeze** (`F`) | Hides layers in the viewports you choose. |
+| **Thaw** (`T`) | Shows them again. |
+| **Reset** (`R`) | Asks which viewports, then puts them back to each layer's default. See **Vpvisdflt**. |
+| **Newfrz** (`N`) | Asks `Enter name(s) of new layers frozen in all viewports:`. Makes new layers that are frozen in every viewport, including the ones you make later. |
+| **Vpvisdflt** (`V`) | Asks for layer names and `Enter a viewport visibility [Frozen/Thawed] <Thawed>:`. Sets whether the layer is frozen in viewports you make later. |
+
+For **Freeze**, **Thaw** and **Reset**, the viewport is chosen at `Enter an option [All/Select/Current] <Current>:`:
+
+- **All** (`A`): every viewport on every layout.
+- **Select** (`S`): the one you click. Click inside it or on its frame.
+- **Current** (`C`, or <kbd>Enter</kbd>): the viewport you are working in with [MSPACE](/reference/commands/mspace/). Without one, Musa CAD says `VPLAYER: no current viewport -- MSPACE into one, or answer All / Select.`
+
+For the layers, type their names, separated by commas or spaces. Or press <kbd>Enter</kbd> instead of a name and select objects: the layers of those objects are used.
+
+## Messages
+
+- `VPLAYER: froze FURN in 1 viewport(s).`, and `thawed` in the same way. It adds `(no change)` if the layer was already like that.
+- `VPLAYER: reset to the layer defaults in 1 viewport(s).`
+- `1 new layer(s) frozen in all viewports.` and `1 layer(s) frozen by default in new viewports.`
+- A layer name that is not in the drawing is skipped, and the message adds `(no layer named x)`.
+- `VPLAYER: no viewport there.` when the click misses.
+
+## Good to know
+
+- The layers are only frozen in the viewport. Model space, and the sheet itself, are not changed.
+- The **Layer Properties Manager** has a **New VP Freeze** column, the same as **Vpvisdflt**. While a viewport is current, it also has a **VP Freeze** column for that viewport.
+- The frozen layers are saved with each viewport in the drawing.
+- To freeze a layer everywhere, use [-LAYER](/reference/commands/dash-layer/) or [LAYER](/reference/commands/layer/).
+
+## Compared with AutoCAD
+
+The options and prompts are AutoCAD's.
+
+## Next
+
+- Make the viewports with [MVIEW](/reference/commands/mview/).
+- Work inside one with [MSPACE](/reference/commands/mspace/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

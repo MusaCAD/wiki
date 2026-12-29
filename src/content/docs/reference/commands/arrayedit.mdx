@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ARRAYEDIT"
-description: "The ARRAYEDIT command in Musa CAD: Change the items, rows, spacing or source objects of an associative array. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ARRAYEDIT command in Musa CAD changes an associative array after you made it: the number of columns, rows or items, the spacing, and the source objects."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ARRAYEDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ARRAYEDIT changes an array that you already made. Change the number of columns, the distance between rows, or the objects that the array is made from, and every item follows. It works on **associative** arrays, the kind made by [ARRAY](/reference/commands/array/), [ARRAYRECT](/reference/commands/arrayrect/), [ARRAYPOLAR](/reference/commands/arraypolar/) and [ARRAYPATH](/reference/commands/arraypath/).
+
+## How it works
+
+Type `ARRAYEDIT` and press <kbd>Enter</kbd>. Click one item of the array and press <kbd>Enter</kbd>. Then choose what to change. This array was made with the default 4 columns and 3 rows. Here it gets 6 columns, 15 apart, and 2 rows, 30 apart in total:
+
+```musacad
+Command: ARRAYEDIT
+Select array: (click one of the circles)
+Enter an option [Source/Rows/Columns/eXit] <eXit>: C
+Enter the number of columns <4>: 6
+Specify the distance between columns or [Total] <12.0000>: 15
+Enter an option [Source/Rows/Columns/eXit] <eXit>: R
+Enter the number of rows <3>: 2
+Specify the distance between rows or [Total] <12.0000>: T
+Specify the total distance between first and last rows <12.0000>: 30
+Enter an option [Source/Rows/Columns/eXit] <eXit>: ↵
+```
+
+<Figure id="cmd-arrayedit" alt="On the left, a grid of circles in 3 rows of 4, in black, labelled As made. On the right, a grid of blue circles in 2 rows of 6, spaced wider apart, labelled After ARRAYEDIT: 6 columns, 2 rows." caption="The same array before and after ARRAYEDIT. The right one has 6 columns, 15 apart, and 2 rows, 30 apart." />
+
+The options depend on the kind of array.
+
+| Array | Options |
+|---|---|
+| Rectangular | `Source`, `Rows`, `Columns`, `eXit` |
+| Polar | `Source`, `Items`, `Angle between`, `Fill angle`, `Rows`, `ROTate items`, `eXit` |
+| Path | `Source`, `Method`, `Items`, `Rows`, `Align items`, `eXit` |
+
+The prompt comes back after each change, so you can change several things. Press <kbd>Enter</kbd> to finish. For the distances, `Total` lets you give the distance from the first to the last item instead of the step.
+
+## Source
+
+`Source` lets you edit the object that the array is made from. Musa CAD says `Edit the objects of the first item. ARRAYCLOSE saves them to every item.` Change the objects, then run `ARRAYCLOSE`. All the items take the change.
+
+## Good to know
+
+- If the selection is not an associative array, Musa CAD says `Select one associative array. ARRAY makes them; -ARRAY and older arrays are separate objects.`
+- Click one item of the array to select it. You can also change the numbers in the Properties palette or with the array's grips.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+
+## Next
+
+- Make an array with [ARRAY](/reference/commands/array/).
+- Make separate copies from the command line with [-ARRAY](/reference/commands/dash-array/).
+- Make a path array with [ARRAYPATH](/reference/commands/arraypath/).

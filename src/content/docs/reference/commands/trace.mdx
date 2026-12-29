@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TRACE"
-description: "The TRACE command in Musa CAD: Draw wide line segments (a polyline with a width). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TRACE command in Musa CAD draws wide line segments: you give a width, then pick points, and you get one polyline of that width."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TRACE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TRACE draws a thick line. You give a width once, then click the points, and Musa CAD makes one polyline of that width. It is useful for a wide track, such as a copper track on a circuit board.
+
+## How it works
+
+Type `TRACE` and press <kbd>Enter</kbd>. Give the width, then the points. Press <kbd>Enter</kbd> on an empty line to finish.
+
+```musacad
+Command: TRACE
+Specify trace width <1.0000>: 4
+Specify start point: 0,0
+Specify next point: 40,0
+Specify next point: 40,30
+Specify next point: ↵
+```
+
+<Figure id="cmd-trace" alt="Three right-angled paths drawn side by side. The left one is a thick band labelled Width 4, the middle one a thinner band labelled Width 1.5, and the right one a hairline labelled Width 0." caption="Three traces with the same shape and widths 4, 1.5 and 0." />
+
+## Options
+
+TRACE has one setting, the width.
+
+| Answer | What it does |
+|---|---|
+| A number, or <kbd>Enter</kbd> | Sets the width. <kbd>Enter</kbd> keeps the value shown in the angle brackets. |
+
+A width of 0 makes a line with no thickness. A width below 0 is refused with `Requires a width of 0 or more.`
+
+## Good to know
+
+- All the segments of one TRACE are a single polyline, so the corners are joined neatly. [PEDIT](/reference/commands/pedit/) and [EXPLODE](/reference/commands/explode/) work on it as on any polyline.
+- The width is remembered while Musa CAD is open. The next TRACE shows it as the default.
+- Press <kbd>Enter</kbd> straight after the first point and nothing is drawn. You need at least two points.
+- There is no Undo option while you pick points. <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+- The same result comes from [PLINE](/reference/commands/pline/) with its **Width** option.
+
+## Compared with AutoCAD
+
+The questions are the same as in AutoCAD: width, start point, next points. In Musa CAD the result is an ordinary polyline.
+
+## Next
+
+- Draw a polyline with different widths in each segment with [PLINE](/reference/commands/pline/).
+- Edit the widths later with [PEDIT](/reference/commands/pedit/).
+- Fill a shape with a solid colour with [SOLID](/reference/commands/solid/).
