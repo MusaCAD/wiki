@@ -1,15 +1,77 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TCOUNT"
-description: "The TCOUNT command in Musa CAD: Number texts in order: the number before, after or instead of the text, or in place of a search string. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TCOUNT command in Musa CAD numbers texts in order: it puts a counting number before, after or in place of each text's words, or in place of a search string. Sort the texts by position or by the order you selected them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TCOUNT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TCOUNT gives a set of texts counting numbers: 1, 2, 3 and so on. Use it for valve tags, room numbers, balloon numbers or hole labels, when you drew the labels first and want them numbered from left to right or from top to bottom.
+
+## How it works
+
+Type `TCOUNT` and press <kbd>Enter</kbd>. Select the texts. Then answer the questions.
+
+```musacad
+Command: TCOUNT
+Select objects: (select the labels) ↵
+Sort selected objects by [X/Y/Select-order] <Select-order>: X
+Specify starting number and increment (Start,increment) <1,1>: ↵
+Placement of numbers in text [Overwrite/Prefix/Suffix/Find&replace..] <Prefix>: F
+Enter search string: #
+5 texts numbered.
+```
+
+<Figure id="cmd-tcount" alt="Two groups of five small circles, each with a label below it. In the top group, labelled Before: five labels V-#, all the same. In the bottom group, labelled After TCOUNT, by X, find and replace #, the five labels read V-1, V-2, V-3, V-4 and V-5 from left to right." caption="Five labels V-# numbered from left to right. The number takes the place of the #." />
+
+If texts are already selected when you start, the command uses them and goes straight to the questions. Only single-line texts and multiline texts are numbered. Other objects in the selection are left alone. With no text in the selection, Musa CAD says `No text selected.`
+
+## Sort order
+
+`Sort selected objects by [X/Y/Select-order]` decides which text gets the first number.
+
+| Answer | Order |
+|---|---|
+| **X** | From left to right, by the x position of each text's insertion point. |
+| **Y** | From top to bottom, by the y position. |
+| **Select-order** (`S`) | In the order you selected the texts. |
+
+## Start and increment
+
+Type the first number, or the first number and the step, with a comma: `10,5` gives 10, 15, 20. A step can be negative to count down. Whole numbers only. Anything else says `Enter the starting number, or the starting number and the increment, as whole numbers.`
+
+## Where the number goes
+
+| Answer | What it does | Text `Pump` becomes |
+|---|---|---|
+| **Prefix** (`P`) | The number goes before the text, with a space. | `1 Pump` |
+| **Suffix** (`S`) | The number goes after the text, with a space. | `Pump 1` |
+| **Overwrite** (`O`) | The number replaces the text. | `1` |
+| **Find&replace..** (`F`) | Asks `Enter search string:`. The number takes the place of each copy of that string in the text. | `Pump #` becomes `Pump 1` |
+
+With **Find&replace..**, a text that does not have the search string is not changed, but it still uses up a number. For example, `A#`, `B` and `C#` become `A1`, `B` and `C3`. An empty search string says `Enter the text the numbers replace.`
+
+## Good to know
+
+- The questions remember your last answers. The next TCOUNT offers them as the defaults, as in `<X>` and `<1,5>`. They are kept until you close Musa CAD.
+- Musa CAD says how many texts it changed, such as `5 texts numbered.` or `1 text numbered.`
+- The whole numbering is one undo step. [U](/reference/commands/u/) takes it back.
+- Text height, style and position do not change. Only the words do.
+- The numbered texts stay selected afterwards.
+
+## Compared with AutoCAD
+
+TCOUNT comes from AutoCAD's Express Tools, with the same questions. In Musa CAD it is built in.
+
+## Next
+
+- Change words in many texts with [FIND](/reference/commands/find/).
+- Change the case of text with [TCASE](/reference/commands/tcase/).
+- Put the labels in a table with [DATAEXTRACTION](/reference/commands/dataextraction/).

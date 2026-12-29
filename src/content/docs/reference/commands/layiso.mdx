@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYISO"
-description: "The LAYISO command in Musa CAD: Turn off every layer but those of the selected objects. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYISO command in Musa CAD isolates layers: it turns off every layer except the layers of the objects you select, so you can work on one layer alone."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYISO"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+LAYISO isolates the layers of the objects you select. Every other layer is turned off, so you see only the layers you are working on. Use it to look at just the walls of a plan, or just one pipe system. When you are done, [LAYUNISO](/reference/commands/layuniso/) puts the other layers back.
+
+## How it works
+
+Type `LAYISO` and press <kbd>Enter</kbd>. Select an object on each layer you want to keep, then press <kbd>Enter</kbd>.
+
+```musacad
+Command: LAYISO
+Select objects on the layer(s) to be isolated: (click a wall)
+1 found.
+Select objects: ↵
+Layer "Walls" has been isolated.
+```
+
+<Figure id="cmd-layiso" alt="On the left, a red rectangle labelled Walls with a green circle labelled Doors inside it, and the blue word Notes above it, under the label Before: three layers. On the right, only the red rectangle labelled Walls is left, under the label After LAYISO on a wall." caption="Clicking a wall isolates the Walls layer. The Doors and Notes layers are turned off." />
+
+Select objects on several layers and all of those layers stay on:
+
+```musacad
+Command: LAYISO
+Select objects on the layer(s) to be isolated: (click a wall, then a door)
+Select objects: ↵
+2 layers have been isolated.
+```
+
+## Good to know
+
+- Only layers that were on are turned off. The layers LAYISO turned off are remembered, and [LAYUNISO](/reference/commands/layuniso/) turns back on just those.
+- If the current layer is not one of the isolated layers, Musa CAD makes the layer of the first selected object current. The current layer is not put back by LAYUNISO.
+- Nothing selected says `Nothing selected.` and changes nothing.
+- The selection is cleared when the command ends.
+- Frozen and locked layers keep those settings. LAYISO only changes which layers are on.
+- It is not an undo step. [U](/reference/commands/u/) does not bring the layers back. Use [LAYUNISO](/reference/commands/layuniso/), [LAYON](/reference/commands/layon/) or [LAYERP](/reference/commands/layerp/).
+
+## Compared with AutoCAD
+
+AutoCAD's LAYISO has settings to fade or lock the other layers, or to work in viewports. Musa CAD does not have them yet: LAYISO turns the other layers off.
+
+## Next
+
+- Bring the other layers back with [LAYUNISO](/reference/commands/layuniso/).
+- Turn off one layer with [LAYOFF](/reference/commands/layoff/).
+- Show layers from a list with [LAYWALK](/reference/commands/laywalk/).

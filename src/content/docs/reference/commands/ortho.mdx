@@ -1,15 +1,41 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ORTHO"
-description: "The ORTHO command in Musa CAD: Turn orthogonal drawing on or off (F8). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ORTHO command in Musa CAD turns orthogonal drawing on or off, so lines you draw with the mouse stay exactly horizontal or vertical. The shortcut is F8."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ORTHO"
-tableOfContents: false
 ---
+
+ORTHO locks the cursor to the horizontal and vertical directions. With it on, a line you draw with the mouse goes exactly sideways or exactly up and down, whichever is closer to where you point. Use it for walls, frames and anything else made of right angles.
+
+## How it works
+
+Press <kbd>F8</kbd>, or click **ORTHO** on the status bar, to turn it on and off. Or type the command:
+
+```musacad
+Command: ORTHO
+Enter mode [ON/OFF] <OFF>: ON
+```
+
+The prompt shows the current setting in the brackets. <kbd>Enter</kbd> keeps it. Anything else says `Enter ON or OFF.`
+
+## Good to know
+
+- ORTHO acts on the cursor, relative to the last point you gave. Coordinates you type are used as typed.
+- Hold <kbd>Shift</kbd> at a point prompt to turn ORTHO the other way for as long as you hold it.
+- ORTHO and polar tracking do not work together. Turning ORTHO on with <kbd>F8</kbd> or the status bar button turns polar tracking off, and the other way round. See [OSNAP](/reference/commands/osnap/) for the polar tracking settings.
+- With a turned [UCS](/reference/commands/ucs/), ORTHO runs along the UCS axes.
+- With isometric drafting on, ORTHO keeps to the two axes of the current plane. See [ISODRAFT](/reference/commands/isodraft/).
+- ORTHO is not saved with the drawing.
+- Pressing <kbd>F8</kbd> writes `<Ortho on>` or `<Ortho off>` in the command window.
+
+## Next
+
+- Snap the cursor to exact points with [OSNAP](/reference/commands/osnap/).
+- Snap to steps with [SNAP](/reference/commands/snap/).
+- Read about all the precision aids in [Precision and drafting aids](/user-manual/precision/).

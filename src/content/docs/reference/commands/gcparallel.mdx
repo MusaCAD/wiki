@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCPARALLEL"
-description: "The GCPARALLEL command in Musa CAD: Keep two lines parallel. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCPARALLEL command in Musa CAD keeps two lines parallel. Pick the first line, then the second, and the second turns to follow the first."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCPARALLEL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCPARALLEL keeps two lines pointing the same way. Use it for the two sides of a slot, or for a wall and its offset line.
+
+## How it works
+
+Type `GCPARALLEL` and press <kbd>Enter</kbd>. Click the line that stays, then the line that follows.
+
+```musacad
+Command: GCPARALLEL
+Select first object: (click the first line)
+Select second object: (click the second line)
+```
+
+The second line turns to the direction of the first. Turn the first later, and the second keeps following.
+<Figure id="cmd-gcparallel" alt="On the left, two lines with different slopes labelled Before. On the right, the same two lines in blue with the same slope, labelled After GCPARALLEL." caption="The second line takes the direction of the first." />
+
+## Good to know
+
+- Both objects must be lines or polyline segments.
+- The follower turns about its middle, but not by length: it can become a little longer or shorter.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Parallel.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCPERPENDICULAR](/reference/commands/gcperpendicular/) and [GCCOLLINEAR](/reference/commands/gccollinear/).

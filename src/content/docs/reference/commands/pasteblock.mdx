@@ -1,15 +1,45 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PASTEBLOCK"
-description: "The PASTEBLOCK command in Musa CAD: Paste copied objects as one block at a point. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PASTEBLOCK command in Musa CAD pastes the objects you copied to the clipboard as one block at the point you click. The block gets a name Musa CAD makes up, and the pasted copy is one object that moves and erases as a whole."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PASTEBLOCK"
-tableOfContents: false
 ---
+
+PASTEBLOCK pastes what you copied as a single block. Use it when you bring a group of objects from another drawing and want it to behave as one piece: it moves, rotates and erases as a whole, and you do not have to select its parts one by one.
+
+## How it works
+
+Copy the objects first with [COPYCLIP](/reference/commands/copyclip/) (or <kbd>Ctrl</kbd>+<kbd>C</kbd>). Then type `PASTEBLOCK` and press <kbd>Enter</kbd>, and click where the block goes.
+
+```musacad
+Command: PASTEBLOCK
+Specify insertion point: (click where the block goes)
+Block "A$C645CCB79" defined with 4 objects.
+```
+
+The objects are pasted so that the lower-left corner of the group lands on your click. They come in as one block reference. The block is named `A$C` followed by eight characters (digits and the letters A to F), such as `A$C645CCB79`. A new name is made each time.
+
+## Good to know
+
+- Rename the block with [-RENAME](/reference/commands/dash-rename/) if you want a name you can read.
+- <kbd>Enter</kbd> with nothing typed at the point prompt pastes nothing.
+- The clipboard must hold objects copied from a drawing. If it holds something else, Musa CAD says `PASTEBLOCK pastes objects copied from a drawing; the clipboard holds something else.`
+- Nothing on the clipboard says `Block: nothing selected.`
+- The paste is one undo step. [U](/reference/commands/u/) takes the pasted block out of the drawing. Its definition stays in the drawing's list of blocks.
+- The block is made the way [BLOCK](/reference/commands/block/) makes one, so the same kinds of object can go into it.
+
+## Compared with AutoCAD
+
+The name has the same `A$C` form as AutoCAD's. The block is placed at scale 1 and angle 0: PASTEBLOCK does not ask for them.
+
+## Next
+
+- Paste the objects as they are with [PASTECLIP](/reference/commands/pasteclip/).
+- Paste them at their original place with [PASTEORIG](/reference/commands/pasteorig/).
+- Place a block you already have with [INSERT](/reference/commands/insert/).

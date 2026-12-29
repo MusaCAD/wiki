@@ -4,8 +4,8 @@
 title: "PLOT"
 description: "The PLOT (PRINT) command in Musa CAD prints the drawing to a printer or a PDF file. How to choose the paper, the area, the scale or Fit to paper, lineweights and black-and-white plot styles, and preview first."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "PLOT"
@@ -45,7 +45,7 @@ When you plot to a printer, Musa CAD says `Sent to printer:` and the printer's n
 | **Center the plot** | Puts the plot in the middle of the sheet. |
 | **Offset** | With **Center the plot** unticked, the plot starts at the top-left corner of the sheet, moved right by **X** and down by **Y**. |
 | **Plot object lineweights** | Ticked, each line plots at its lineweight in millimetres on the paper, whatever the scale. Unticked, every line plots as a thin hairline. |
-| **Plot style (CTB)** | **None** plots the colours as they are. **Monochrome (all black)** plots everything black. **Grayscale** turns each colour into a shade of grey. |
+| **Plot style (CTB)** | **None** plots the colours as they are. **Monochrome (all black)** plots everything black. **Grayscale** turns each colour into a shade of grey. The list also shows every `.ctb` plot style table in your plot styles folder, which you make and edit with [STYLESMANAGER](/reference/commands/stylesmanager/). |
 | **Copies** | How many copies to print. It is used only for printers. |
 | **Page setup** | Pick a saved page setup to fill in all these settings at once. **Save As…** saves the settings you have now under a name, kept in the drawing. |
 | **Preview…** | Shows the page as it will come out. |
@@ -54,7 +54,7 @@ When you plot to a printer, Musa CAD says `Sent to printer:` and the printer's n
 
 ## Preview
 
-**Preview…** opens the **Plot Preview** window with a picture of the sheet. **Zoom In**, **Zoom Out** and **Fit** change how big it looks, and you can drag to move around. **Close** shuts it.
+**Preview…** opens the **Plot Preview** window with a picture of the sheet. **Zoom In**, **Zoom Out** and **Fit** change how big it looks, and you can drag to move around. **Plot…** closes the preview and opens the Plot window with the same settings. **Close** shuts it.
 
 [PREVIEW](/reference/commands/preview/) opens the same window from the command line, with the settings of your last plot.
 
@@ -80,7 +80,7 @@ In a layout, PLOT starts from the layout's own sheet: its paper size, the whole 
 
 ## Compared with AutoCAD
 
-The **Plot style (CTB)** list has three built-in styles instead of CTB files that you load or edit. Like AutoCAD, Musa CAD sets the scale in inches for the ANSI sheets and in millimetres for the ISO ones.
+Plot style tables are `.ctb` files, as in AutoCAD, and the three built-in styles are always in the list. Like AutoCAD, Musa CAD sets the scale in inches for the ANSI sheets and in millimetres for the ISO ones.
 
 ## Next
 

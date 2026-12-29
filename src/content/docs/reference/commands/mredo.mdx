@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MREDO"
-description: "The MREDO command in Musa CAD: Redo several undone steps, or all of them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MREDO command in Musa CAD redoes several undone steps at once: a number of steps, the last one, or all of them. Use it after undoing too far."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MREDO"
-tableOfContents: false
 ---
+
+MREDO brings back several steps you undid, in one go. Use it when you pressed <kbd>Ctrl</kbd>+<kbd>Z</kbd> many times and want the work back.
+
+## How it works
+
+Type `MREDO` and press <kbd>Enter</kbd>. Type how many steps to bring back.
+
+```musacad
+Command: MREDO
+Enter number of actions or [All/Last]: 3
+```
+
+Musa CAD prints nothing. The drawing is just back to where it was, three steps later.
+
+## Options
+
+| Answer | What it does |
+|---|---|
+| A whole number, 1 or more | Brings back that many steps. A number larger than what can be redone brings back everything there is. |
+| **All** (`A`) | Brings back every step that was undone. |
+| **Last** (`L`) | Brings back one step, like [REDO](/reference/commands/redo/). |
+| <kbd>Enter</kbd> | Ends the command and does nothing. |
+
+Anything else says `Requires a positive whole number, All or Last.` and asks again. That includes `0`.
+
+## Good to know
+
+- A step is everything one command did. See [U](/reference/commands/u/) for what counts as one step.
+- Like REDO, MREDO only works straight after undoing. A new change in the drawing clears the steps that were undone.
+- Each open drawing has its own history.
+
+## Compared with AutoCAD
+
+The prompt and the All and Last options are the same as AutoCAD's.
+
+## Next
+
+- Redo one step with [REDO](/reference/commands/redo/).
+- Take steps back with [U](/reference/commands/u/).
+- Get back erased objects with [OOPS](/reference/commands/oops/).

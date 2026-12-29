@@ -1,15 +1,106 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UCS"
-description: "The UCS command in Musa CAD: Move or turn the coordinate system you draw in. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UCS command in Musa CAD moves and turns the coordinate system you draw in, so a part that sits at an angle can be drawn with plain coordinates. Origin, Object, Z angle, Previous, World and named systems."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UCS"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+UCS sets the **user coordinate system**: the place where `0,0` is, and which way is "right". Normally `0,0` is the drawing's own origin and X points right. That is the **world** coordinate system. When a part sits at an angle, you can move and turn the UCS to fit it, and then draw it with simple coordinates such as `0,0` to `60,30`.
+
+## How it works
+
+Type `UCS` and press <kbd>Enter</kbd>. Musa CAD tells you the current system, then asks for the new origin. Click or type it, then give a point along the new X axis, or press <kbd>Enter</kbd> to keep the direction.
+
+```musacad
+Command: UCS
+Current ucs name:  *WORLD*
+Specify origin of UCS or [NAmed/OBject/Previous/World/Z] <World>: 100,10
+Specify point on X-axis or <accept>: ↵
+Command: UCS
+Current ucs name:  *NO NAME*
+Specify origin of UCS or [NAmed/OBject/Previous/World/Z] <World>: Z
+Specify rotation angle about Z axis <90>: 30
+```
+
+Now `0,0` is the point that was `100,10`, and the X axis points 30 degrees up from the horizontal. A rectangle typed as `0,0` and `60,30` is drawn in that system.
+
+<Figure id="cmd-ucs" alt="On the left, a black rectangle with its sides horizontal and vertical, labelled as typed from 0,0 to 60,30 in the world. On the right, a blue rectangle of the same size, tilted 30 degrees upward, labelled as typed from 0,0 to 60,30 in a UCS at 100,10 turned 30 degrees." caption="The same two corners, typed in the world and in a turned UCS." />
+
+The name `*WORLD*` is the world system. `*NO NAME*` is a UCS that you have not saved.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A point | The new origin. Musa CAD then asks `Specify point on X-axis or <accept>:`. A point sets the X axis through it. <kbd>Enter</kbd> keeps the direction you have now. A point on the origin says `The point is the origin. Specify another one.` |
+| **NAmed** (`NA`) | Save, restore, delete or list coordinate systems by name. See below. |
+| **OBject** (`OB`) | Aligns the UCS with an object. See below. |
+| **Previous** (`P`) | Goes back to the UCS before the last change. Ten are kept. With none, it says `No previous coordinate system saved.` |
+| **World** (`W`) | Goes back to the world system. <kbd>Enter</kbd> at the first prompt does the same. |
+| **Z** | Turns the UCS about its origin. Asks `Specify rotation angle about Z axis <90>:`. Type an angle, or click two points and the X axis turns to run along that line. A typed angle is added to the turn you already have. |
+
+The options for 3D drawings (`X`, `Y`, `ZAxis`, `Face` and `View`) say `That option is for 3D drawings.`
+
+## Named coordinate systems
+
+Type `NA` at the first prompt. Then choose:
+
+```musacad
+Command: UCS
+Specify origin of UCS or [NAmed/OBject/Previous/World/Z] <World>: NA
+Enter an option [Restore/Save/Delete/?]: S
+Enter name to save current UCS: tilted
+```
+
+| Option | Asks | What it does |
+|---|---|---|
+| **Save** | `Enter name to save current UCS:` | Saves the current system. A name already in use is replaced. Some characters are not allowed in a name, such as `<`, `>`, `/`, `?`, `:` and `,`. Musa CAD says `Invalid name.` |
+| **Restore** | `Enter name of UCS to restore:` | Makes it current. A name that is not there says `Cannot find UCS "x".` |
+| **Delete** | `Enter name(s) of UCS to delete <none>:` | Deletes one or several, separated by commas. |
+| `?` | | Lists them with their origin and X axis angle, measured from the current system, or `None`. |
+
+You can type `S`, `R`, `D` or `?` at the first prompt as well, without `NA`.
+
+## Aligning with an object
+
+Choose **OBject** and click an object. The UCS takes its place and direction from it:
+
+| Object | Origin | X axis |
+|---|---|---|
+| Line | The end nearer your click | Along the line, away from that end |
+| Circle | The centre | Through the point you clicked |
+| Arc | The centre | Through the end nearer your click |
+| Polyline | The first corner | Towards the second corner |
+| Ellipse | The centre | Along the major axis |
+| Text, multiline text, block | The insertion point | The rotation of the object |
+| Dimension | The first definition point | Along what it measures |
+| Point | The point | Unchanged |
+
+If nothing is there, Musa CAD says `No object found there.` An object of another kind says `That object has no coordinate system. Select a line, a curve, a text, a dimension or a block.`
+
+## Good to know
+
+- Points you type, including relative ones such as `@20<0` and polar ones, are in the UCS. So are rectangles you draw. The cursor follows it too: ORTHO, polar tracking, snap and the grid run along the UCS axes.
+- Points you click are not changed. A click is a place on the drawing.
+- The UCS icon shows the axes. X is red and Y is green. While the UCS is the world system, the icon has a small square at its corner. [UCSICON](/reference/commands/ucsicon/) turns the icon on or off.
+- The UCS and the named coordinate systems are saved in the drawing.
+- On a layout, UCS works inside a viewport only. Type `UCS` on the sheet and Musa CAD says `UCS works in model space.`
+- The view stays level when the UCS turns. See [PLAN](/reference/commands/plan/).
+
+## Compared with AutoCAD
+
+The first prompt, and the origin and X-axis steps, are AutoCAD's. Musa CAD's drawing is flat, so the 3D options (3 point, X, Y, ZAxis, Face, View) are not there, and the view does not turn to the UCS.
+
+## Next
+
+- Show or hide the axes icon with [UCSICON](/reference/commands/ucsicon/).
+- Draw a rectangle in the new system with [RECTANG](/reference/commands/rectang/).
+- Read about all the precision aids in [Precision and drafting aids](/user-manual/precision/).

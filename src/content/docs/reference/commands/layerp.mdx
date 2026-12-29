@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYERP"
-description: "The LAYERP command in Musa CAD: Put the layer settings back as they were before the last change. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYERP command in Musa CAD puts the layer settings back as they were before the last change. It steps back one layer change each time you run it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYERP"
-tableOfContents: false
 ---
+
+LAYERP means "layer previous". It takes back your last change to the layers: a layer switched off, a colour changed, another layer made current. Run it again to go back one more change. Use it when a layer command did more than you wanted.
+
+## How it works
+
+Type `LAYERP` and press <kbd>Enter</kbd>. There are no prompts.
+
+```musacad
+Command: LAYOFF
+Select an object on the layer to be turned off: (click a wall)
+Layer "Walls" has been turned off.
+Select an object on the layer to be turned off or [Undo]: ↵
+Command: LAYERP
+Restored previous layer states.
+```
+
+The wall layer is back on.
+
+## What it puts back
+
+LAYERP restores these settings of each layer: on or off, frozen, locked, colour, linetype, lineweight, plot, and the new-viewport freeze setting. It also puts back which layer was current.
+
+Layers you made, and layers you renamed, stay as they are. LAYERP puts back settings, it does not remove layers.
+
+It keeps a list of changes. Each layer command, each change in `-LAYER`, and each restore of a layer state is one entry. Each `LAYERP` takes the last entry off the list.
+
+## Good to know
+
+- When the list is empty, Musa CAD says `*No previous layer state*`.
+- If tracking is off, it says `LAYERP is not tracking layer changes (LAYERPMODE is off).` Tracking starts on. Turn it on or off with [LAYERPMODE](/reference/commands/layerpmode/).
+- Layer changes are not part of [U](/reference/commands/u/). U takes back drawing changes, not layer settings. Use LAYERP for layers.
+- To go back to a whole saved set of settings in one step, use [LAYERSTATE](/reference/commands/layerstate/).
+
+## Compared with AutoCAD
+
+LAYERP steps back through layer changes one at a time, and has the LAYERPMODE switch, as in AutoCAD.
+
+## Next
+
+- Turn the tracking on or off with [LAYERPMODE](/reference/commands/layerpmode/).
+- Save and restore named sets of layer settings with [LAYERSTATE](/reference/commands/layerstate/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

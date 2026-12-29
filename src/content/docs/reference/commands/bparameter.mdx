@@ -1,15 +1,108 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BPARAMETER"
-description: "The BPARAMETER command in Musa CAD: Add a parameter to the block: what its references can set, such as a length, an angle, a flip or a visibility. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BPARAMETER command in Musa CAD adds a parameter to a block in the Block Editor: a distance, angle, position, flip or visibility that each copy of the block can set for itself. How to add one, give it a value set, and delete it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BPARAMETER"
-tableOfContents: false
 ---
+
+BPARAMETER makes a block dynamic. A parameter is a value that each copy of the block can set for itself: a length, an angle, a position, a flip, or which parts are visible. Use it to draw one window block that can be 60, 90 or 120 wide, instead of three blocks.
+
+A parameter does nothing by itself. It only says what can change. [BACTION](/reference/commands/baction/) then says which objects of the block follow the change. A visibility parameter works with [BVSTATE](/reference/commands/bvstate/) instead.
+
+BPARAMETER works only in the Block Editor. Open a block with [BEDIT](/reference/commands/bedit/) or [-BEDIT](/reference/commands/dash-bedit/) first. Anywhere else, Musa CAD says `** BEDIT needed: this command works in the Block Editor. **`.
+
+## How it works
+
+Type `BPARAMETER` and press <kbd>Enter</kbd>. Choose the type of parameter, then click its points. This example adds a distance to a block called BOX. The distance runs along the bottom edge.
+
+```musacad
+Command: -BEDIT
+Enter block name or [?]: BOX
+Block Editor: "BOX" is open. BCLOSE saves or discards it; BSAVE saves it.
+Command: BPARAMETER
+Enter parameter type [pOint/Linear/Rotation/Flip/Visibility/Delete]: L
+Specify start point or [Name/Value set]: N
+Enter parameter name <Distance>: Width
+Specify start point or [Name/Value set]: (click the lower-left corner)
+Specify endpoint: (click the lower-right corner)
+Parameter Width added. BACTION gives it an action.
+```
+
+The parameter is drawn in blue over the block, with its name, so you can see where it is. It is part of the block only after [BSAVE](/reference/commands/bsave/) or [BCLOSE](/reference/commands/bclose/).
+
+If you do not give a name, Musa CAD names the parameter after its type and a number, such as `Distance1` or `Angle1`. A name that is already used gets a number too.
+
+## Types of parameter
+
+Type the first letter or more. For **pOint**, type `O` or `P`.
+
+| Type | Points it asks for | What a copy of the block can change |
+|---|---|---|
+| **pOint** | `Specify parameter location or [Name]:` | A position. The copy moves the point in X and Y. |
+| **Linear** | `Specify start point or [Name/Value set]:`, then `Specify endpoint:` | A distance. The distance you draw is the block's own value. |
+| **Rotation** | `Specify base point or [Name/Value set]:`, then `Specify radius of parameter:`, then `Specify default rotation angle <0>:` | An angle about the base point. |
+| **Flip** | `Specify base point of reflection line or [Name]:`, then `Specify endpoint of reflection line:` | Whether the block is mirrored about that line. |
+| **Visibility** | `Specify parameter location or [Name]:` | Which visibility state shows. A block has one. |
+| **Delete** | `Enter name of parameter to delete:` | Takes a parameter away, with its actions. |
+
+Click the radius point for a Rotation. A typed distance is not accepted there.
+
+The parameter's grip, which a copy shows when it is selected, stands at the second point of a Linear parameter, at the radius point turned by the default angle for a Rotation, and at the middle of the line for a Flip.
+
+## Value sets
+
+A Linear or Rotation parameter can be limited to some values. Type `V` for **Value set** where the command asks for the first point.
+
+```musacad
+Specify start point or [Name/Value set]: V
+Enter distance value set type [None/List/Increment] <None>: I
+Enter distance increment <0: any>: 5
+Enter minimum distance <0: none>: 10
+Enter maximum distance <0: none>: 50
+Specify start point or [Name/Value set]: (click the start point)
+```
+
+| Value set | What it does |
+|---|---|
+| **None** | Any value. |
+| **List** | Only the values you type, separated by commas, such as `20,40,60`. Musa CAD sorts them. A value that is not on the list goes to the nearest one. The block's own value is always allowed too. |
+| **Increment** | Steps of the increment, between a minimum and a maximum. Type `0` for any of the three to leave it out. |
+
+For a Rotation the prompts say `angle` instead of `distance`, and you type degrees. A negative number says `Value must be positive or zero.` A maximum below the minimum says `The maximum must not be less than the minimum.`
+
+## Deleting a parameter
+
+```musacad
+Command: BPARAMETER
+Enter parameter type [pOint/Linear/Rotation/Flip/Visibility/Delete]: D
+Parameters: Width, Height
+Enter name of parameter to delete: Height
+Parameter Height and its actions deleted.
+```
+
+A block with none says `The block has no parameters.` A wrong name says `No parameter named "Height".`
+
+## Good to know
+
+- Using the parameter: select a copy of the block in the drawing. It shows a grip for each parameter. Drag a distance, position or angle grip, click a flip grip, or pick a visibility state from the list. The same values are in the Properties palette, on the Custom tab. [RESETBLOCK](/reference/commands/resetblock/) puts a copy back to the block's own values.
+- Each copy keeps its own values. When you change the block later, the copies follow it.
+- A block has only one visibility parameter. A second one says `The block already has a visibility parameter: BVSTATE makes more states.`
+- Parameter names are matched without regard to case.
+- Not yet available: polar, XY, alignment, lookup and base point parameters.
+- Ribbon: the **Block Editor** tab appears while a block is open. **Parameter** is on its **Action Parameters** panel.
+
+## Compared with AutoCAD
+
+The type names and the first prompts follow AutoCAD's block parameters. Musa CAD has five types: position, linear, rotation, flip and visibility. It has no polar, XY, alignment, lookup or base point parameters.
+
+## Next
+
+- Say what the parameter does with [BACTION](/reference/commands/baction/).
+- Make the visibility states with [BVSTATE](/reference/commands/bvstate/).
+- Try the block before saving it with [BTESTBLOCK](/reference/commands/btestblock/).

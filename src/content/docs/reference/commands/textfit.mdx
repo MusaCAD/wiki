@@ -1,15 +1,66 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEXTFIT"
-description: "The TEXTFIT command in Musa CAD: Stretch or shrink a text between two points by its width factor. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TEXTFIT command in Musa CAD stretches or shrinks a single-line text so that it ends at a point you pick, by changing its width factor. The height of the letters stays the same. Use it to fit a label into a space."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TEXTFIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TEXTFIT makes a line of text longer or shorter so that it ends exactly where you want, without changing how tall the letters are. Use it to fit a label into a box or between two lines. Musa CAD does it by changing the text's width factor, which is how wide the letters are compared with their normal width.
+
+## How it works
+
+Type `TEXTFIT` and press <kbd>Enter</kbd>. Click the text. Then click the point where the text should end.
+
+```musacad
+Command: TEXTFIT
+Select Text to stretch or shrink: (click the text)
+Specify end point or [Start point]: (click the end point)
+Text width factor 2.15889.
+```
+
+The text keeps its start point and its height. Its width factor changes so that its end falls at the end point you clicked. A point past the text makes it wider and a point before its end makes it narrower.
+
+<Figure id="cmd-textfit" alt="Above, in black, a line of text reading Fit this note at its normal width, with the label Before: width factor 1. Below, in blue, the same words after TEXTFIT, with the letters spread out so that the text runs right up to a red vertical line on the right, labelled end point. The label says After: end point on the line." caption="The text is stretched until it ends on the red line. The letters are as tall as before." />
+
+## The Start point option
+
+Type `S` at the second prompt to move the start of the text as well:
+
+```musacad
+Command: TEXTFIT
+Select Text to stretch or shrink: (click the text)
+Specify end point or [Start point]: S
+Specify new starting point: (click the new start)
+Specify end point: (click the end)
+Text width factor 1.94301.
+```
+
+The text then runs from the new starting point to the end point.
+
+## Good to know
+
+- Pick the text with one click. It is a single pick, not a selection window. Pressing <kbd>Enter</kbd> at the first prompt ends the command.
+- The end point is measured along the text's own direction. A point above or below the line works the same as one on it, and the text can be turned at any angle.
+- The text must be single-line text. If what you clicked is not, Musa CAD says `Select a single-line text.` It says this after you give the end point, not when you click.
+- An end point at or before the start of the text says `The end point must lie past the start of the text.` and does nothing.
+- Aligned and Fit text already runs between two points of its own. For those, TEXTFIT moves the two points: the first to the start and the second to the end. Musa CAD says `Text fitted between its two points.`
+- The change is one undo step. [U](/reference/commands/u/) takes it back.
+- A text style has its own width factor too. TEXTFIT changes that of the one text, not of the style. See [STYLE](/reference/commands/style/).
+
+## Compared with AutoCAD
+
+TEXTFIT is an Express Tools command in AutoCAD. It works the same way here: pick a text, then give an end point.
+
+## Next
+
+- Change the height too with [SCALETEXT](/reference/commands/scaletext/).
+- Change where text sits with [JUSTIFYTEXT](/reference/commands/justifytext/).
+- Make a text style with a width factor of its own with [STYLE](/reference/commands/style/).

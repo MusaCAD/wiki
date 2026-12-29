@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ISOLATEOBJECTS"
-description: "The ISOLATEOBJECTS command in Musa CAD: Hide everything but the selected objects until UNISOLATEOBJECTS. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ISOLATEOBJECTS command in Musa CAD hides every object except the ones you select, so you can work on a crowded part of a drawing. UNISOLATEOBJECTS shows everything again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ISOLATEOBJECTS"
-tableOfContents: false
 ---
+
+ISOLATEOBJECTS hides everything except the objects you select. Use it to work on one part of a busy drawing, such as one room of a plan, without the rest getting in the way.
+
+## How it works
+
+Select the objects to keep. Type `ISOLATEOBJECTS` and press <kbd>Enter</kbd>. If nothing is selected, Musa CAD asks for objects first.
+
+```musacad
+Command: ISOLATEOBJECTS
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+2 object(s) hidden. UNISOLATEOBJECTS shows them again.
+```
+
+Everything else is now gone from the screen. Work on what is left. When you are finished, type [UNISOLATEOBJECTS](/reference/commands/unisolateobjects/) and the hidden objects come back.
+
+You can also right-click in the drawing and choose **Isolate**, then **Isolate Objects**.
+
+## Good to know
+
+- Hidden objects are not drawn, they cannot be selected, and they are not plotted.
+- Only the objects in the space you are in are hidden: model space, or one layout. Objects in the other space are left alone.
+- Hidden is not the same as a layer that is off. The objects stay on their layers, and the layers are not changed. To hide a whole layer, see [LAYISO](/reference/commands/layiso/).
+- The hidden state is saved with the drawing. If you save while objects are hidden, they are still hidden when you open it again.
+- Hiding is not an undo step. [U](/reference/commands/u/) takes back the step before it, not the hiding. Use UNISOLATEOBJECTS.
+- The selection is kept after ISOLATEOBJECTS. [HIDEOBJECTS](/reference/commands/hideobjects/) clears it.
+
+## Compared with AutoCAD
+
+The three commands have AutoCAD's names. Unlike a layer turned off, hidden objects keep their layer's state.
+
+## Next
+
+- Show everything again with [UNISOLATEOBJECTS](/reference/commands/unisolateobjects/).
+- Hide only the selected objects with [HIDEOBJECTS](/reference/commands/hideobjects/).
+- Isolate whole layers with [LAYISO](/reference/commands/layiso/).

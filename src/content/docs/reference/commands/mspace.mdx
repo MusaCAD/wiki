@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MSPACE"
-description: "The MSPACE (MS) command in Musa CAD: Edit model space through a viewport; PSPACE returns to the sheet with the view you leave. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MSPACE (MS) command in Musa CAD lets you work on the model through a layout viewport: draw, edit, zoom and pan the model from the sheet. PSPACE returns to the sheet."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MSPACE"
-tableOfContents: false
 ---
+
+MSPACE reaches into a viewport on a layout and lets you work on the model there. The model fills the window at the viewport's scale. You can draw and edit as in model space, and zoom and pan to choose which part the viewport shows. Use it to set up what each viewport shows without leaving the sheet.
+
+## How it works
+
+Go to a layout that has a viewport. Type `MS` and press <kbd>Enter</kbd>, then click inside the viewport. Or just double-click inside the viewport.
+
+```musacad
+Command: MS
+Select viewport (or double-click inside one): (click inside the viewport)
+Model space through the viewport: what you draw and edit is the model; PSPACE returns to the sheet with the view you leave.
+```
+
+When you are done, type `PS` ([PSPACE](/reference/commands/pspace/)), or double-click on an empty part of the drawing. Musa CAD says `Paper space.` and the viewport keeps the view you left, so the zooming and panning you did sets its scale and centre.
+
+## Good to know
+
+- A click inside the viewport is enough. A click on its frame works too, if it is within the pick distance. If no viewport is there, Musa CAD says `MSPACE: no viewport there.`
+- MSPACE works only on a layout. In model space it says `MSPACE works on a layout with a viewport (double-click inside one).` If you are in a viewport already, it says `Already editing model space through a viewport; PSPACE returns to the sheet.`
+- What you draw goes into the model, not the sheet, and shows in every viewport that looks at that part.
+- A **locked** viewport keeps its scale and view when you leave. See [MVIEW](/reference/commands/mview/) **Lock**.
+- Inside the viewport, [VPLAYER](/reference/commands/vplayer/) **Current** works on this viewport, and the Layer Properties Manager shows a **VP Freeze** column.
+- [UCS](/reference/commands/ucs/) works inside a viewport, but not on the bare sheet.
+- If you click another layout tab, or the **Model** tab, while you are inside a viewport, you leave it without changing its view.
+- The scale of a viewport, in paper millimetres per model unit, is listed by [VPSCALE](/reference/commands/vpscale/) and set with [MVIEW](/reference/commands/mview/) **Scale**.
+
+## Next
+
+- Return to the sheet with [PSPACE](/reference/commands/pspace/).
+- Make viewports with [MVIEW](/reference/commands/mview/).
+- Zoom and pan inside the viewport with [ZOOM](/reference/commands/zoom/) and [PAN](/reference/commands/pan/).

@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYUNISO"
-description: "The LAYUNISO command in Musa CAD: Turn back on the layers the last LAYISO turned off. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYUNISO command in Musa CAD turns back on the layers that the last LAYISO command turned off."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYUNISO"
-tableOfContents: false
 ---
+
+LAYUNISO undoes [LAYISO](/reference/commands/layiso/). It turns back on the layers that LAYISO turned off, and only those.
+
+## How it works
+
+Type `LAYUNISO` and press <kbd>Enter</kbd>. There are no prompts.
+
+```musacad
+Command: LAYISO
+Select objects on the layer(s) to be isolated: (click a wall)
+1 found.
+Select objects: ↵
+Layer "Walls" has been isolated.
+Command: LAYUNISO
+Layers isolated by LAYISO have been restored.
+```
+
+## Good to know
+
+- It remembers only the last LAYISO. If no layers were isolated, or you already restored them, Musa CAD says `No layers were isolated by LAYISO.`
+- A layer you had already turned off before LAYISO stays off. To turn on everything, use [LAYON](/reference/commands/layon/).
+- It does not move the current layer back. If LAYISO changed the current layer, it stays changed.
+
+## Compared with AutoCAD
+
+AutoCAD's LAYUNISO also restores the layers the last LAYISO turned off.
+
+## Next
+
+- Isolate layers with [LAYISO](/reference/commands/layiso/).
+- Turn on every layer with [LAYON](/reference/commands/layon/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

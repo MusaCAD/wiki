@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYWALK"
-description: "The LAYWALK command in Musa CAD: Show only the layers chosen in a list, one or several at a time. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYWALK command in Musa CAD opens the LayerWalk window, where you pick layers from a list and see only those layers in the drawing, one or several at a time."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYWALK"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import laywalkWindow from '../../../../assets/screenshots/laywalk-window.png';
+
+LAYWALK opens the LayerWalk window. It lists every layer. The layers you select in the list are shown, and all the others are hidden. Click down the list to walk through the layers one by one, and see what is on each. When you close the window, the layers go back as they were.
+
+## How it works
+
+Type `LAYWALK` and press <kbd>Enter</kbd>. The window opens and the command ends at once. The title reads `LayerWalk - 12 layers`, with the number of layers in the drawing.
+
+<Screenshot src={laywalkWindow} alt="The LayerWalk window. A line at the top says that only the layers selected here are shown, and that Ctrl and Shift select several. Below it is the list of layers 0, Walls, Doors, Notes and Furniture, then a ticked Restore on exit box and a Close button." caption="LayerWalk lists every layer; the ones you select stay on." capturedWith="0.12.0" />
+
+The window has:
+
+- A line of help: `Only the layers selected here are shown. Ctrl and Shift select several.`
+- The list of layer names. Click one to show only that layer. Hold <kbd>Ctrl</kbd> and click to add or remove one. Hold <kbd>Shift</kbd> and click to select a range.
+- A check box, **Restore on exit**, ticked at first.
+- A **Close** button.
+
+The drawing changes as you click. There is no OK button.
+
+## Good to know
+
+- Layers that are not selected are turned off. With nothing selected, every layer is off and the drawing looks empty.
+- A selected layer is shown even if it was frozen. It is thawed while you walk.
+- With **Restore on exit** ticked, closing the window puts every layer back as it was when you opened it. Untick it to keep the layers as they are when you close.
+- Only the window's own list sets what is shown. Layers you change in other ways while the window is open are reset by the next click in the list.
+- To keep a set of layer settings by name, use [LAYERSTATE](/reference/commands/layerstate/). To show only the layers of some objects, use [LAYISO](/reference/commands/layiso/).
+
+## Compared with AutoCAD
+
+LayerWalk lists the layers, shows the ones you select, and can restore them on exit, as in AutoCAD. Layer filters and a **Purge** button in the window are not there yet.
+
+## Next
+
+- Show only the layers of selected objects with [LAYISO](/reference/commands/layiso/).
+- Turn every layer back on with [LAYON](/reference/commands/layon/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

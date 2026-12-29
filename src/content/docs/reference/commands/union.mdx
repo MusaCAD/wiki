@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UNION"
-description: "The UNION (UNI) command in Musa CAD: Join regions into one. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UNION (UNI) command in Musa CAD joins two or more regions into one region, so overlapping shapes become one outline whose area you can read."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UNION"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+UNION joins regions into one. Use it to build an outline from simple shapes, for example a rectangle with a round end. The new region has one outline and its own area.
+
+UNION works on **regions**, not on lines or circles. Make regions first with [REGION](/reference/commands/region/).
+
+## How it works
+
+Type `UNI` and press <kbd>Enter</kbd>. Select the regions and press <kbd>Enter</kbd>. Here a rectangle and a circle were made into regions with REGION first:
+
+```musacad
+Command: UNI
+Select objects: (click the rectangle's edge)
+1 found.
+Select objects: (click the circle's edge)
+1 found, 2 total.
+Select objects: ↵
+Region created. Area = 1553.4292,  Perimeter = 157.1239
+```
+
+The regions you selected are taken away, and the joined region takes their place. Where regions overlap, the result is one outline.
+
+<Figure id="cmd-union" alt="On the left, a rectangle with a circle that overlaps its right side, drawn in black and labelled Rectangle and circle. On the right, the same two shapes joined into one outline, filled with blue diagonal hatch lines, labelled UNION." caption="A 40 by 30 rectangle and a circle of radius 15 centred on its right edge. After UNION the area is 1553.4292." />
+
+## Good to know
+
+- Click the edge of a region to select it. Clicking in the middle does not select it.
+- Select at least two regions. With only one, Musa CAD says `At least 2 regions must be selected. REGION makes them from closed shapes.`
+- UNION is one undo step.
+- [HATCH](/reference/commands/hatch/) can fill the new region. [LIST](/reference/commands/list/) and [AREA](/reference/commands/area/) read its area.
+
+## Compared with AutoCAD
+
+UNION, SUBTRACT and INTERSECT work on the regions made by REGION and ask for the selection in the same way.
+
+## Next
+
+- Make regions with [REGION](/reference/commands/region/).
+- Cut one region out of another with [SUBTRACT](/reference/commands/subtract/).
+- Keep only the shared part with [INTERSECT](/reference/commands/intersect/).

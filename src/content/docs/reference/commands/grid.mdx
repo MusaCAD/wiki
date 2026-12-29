@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRID"
-description: "The GRID command in Musa CAD: Show or hide the grid (F7). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GRID command in Musa CAD shows or hides the grid (F7) and sets its spacing, major lines, adaptive behaviour and whether it shows beyond the drawing limits."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GRID"
-tableOfContents: false
 ---
+
+GRID shows a regular pattern of marks on the drawing area, like graph paper. It helps you judge sizes by eye. The grid is only a guide on screen. It is not part of the drawing.
+
+## How it works
+
+Press <kbd>F7</kbd>, or click **GRID** on the status bar, to show and hide it. To set the spacing, type `GRID` and press <kbd>Enter</kbd>, then the spacing.
+
+```musacad
+Command: GRID
+Specify grid spacing(X) or [ON/OFF/Snap/Major/aDaptive/Limits/Follow/Aspect] <0.0000>: 10
+```
+
+A spacing turns the grid on. The number in the brackets is the spacing now. At the start it is `0.0000`, which means Musa CAD picks the spacing from the zoom, so the grid always has a useful size.
+
+GRID does not print a confirmation. The status bar button shows whether the grid is on.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A number | The spacing, in drawing units. `0` follows the zoom. A number below 0 says `Requires a spacing of zero or more, ON, OFF or an option.` |
+| `nX` | A multiple of the snap spacing. `2x` makes the grid twice the snap spacing. |
+| **ON**, **OFF** | Shows or hides the grid, keeping the settings. |
+| **Snap** (`S`) | Sets the grid spacing to the snap spacing as it is now. See [SNAP](/reference/commands/snap/). |
+| **Major** (`M`) | Asks `Specify the number of grid divisions per major grid line <5>:`. A whole number from 1 to 100. Every that many lines is drawn darker. Anything else says `Requires a whole number from 1 to 100.` |
+| **aDaptive** (`D`) | Asks `Turn adaptive behavior on [Yes/No] <Yes>:`. When on, the grid shows fewer lines as you zoom out, so it never turns into a solid mass. Then it asks `Allow subdivision below grid spacing [Yes/No] <Yes>:`. When on, it adds finer lines when you zoom in. |
+| **Limits** (`L`) | Asks `Display grid beyond Limits [Yes/No] <Yes>:`. Answer No to stop the grid at the drawing [LIMITS](/reference/commands/limits/). |
+| **Follow** (`F`) | Asks `Follow Dynamic UCS [Yes/No] <No>:`. There is no dynamic UCS in Musa CAD, so a yes says `There is no dynamic UCS here; the grid stays on the world's axes.` |
+| **Aspect** (`A`) | Asks `Specify the horizontal spacing(X) <...>:` and then `Specify the vertical spacing(Y) <...>:`, for different spacing across and up. Both must be 0 or more. |
+
+The Yes and No questions say `Enter Yes or No.` for any other answer.
+
+## Good to know
+
+- The grid, like the snap, runs along the axes of a turned [UCS](/reference/commands/ucs/) when you have one. With isometric drafting on, it follows the isometric axes. See [ISODRAFT](/reference/commands/isodraft/).
+- Pressing <kbd>F7</kbd> writes `<Grid on>` or `<Grid off>` in the command window.
+- The same settings are in the **Snap and Grid** tab of the Drafting Settings window. See [OSNAP](/reference/commands/osnap/).
+- The grid is not saved with the drawing.
+
+## Compared with AutoCAD
+
+The options are the same as AutoCAD's. The default spacing of 0, which follows the zoom, is Musa CAD's own choice.
+
+## Next
+
+- Make the cursor jump in steps with [SNAP](/reference/commands/snap/).
+- Keep the grid to the drawing area with [LIMITS](/reference/commands/limits/).
+- Read about all the precision aids in [Precision and drafting aids](/user-manual/precision/).

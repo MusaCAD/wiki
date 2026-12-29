@@ -1,15 +1,46 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BASE"
-description: "The BASE command in Musa CAD: Set the drawing's insertion base point: where it sits when inserted into another drawing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BASE command in Musa CAD sets the insertion base point of the drawing: the point that lands on the insertion point when the drawing is inserted into another drawing as a block. How to set it and how to check it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BASE"
-tableOfContents: false
 ---
+
+BASE chooses which point of this drawing is the handle you hold it by. When another drawing inserts this one as a block, the base point is the point that goes where you click. Set it to the corner or centre that you will want to line up with, such as the corner of a door or the centre of a bolt.
+
+## How it works
+
+Type `BASE` and press <kbd>Enter</kbd>. Click the point, or type its coordinates. Press <kbd>Enter</kbd> to keep the point shown in brackets.
+
+```musacad
+Command: BASE
+Enter base point <0.0000,0.0000,0.0000>: 40,20
+```
+
+The point in brackets is the current base point. A new drawing starts with `0.0000,0.0000,0.0000`, the origin.
+
+BASE does not print a message and nothing on the screen changes. The new point is used the next time this drawing is inserted. Save the drawing for the base point to be kept in the file.
+
+For example, a drawing holds a rectangle from 0,0 to 40,20. With the base point set to 40,20, inserting that drawing at 100,100 puts the top right corner of the rectangle at 100,100, and the rectangle reaches to the left and down from there.
+
+## Good to know
+
+- The base point is saved with the drawing.
+- It applies when the drawing is inserted with [INSERT](/reference/commands/insert/), either by typing the path of the file or with `~` to choose it in a window. Blocks inside the drawing have their own base points, set when you make them with [BLOCK](/reference/commands/block/).
+- It does not move anything in the drawing it is set in, and it does not change the origin or the UCS.
+- A point that is not valid says what it expected, such as `Malformed coordinate (expected x,y).`
+
+## Compared with AutoCAD
+
+The prompt and the idea are the same as AutoCAD's. Only X and Y are kept: Musa CAD drawings are two-dimensional.
+
+## Next
+
+- Insert a drawing as a block with [INSERT](/reference/commands/insert/).
+- Write part of a drawing to its own file with [WBLOCK](/reference/commands/wblock/). The block's own base point becomes the new file's origin.
+- Make a block with [BLOCK](/reference/commands/block/).

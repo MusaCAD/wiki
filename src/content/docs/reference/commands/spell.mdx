@@ -1,15 +1,82 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SPELL"
-description: "The SPELL (SP) command in Musa CAD: Check the spelling of the drawing's text. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SPELL (SP) command in Musa CAD checks the spelling of the text in a drawing. It shows each word that is not in the dictionary with suggestions, and lets you ignore it, change it or add it to your own word list."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SPELL"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import spellWindow from '../../../../assets/screenshots/spell-window.png';
+
+SPELL checks the words in the notes, labels and tables of a drawing, as a word processor does. Use it before you issue a drawing, so that a typing mistake does not go out on the sheet.
+
+## How it works
+
+Type `SP` and press <kbd>Enter</kbd>. The **Check Spelling** window opens. Choose where to check and the dictionary, then click **Start**. Musa CAD stops at each word that is not in the dictionary, and selects and shows the text it is in.
+
+<Screenshot src={spellWindow} alt="The Check Spelling window. Where to check: Entire drawing, and Start. The boxes Not in dictionary and Change to, the buttons Add to Dictionary, Ignore, Ignore All, Change and Change All, and at the bottom the dictionary English (United States) – en_US with Browse... and Close. The message says: Spelling check complete." caption="The Check Spelling window after a check that found nothing." capturedWith="0.12.0" />
+
+```musacad
+Command: SP
+(the Check Spelling window opens; click Start)
+```
+
+The window shows:
+
+- **Not in dictionary:** the word, in bold, in its line of text.
+- **Change to:** the word that will go in its place. It starts as the best suggestion. You can type your own.
+- A list of suggestions. Click one to put it in **Change to**. Double-click one to make the change at once.
+
+Then use a button:
+
+| Button | What it does |
+|---|---|
+| **Change** | Replaces this word with **Change to**, and goes on. If you did not change the word, it is left as it is. |
+| **Change All** | Does the same for this word everywhere it comes up in this check. |
+| **Ignore** | Leaves this word and goes on. |
+| **Ignore All** | Leaves this word everywhere it comes up in this check. |
+| **Add to Dictionary** | Keeps the word in your own word list, so it is never marked again. |
+| **Close** | Closes the window. |
+
+When the last word is done, the window says `Spelling check complete.`, and how many words you changed, as `Spelling check complete. 3 changed.`
+
+Each word you change is a change to the drawing and can be undone with [U](/reference/commands/u/). You cannot use the drawing until you close the window.
+
+## The settings
+
+| Setting | What it does |
+|---|---|
+| **Where to check** | **Entire drawing** or **Current selection**. It starts on Current selection when objects were selected before you opened the window. |
+| **Dictionary** | The language to check against. **Browse...** chooses a `.dic` file from anywhere. |
+
+With nothing to check, the window says `There is no text in the drawing.` or `There is no text in the selection.`
+
+## What is checked
+
+Single-line text, multiline text, leaders, multileaders, table cells, block attributes and dimension text.
+
+## Dictionaries
+
+Musa CAD uses Hunspell dictionaries: a `.dic` file and an `.aff` file with the same name. These are what LibreOffice and many Linux systems use. It looks for them in:
+
+- a folder named `dictionaries` in Musa CAD's data folder, where you can put your own;
+- the Hunspell folders of the system, such as `/usr/share/hunspell` and `/usr/share/myspell`;
+- on Windows, the dictionaries that come with LibreOffice, if it is installed.
+
+The window starts with the dictionary you used last. If there is none, it takes the one for the language of your computer, then American English, then British English.
+
+If it finds no dictionary, the window says `No dictionary was found. Install a Hunspell dictionary for your language (LibreOffice has them too), or choose a .dic file with Browse.` A dictionary that cannot be read says `The dictionary NAME could not be read.`
+
+**Add to Dictionary** appends the word to the file `custom.txt` in the same `dictionaries` folder. If the file cannot be written, a message box says `The word could not be saved in PATH.`
+
+## Next
+
+- Find and replace words with [FIND](/reference/commands/find/).
+- Change the case of text with [TCASE](/reference/commands/tcase/).
+- Edit one text with [TEXTEDIT](/reference/commands/textedit/).

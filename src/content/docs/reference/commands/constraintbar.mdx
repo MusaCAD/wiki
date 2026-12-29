@@ -1,15 +1,38 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CONSTRAINTBAR"
-description: "The CONSTRAINTBAR (CBAR) command in Musa CAD: Show or hide the marks of the geometric constraints. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CONSTRAINTBAR (CBAR) command in Musa CAD shows or hides the small marks beside constrained objects. Use it to see which objects have geometric constraints, or to clear the marks from the view."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CONSTRAINTBAR"
-tableOfContents: false
 ---
+
+CONSTRAINTBAR shows or hides the marks that sit beside constrained objects. Each mark stands for a geometric constraint. Hide them when they crowd the drawing, show them when you want to see what holds what.
+
+## How it works
+
+Type `CBAR` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: CBAR
+Enter an option [Show/Hide] <Show>: H
+```
+
+Type `H` for **Hide**. Press <kbd>Enter</kbd> or type `S` to **Show**. Another word says `Invalid option keyword.` and asks again.
+
+## Good to know
+
+- Hiding only changes the view. The constraints still work.
+- The marks are drawn on screen. They are not printed or plotted.
+- The setting is saved in the `.musa` drawing, so it is the same when you open the drawing again.
+- It is not an undo step: [U](/reference/commands/u/) does not bring the marks back.
+- Marks are drawn for the objects in the space you are working in.
+
+## Next
+
+- Add constraints with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Remove them with [DELCONSTRAINT](/reference/commands/delconstraint/).

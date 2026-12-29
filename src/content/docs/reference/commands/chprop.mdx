@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHPROP"
-description: "The CHPROP command in Musa CAD: Change objects' colour, layer, linetype, linetype scale or lineweight at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CHPROP command in Musa CAD changes the colour, layer, linetype, linetype scale or lineweight of the selected objects at the command line. How to select objects, choose what to change, and undo it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CHPROP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CHPROP changes the look of the objects you select: their colour, layer, linetype, linetype scale or lineweight (how thick the line prints). Use it when many objects need the same change and you would rather type it than open the Properties palette.
+
+## How it works
+
+Type `CHPROP` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Musa CAD asks which property to change. Choose one, give the new value, and it asks again, so you can change several things in one go. Press <kbd>Enter</kbd> on its own to finish.
+
+```musacad
+Command: CHPROP
+Select objects: (select the rectangle and the circle)
+2 found.
+Select objects: ↵
+Enter property to change [Color/LAyer/LType/ltScale/LWeight]: C
+Enter new color [Truecolor] <BYLAYER>: blue
+Enter property to change [Color/LAyer/LType/ltScale/LWeight]: LT
+Enter new linetype name [Continuous/Dashed/Center/Hidden] <BYLAYER>: dashed
+Enter property to change [Color/LAyer/LType/ltScale/LWeight]: LW
+Enter new lineweight in mm <BYLAYER>: 0.5
+Enter property to change [Color/LAyer/LType/ltScale/LWeight]: ↵
+Properties changed on 2 objects.
+```
+
+Nothing changes until you press <kbd>Enter</kbd> at the property prompt. <kbd>Esc</kbd> before that leaves the objects as they were.
+
+<Figure id="cmd-chprop" alt="Two copies of a rectangle and a circle side by side. On the left, labelled Before, both are thin black solid lines. On the right, labelled After CHPROP, both are thicker blue dashed lines." caption="The same two objects before and after changing colour to blue, linetype to Dashed and lineweight to 0.5 mm." />
+
+If some objects are already selected when you start CHPROP, it goes straight to the property prompt.
+
+## Options
+
+| Option | Prompt | What you can type |
+|---|---|---|
+| **Color** (`C`) | `Enter new color [Truecolor] <BYLAYER>:` | A colour number from 1 to 255, a name (`red`, `yellow`, `green`, `cyan`, `blue`, `magenta` or `white`), or `BYLAYER`. Type `T` for **Truecolor** and Musa CAD asks `Red, Green, Blue:`. Answer with three numbers from 0 to 255, such as `10,20,30`. <kbd>Enter</kbd> alone means `BYLAYER`. |
+| **LAyer** (`LA`) | `Enter new layer name:` | The name of a layer that exists. |
+| **LType** (`LT`) | `Enter new linetype name [Continuous/Dashed/Center/Hidden] <BYLAYER>:` | The name of a linetype that is loaded in the drawing, or `BYLAYER`. <kbd>Enter</kbd> alone means `BYLAYER`. |
+| **ltScale** (`S`) | `Specify new linetype scale <1.0000>:` | A number above 0. This is the object's own linetype scale, the same as **Linetype scale** in the Properties palette. |
+| **LWeight** (`LW`) | `Enter new lineweight in mm <BYLAYER>:` | A thickness in millimetres from 0 to 2.11, or `BYLAYER`. <kbd>Enter</kbd> alone means `BYLAYER`. |
+
+`BYLAYER` means the object takes that property from its layer, so it follows the layer if the layer changes later.
+
+## Good to know
+
+- A layer name is checked only when you finish. A name that does not exist says `Layer "NAME" not found.` and none of the changes are made. Make the layer first with [LAYER](/reference/commands/layer/).
+- A wrong keyword at the property prompt says `Invalid option keyword.` and asks again.
+- A colour that is not a number from 1 to 255, a name or `BYLAYER` says `Enter a colour number (1 to 255), a colour name, BYLAYER or Truecolor.` and asks again.
+- A linetype that is not loaded says, for example, `Linetype foo is not loaded: Continuous, Dashed, Center or Hidden.` and asks again. Load more with [-LINETYPE](/reference/commands/dash-linetype/).
+- A scale that is not above 0 says `Requires a positive number.`. A lineweight above 2.11 says `Requires a lineweight from 0 to 2.11 mm, or BYLAYER.`.
+- The result is one undo step. [U](/reference/commands/u/) takes back all the changes of one CHPROP.
+- CHPROP changes only these five properties. For others, such as text height, use the [Properties palette](/reference/commands/properties/).
+- To give new objects a colour, linetype or lineweight as you draw them, set [CECOLOR](/reference/system-variables/cecolor/), [CELTYPE](/reference/system-variables/celtype/) and [CELWEIGHT](/reference/system-variables/celweight/), or use [COLOR](/reference/commands/color/), [LINETYPE](/reference/commands/linetype/) and [LWEIGHT](/reference/commands/lweight/).
+
+## Compared with AutoCAD
+
+The five options have AutoCAD's names and work the same way. AutoCAD's CHPROP has more, such as Thickness. Musa CAD does not ask for those.
+
+## Next
+
+- Copy the properties of one object onto others with [MATCHPROP](/reference/commands/matchprop/).
+- Change many properties in a window with [PROPERTIES](/reference/commands/properties/).
+- Set what new objects get with [COLOR](/reference/commands/color/) and [LINETYPE](/reference/commands/linetype/).

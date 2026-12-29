@@ -1,15 +1,82 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-DATAEXTRACTION"
-description: "The -DATAEXTRACTION command in Musa CAD: Data extraction on the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -DATAEXTRACTION command in Musa CAD counts blocks and their attributes, or lists objects with their properties, into a table or a CSV file by asking at the command line, without the Data Extraction window. It works in script files."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-DATAEXTRACTION"
-tableOfContents: false
 ---
+
+-DATAEXTRACTION does what [DATAEXTRACTION](/reference/commands/dataextraction/) does, but it asks its questions at the command line. Use it in a script file, or when you prefer to type. The result can be a table, a CSV file or both.
+
+## How it works
+
+Type `-DATAEXTRACTION` and press <kbd>Enter</kbd>. It lists the blocks of the drawing with their attributes. Say where the result goes.
+
+```musacad
+Command: -DATAEXTRACTION
+Extract from [Drawing/Selection/Properties] <Drawing>: ↵
+Output to [Table/File/Both] <Table>: B
+Enter file name: parts
+Specify insertion point: (click a point)
+3 rows extracted to parts.csv, and into a table.
+```
+
+The first row of the table, and of the file, holds the column names. For the blocks above, they are `Count,Name,PART,MAKER`: how many there are, the block's name, then one column for each attribute tag. Blocks that have the same name and the same attribute values are one row.
+
+## Options
+
+| Question | Answers |
+|---|---|
+| `Extract from [Drawing/Selection/Properties] <Drawing>:` | **Drawing** (`D`) takes the whole drawing. **Selection** (`S`) takes the objects you select, or the ones already selected. **Properties** (`P`) chooses what to list. See below. |
+| `Output to [Table/File/Both] <Table>:` | **Table** (`T`) asks `Specify insertion point:` and puts a table there. **File** (`F`) asks `Enter file name:`. **Both** (`B`) does both. |
+
+A name that does not end in `.csv` gets `.csv` added. <kbd>Enter</kbd> with no name ends the command and writes nothing. A word that is not an option says `Invalid option keyword.`
+
+When it is done, Musa CAD says how many rows it made, for example `2 rows extracted into a table.`, `3 rows extracted to parts.csv.` or `3 rows extracted to parts.csv, and into a table.`
+
+## Properties
+
+By default only blocks are listed. To list all objects with their properties, type `P`:
+
+```musacad
+Command: -DATAEXTRACTION
+Extract from [Drawing/Selection/Properties] <Drawing>: P
+Enter the properties of the objects, with commas between them, or [?/Blocks] <Layer,Length,Area>: Layer,Length,Area
+Extract from [Drawing/Selection/Properties] <Drawing>: ↵
+Output to [Table/File/Both] <Table>: ↵
+Specify insertion point: (click a point)
+2 rows extracted into a table.
+```
+
+Type the property names with commas between them. Enter alone gives `Layer,Length,Area`. The names you can use:
+
+`Layer, Color, Linetype, Lineweight, Length, Area, Radius, Diameter, Position X, Position Y, Rotation, Scale X, Scale Y, Text, Style, Height, Pattern`
+
+Type `?` to see this list. A name that is not in it says `There is no property "NAME"; ? lists them.` Type `B` (**Blocks**) to go back to listing blocks. After you choose, the `Extract from` question comes back, so you can also choose Drawing or Selection.
+
+With a drawing of two lines and two circles, the table has these rows:
+
+| Count | Name | Layer | Length | Area |
+|---|---|---|---|---|
+| 2 | Circle | 0 | 62.8319 | 157.0796 |
+| 2 | Line | 0 | 50.0000 | |
+
+Equal rows are joined and their lengths and areas are added up.
+
+## Good to know
+
+- With no block references, Musa CAD says `No block references to extract.` With properties chosen and no objects, it says `No objects to extract.` Nothing is made.
+- With **Selection** and nothing selected, you are asked to select objects first.
+- A table of more than 65,535 rows or columns is not made. The CSV file still is.
+- The table uses the current table style, and has a header row and no title.
+
+## Next
+
+- See all the settings in the [DATAEXTRACTION](/reference/commands/dataextraction/) window.
+- Change a table with [TABLEEDIT](/reference/commands/tableedit/).
+- Save a table as a CSV file later with [TABLEEXPORT](/reference/commands/tableexport/).

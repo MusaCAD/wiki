@@ -1,15 +1,104 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLEDIT"
-description: "The MLEDIT command in Musa CAD: Edit multilines: crosses, tees, a corner joint, vertices added or deleted, cuts and welds. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLEDIT command in Musa CAD edits multilines: it makes crosses, tees and corner joints where two multilines meet, adds or deletes vertices, and cuts or welds a multiline."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLEDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import mleditWindow from '../../../../assets/screenshots/mledit-window.png';
+
+MLEDIT cleans up multilines (the double lines you draw with MLINE). Use it to join two walls in a cross, a tee or a corner, to add or remove a bend, or to cut a gap in a multiline.
+
+## How it works
+
+Type `MLEDIT` and press <kbd>Enter</kbd>. The **Multilines Edit Tools** window opens. Choose one of the twelve tools from its list and click **OK**. Then select the multilines.
+
+<Screenshot src={mleditWindow} alt="The Multilines Edit Tools window: a list set to Closed Cross, and OK and Cancel." caption="The Multilines Edit Tools window. The list holds the twelve tools." capturedWith="0.12.0" />
+
+```musacad
+Command: MLEDIT
+(choose Closed Cross in the window)
+Select first mline: (click the first multiline)
+Select second mline: (click the second multiline)
+Closed cross made.
+Select first mline or [Undo]: ↵
+```
+
+<Figure id="cmd-mledit" alt="Twelve small drawings in three rows of four, each with a label. Each row starts with the multilines before the edit, then shows the results of three tools: closed cross, open cross and merged cross in the first row; closed tee, open tee and merged tee in the second; corner joint, cut single and cut all in the third." caption="The tools on two-line multilines. Each row starts with the multilines before the edit." />
+
+After the first edit the command stays open. The prompt becomes `Select first mline or [Undo]:` (or `Select mline or [Undo]:`), so you can edit more multilines with the same tool. Type `U` to undo the last edit. Press <kbd>Enter</kbd> to finish.
+
+To skip the window, use [-MLEDIT](/reference/commands/dash-mledit/) and type the tool as a keyword.
+
+## The tools
+
+| Tool | Key | What it does |
+|---|---|---|
+| Closed Cross | `CC` | Makes a closed cross where two multilines cross. |
+| Open Cross | `OC` | Makes an open cross where two multilines cross. |
+| Merged Cross | `MC` | Makes a merged cross where two multilines cross. |
+| Closed Tee | `CT` | Makes a closed tee: the first multiline ends at the second. |
+| Open Tee | `OT` | Makes an open tee: the first multiline ends at the second. |
+| Merged Tee | `MT` | Makes a merged tee: the first multiline ends at the second. |
+| Corner Joint | `CJ` | Two multilines that meet at a corner are trimmed or extended to one clean corner. |
+| Add Vertex | `AV` | Adds a vertex to a multiline at the point you click. |
+| Delete Vertex | `DV` | Deletes the vertex nearest to the point you click. |
+| Cut Single | `CS` | Cuts a gap in one line of the multiline. |
+| Cut All | `CA` | Cuts a gap through all lines of the multiline. |
+| Weld All | `WA` | Closes a gap that Cut All made. |
+
+For a tee, the first multiline is the stem. It is trimmed or extended to the near line of the second multiline.
+
+With a style that has only two lines, Merged Cross looks the same as Open Cross, and Merged Tee looks the same as Open Tee. See the figure.
+
+## Choosing the multilines
+
+Click on one of the lines of the multiline, not in the gap between them. If you click on nothing, Musa CAD says `MLEDIT: select a multiline.`
+
+- **Crosses.** Click the two multilines one after the other. They must really cross.
+- **Tees and corner joints.** Click the first multiline near the end you want to change, then the second.
+- **Add Vertex.** Click the multiline where the new vertex should go.
+- **Delete Vertex.** Click the multiline near the vertex.
+- **Cut Single, Cut All.** Click the multiline at the start of the gap. Then `Select second point:` asks for the end of the gap.
+- **Weld All.** Click the multiline at both ends of the gap, in the same way as for a cut.
+
+## Messages
+
+| Message | Meaning |
+|---|---|
+| `Closed cross made.` `Open cross made.` `Merged cross made.` | The cross was made. |
+| `Closed tee made.` `Open tee made.` `Merged tee made.` | The tee was made. |
+| `Corner joint made.` | The corner was joined. |
+| `Vertex added.` `Vertex deleted.` | The vertex was added or deleted. |
+| `Multiline cut.` `Multiline welded.` | The cut or weld was done. |
+| `MLEDIT: select a second multiline.` | The second click did not hit a multiline. |
+| `MLEDIT: the multilines do not cross.` | A cross needs two multilines that cross each other. |
+| `MLEDIT: the multilines are parallel.` | A tee or corner cannot be made from parallel multilines. |
+| `MLEDIT: there is a vertex there already.` | Add Vertex was clicked on an existing vertex. |
+| `MLEDIT: a multiline keeps two vertices at least (three when closed).` | Delete Vertex would leave too few vertices. |
+| `MLEDIT: select the multilines along their lines.` | The click was not on a line of the multiline. |
+
+If two multilines were drawn in different ways, Corner Joint cannot make them into one. Musa CAD then says `The multilines meet at the corner (they are drawn differently: not joined into one).`
+
+## Good to know
+
+- The tools work on whole multilines. Use [EXPLODE](/reference/commands/explode/) if you want plain lines instead.
+- The window cannot be answered from a script. Use -MLEDIT there.
+
+## Compared with AutoCAD
+
+The tool names and keys follow AutoCAD's Multilines Edit Tools.
+
+## Next
+
+- [-MLEDIT](/reference/commands/dash-mledit/): the same tools from the command line.
+- [MLINE](/reference/commands/mline/): draw multilines.
+- [MLSTYLE](/reference/commands/mlstyle/): set up multiline styles.

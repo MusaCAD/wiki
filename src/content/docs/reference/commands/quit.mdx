@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "QUIT"
-description: "The QUIT (EXIT) command in Musa CAD: Quit Musa CAD, asking to save what is not saved. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The QUIT (EXIT) command in Musa CAD closes the program. If a drawing has unsaved changes, it asks whether to save, discard or cancel first."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "QUIT"
-tableOfContents: false
 ---
+
+QUIT closes Musa CAD. It never throws your work away without asking.
+
+## How it works
+
+Type `QUIT` and press <kbd>Enter</kbd>. `EXIT` does the same. If every drawing is saved, Musa CAD closes at once. If a drawing has changes that are not saved, a box asks you:
+
+```
+Save changes to Drawing1?
+        [ Save ]  [ Discard ]  [ Cancel ]
+```
+
+| Button | What it does |
+|---|---|
+| **Save** | Saves the drawing, then goes on. A drawing that has no name yet opens the Save As window. |
+| **Discard** | Leaves the drawing without saving it. |
+| **Cancel** | Stops. Musa CAD stays open and nothing is lost. |
+
+When several drawings are open and have changes, Musa CAD asks about each one. **Cancel** on any of them stops the whole quit.
+
+Closing the window with the close button does the same.
+
+## In a script
+
+A script has no window, so QUIT asks on the command line instead. When the drawing has unsaved changes:
+
+```musacad
+Command: QUIT
+Really want to discard all changes to drawing? [Yes/No] <N>: Y
+```
+
+`Y` ends the script and discards the changes. Anything else, or <kbd>Enter</kbd>, goes on with the script. When the drawing has no unsaved changes, QUIT ends the script at once. Put `QSAVE` before QUIT to keep your work. See [SCRIPT](/reference/commands/script/).
+
+## Good to know
+
+- To close one drawing and stay in Musa CAD, use [CLOSE](/reference/commands/close/). To close all of them, use [CLOSEALL](/reference/commands/closeall/).
+- Musa CAD also keeps copies of drawings with unsaved changes ([SAVETIME](/reference/system-variables/savetime/)), and offers them after a crash.
+
+## Compared with AutoCAD
+
+The box and its three choices are the same as in AutoCAD.
+
+## Next
+
+- Save first with [QSAVE](/reference/commands/qsave/) or [SAVEAS](/reference/commands/saveas/).
+- Close one drawing with [CLOSE](/reference/commands/close/).
+- Run commands from a file with [SCRIPT](/reference/commands/script/).

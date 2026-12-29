@@ -1,15 +1,46 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REDO"
-description: "The REDO command in Musa CAD: Redo the last step undone. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REDO command in Musa CAD brings back the last step you undid with U or Ctrl+Z. Run it again to bring back one more step. Ctrl+Y does the same."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REDO"
-tableOfContents: false
 ---
+
+REDO reverses an undo. If you press <kbd>Ctrl</kbd>+<kbd>Z</kbd> once too often, REDO puts the step back.
+
+## How it works
+
+Type `REDO` and press <kbd>Enter</kbd>. There is nothing to answer.
+
+```musacad
+Command: U
+Undo
+Command: REDO
+Redo
+```
+
+You can also press <kbd>Ctrl</kbd>+<kbd>Y</kbd>, press the **Redo** button next to **Undo** on the Quick Access Toolbar, or choose **Redo** from the menu you get by right-clicking in the drawing. On some systems <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> works too.
+
+Each REDO brings back one step: the whole of what one command did. If you drew four segments with one [LINE](/reference/commands/line/), one REDO brings back all four. To bring back several steps at once, use [MREDO](/reference/commands/mredo/).
+
+## Good to know
+
+- REDO only works straight after undoing. When you make a new change, the steps you undid are gone and cannot be redone.
+- If there is nothing to redo, REDO changes nothing.
+- Each open drawing has its own history. REDO in one tab does not touch another tab.
+- Musa CAD prints `Redo` each time, even when nothing was redone.
+
+## Compared with AutoCAD
+
+REDO works as AutoCAD's does: it reverses only the last undo, and only straight after it.
+
+## Next
+
+- Take steps back with [U](/reference/commands/u/).
+- Redo several steps at once with [MREDO](/reference/commands/mredo/).
+- Get back what an [ERASE](/reference/commands/erase/) removed, keeping later work, with [OOPS](/reference/commands/oops/).

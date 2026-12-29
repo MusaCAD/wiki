@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCFIX"
-description: "The GCFIX command in Musa CAD: Keep a point or an object where it is. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCFIX command in Musa CAD keeps a point or a whole object where it is. Use it to anchor a drawing so that other constraints move around it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCFIX"
-tableOfContents: false
 ---
+
+GCFIX anchors a point or an object. Other constraints then move the rest of the drawing and leave this part alone.
+
+## How it works
+
+Type `GCFIX` and press <kbd>Enter</kbd>. Click near a point to fix it, or press <kbd>Enter</kbd> to choose **Object**.
+
+```musacad
+Command: GCFIX
+Specify point or [Object] <Object>: (click near the start of the line)
+```
+
+For a whole object:
+
+```musacad
+Command: GCFIX
+Specify point or [Object] <Object>: ↵
+Select object: (click the line)
+```
+## What stays
+
+- A fixed **point** stays at its place. The rest of the object may still change. If you move a line whose start is fixed, the start stays and the end follows the move.
+- A fixed **object** does not move, turn or change at all. MOVE still says `Moved.`, but the object stays where it was.
+
+Fix is the one constraint that takes one pick. Use it for the object other things hang on.
+
+## Good to know
+
+- Remove it with [DELCONSTRAINT](/reference/commands/delconstraint/) when you want to move the part.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Fix.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCSYMMETRIC](/reference/commands/gcsymmetric/) and [GCCOINCIDENT](/reference/commands/gccoincident/).

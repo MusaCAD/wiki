@@ -1,15 +1,97 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRADIENT"
-description: "The GRADIENT (GD) command in Musa CAD: Fill an enclosed area or selected objects with a gradient. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GRADIENT (GD) command in Musa CAD fills a closed area with a colour that fades into a second colour. Pick an area or select objects, then choose one of nine gradient shapes, the second colour and the angle."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GRADIENT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GRADIENT fills an area with a colour that gradually changes into a second colour. Use it for shading in a rendering-style plan, such as a sky, a pipe or a button. It is HATCH with the gradient fill chosen from the start, and it asks the same questions.
+
+## How it works
+
+Type `GD` and press <kbd>Enter</kbd>. Click inside a closed area, as in [HATCH](/reference/commands/hatch/). Click inside more areas if you like, then press <kbd>Enter</kbd> to finish.
+
+```musacad
+Command: GD
+Pattern: GR_LINEAR
+Pick internal point or [Select objects/Undo/seTtings]: (click inside the shape)
+Hatch created.
+Pick internal point or [Select objects/Undo/seTtings]: ↵
+```
+
+The gradient starts from the current colour and fades to white. To use another colour, set the colour before you start (for example with [-COLOR](/reference/commands/dash-color/)). If the colour is ByLayer, the layer's colour is used.
+
+To change the shape, the second colour or the angle, type `T` before you click:
+
+```musacad
+Command: GD
+Pattern: GR_LINEAR
+Pick internal point or [Select objects/Undo/seTtings]: T
+Enter a pattern name or [?/Solid/User defined/Gradient] <GRADIENT>: G
+Enter gradient pattern name or [?] <GR_LINEAR>: SPHER
+Specify second colour as r,g,b <255,255,255>: 255,200,0
+Specify gradient angle <0>: 45
+Pattern: GR_SPHER
+Pick internal point or [Select objects/Undo/seTtings]: (click inside the shape)
+Hatch created.
+```
+
+<Figure id="cmd-gradient" alt="Nine rectangles in three rows of three, each filled with a different blue-to-white gradient and labelled with its name: GR_LINEAR, GR_CYLIN, GR_INVCYL in the top row; GR_SPHER, GR_INVSPH, GR_HEMISP in the middle row; GR_INVHEM, GR_CURVED, GR_INVCUR in the bottom row. The linear one fades from blue at the left to white at the right. The cylinder shapes have a white or blue band down the middle. The spherical ones have a white or blue spot in the middle." caption="The nine gradient shapes, each from blue to white at angle 0." />
+
+## Shapes
+
+At `Enter gradient pattern name or [?]` type a name. The `GR_` may be left out, so `SPHER` is the same as `GR_SPHER`. Type `?` to list them.
+
+| Name | Looks like |
+|---|---|
+| `GR_LINEAR` | A straight fade from one side to the other. This is the start. |
+| `GR_CYLIN` | Light along the middle, like light on a pipe. |
+| `GR_INVCYL` | The same, with the colours turned round. |
+| `GR_SPHER` | A light spot in the middle, like a ball. |
+| `GR_INVSPH` | The same, with the colours turned round. |
+| `GR_HEMISP` | A light spot near the bottom edge. |
+| `GR_INVHEM` | The colours turned round. |
+| `GR_CURVED` | A fade to one side that follows a curve. |
+| `GR_INVCUR` | The colours turned round. |
+
+A name that does not exist says `Unknown gradient "NAME"; ? lists them.` and asks again.
+
+## Colour and angle
+
+- **Second colour:** typed as three numbers from 0 to 255, such as `0,120,255`. Anything else says `Enter the colour as r,g,b (0-255 each).` <kbd>Enter</kbd> keeps the colour shown.
+- **Angle:** in degrees. It turns the gradient round by that much.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Select objects** (`S`) | Select closed objects to fill instead of clicking inside an area. Press <kbd>Enter</kbd> to fill them. |
+| **Undo** (`U`) | Takes back the last fill in this command. |
+| **seTtings** (`T`) | Asks for the shape, second colour and angle, as above. |
+
+## Good to know
+
+- The shape, the second colour and the angle are kept for the next GRADIENT until you close Musa CAD.
+- When objects are selected as you start, GRADIENT fills them at once and ends.
+- The areas you pick in one command become one hatch, and the gradient runs across all of them together. Start GRADIENT again for each area that should have its own.
+- `Valid hatch boundary not found.` means the area is not closed. See [HATCH](/reference/commands/hatch/) and [-HATCH](/reference/commands/dash-hatch/) for gap tolerance.
+- A gradient is a hatch. [HATCHEDIT](/reference/commands/hatchedit/) can change its layer, colour and origin, but not its shape.
+- If the hatch is not shown, check [FILLMODE](/reference/system-variables/fillmode/).
+
+## Compared with AutoCAD
+
+GRADIENT uses AutoCAD's nine gradient names. Where AutoCAD has a window to set one or two colours, Musa CAD asks at the command line.
+
+## Next
+
+- Fill with a pattern or a solid colour using [HATCH](/reference/commands/hatch/).
+- More hatch options, such as gap tolerance, in [-HATCH](/reference/commands/dash-hatch/).
+- Change a hatch with [HATCHEDIT](/reference/commands/hatchedit/).

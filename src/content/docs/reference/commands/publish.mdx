@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PUBLISH"
-description: "The PUBLISH command in Musa CAD: Plot the model and the layouts chosen into one PDF, a page each. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PUBLISH command in Musa CAD plots the model and the layouts you choose into one multi-page PDF file, a page for each sheet. How to pick the sheets and what paper each page gets."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PUBLISH"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import publishWindow from '../../../../assets/screenshots/publish-window.png';
+
+PUBLISH puts several sheets into one PDF file, one page for each. Use it to send a whole set of drawings, such as the model and its layouts, as a single file.
+
+## How it works
+
+Type `PUBLISH` and press <kbd>Enter</kbd>. The **Publish** window opens with the label **Sheets to publish, one page each, to a PDF file:**. The list has `Model` and every layout of the drawing, all ticked. Untick the sheets you do not want.
+
+<Screenshot src={publishWindow} alt="The Publish window: Sheets to publish, one page each, to a PDF file, with Model, Layout1 and Layout2 all ticked, and the buttons Publish... and Cancel." caption="The Publish window with every sheet ticked." capturedWith="0.12.0" />
+
+Click **Publish...**. If no sheet is ticked, Musa CAD says `PUBLISH: no sheets ticked.` Otherwise, the **Publish to PDF** window asks for a file name. Musa CAD adds `.pdf` if you leave it off. It plots each ticked sheet, in the order of the list, and says how many pages it wrote.
+
+```musacad
+Command: PUBLISH
+(untick what you do not need, click Publish..., and choose a name)
+Published 3 sheets to /home/you/drawings/set.pdf.
+```
+
+With one sheet it says `Published 1 sheet to`.
+
+## What each page looks like
+
+Each sheet is plotted as [PLOT](/reference/commands/plot/) would start it:
+
+- **A layout** gets its own paper size, the whole sheet, at 1:1. Each page can be a different size.
+- **The model** uses the settings of your last plot. If they say **Display**, Musa CAD plots the **Extents** instead, since a window on the screen means nothing for a page in a set.
+
+Musa CAD goes to each layout to plot it and comes back to where you were.
+
+## Good to know
+
+- To make a PDF of one sheet only, use [EXPORTPDF](/reference/commands/exportpdf/).
+- Layers that are off or frozen are not plotted.
+- PUBLISH has no command-line form. A script cannot open the window. To plot one layout from a script, use [-PLOT](/reference/commands/dash-plot/).
+
+## Compared with AutoCAD
+
+AutoCAD's Publish can also add sheets from other drawings and plot to a printer. In Musa CAD, it publishes the sheets of the drawing you are in, to one PDF.
+
+## Next
+
+- Plot one sheet with [PLOT](/reference/commands/plot/).
+- Prepare a layout's paper with [PAGESETUP](/reference/commands/pagesetup/).
+- Make layouts with [LAYOUT](/reference/commands/layout/).

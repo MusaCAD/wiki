@@ -1,15 +1,67 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "STATUS"
-description: "The STATUS command in Musa CAD: The drawing's object count, extents, drafting modes and current settings. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The STATUS command in Musa CAD reports the number of objects in the drawing, the area they cover, the drafting modes, and the current layer, colour, linetype, lineweight and units, all in one list."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "STATUS"
-tableOfContents: false
 ---
+
+STATUS prints a summary of the drawing and of your current settings in the command history. Use it to see at a glance how many objects there are, how big the drawing is, which layer and linetype new objects will get, and which units the drawing uses.
+
+## How it works
+
+Type `STATUS` and press <kbd>Enter</kbd>. It asks nothing and prints the list at once:
+
+```musacad
+Command: STATUS
+10 objects in Drawing1
+Model space limits are    not set
+Model space uses          X: 0.0000  Y: -13.2500
+                          X: 100.0000  Y: 73.0000
+Insertion base is         X: 0.0000  Y: 0.0000  Z: 0.0000
+Snap resolution is       X: 10  Y: 10  (off)
+Grid spacing is          X: 10  Y: 10
+Ortho off   Polar off   Snap off
+Current space:            Model space
+Current layer:            "0"
+Current color:            BYLAYER
+Current linetype:         BYLAYER
+Current lineweight:       BYLAYER
+Current linetype scale:   1.0000  (objects: 1.0000)
+Current elevation:        0.0000  thickness:  0.0000
+Units:                    Decimal, Decimal degrees, insertion Millimeters
+Drawing changed since last save: yes
+```
+
+| Line | What it tells you |
+|---|---|
+| `N objects in NAME` | The number of objects in the drawing named `NAME`. |
+| `Model space uses` | The two corners of the box that holds all the objects in the current space, or `nothing yet` when it is empty. In a layout it says `Paper space uses`. |
+| `Snap resolution`, `Grid spacing` | The snap and grid spacing, and whether snap is on. |
+| `Ortho`, `Polar`, `Snap` | Whether each drafting mode is on or off. |
+| `Current space` | Model space, or the layout you are in. |
+| `Current layer`, `color`, `linetype`, `lineweight` | What a new object gets. `BYLAYER` means it takes the layer's own value. A colour that is set shows as its red, green and blue numbers. |
+| `Current linetype scale` | The drawing's linetype scale, and the scale for new objects. See [LTSCALE](/reference/commands/ltscale/). |
+| `Units` | The length format, the angle format, and the units for inserted content. See [UNITS](/reference/commands/units/). |
+| `Drawing changed since last save` | `yes` or `no`. |
+
+## Good to know
+
+- The object count includes objects on layers that are switched off.
+- STATUS changes nothing, so there is nothing to undo.
+- Use [LIST](/reference/commands/list/) for the details of single objects, and [TIME](/reference/commands/time/) for dates and editing time.
+
+## Compared with AutoCAD
+
+The list is shorter than AutoCAD's. It has no memory or disk figures, and no object snap modes.
+
+## Next
+
+- Look at one object in full with [LIST](/reference/commands/list/).
+- Set the units with [UNITS](/reference/commands/units/).
+- Show times with [TIME](/reference/commands/time/).

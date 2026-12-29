@@ -1,15 +1,91 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-UNITS"
-description: "The -UNITS command in Musa CAD: Set the units from the command line: the numbered format tables, angle base and direction. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -UNITS command in Musa CAD sets the length and angle formats, the number of decimals and the direction of angle 0 from the command line, one prompt at a time."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-UNITS"
-tableOfContents: false
 ---
+
+-UNITS is the command-line form of [UNITS](/reference/commands/units/). It asks the same things as prompts. Use it in a [script](/reference/commands/script/), where `UNITS` stops because it is a window.
+
+## How it works
+
+Type `-UNITS` and press <kbd>Enter</kbd>. Musa CAD lists the five length formats and asks for one. It then asks for the digits, lists the five angle systems, and asks for the angle digits, the direction of angle 0, and whether angles run clockwise. Press <kbd>Enter</kbd> at a prompt to keep the value in angle brackets.
+
+```musacad
+Command: -UNITS
+Report formats:      (Examples)
+1.  Scientific       1.55E+01
+2.  Decimal          15.50
+3.  Engineering      1'-3.50"
+4.  Architectural    1'-3 1/2"
+5.  Fractional       15 1/2
+Enter choice, 1 to 5 <2>: 2
+Enter number of digits to right of decimal point (0 to 8) <4>: 3
+Systems of angle measure:      (Examples)
+1.  Decimal degrees          45.0000
+2.  Degrees/minutes/seconds  45d0'0"
+3.  Grads                    50.0000g
+4.  Radians                  0.7854r
+5.  Surveyor's units         N 45d0'0" E
+Enter choice, 1 to 5 <1>: 1
+Enter number of fractional places for display of angles (0 to 8) <0>: 2
+Direction for angle 0:
+   East    3 o'clock =    0
+   North  12 o'clock =   90
+   West    9 o'clock =  180
+   South   6 o'clock =  270
+Enter direction for angle 0 <0.0000>: ↵
+Do you want angles measured clockwise? [Yes/No] <N>: ↵
+Units: Decimal, precision 3; angles Decimal degrees, precision 2.
+```
+
+In a script, give each answer on its own line. This sets decimal lengths with 3 decimals and decimal degrees with 2 decimals, and keeps the rest:
+
+```
+-UNITS
+2
+3
+1
+2
+
+
+```
+
+The last two empty lines keep the direction and the clockwise setting.
+
+## Options
+
+| Prompt | Answers |
+|---|---|
+| Length format | A number from 1 to 5. |
+| Digits | 0 to 8 decimals. For Architectural and Fractional, the question is `Enter denominator of smallest fraction to display (1, 2, 4, 8, 16, 32, 64, 128, or 256) <16>:`. |
+| Angle system | A number from 1 to 5. |
+| Angle places | 0 to 8. |
+| Direction for angle 0 | `0` is East, `90` North, `180` West, `270` South, or any other angle. |
+| Clockwise | `Yes` or `No`. |
+
+A wrong answer is refused with a message such as `Enter a choice from 1 to 5.` or `Enter a value from 0 to 8.`, and the question is asked again.
+
+## Good to know
+
+- Musa CAD ends with a line that says what you set, for example `Units: Decimal, precision 3; angles Decimal degrees, precision 2.`
+- The settings belong to the drawing and are saved in its file.
+- `-UNITS` does not ask for the insertion scale. Set that in the window of [UNITS](/reference/commands/units/), or with [INSUNITS](/reference/system-variables/insunits/).
+- To convert the objects to other units, use [-DWGUNITS](/reference/commands/dash-dwgunits/). UNITS never moves or scales anything.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+The prompts and the numbered tables are the same as AutoCAD's `-UNITS`.
+
+## Next
+
+- The window form is [UNITS](/reference/commands/units/).
+- Measure with [DIST](/reference/commands/dist/) and see the format at work.
+- Convert a drawing to other units with [-DWGUNITS](/reference/commands/dash-dwgunits/).

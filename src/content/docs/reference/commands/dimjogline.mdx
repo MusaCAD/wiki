@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMJOGLINE"
-description: "The DIMJOGLINE (DJL) command in Musa CAD: Add a jog to a linear or aligned dimension's line, or take one away. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMJOGLINE (DJL) command in Musa CAD adds a jog, a small zigzag, to the dimension line of a linear or aligned dimension, or takes it away. Use it when the part is drawn shortened or broken."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMJOGLINE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A jog is a small zigzag in a dimension line. It tells the reader that the dimension does not measure the drawn length: the part is drawn shortened, for example with a break in it, but the dimension gives the real size. DIMJOGLINE adds the zigzag.
+
+## How it works
+
+Type `DJL` and press <kbd>Enter</kbd>. Click the dimension. Then click where the jog goes, along the dimension line. You can press <kbd>Enter</kbd> instead and let Musa CAD choose.
+
+```musacad
+Command: DJL
+Select dimension to add jog or [Remove]: (click the dimension)
+Specify jog location (or press ENTER): (click on the dimension line)
+Jog added.
+```
+
+<Figure id="cmd-dimjogline" alt="Two copies of a plate, each with a horizontal dimension reading 70.00 below it. On the left, the dimension line is straight. On the right, the dimension line has a small zigzag in it, a little way in from the left end." caption="Before and after: a jog in the dimension line." />
+
+Where you click only matters along the line. The jog goes on the dimension line at the nearest point to your click. If you press <kbd>Enter</kbd> and the text sits on the line, the jog goes midway between the first extension line and the text. If the text is off the line, it goes in the middle of the line.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Remove** (`R`) | Asks `Select jog to remove:`. Click the dimension and its jog is taken away. Musa CAD says `Jog removed.` |
+
+## Good to know
+
+- A dimension has one jog. If you use DIMJOGLINE on a dimension that already has one, the jog moves to the new place and Musa CAD says `Jog added.` again.
+- It works on linear and aligned dimensions. For another kind, or something that is not a dimension, Musa CAD says `Select a linear or aligned dimension.` when you give the location.
+- Taking away a jog the dimension does not have says `That dimension has no jog.`
+- A jog is saved in a Musa CAD drawing (.musa). It is not written to DXF in 0.12.0, so a DXF file shows a straight line.
+- Each use is one undo step. <kbd>Esc</kbd> cancels without changing anything.
+- The jog does not change the number on the dimension. It still measures the real distance between its points.
+
+## Compared with AutoCAD
+
+The prompts are the same as AutoCAD's.
+
+## Next
+
+- Break a dimension where something crosses it with [DIMBREAK](/reference/commands/dimbreak/).
+- Draw a dimension with [DIMLINEAR](/reference/commands/dimlinear/).
+- Move the text of a dimension with [DIMTEDIT](/reference/commands/dimtedit/).

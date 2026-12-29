@@ -1,15 +1,40 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VPSCALE"
-description: "The VPSCALE command in Musa CAD: Report the scale of a layout viewport. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VPSCALE command in Musa CAD reports the scale of a layout viewport, as a paper to model ratio such as 1:50. It only reads the scale; change it with MVIEW Scale."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VPSCALE"
-tableOfContents: false
 ---
+
+VPSCALE tells you the scale of a viewport on a layout. It only reads the scale, so it changes nothing. AutoCAD offers the same command in its Express Tools.
+
+## How it works
+
+Go to a layout. Type `VPSCALE` and press <kbd>Enter</kbd>, then click the viewport.
+
+```musacad
+Command: VPSCALE
+Select the viewport to list the scale: (click inside the viewport)
+PS:MS == 1:50  Viewport Scale = 0.02
+```
+
+The first part is the ratio of **p**aper **s**pace to **m**odel **s**pace. `1:50` means that 1 mm on the sheet shows 50 model units. `Viewport Scale` is the number MVIEW uses: paper millimetres for each model unit, here 0.02.
+
+## Good to know
+
+- Click inside the viewport, or on its frame.
+- On the model tab, VPSCALE says `VPSCALE works on a layout: select a viewport there.` A click that misses says `Select a viewport.`
+- Press <kbd>Enter</kbd> at the prompt to end the command with no answer.
+- To change the scale, use [MVIEW](/reference/commands/mview/) **Scale**, or zoom inside the viewport after [MSPACE](/reference/commands/mspace/).
+- To give several viewports the same scale, use [VPSYNC](/reference/commands/vpsync/).
+
+## Next
+
+- Set the scale with [MVIEW](/reference/commands/mview/).
+- Copy one viewport's scale to others with [VPSYNC](/reference/commands/vpsync/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

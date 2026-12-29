@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BURST"
-description: "The BURST command in Musa CAD: Explode blocks, keeping their attribute values as text. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BURST command in Musa CAD explodes blocks like EXPLODE, but keeps the attribute values as plain text. Use it when you want to break a block into lines and text and still see the values it held, such as part numbers."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BURST"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BURST breaks a block reference into its separate objects, as [EXPLODE](/reference/commands/explode/) does, but it keeps what the attributes said. EXPLODE turns an attribute back into its definition and shows the tag, such as `PART`. BURST turns it into ordinary text with the value, such as `P-117`.
+
+## How it works
+
+Type `BURST` and press <kbd>Enter</kbd>. Select the block references and press <kbd>Enter</kbd>. If you selected them before you typed the command, BURST goes straight to work.
+
+```musacad
+Command: BURST
+Select objects: (click the block) ↵
+1 found.
+Exploded 1 object into 5.
+```
+
+The pieces are left selected.
+
+<Figure id="cmd-burst" alt="Three copies of the same rectangle in a row, each holding text. The first, labelled Block reference, shows P-117. The second, labelled After EXPLODE: tags, shows the tags PART and MAKER. The third, labelled After BURST: values, shows P-117 as plain text and no MAKER." caption="EXPLODE gives the attribute definitions back, with their tags. BURST gives text with the values the block held." />
+
+In the picture, the block has two attributes. `PART` is visible and holds `P-117`. `MAKER` is Invisible. After EXPLODE there are six objects: four lines and two tags. After BURST there are five: four lines and the text `P-117`.
+
+## Good to know
+
+- An Invisible attribute is left out: it was not visible, so BURST does not make text of it.
+- BURST takes a block apart by one level. A block inside the block stays a block reference.
+- Objects that are not block references are exploded as EXPLODE would explode them.
+- If nothing in the selection can be exploded, Musa CAD says `Nothing to explode: the selection holds only simple objects.`
+- A block without attributes bursts like any other: the result is the same as with EXPLODE.
+- All the pieces from one BURST are one undo step. [U](/reference/commands/u/) puts the block back, with its values.
+
+## Compared with AutoCAD
+
+BURST is one of AutoCAD's Express Tools. Here, an Invisible attribute is dropped, not turned into text.
+
+## Next
+
+- Break a block up and get the tags back with [EXPLODE](/reference/commands/explode/).
+- Edit the pieces of a block without breaking it with [REFEDIT](/reference/commands/refedit/).
+- Save the values to a file first with [ATTOUT](/reference/commands/attout/).

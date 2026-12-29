@@ -1,15 +1,67 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TIME"
-description: "The TIME command in Musa CAD: The current time, the drawing's creation and last-saved times, the total editing time and the elapsed timer. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TIME command in Musa CAD shows the current time, when the drawing was created and last saved, how long you have worked on it, and a stopwatch you can start, stop and reset."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TIME"
-tableOfContents: false
 ---
+
+TIME tells you about time. It shows the clock, when the drawing was made and last saved, and how long you have spent editing it. It also has a stopwatch, called the elapsed timer, for timing a task.
+
+## How it works
+
+Type `TIME` and press <kbd>Enter</kbd>. Musa CAD prints the times at once, then asks what to do next:
+
+```musacad
+Command: TIME
+Current time:             Tuesday, December 29, 2026 12:58:25 PM
+Times for this drawing:
+  Created:                Tuesday, December 29, 2026 12:58:25 PM
+  Last updated:           never saved
+  Total editing time:     0 days 00:00:00
+  Elapsed timer (on):     0 days 00:00:00
+  Next automatic save in: <no automatic save>
+Enter option [Display/ON/OFF/Reset]: OFF
+```
+
+Each option prints the times again, then asks again. Press <kbd>Enter</kbd> on its own to finish.
+
+| Option | What it does |
+|---|---|
+| **Display** (`D`) | Prints the times again. |
+| **ON** | Starts the elapsed timer, if it is stopped. The line then says `Elapsed timer (on)`. |
+| **OFF** | Stops the elapsed timer and keeps the time it reached. The line says `Elapsed timer (off)`. |
+| **Reset** (`R`) | Sets the elapsed timer to zero. |
+
+Any other answer says `Enter Display, ON, OFF or Reset.`
+
+## What the lines mean
+
+| Line | Meaning |
+|---|---|
+| **Current time** | Your computer's clock. |
+| **Created** | When the drawing was made. |
+| **Last updated** | When it was last saved, or `never saved`. |
+| **Total editing time** | The time the drawing has been open for work, written as days, hours, minutes and seconds. It is saved with the drawing. |
+| **Elapsed timer** | A stopwatch of your own. It is on when you start, and TIME only changes it when you use ON, OFF or Reset. |
+
+## Good to know
+
+- The times are your computer's local time. They are saved with the drawing, so the next session adds to the editing time.
+- The last line, `Next automatic save in:`, says `<no automatic save>` in 0.12.0. The automatic save itself is set in [OPTIONS](/reference/commands/options/).
+- In a script, TIME works like any command: it prints the times and waits for an option, so end it with a blank line.
+
+## Compared with AutoCAD
+
+The options Display, ON, OFF and Reset are the same.
+
+## Next
+
+- See the counts and settings of the drawing with [STATUS](/reference/commands/status/).
+- Set the automatic save in [OPTIONS](/reference/commands/options/).
+- Read the drawing's information in [DWGPROPS](/reference/commands/dwgprops/).

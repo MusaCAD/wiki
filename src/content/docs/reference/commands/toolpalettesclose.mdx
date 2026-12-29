@@ -1,15 +1,29 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TOOLPALETTESCLOSE"
-description: "The TOOLPALETTESCLOSE command in Musa CAD: Close the Tool Palettes. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TOOLPALETTESCLOSE command in Musa CAD closes the Tool Palettes panel at the left of the drawing, the same as pressing Ctrl+3 when it is open."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TOOLPALETTESCLOSE"
-tableOfContents: false
 ---
+
+TOOLPALETTESCLOSE closes the **Tool Palettes** panel. It does nothing else.
+
+## How it works
+
+Type `TOOLPALETTESCLOSE` and press <kbd>Enter</kbd>. The panel closes. Your palettes are kept, and they are there when you open the panel again with [TOOLPALETTES](/reference/commands/toolpalettes/).
+
+## Good to know
+
+- <kbd>Ctrl</kbd>+<kbd>3</kbd> opens the panel and closes it again, so it does the work of both commands.
+- You can also close the panel with the close button at the top of the panel.
+- In a [script](/reference/commands/script/), the command does nothing, as there is no window.
+
+## Next
+
+- Open the panel with [TOOLPALETTES](/reference/commands/toolpalettes/).
+- Save the layout of your windows with [WSSAVE](/reference/commands/wssave/).

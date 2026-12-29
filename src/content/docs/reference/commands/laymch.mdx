@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYMCH"
-description: "The LAYMCH command in Musa CAD: Put objects on the layer of another object, or a layer named. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYMCH command in Musa CAD moves the objects you select to the layer of another object you click, or to a layer you name."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYMCH"
-tableOfContents: false
 ---
+
+LAYMCH changes the layer of objects to match another object. Select the objects, then click one that is already on the layer you want. LAYMCH stands for "layer match".
+
+## How it works
+
+Type `LAYMCH` and press <kbd>Enter</kbd>. Select the objects to move and press <kbd>Enter</kbd>. Then click an object on the destination layer.
+
+```musacad
+Command: LAYMCH
+Select objects to be changed: (click two lines)
+1 found.
+Select objects: (click the second line)
+1 found, 2 total.
+Select objects: ↵
+Select object on destination layer or [Name]: (click a wall)
+2 objects changed to layer "Walls".
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| Click an object | Moves the selected objects to the layer of that object. |
+| **Name** (`N`) | Asks `Enter layer name:` and moves them to that layer. |
+
+With **Name**, the layer must exist. If it does not, Musa CAD says `Layer "Roofs" not found.` and changes nothing. [COPYTOLAYER](/reference/commands/copytolayer/) is different: it makes the layer.
+
+## Good to know
+
+- Nothing selected says `Nothing selected.` A click on the destination with nothing under it says `No object found.`
+- The objects are moved, not copied.
+- [U](/reference/commands/u/) takes the whole change back in one step.
+- To match more than the layer (colour, linetype and so on), use [MATCHPROP](/reference/commands/matchprop/).
+
+## Compared with AutoCAD
+
+The prompts and the **Name** option are the same as in AutoCAD.
+
+## Next
+
+- Move objects to the current layer with [LAYCUR](/reference/commands/laycur/).
+- Copy objects to a layer with [COPYTOLAYER](/reference/commands/copytolayer/).
+- Merge a whole layer into another with [LAYMRG](/reference/commands/laymrg/).

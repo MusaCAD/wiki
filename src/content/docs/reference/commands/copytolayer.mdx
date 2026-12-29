@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COPYTOLAYER"
-description: "The COPYTOLAYER command in Musa CAD: Copy objects to another layer, in place or moved. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COPYTOLAYER command in Musa CAD copies the objects you select to another layer, in place or moved by a displacement, and leaves the originals where they are."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COPYTOLAYER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+COPYTOLAYER makes copies of objects on a different layer. The originals stay as they are. Use it to build a second version of part of a drawing, such as a revision of a plan, on its own layer. You can give the copies a displacement so they land beside the originals.
+
+## How it works
+
+Type `COPYTOLAYER` and press <kbd>Enter</kbd>. Select the objects to copy and press <kbd>Enter</kbd>. Choose the destination layer by clicking an object on it, or press <kbd>Enter</kbd> to type its name. Then give the base point and the second point, as you would for [COPY](/reference/commands/copy/).
+
+```musacad
+Command: COPYTOLAYER
+Select objects to copy: (click the rectangle and the circle)
+Select objects: ↵
+Select object on destination layer or [Name] <Name>: ↵
+Enter layer name: Copies
+Specify base point or [Displacement/eXit] <eXit>: 0,0
+Specify second point of displacement or <use first point as displacement>: 90,0
+2 objects copied to layer "Copies".
+```
+
+<Figure id="cmd-copytolayer" alt="On the left, a black rectangle with a circle inside it, labelled Original, on layer 0. On the right, the same rectangle and circle in blue, labelled COPYTOLAYER: copy on layer Copies." caption="The copy is moved 90 units to the right and sits on the blue layer Copies. The original stays on layer 0." />
+
+## Options
+
+| Prompt | Answer |
+|---|---|
+| `Select object on destination layer or [Name] <Name>:` | Click an object to copy to its layer. Press <kbd>Enter</kbd> or type `N` to type a layer name. |
+| `Enter layer name:` | The destination layer. A layer that does not exist is made, with the default settings. |
+| `Specify base point or [Displacement/eXit] <eXit>:` | A point to start the move from. <kbd>Enter</kbd> or **eXit** copies the objects in place, on top of the originals. |
+| **Displacement** (`D`) | Asks `Specify displacement <0,0>:`. Type the distance to move the copies, such as `20,5`. |
+| `Specify second point of displacement or <use first point as displacement>:` | The point to move the copies to. <kbd>Enter</kbd> uses the values of the base point as the displacement. |
+
+## Good to know
+
+- A new layer is reported: `1 object copied to layer "Fresh" (a new layer).` Otherwise the message reads `2 objects copied to layer "Copies".`
+- Copies in place sit exactly on the originals. Use a displacement, or move them afterwards.
+- Nothing selected says `Nothing selected.` A click on the destination with nothing under it says `No object found.`
+- [U](/reference/commands/u/) takes all the copies back in one step.
+- To move objects to a layer instead of copying them, use [LAYMCH](/reference/commands/laymch/) or [LAYCUR](/reference/commands/laycur/).
+
+## Compared with AutoCAD
+
+The prompts, the **Name** default and the **Displacement** and **eXit** options follow AutoCAD's COPYTOLAYER.
+
+## Next
+
+- Move objects to the layer of another object with [LAYMCH](/reference/commands/laymch/).
+- Copy objects on the same layer with [COPY](/reference/commands/copy/).
+- Make a layer current by clicking an object with [LAYMCUR](/reference/commands/laymcur/).

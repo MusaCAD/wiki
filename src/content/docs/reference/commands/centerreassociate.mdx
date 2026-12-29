@@ -1,15 +1,45 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CENTERREASSOCIATE"
-description: "The CENTERREASSOCIATE command in Musa CAD: Make a center mark or centerline follow a circle, an arc or two lines. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CENTERREASSOCIATE command in Musa CAD makes a centre mark follow a circle or arc, or a centre line follow two lines. Use it to link one again, or to move it onto another object."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CENTERREASSOCIATE"
-tableOfContents: false
 ---
+
+CENTERREASSOCIATE ties a centre mark to a circle or an arc, or a centre line to two lines. From then on it follows them. The mark moves to the object you pick, so you can use it to bring back a link that [CENTERDISASSOCIATE](/reference/commands/centerdisassociate/) cut, or to move a mark onto another circle.
+
+## How it works
+
+Type `CENTERREASSOCIATE` and press <kbd>Enter</kbd>. Click the centre mark or centre line. Then click the circle or arc for the mark.
+
+```musacad
+Command: CENTERREASSOCIATE
+Select center mark or centerline to reassociate: (click the centre mark)
+Select circle or arc, or the first line: (click the circle)
+1 object reassociated.
+```
+
+The mark moves to the centre of that circle or arc, and its centre lines are made to reach past the edge of it. For a centre line, click the first line and then the second line (`Select second line:`). The centre line goes between those two lines, as [CENTERLINE](/reference/commands/centerline/) draws it.
+
+## Good to know
+
+- Only one mark or line is changed in each run. <kbd>Enter</kbd> at the first prompt ends the command.
+- If what you click first is not a centre mark or a centre line, Musa CAD says `Select a center mark or a centerline.`
+- If a mark is to follow something that is not a circle or an arc, it says `Select an arc or a circle.` For a centre line that is not given two lines, it says `Select two lines.`
+- The mark must be a centre mark or centre line made with [CENTERMARK](/reference/commands/centermark/) or [CENTERLINE](/reference/commands/centerline/). Lines drawn with [DIMCENTER](/reference/commands/dimcenter/) are plain lines and cannot be tied.
+- Each use is one undo step.
+
+## Compared with AutoCAD
+
+The prompts are the same idea as AutoCAD's.
+
+## Next
+
+- Cut the link with [CENTERDISASSOCIATE](/reference/commands/centerdisassociate/).
+- Add a centre mark with [CENTERMARK](/reference/commands/centermark/).
+- Draw a centre line with [CENTERLINE](/reference/commands/centerline/).

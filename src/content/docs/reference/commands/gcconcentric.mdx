@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCCONCENTRIC"
-description: "The GCCONCENTRIC command in Musa CAD: Keep circles and arcs on one center. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCCONCENTRIC command in Musa CAD keeps circles and arcs on one centre. Pick the first, then the second, and the second moves to the centre of the first."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCCONCENTRIC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCCONCENTRIC puts two circles or arcs on the same centre. Use it for a hole in a boss, or the rings of a washer.
+
+## How it works
+
+Type `GCCONCENTRIC` and press <kbd>Enter</kbd>. Click the circle that stays, then the one that moves.
+
+```musacad
+Command: GCCONCENTRIC
+Select first object: (click the large circle)
+Select second object: (click the small circle)
+```
+
+The second circle moves to the centre of the first and keeps its radius.
+<Figure id="cmd-gcconcentric" alt="On the left, a large circle with a smaller circle off to one side overlapping it, labelled Before. On the right, two blue circles with one centre, labelled After GCCONCENTRIC." caption="The small circle moves to the centre of the large one." />
+
+## Good to know
+
+- Both objects must be circles or arcs.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Concentric.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCTANGENT](/reference/commands/gctangent/) and [GCEQUAL](/reference/commands/gcequal/).

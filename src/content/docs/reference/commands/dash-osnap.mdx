@@ -1,15 +1,69 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-OSNAP"
-description: "The -OSNAP command in Musa CAD: Set the running object snaps from a list of modes. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -OSNAP command in Musa CAD sets the running object snaps at the command line, from a list such as END,MID,CEN. Use it in scripts or when you do not want the Drafting Settings window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-OSNAP"
-tableOfContents: false
 ---
+
+-OSNAP chooses the running object snaps by typing a list of snap names. Running object snaps are the ones that stay on for every point you click, such as the end of a line or the centre of a circle. It is the command-line form of [OSNAP](/reference/commands/osnap/), which opens the Drafting Settings window.
+
+## How it works
+
+Type `-OSNAP` and press <kbd>Enter</kbd>. Musa CAD shows the snaps that are on now, and asks for the new list.
+
+```musacad
+Command: -OSNAP
+Current osnap modes: Endpoint, Midpoint, Center, Intersection, Perpendicular, Extension
+Enter list of object snap modes <End,Mid,Cen,Int,Per,Ext>: END,MID,QUA
+Object snap modes: Endpoint, Midpoint, Quadrant
+```
+
+Your list replaces the old one. A snap you leave out is turned off. The list in the brackets is the snaps on now, so you can see what to keep.
+
+## The list
+
+Separate the names with commas, semicolons or spaces. Each name is a snap keyword:
+
+| Keyword | Snap |
+|---|---|
+| `END` | Endpoint |
+| `MID` | Midpoint |
+| `CEN` | Center |
+| `GCEN` | Geometric Center |
+| `NOD` | Node |
+| `QUA` | Quadrant |
+| `INT` | Intersection |
+| `APP` | Apparent Intersection |
+| `EXT` | Extension |
+| `INS` | Insertion |
+| `PER` | Perpendicular |
+| `TAN` | Tangent |
+| `NEA` | Nearest |
+| `PAR` | Parallel |
+
+Also:
+
+- `ALL` turns on every snap.
+- `NONE` (or `NON`, `OFF`) turns them all off. Names after it, in the same list, are turned on again.
+- Longer spellings work too, such as `ENDP`, `ENDPOINT` or `PERP`.
+
+A name that Musa CAD does not know says, for example, `Invalid object snap mode "FOO". Use END, MID, CEN, GCEN, NOD, QUA, INT, EXT, INS, PER, TAN, NEA, APP, PAR, NONE or ALL.` and nothing changes. Press <kbd>Enter</kbd> without a list to keep the snaps as they are.
+
+## Good to know
+
+- For what each snap finds, see the table in [OSNAP](/reference/commands/osnap/).
+- The same setting is the system variable [OSMODE](/reference/system-variables/osmode/), a number made by adding the value of each snap.
+- To use a snap for one click only, type its keyword at the point prompt. [OSNAP](/reference/commands/osnap/) explains how.
+- <kbd>F3</kbd> turns the running snaps on and off without changing the list.
+
+## Next
+
+- Set the snaps in a window with [OSNAP](/reference/commands/osnap/).
+- Read the number form in [OSMODE](/reference/system-variables/osmode/).
+- Read about all the precision aids in [Precision and drafting aids](/user-manual/precision/).

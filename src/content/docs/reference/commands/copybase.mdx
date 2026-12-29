@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COPYBASE"
-description: "The COPYBASE command in Musa CAD: Copy the selected objects to the clipboard with a base point to paste them by. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COPYBASE command in Musa CAD copies the selected objects to the clipboard with a base point you choose, so a paste holds them by that point instead of by a corner."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COPYBASE"
-tableOfContents: false
 ---
+
+COPYBASE is [COPYCLIP](/reference/commands/copyclip/) with a base point. The base point is the spot on the objects that sits under the cursor when you paste. Use it when a copy has to land exactly on something: the centre of a hole, the corner of a wall, the insertion point of a symbol.
+
+## How it works
+
+Type `COPYBASE` and press <kbd>Enter</kbd>. Give the base point, then select the objects.
+
+```musacad
+Command: COPYBASE
+Specify base point: (click the centre of the circle)
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+1 copied to clipboard.
+```
+
+Now press <kbd>Ctrl</kbd>+<kbd>V</kbd> or type [PASTECLIP](/reference/commands/pasteclip/). The copy hangs on the cursor by the point you gave. Click where that point should go.
+
+If objects are already selected when you start COPYBASE, it asks for the base point only and copies them at once.
+
+## Good to know
+
+- [PASTEORIG](/reference/commands/pasteorig/) ignores the base point. It pastes at the original coordinates.
+- Without a base point, COPYCLIP uses the lower-left corner of the box around the objects.
+- The base point goes onto the system clipboard with the objects, so a paste in another Musa CAD window uses it too.
+- Pasting in another program gives a picture, and the base point does not matter there.
+
+## Compared with AutoCAD
+
+The order of the prompts is the same as AutoCAD's: base point first, then the objects.
+
+## Next
+
+- Paste the copy with [PASTECLIP](/reference/commands/pasteclip/).
+- Cut instead of copy with [CUTBASE](/reference/commands/cutbase/).
+- Copy inside one drawing with [COPY](/reference/commands/copy/).

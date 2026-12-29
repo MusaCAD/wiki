@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OOPS"
-description: "The OOPS command in Musa CAD: Bring back the objects the last ERASE removed, keeping everything done since. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The OOPS command in Musa CAD brings back the objects the last ERASE removed, and keeps everything you did since. Use it when you erased something and have already worked on."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "OOPS"
-tableOfContents: false
 ---
+
+OOPS restores the objects the last [ERASE](/reference/commands/erase/) removed, and leaves everything you did after the erase as it is. [U](/reference/commands/u/) can only go back one step at a time, so it would undo your later work first. OOPS goes straight to the erase.
+
+## How it works
+
+Type `OOPS` and press <kbd>Enter</kbd>. There is nothing to answer.
+
+```musacad
+Command: ERASE
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+Command: LINE
+Specify first point: (draw a line)
+Specify next point or [Undo]: ↵
+Command: OOPS
+1 object(s) restored.
+```
+
+The circle is back, and the line you drew afterwards is still there.
+
+## Good to know
+
+- OOPS brings back exactly what the last erase removed, and no more. After a second ERASE, OOPS only knows about the second one.
+- It works once. After it brings the objects back, a second `OOPS` says `OOPS: nothing to restore.`
+- Pressing <kbd>Delete</kbd> on a selection counts as an erase too.
+- OOPS is one undo step. [U](/reference/commands/u/) takes the restored objects away again.
+- OOPS does not know about objects taken out by other commands, such as [CUTCLIP](/reference/commands/cutclip/) or [BLOCK](/reference/commands/block/). Use U or paste for those.
+
+## Compared with AutoCAD
+
+In AutoCAD, OOPS also brings back the objects that BLOCK and WBLOCK removed. In Musa CAD 0.12.0 it only follows ERASE.
+
+## Next
+
+- Take back the last step with [U](/reference/commands/u/).
+- Redo an undone step with [REDO](/reference/commands/redo/).
+- Remove objects with [ERASE](/reference/commands/erase/).

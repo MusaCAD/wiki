@@ -1,15 +1,86 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLEADERALIGN"
-description: "The MLEADERALIGN (MLA) command in Musa CAD: Line up the text of the selected multileaders along a direction. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLEADERALIGN (MLA) command in Musa CAD lines up the notes of several multileaders along a direction, spaces them evenly between two points, or makes their leader lines parallel. How to use each mode."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLEADERALIGN"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MLEADERALIGN tidies a set of multileaders. Their notes sit at all sorts of heights after you have drawn them one by one. This command moves the notes onto one line, and keeps each leader pointing at the same thing.
+
+## How it works
+
+Type `MLA` and press <kbd>Enter</kbd>. Select the multileaders and press <kbd>Enter</kbd>. Click the multileader that the others should line up with. Then click a second point to give the direction. The text of the others, with its landing, moves onto the line through the one you chose, in that direction. The arrowheads stay where they are.
+
+```musacad
+Command: MLA
+Select multileaders: (select the multileaders, then press Enter)
+3 found.
+Current mode: Use current spacing
+Select multileader to align to or [Options]: (click the leader of HOLE2)
+Specify direction: (click a point to the right of it, level with its note)
+2 multileaders aligned.
+```
+
+<Figure id="cmd-mleaderalign" alt="Two copies of a plate with three round holes, each hole pointed at by a multileader labelled HOLE1, HOLE2 and HOLE3. On the left, the three notes are at different heights. On the right, the blue notes are all at the same height, on one horizontal line, and the leader lines now slant to reach the holes." caption="The notes line up on a horizontal line through the note of HOLE2. The arrowheads stay on the holes." />
+
+Each multileader keeps its place along the line, so the order of the notes does not change. Only the multileaders you selected move. The one you click as the base stays where it is.
+
+Click on the leader line to choose the base. If the point you click is not on a multileader, Musa CAD says `Select a multileader to align to.`
+
+## Options
+
+Type `O` at the base prompt for `Enter an option [Distribute/make leader segments Parallel/specify Spacing/Use current] <Use current>:`. The mode you choose is remembered, and the next MLEADERALIGN starts with it. Each time it starts, Musa CAD says which mode is in force, for example `Current mode: Use current spacing`.
+
+| Option | What it does |
+|---|---|
+| **Use current** (`U`) or <kbd>Enter</kbd> | Lines the notes up on the line, and keeps the distances between them as they are. |
+| **Spacing** (`S`) | Asks `Specify spacing <0.0000>:`. The notes are put one after another along the direction, starting from the base, with this gap between the texts. |
+| **Distribute** (`D`) | Spreads the notes evenly between two points. See below. |
+| **make leader segments Parallel** (`P`) | Does not move the notes along a line. It turns the last segment of each leader, the one next to the note, so that it is parallel to the one of the base. See below. |
+
+### Distribute
+
+In this mode the first prompt is `Specify first point or [Options]:`. Click the first point and then the second (`Specify second point:`). The selected multileaders are spread out evenly from one point to the other, in the order they are along it. There is no base and no direction to give.
+
+```musacad
+Command: MLA
+Select multileaders: (select the multileaders, then press Enter)
+3 found.
+Current mode: Use current spacing
+Select multileader to align to or [Options]: O
+Enter an option [Distribute/make leader segments Parallel/specify Spacing/Use current] <Use current>: D
+Current mode: Distribute
+Specify first point or [Options]: (click the first point)
+Specify second point: (click the second point)
+3 multileaders aligned.
+```
+
+### Parallel
+
+In this mode, you click the base and the command is done: it asks for no direction. The last segment of every other leader turns, keeping its length, to run in the direction of the base's.
+
+## Good to know
+
+- Only multileaders are moved. Anything else you select is ignored.
+- If nothing moves, for example because the notes were already in line, Musa CAD says `0 multileaders aligned.`
+- <kbd>Enter</kbd> at the base prompt ends the command. <kbd>Esc</kbd> cancels it.
+- A spacing below 0 says `Requires a spacing of zero or more.`
+- Each use is one undo step.
+
+## Compared with AutoCAD
+
+The options are the same as AutoCAD's. As in AutoCAD, the mode you choose is remembered.
+
+## Next
+
+- Make the multileaders in the first place with [MLEADER](/reference/commands/mleader/).
+- Gather several multileaders that have blocks into one with [MLEADERCOLLECT](/reference/commands/mleadercollect/).
+- Add or take away leaders with [MLEADEREDIT](/reference/commands/mleaderedit/).

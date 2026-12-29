@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DATALINKUPDATE"
-description: "The DATALINKUPDATE (DLU) command in Musa CAD: Read linked tables again from their files, or write them back. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DATALINKUPDATE (DLU) command in Musa CAD reads linked tables again from their CSV or Excel files, or writes the tables back to their CSV files. Update the selected tables, one data link, or all of them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DATALINKUPDATE"
-tableOfContents: false
 ---
+
+DATALINKUPDATE keeps a linked table in step with its file. A linked table is one made from a data link, as set up in [DATALINK](/reference/commands/datalink/). When someone changes the spreadsheet, run DATALINKUPDATE and the table shows the new values. It can also go the other way and write the table's text into the file.
+
+## How it works
+
+Type `DLU` and press <kbd>Enter</kbd>. Press <kbd>Enter</kbd> again to update. Then choose what to update.
+
+```musacad
+Command: DLU
+Select an option [Update data link/Write data link] <Update data link>: ↵
+Select objects or [Data link/all data linKs]: K
+2 tables updated.
+```
+
+| Answer | What it does |
+|---|---|
+| Select tables, then <kbd>Enter</kbd> | Updates the linked tables you selected. Objects that are not linked tables are ignored. |
+| **Data link** (`D`) | Asks `Enter data link name or [?]:`. Type a name to update every table made from that link. `?` lists the links, or says `No data links in this drawing.` An unknown name says `Data link "NAME" not found.` |
+| **all data linKs** (`K`) | Updates every linked table in the drawing. |
+
+When a table is read again, a file with the same number of rows and columns as the table only changes the text in the cells. The sizes of the columns and rows stay. A file of another size makes the table again at the file's size, in the same place and style.
+
+The command says how many tables it updated, for example `1 table updated.` or `3 tables updated.` If a file could not be read, it adds `; 1 file could not be read`. If nothing is linked, it says `No tables with a data link.`
+
+## Writing a table to its file
+
+Type `W` at the first prompt, then select the tables:
+
+```musacad
+Command: DLU
+Select an option [Update data link/Write data link] <Update data link>: W
+Select objects: (select the table)
+1 data link written.
+```
+
+The whole CSV file is replaced with the table's text. Keep a copy if the file matters.
+
+- A link to an Excel workbook, or to a range of cells, is never written. It counts as a file that could not be written: `; 1 file could not be written`.
+- Update changes the drawing, so it is one undo step. Write changes the file, and undo does not bring the old file back.
+
+## Good to know
+
+- The CSV file is found by the path stored in the link. A path that is not complete is taken from the folder of the drawing.
+- Too big a file (more than 65,535 rows or columns) says that the table exceeds the limit and leaves the table as it was.
+- The updated tables are selected afterwards.
+
+## Next
+
+- Set up a link with [DATALINK](/reference/commands/datalink/).
+- Make a table from a link with [TABLE](/reference/commands/table/).
+- Refresh fields in text with [UPDATEFIELD](/reference/commands/updatefield/).

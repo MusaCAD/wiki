@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTEDIT"
-description: "The ATTEDIT (-ATTEDIT) command in Musa CAD: Change an attribute value on a block reference (one tag, or all). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTEDIT (-ATTEDIT) command in Musa CAD changes the value of an attribute on one block reference, at the command line: pick the block, name the tag, type the new value. Leave the tag empty to set every attribute of that block to one value."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTEDIT"
-tableOfContents: false
 ---
+
+ATTEDIT changes the value of an attribute on one block reference, such as the part number on one title block, with a few words typed at the command line. To see and change all the values of a block in a window, use [EATTEDIT](/reference/commands/eattedit/) instead.
+
+## How it works
+
+Type `ATTEDIT` and press <kbd>Enter</kbd>. Click the block, say which attribute to change by its tag, and type the new value.
+
+```musacad
+Command: ATTEDIT
+Select block reference: (click the block)
+Enter attribute tag to change <all>: PART
+Enter new attribute value: P-999
+Attribute updated.
+```
+
+Only the block you clicked changes. The other copies of the same block keep their values. To change one attribute on every copy, use [GATTE](/reference/commands/gatte/).
+
+## Options
+
+| At the prompt | What it does |
+|---|---|
+| A tag name | Changes that attribute only. The tag is not case sensitive: `part` finds `PART`. |
+| <kbd>Enter</kbd> (`<all>`) | Sets every attribute of the block to the value you type next. |
+
+## Good to know
+
+- Click on the block's lines or text. A click that is not on a block reference says `Select a block reference.`
+- A block with no attributes says `That block has no attributes.`
+- A tag the block does not have says `No attribute tagged "PARTNO" on that block.` and nothing changes.
+- The value is typed as it is. It is not checked against anything.
+- One ATTEDIT is one undo step. [U](/reference/commands/u/) puts the old value back.
+- `-ATTEDIT` is the same command.
+
+## Compared with AutoCAD
+
+ATTEDIT and -ATTEDIT are the same command here, and neither opens a window. The window is [EATTEDIT](/reference/commands/eattedit/). The command-line form changes one tag, or all of them to the same value, on the one block you pick.
+
+## Next
+
+- Edit all the values of a block in a window with [EATTEDIT](/reference/commands/eattedit/).
+- Change one attribute on every copy of a block with [GATTE](/reference/commands/gatte/).
+- Edit many values in a spreadsheet with [ATTOUT](/reference/commands/attout/) and [ATTIN](/reference/commands/attin/).

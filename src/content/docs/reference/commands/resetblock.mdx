@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "RESETBLOCK"
-description: "The RESETBLOCK command in Musa CAD: Put dynamic block references back to the block's own values. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The RESETBLOCK command in Musa CAD puts dynamic block references back to the values the block was made with. Use it after you have stretched, rotated or flipped a dynamic block and want its original shape back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "RESETBLOCK"
-tableOfContents: false
 ---
+
+RESETBLOCK undoes the changes that you made to a dynamic block reference, such as a door that you made wider or a symbol that you flipped, and returns it to the values of the block's own definition. A dynamic block is a block with parameters, made in the Block Editor with [BPARAMETER](/reference/commands/bparameter/). Each copy of it can hold different values.
+
+## How it works
+
+Type `RESETBLOCK` and press <kbd>Enter</kbd>. Select the block references and press <kbd>Enter</kbd>. If you selected them before typing the command, RESETBLOCK goes straight to work.
+
+```musacad
+Command: RESETBLOCK
+Select objects: (click the dynamic block) ↵
+1 found.
+1 block reset.
+```
+
+Only the copies you select are reset. Other copies of the same block keep their values. Blocks in the selection that are not dynamic are left alone.
+
+## Good to know
+
+- Only the blocks whose values differ from the block's own are counted. If none of the selected blocks needs it, Musa CAD says `No dynamic block changed from its own values was selected.` An ordinary block, which has no parameters, gives this message too.
+- The values come back to the default values of the block's parameters. Change those defaults in the Block Editor, not here.
+- You change a dynamic block's values on the drawing, by dragging its grips.
+
+## Compared with AutoCAD
+
+The command and its purpose are the same as AutoCAD's.
+
+## Next
+
+- Make a block dynamic with [BPARAMETER](/reference/commands/bparameter/) and [BACTION](/reference/commands/baction/).
+- Edit a block with [BEDIT](/reference/commands/bedit/).
+- Swap a block for another with [BLOCKREPLACE](/reference/commands/blockreplace/).

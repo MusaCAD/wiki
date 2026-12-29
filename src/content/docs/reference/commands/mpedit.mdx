@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MPEDIT"
-description: "The MPEDIT command in Musa CAD: Edit several polylines at once (PEDIT's Multiple). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MPEDIT command in Musa CAD edits several polylines at once: it opens PEDIT in Multiple mode so you can close, join, widen, fit or reverse many polylines with one set of answers."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MPEDIT"
-tableOfContents: false
 ---
+
+MPEDIT edits many polylines in one go. It is the same as [PEDIT](/reference/commands/pedit/) with the Multiple option, but you do not have to type `M` first.
+
+## How it works
+
+Type `MPEDIT` and press <kbd>Enter</kbd>. Select the objects. Then type an option. It is applied to every selected polyline.
+
+```musacad
+Command: MPEDIT
+Select objects: (select the polylines) ↵
+3 found.
+Enter an option [Close/Open/Join/Width/Fit/Spline/Decurve/Ltype gen/Reverse/Undo]: W
+Specify new width for all segments: 0.5
+2 objects changed.
+```
+
+## Options
+
+The options are the ones of PEDIT: Close, Open, Join, Width, Fit, Spline, Decurve, Ltype gen, Reverse and Undo. Each one is described on the [PEDIT](/reference/commands/pedit/) page.
+
+- **Join** asks `Enter fuzz distance or [Jointype] <0.0000>:` and then joins the lines, arcs and polylines that touch. It says, for example, `2 objects joined into a polyline.`
+- **Close**, **Width**, **Fit** and **Reverse** report how many objects changed, for example `2 objects changed.`
+
+## Good to know
+
+- Objects that are not polylines, such as circles, are left alone.
+- With nothing to select, Musa CAD says `0 found.` and the command ends.
+
+## Next
+
+- [PEDIT](/reference/commands/pedit/): edit one polyline, and all the options in detail.
+- [JOIN](/reference/commands/join/): join lines and arcs into one object.

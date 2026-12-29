@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PAN"
-description: "The PAN (P) command in Musa CAD: Move the view with a drag. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PAN (P) command in Musa CAD moves the view with a drag, so you can see another part of the drawing without changing the zoom. Includes the mouse shortcut and how to go back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PAN"
-tableOfContents: false
 ---
+
+PAN moves the view across the drawing, like sliding a sheet of paper under a window. Use it when the part you want is off the edge of the screen. It changes only what you see: nothing in the drawing moves, and the zoom stays the same.
+
+## How it works
+
+Most of the time you do not need the command. Hold the mouse wheel down (or the middle button) and drag.
+
+To pan with the command, type `P` and press <kbd>Enter</kbd>. Then drag with the left mouse button. The drawing follows the cursor. Press <kbd>Enter</kbd> or <kbd>Esc</kbd> when you are done.
+
+```musacad
+Command: P
+Drag with the left mouse button to pan. Press Esc or Enter to exit.
+Pan: (drag the drawing, then press Enter)
+```
+
+The view you had before the PAN is remembered, so **Previous** in [ZOOM](/reference/commands/zoom/) takes you back to it.
+
+## Good to know
+
+- The **Pan** button on the navigation bar starts this command. Show the bar with [NAVBAR](/reference/commands/navbar/).
+- To move the view by an exact amount, such as 50 units to the right, use [-PAN](/reference/commands/dash-pan/).
+- Panning is not an edit, so [U](/reference/commands/u/) does not undo it. Use **Previous** in ZOOM.
+- On a layout, after [MSPACE](/reference/commands/mspace/) takes you into a viewport, panning moves the model inside that viewport. When you go back with [PSPACE](/reference/commands/pspace/), the viewport keeps the new view.
+- With the drawing split into tiles by [VPORTS](/reference/commands/vports/), each tile pans on its own.
+
+## Next
+
+- Change how big things look with [ZOOM](/reference/commands/zoom/).
+- Pan by a typed distance with [-PAN](/reference/commands/dash-pan/).
+- Save a view and come back to it with [-VIEW](/reference/commands/dash-view/).

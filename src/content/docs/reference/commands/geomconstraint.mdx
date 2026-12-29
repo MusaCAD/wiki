@@ -1,15 +1,108 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GEOMCONSTRAINT"
-description: "The GEOMCONSTRAINT (GCON) command in Musa CAD: A geometric relation that objects keep: parallel, tangent, equal and others. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GEOMCONSTRAINT (GCON) command in Musa CAD adds a geometric constraint: a rule such as parallel, perpendicular, tangent, equal, horizontal or fixed that objects keep when you edit them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GEOMCONSTRAINT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GEOMCONSTRAINT adds a **geometric constraint**: a rule that some objects keep from now on. Make two lines parallel and they stay parallel. Turn one, and the other follows. Use it to build a drawing that holds its shape when you change it.
+
+Constraints that fix a size or a distance with a number are a different kind. For those, see [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+
+## How it works
+
+Type `GCON` and press <kbd>Enter</kbd>. Type the kind of constraint, then click the objects.
+
+```musacad
+Command: GCON
+Enter constraint type [Horizontal/Vertical/Perpendicular/PArallel/Tangent/COLlinear/Coincident/CONcentric/Equal/Symmetric/Fix] <Coincident>: PA
+Select first object: (click the first line)
+Select second object: (click the second line)
+```
+
+Musa CAD prints no message when it works. You see the change in the drawing. The object you click first stays where it is, as far as it can. The other one moves to meet the rule.
+
+<Figure id="cmd-gcparallel" alt="On the left, two lines at different slopes, labelled Before. On the right, the same two lines in blue with the same slope, labelled After GCPARALLEL." caption="Parallel: the second line turns to follow the first." />
+
+You can also start each kind straight away with its own command. They ask the same questions, without the first prompt.
+
+## The kinds of constraint
+
+| Type | Command | What the objects keep |
+|---|---|---|
+| **Horizontal** (`H`) | [GCHORIZONTAL](/reference/commands/gchorizontal/) | A line level, or two points at the same height. |
+| **Vertical** (`V`) | [GCVERTICAL](/reference/commands/gcvertical/) | A line upright, or two points at the same left-to-right position. |
+| **Perpendicular** (`P`) | [GCPERPENDICULAR](/reference/commands/gcperpendicular/) | Two lines at a right angle. |
+| **PArallel** (`PA`) | [GCPARALLEL](/reference/commands/gcparallel/) | Two lines in the same direction. |
+| **Tangent** (`T`) | [GCTANGENT](/reference/commands/gctangent/) | A circle or arc touching a line, circle or arc. |
+| **COLlinear** (`COL`) | [GCCOLLINEAR](/reference/commands/gccollinear/) | Two lines on one straight line. |
+| **Coincident** (`C`) | [GCCOINCIDENT](/reference/commands/gccoincident/) | Two points together, or a point on an object. |
+| **CONcentric** (`CON`) | [GCCONCENTRIC](/reference/commands/gcconcentric/) | Circles and arcs on one centre. |
+| **Equal** (`E`) | [GCEQUAL](/reference/commands/gcequal/) | Lines of one length, or circles and arcs of one radius. |
+| **Symmetric** (`S`) | [GCSYMMETRIC](/reference/commands/gcsymmetric/) | Two objects or points mirrored about a line. |
+| **Fix** (`F`) | [GCFIX](/reference/commands/gcfix/) | A point or an object where it is now. |
+
+Press <kbd>Enter</kbd> at the first prompt to take the default, **Coincident**. A word that is none of these says `Invalid option keyword.` and asks again.
+
+## Picking objects and points
+
+Click on the object itself: on the line, or on the outline of a circle or arc. A click that is not on an object says `No object there that can be constrained.`
+
+Some constraints work on points. When Musa CAD asks for a point, click on the object near the point you mean. It takes the closest of that object's points:
+
+- a line: its two ends and its middle,
+- a circle: its centre,
+- an arc: its two ends and its centre,
+- a polyline: its corners.
+
+When two objects meet at a corner, click the corner for both picks. Musa CAD uses one object for each click.
+
+Lines, circles, arcs and polylines can be constrained. A line counts as endless in the rule: a circle made tangent to a line touches the line's extension if need be. A segment of a polyline works like a separate line or arc.
+
+## Editing constrained objects
+
+Constraints keep working when you edit, for example with [MOVE](/reference/commands/move/) or [ROTATE](/reference/commands/rotate/). Change one object and the others adjust. The whole change is one undo step, so [U](/reference/commands/u/) takes it all back.
+
+```musacad
+Command: RO
+Select objects: (click the first line)
+1 found.
+Select objects: ↵
+Current positive angle in UCS:  ANGDIR=counterclockwise  ANGBASE=0
+Specify base point: (click a point)
+Specify rotation angle or [Copy/Reference] <0>: 30
+Rotated.
+```
+
+The second line turns with the first and stays parallel. Erase an object and its constraints go with it. The other objects stay.
+
+Musa CAD moves the objects the smallest way that satisfies the rules. A line may end up a little longer or shorter, and a circle may change its radius. To keep a size, add [GCEQUAL](/reference/commands/gcequal/) or a dimension such as [DCALIGNED](/reference/commands/dcaligned/) or [DCRADIUS](/reference/commands/dcradius/).
+
+## Good to know
+
+- `That constraint cannot be between those objects: Parallel.` means the kind does not fit what you picked. It names the kind. For example, a circle cannot be parallel to anything.
+- `Those objects have that constraint already.` means the same rule is there.
+- `The constraint was not added: it cannot be satisfied together with the others.` means it fights a rule you made earlier, such as a line that is horizontal and then made vertical.
+- You cannot add constraints while you edit a block in place. Musa CAD says `Constraints are for the drawing itself: close the block being edited first.`
+- A small mark beside each constrained object shows its constraints. Hide or show the marks with [CONSTRAINTBAR](/reference/commands/constraintbar/).
+- Remove constraints with [DELCONSTRAINT](/reference/commands/delconstraint/). To add the ones a drawing already satisfies, use [AUTOCONSTRAIN](/reference/commands/autoconstrain/).
+- Constraints are saved in `.musa` drawings. A DXF file keeps the objects but not the constraints.
+- One constraint is one undo step.
+
+## Compared with AutoCAD
+
+The command names, and the way each kind is started on its own, follow AutoCAD's parametric commands. The **Smooth** kind, for splines, is not in Musa CAD 0.12.0.
+
+## Next
+
+- Give a dimension control over a size with [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Add the constraints a drawing already satisfies with [AUTOCONSTRAIN](/reference/commands/autoconstrain/).
+- Name values and use them in expressions in the [Parameters Manager](/reference/commands/parameters/).

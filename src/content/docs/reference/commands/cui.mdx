@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CUI"
-description: "The CUI command in Musa CAD: Customize the user interface: keyboard shortcuts of your own for any command, and command aliases. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The CUI command in Musa CAD opens the Customize User Interface window, where you give any command a keyboard shortcut of your own, or take one away."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "CUI"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import cuiWindow from '../../../../assets/screenshots/cui-window.png';
+
+CUI lets you set the keyboard shortcuts. Pick a command, press the keys you want, and click **Assign**. Use it for the commands you type most, or to move a shortcut that you do not like.
+
+## How it works
+
+Type `CUI` and press <kbd>Enter</kbd>. The **Customize User Interface** window opens with one page, **Keyboard Shortcuts**.
+
+<Screenshot src={cuiWindow} alt="The Customize User Interface window on Keyboard Shortcuts: a search box, then a table with the columns Command, Shortcut and Description, listing -ARRAY, -BEDIT, -BLOCKREPLACE and more. Under it a Shortcut box with Assign and Remove, and OK, Command Aliases... and Cancel." caption="Keyboard shortcuts in the Customize User Interface window." capturedWith="0.12.0" />
+
+| Part of the window | What it does |
+|---|---|
+| **Search commands** | Type part of a command name or its description to shorten the list. |
+| The table | Three columns: **Command**, **Shortcut** and **Description**. Every command has a row. |
+| **Shortcut:** | Click in this box and press the keys you want. It shows `Press shortcut` until you do. |
+| **Assign** | Gives the keys in the box to the command you selected in the table. |
+| **Remove** | Takes the shortcut away from the selected command. |
+| **OK** | Keeps your changes and closes the window. |
+| **Cancel** | Closes the window without changes. |
+| **Command Aliases...** | Opens [ALIASEDIT](/reference/commands/aliasedit/). |
+
+If the keys are already used, Musa CAD asks first, in the form `KEY is used by THING. Give it to COMMAND?`, for example `Ctrl+Z is used by Undo. Give it to LINE?`. Choose **Yes** to take the key. Choose **No** to leave it where it is.
+
+A command has one shortcut. Assigning a new one replaces the old one. Your changes are saved when you press **OK**, and they are there the next time you start Musa CAD.
+
+## Good to know
+
+- The keys Musa CAD starts with are listed on the [keyboard shortcuts](/reference/keyboard-shortcuts/) page.
+- A shortcut starts a command the same way as typing its name.
+- CUI is a window, so a [script](/reference/commands/script/) run with `musacad --script` stops on it.
+- More about this is in [Customising](/user-manual/customising/).
+
+## Compared with AutoCAD
+
+AutoCAD's CUI edits the whole interface: ribbon, menus and toolbars. In Musa CAD the window sets keyboard shortcuts only.
+
+## Next
+
+- Give commands short names of your own with [ALIASEDIT](/reference/commands/aliasedit/).
+- Read the starting keys on the [keyboard shortcuts](/reference/keyboard-shortcuts/) page.
+- Lay out your palettes with [TOOLPALETTES](/reference/commands/toolpalettes/).

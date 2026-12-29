@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TFRAMES"
-description: "The TFRAMES command in Musa CAD: Turn the frames of wipeouts and images off, or on again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TFRAMES command in Musa CAD turns the frames of wipeouts and images off together, or on again, with one command. Use it to hide the outlines before you plot or present, and to bring them back to select the objects."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TFRAMES"
-tableOfContents: false
 ---
+
+Wipeouts and pictures have a thin outline, a frame, so that you can see and select them. In a finished drawing you often do not want the frames. TFRAMES switches the frames of both off with one command, and on again with the next.
+
+## How it works
+
+Type `TFRAMES` and press <kbd>Enter</kbd>. It asks nothing. It flips the frames and says what it did.
+
+```musacad
+Command: TFRAMES
+IMAGE/WIPEOUT frames are toggled OFF.
+Command: TFRAMES
+IMAGE/WIPEOUT frames are toggled ON.
+```
+
+- If the wipeout frames are on, TFRAMES turns off the frames of the wipeouts and of the images.
+- If the wipeout frames are off, TFRAMES turns on both.
+
+Musa CAD decides from the wipeout frames. If the images and the wipeouts were not in the same state, TFRAMES puts both into the same state.
+
+## Good to know
+
+- With the frames off, you cannot select a wipeout by clicking its edge, so turn them on before you work on one.
+- Turning them on sets the image frames to `1` (shown and plotted). Turning them off sets them to `0`. The earlier value, such as `2`, is not remembered.
+- The wipeout frames are the setting of the `Frames` option of [WIPEOUT](/reference/commands/wipeout/). Turning them on with TFRAMES leaves WIPEOUT's choice of whether they plot as it was. The image frames are [IMAGEFRAME](/reference/system-variables/imageframe/).
+- Both settings are saved with the drawing.
+- [U](/reference/commands/u/) does not turn the frames back. To go back, run TFRAMES again.
+
+## Compared with AutoCAD
+
+TFRAMES is an Express Tools command in AutoCAD. It also switches the frames of wipeouts and images together.
+
+## Next
+
+- Make a blank area with [WIPEOUT](/reference/commands/wipeout/).
+- Control the image frames alone with [IMAGEFRAME](/reference/system-variables/imageframe/).
+- Hide what is under text with [TEXTMASK](/reference/commands/textmask/).

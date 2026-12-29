@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-LWEIGHT"
-description: "The -LWEIGHT (-LW) command in Musa CAD: The lineweight new objects take, on the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -LWEIGHT (-LW) command in Musa CAD sets the lineweight, the thickness lines print with, that new objects take, at the command line. Type a thickness in millimetres, BYLAYER, BYBLOCK or DEFAULT, or ? to list the standard weights."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-LWEIGHT"
-tableOfContents: false
 ---
+
+-LWEIGHT sets the lineweight for the objects you draw next, by typing it instead of choosing it in a window. It is the typed form of [LWEIGHT](/reference/commands/lweight/). Use it in scripts, or when you know the thickness you want, such as 0.5 mm for an outline.
+
+## How it works
+
+Type `-LW` and press <kbd>Enter</kbd>. Musa CAD shows the current lineweight, then asks for a new one. Type the thickness in millimetres.
+
+```musacad
+Command: -LW
+Current lineweight: BYLAYER
+Enter default lineweight for new objects or [?]: 0.5
+```
+
+Musa CAD prints no confirmation. The next object you draw prints 0.50 mm thick. Run `-LW` again to see it, as `Current lineweight: 0.50 mm`. Press <kbd>Enter</kbd> alone to keep the current one.
+
+Type `?` to list the weights you can choose:
+
+```musacad
+Enter default lineweight for new objects or [?]: ?
+BYLAYER, DEFAULT, 0.00, 0.05, 0.09, 0.13, 0.15, 0.18, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.53, 0.60, 0.70, 0.80, 0.90, 1.00, 1.06, 1.20, 1.40, 1.58, 2.00, 2.11 (mm)
+```
+
+## What you can type
+
+| You type | The new objects are |
+|---|---|
+| `BYLAYER` | As thick as their layer says. This is the value a new drawing starts with. |
+| `BYBLOCK` | As thick as the block reference they end up in. |
+| `DEFAULT` | 0.25 mm. |
+| A number from `0` to `2.11` | That thickness in millimetres. A number between the standard weights goes to the nearest one, so `0.55` becomes 0.53. |
+| `?` | Lists the choices and asks again. |
+
+## Good to know
+
+- Only objects you draw afterwards get the weight. Objects already in the drawing keep theirs. To change them, use [CHPROP](/reference/commands/chprop/).
+- A number below 0 or above 2.11 says `Requires a lineweight from 0 to 2.11 mm.` and asks again.
+- On the screen, lineweights show only when [LWDISPLAY](/reference/system-variables/lwdisplay/) is on. Plots have them either way.
+- It is the same setting as the system variable [CELWEIGHT](/reference/system-variables/celweight/), which uses hundredths of a millimetre: `50` for 0.50 mm. It is not saved with the drawing and not kept between sessions.
+
+## Compared with AutoCAD
+
+The prompt and the standard weights are the same as in AutoCAD. Musa CAD asks only for the lineweight of new objects. To show or hide lineweights on the screen, use LWDISPLAY.
+
+## Next
+
+- Choose the weight in a window with [LWEIGHT](/reference/commands/lweight/).
+- Choose the colour and linetype of new objects with [-COLOR](/reference/commands/dash-color/) and [-LINETYPE](/reference/commands/dash-linetype/).
+- Show or hide lineweights on the screen with [LWDISPLAY](/reference/system-variables/lwdisplay/).

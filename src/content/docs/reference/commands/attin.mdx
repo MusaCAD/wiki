@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTIN"
-description: "The ATTIN command in Musa CAD: Read attribute values back from a file ATTOUT wrote, and set them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTIN command in Musa CAD reads attribute values back from a tab-separated text file that ATTOUT wrote, and sets them on the block references. Use it after editing the values in a spreadsheet."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTIN"
-tableOfContents: false
 ---
+
+ATTIN reads a file that [ATTOUT](/reference/commands/attout/) wrote and sets the attribute values it holds on the block references in the drawing. Use it to finish the job you started with ATTOUT: edit the values in a spreadsheet, save, and read them back.
+
+## How it works
+
+1. Run [ATTOUT](/reference/commands/attout/) and select the block references.
+2. Open the text file in a spreadsheet. Change the values in the attribute columns. Do not change the header row or the first two columns. Save the file as tab-separated text.
+3. In Musa CAD, type `ATTIN` and press <kbd>Enter</kbd>, then choose the file.
+
+```musacad
+Command: ATTIN
+2 block references updated.
+```
+
+A window asks for the file. If no window can open, Musa CAD asks `Enter file name:` at the command line.
+
+ATTIN matches each row to a block reference by the first column, and each column to an attribute by the tag in the header row. A value that is the same as the one in the drawing is left alone. A cell with `<>` is skipped.
+
+## Good to know
+
+- The first column names each block reference by a number that Musa CAD gives it while the drawing is open. A block reference that you change after ATTOUT, for example with [ATTEDIT](/reference/commands/attedit/), gets a new number. So does every reference that ATTIN itself changes. Closing and opening the drawing again can change the numbers too. When ATTIN cannot find a block reference, it says so: `0 block references updated; 2 not found (the file is from another session or drawing).` In that case, run ATTOUT again.
+- So do the whole round trip in one go: ATTOUT, edit, ATTIN, without changing the blocks in between.
+- A file that cannot be read says `ATTIN: cannot read` and the path. An empty file says `ATTIN: ` followed by the path and `is empty.` A file whose header does not start with `HANDLE` and `BLOCKNAME` says the path, then `does not start with HANDLE and BLOCKNAME columns.`
+- Tags in the header must match the block's tags exactly, capital letters included. ATTOUT writes them that way.
+- ATTIN changes values only. It does not add or remove attributes or blocks.
+
+## Next
+
+- Write the file first with [ATTOUT](/reference/commands/attout/).
+- Change one block's values with [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+- Fix a block whose attributes are out of step with its definition with [ATTSYNC](/reference/commands/attsync/).

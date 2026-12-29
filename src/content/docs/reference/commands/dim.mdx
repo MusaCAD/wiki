@@ -1,15 +1,102 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIM"
-description: "The DIM command in Musa CAD: Create a dimension suited to the selected object. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIM command in Musa CAD makes one dimension after another, choosing the kind from the object you click: a line, a circle or an arc. It also lines up and spaces dimensions, and runs baseline, continued, angular and ordinate dimensions."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIM"
-tableOfContents: false
 ---
+
+DIM is one command for most dimensions. You do not choose between DIMLINEAR, DIMALIGNED, DIMRADIUS and the rest. You click an object and DIM measures it the way that suits it. It keeps going, so you can dimension a whole part without starting a command each time.
+
+## How it works
+
+Type `DIM` and press <kbd>Enter</kbd>. Click an object to dimension it, or click two points. Then click where the dimension should go. DIM asks again, so carry on with the next one. Press <kbd>Enter</kbd> when you have finished.
+
+```musacad
+Command: DIM
+Select objects or specify first extension line origin or [Angular/Baseline/Continue/Ordinate/aliGn/Distribute/Layer/Undo]: (click a point at the left end of the part)
+Specify second extension line origin: (click a point at the right end)
+Specify dimension line location or [Mtext/Text/Angle/Horizontal/Vertical/Rotated]: (click below the part)
+Dimension placed.
+Select objects or specify first extension line origin or [Angular/Baseline/Continue/Ordinate/aliGn/Distribute/Layer/Undo]: ↵
+```
+
+What you click at the first prompt decides the kind of dimension:
+
+| You click | You get |
+|---|---|
+| A line, or a segment of a polyline | An aligned dimension, as [DIMALIGNED](/reference/commands/dimaligned/) makes. |
+| A circle | A diameter dimension, as [DIMDIAMETER](/reference/commands/dimdiameter/) makes. |
+| An arc | A radius dimension, as [DIMRADIUS](/reference/commands/dimradius/) makes. |
+| Empty space (the first of two points) | A linear dimension, as [DIMLINEAR](/reference/commands/dimlinear/) makes. |
+
+Each one then asks what the command it stands for asks, with the same options. Before you click, DIM shows a preview of the dimension that the object under the cursor would get.
+
+After you click a line, DIM asks `Specify dimension line location or second line for angle [Mtext/Text/Angle]:`. Click another line instead of a place and DIM draws the angle between the two lines.
+
+## Options
+
+These are at the first prompt. Type the capital letter, or the whole word, and press <kbd>Enter</kbd>.
+
+| Option | What it does |
+|---|---|
+| **Angular** (`A`) | Runs [DIMANGULAR](/reference/commands/dimangular/). |
+| **Baseline** (`B`) | Runs [DIMBASELINE](/reference/commands/dimbaseline/), to stack dimensions from one base. |
+| **Continue** (`C`) | Runs [DIMCONTINUE](/reference/commands/dimcontinue/), to chain dimensions end to end. |
+| **Ordinate** (`O`) | Runs [DIMORDINATE](/reference/commands/dimordinate/). |
+| **aliGn** (`G`) | Puts dimensions in line with a base dimension. See below. |
+| **Distribute** (`D`) | Spaces dimensions out evenly. See below. |
+| **Layer** (`L`) | Sets the layer for new dimensions. See below. |
+| **Undo** (`U`) | Takes back the last dimension that this run of DIM made. |
+
+When a sub-command finishes, you are back at the first prompt of DIM.
+
+### Align
+
+**aliGn** asks `Select base dimension:`, then `Select dimensions to align:`. Parallel dimensions move onto the dimension line of the base. Angular dimensions that share a centre move onto the arc of the base. Ordinate dimensions at the same level take the leader of the base.
+
+```musacad
+Command: DIM
+Select objects or specify first extension line origin or [Angular/Baseline/Continue/Ordinate/aliGn/Distribute/Layer/Undo]: G
+Select base dimension: (click the dimension to line up with)
+Select dimensions to align: (select the others, then press Enter)
+2 dimensions aligned.
+```
+
+### Distribute
+
+**Distribute** asks `Specify method of distribution [Equal/Offset] <Equal>:`.
+
+- **Equal** spaces parallel dimensions evenly between the outer two. Select the dimensions at `Select dimensions to distribute:`.
+- **Offset** asks `Specify offset distance <3.7500>:`, then `Select base dimension:` and `Select dimensions to distribute:`. The dimensions are stacked that far apart, one after another, out from the base.
+
+Both say, for example, `2 dimensions distributed.` Only parallel linear and aligned dimensions can be distributed. Anything else says `Distribute works on parallel linear and aligned dimensions.`
+
+To space dimensions with the usual distance, or to line them up, [DIMSPACE](/reference/commands/dimspace/) does the same without leaving a command.
+
+### Layer
+
+**Layer** asks `Enter layer name or select object <use current>:`. Type a layer name, or click an object. New dimensions then go on that layer. This sets [DIMLAYER](/reference/system-variables/dimlayer/). A name that is not a layer says `Layer "Nope" not found.`
+
+## Good to know
+
+- Every dimension DIM makes is its own undo step, so [U](/reference/commands/u/) takes back one at a time.
+- <kbd>Esc</kbd> cancels the dimension you are placing and ends DIM. The dimensions made before stay.
+- DIM draws in the current dimension style. Set it up with [DIMSTYLE](/reference/commands/dimstyle/).
+- With [DIMASSOC](/reference/system-variables/dimassoc/) at its default of 2, a dimension follows the objects its points are on.
+- Text prompts, such as **Text** under a dimension, end at the first space you type in 0.12.0. Type the text without spaces.
+
+## Compared with AutoCAD
+
+The prompt and the options are the same as AutoCAD's DIM.
+
+## Next
+
+- Place a dimension between two points yourself with [DIMLINEAR](/reference/commands/dimlinear/).
+- Space or line up dimensions with [DIMSPACE](/reference/commands/dimspace/).
+- Add a centre mark with [DIMCENTER](/reference/commands/dimcenter/).

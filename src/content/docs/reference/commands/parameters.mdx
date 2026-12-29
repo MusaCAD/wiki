@@ -1,15 +1,106 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PARAMETERS"
-description: "The PARAMETERS (PAR) command in Musa CAD: The Parameters Manager: named values and expressions behind the dimensional constraints. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PARAMETERS (PAR) command in Musa CAD opens the Parameters Manager: the named values behind dimensional constraints, and your own names and expressions. Change a value and the drawing follows."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PARAMETERS"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import parametersWindow from '../../../../assets/screenshots/parameters-window.png';
+
+PARAMETERS opens the Parameters Manager, a window that lists every named value in the drawing: the values of your dimensional constraints, and any names you add yourself. Change a value there, and the objects it drives change with it. Use it to size a part from a few numbers, such as a width, a height and a hole spacing worked out from them.
+
+You make a dimensional constraint with [DIMCONSTRAINT](/reference/commands/dimconstraint/) or one of the DC commands, such as [DCHORIZONTAL](/reference/commands/dchorizontal/). Each one has a name, such as `d1`. The name and its value show here.
+
+## How it works
+
+Type `PAR` and press <kbd>Enter</kbd>. The **Parameters Manager** window opens. It says: "The values behind the dimensional constraints. An expression can use other names: width/2 + 10."
+
+<Screenshot src={parametersWindow} alt="The Parameters Manager. A note at the top says these are the values behind the dimensional constraints, and an expression can use other names, such as width/2 + 10. An empty table with the columns Name, Expression and Value, and the buttons New, Delete and Close." caption="The Parameters Manager before any parameter is made." capturedWith="0.12.0" />
+
+The table has three columns:
+
+| Column | What it shows |
+|---|---|
+| **Name** | The name of the parameter. You can edit it. |
+| **Expression** | A number, or a formula that uses other names, such as `width/2 + 10`. You can edit it. |
+| **Value** | The result. It is worked out for you, so you cannot edit it. |
+
+Edit a cell and press <kbd>Enter</kbd>. The drawing changes at once. If the objects cannot take the new value, Musa CAD says `The value was not changed: the constraints cannot be satisfied with it.` and the cell goes back.
+
+These buttons are under the table:
+
+| Button | What it does |
+|---|---|
+| **New** | Adds a parameter. It is called `user1`, `user2` and so on, and starts at 1. Rename it and give it an expression. |
+| **Delete** | Deletes the chosen parameter. It is not available for a parameter that belongs to a dimensional constraint. |
+| **Close** | Closes the window. |
+
+A parameter that belongs to a dimension has a hover note: `Belongs to a dimension in the drawing.` To remove it, erase the dimension.
+
+The window stays open while you work. It updates when a dimension is added, a value is dragged or you undo.
+
+## Names for dimensions
+
+When you make a dimensional constraint, it asks for its value. Type a number, an expression, or a name and a value with `=`. This also adds the name to the Parameters Manager.
+
+```musacad
+Enter value, expression or name=value <as measured>: len=60
+```
+
+Then add a name of your own that uses it. Here, `half` is always half of `len`:
+
+```musacad
+Command: -PARAMETERS
+Enter a parameter option [New/Edit/Rename/Delete/?] <New>: N
+Enter parameter name: half
+Enter expression: len/2
+```
+
+Change `len` to 90 and the line grows to 90 long, and `half` becomes 45.
+
+## Expressions
+
+An expression can use:
+
+- numbers, and the names of other parameters
+- `+`, `-`, `*`, `/` and `^` (power), and brackets
+- `pi` and `e`
+- the functions `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sqrt`, `abs`, `round`, `trunc`, `floor`, `ceil`, `ln`, `log`, `exp`, `max` and `min`
+
+Angles in these functions are in degrees: `sin(30)` is 0.5. `max` and `min` take two or more values, such as `max(3, 4)`.
+
+A name starts with a letter, has only letters, digits and `_`, and is not longer than 60 characters. It cannot be the name of a function. Names are matched without regard to case.
+
+When an expression is wrong, Musa CAD says so and keeps the old value. For example:
+
+| Message | Cause |
+|---|---|
+| `"a" depends on itself.` | Two parameters use each other, or one uses itself. |
+| `There is no parameter named "b".` | The expression uses a name that does not exist. |
+| `"1/0" has no value.` | The result is not a number. |
+| `"10 mod 3" is not an expression.` | The words or signs are not ones Musa CAD knows. |
+
+## Good to know
+
+- The parameters are saved with the drawing.
+- Renaming a parameter changes the expressions that use it.
+- A parameter that another expression uses cannot be deleted. Musa CAD refuses, and its message names the missing parameter, such as `There is no parameter named "width".`
+- At the command line, use [-PARAMETERS](/reference/commands/dash-parameters/).
+- Parameters of dimensional constraints are not the same as the parameters of a dynamic block. For those, see [BPARAMETER](/reference/commands/bparameter/).
+
+## Compared with AutoCAD
+
+The command-line options New, Edit, Rename, Delete and `?` are the same as AutoCAD's -PARAMETERS.
+
+## Next
+
+- Make a dimensional constraint with [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Use the command-line form [-PARAMETERS](/reference/commands/dash-parameters/).
+- Remove constraints with [DELCONSTRAINT](/reference/commands/delconstraint/).

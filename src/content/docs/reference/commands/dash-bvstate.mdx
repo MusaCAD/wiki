@@ -1,15 +1,65 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-BVSTATE"
-description: "The -BVSTATE command in Musa CAD: The block's visibility states at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -BVSTATE command in Musa CAD manages the visibility states of a block at the command line instead of in a window: list, make, switch, rename and delete the states that decide which objects of the block show."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-BVSTATE"
-tableOfContents: false
 ---
+
+-BVSTATE is [BVSTATE](/reference/commands/bvstate/) at the command line. It makes, switches, renames and deletes the visibility states of the block open in the Block Editor, with no window. Use it in a script, or when you prefer to type.
+
+Like BVSTATE, it needs a block open in the Block Editor with a visibility parameter. Otherwise it says `** BEDIT needed: this command works in the Block Editor. **` or `The block has no visibility parameter (BPARAMETER Visibility first).`
+
+## How it works
+
+Type `-BVSTATE` and press <kbd>Enter</kbd>. The command lists the states first. A star marks the current one. Then it asks what to do. This example makes a state called `Table only`:
+
+```musacad
+Command: -BVSTATE
+* VisibilityState0
+Enter an option [?/New/Set/Rename/Delete] <Set>: N
+Enter name of new visibility state: Table only
+Enter an option [Hide all/Show all/current Visibility] <Visibility>: ↵
+Visibility state "Table only" is current.
+```
+
+## Options
+
+| Option | Prompts | What it does |
+|---|---|---|
+| `?` | | Lists the states again and asks again. |
+| **New** (`N`) | `Enter name of new visibility state:`, then `Enter an option [Hide all/Show all/current Visibility] <Visibility>:` | Makes a state and makes it current. **Hide all** starts it with every object hidden, **Show all** with every object shown, and **current Visibility** (the default) with the objects hidden in the current state hidden. |
+| **Set** (`S`, the default) | `Enter name of visibility state to make current:` | Makes the state current. |
+| **Rename** (`R`) | `Enter name of visibility state to rename:`, then `Enter new name:` | Renames a state. |
+| **Delete** (`D`) | `Enter name of visibility state to delete:` | Deletes a state. |
+
+An empty answer at a name prompt ends the command.
+
+## Messages
+
+| Message | When |
+|---|---|
+| `Visibility state "Open" is current.` | After New or Set. |
+| `Visibility state renamed to "Open".` | After Rename. |
+| `Visibility state "Open" deleted.` | After Delete. |
+| `No visibility state named "Open".` | The name is not a state of the block. |
+| `There is already a visibility state named "Open".` | New, with a name in use. |
+| `That name is not free.` | Rename, to a name that another state has. |
+| `A visibility parameter keeps at least one state.` | Delete, on the last state. |
+
+## Good to know
+
+- Names are matched without regard to case.
+- To hide or show objects in the current state, use [BVHIDE](/reference/commands/bvhide/) and [BVSHOW](/reference/commands/bvshow/). They are the same in both forms.
+- Reordering the list is only in the Visibility States window.
+
+## Next
+
+- The window form is [BVSTATE](/reference/commands/bvstate/).
+- Hide objects with [BVHIDE](/reference/commands/bvhide/).
+- Save the block with [BSAVE](/reference/commands/bsave/).

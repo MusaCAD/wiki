@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MULTIPLE"
-description: "The MULTIPLE command in Musa CAD: Repeat a command until Esc (MULTIPLE POINT places point after point). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MULTIPLE command in Musa CAD repeats another command over and over until you press Esc. For example, MULTIPLE POINT places point after point, and MULTIPLE CIRCLE draws circle after circle."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MULTIPLE"
-tableOfContents: false
 ---
+
+MULTIPLE runs a command again and again, so you do not have to type it each time. Use it when you have many of the same thing to draw, for example ten circles or a row of points.
+
+## How it works
+
+Type `MULTIPLE` and the name of the command, then press <kbd>Enter</kbd>. You can type the name on one line or answer the question:
+
+```musacad
+Command: MULTIPLE
+Enter command name to repeat: CIRCLE
+Command: CIRCLE
+Specify center point for circle or [3P/2P/Ttr (tan tan radius)]: (click the centre)
+Specify radius of circle or [Diameter]: 5
+Command: CIRCLE
+Specify center point for circle or [3P/2P/Ttr (tan tan radius)]: (click the next centre)
+```
+
+Each time the command finishes, Musa CAD prints `Command:` and the command's name and starts it again. Press <kbd>Esc</kbd> to stop. One <kbd>Esc</kbd> cancels the command in progress and ends MULTIPLE.
+
+The ribbon's **Multiple Points** button runs `MULTIPLE POINT`.
+
+## Good to know
+
+- You can use a command's short name too, such as `C` for [CIRCLE](/reference/commands/circle/).
+- Pressing <kbd>Enter</kbd> at `Enter command name to repeat:` ends MULTIPLE. Pressing <kbd>Enter</kbd> to end a command, such as [LINE](/reference/commands/line/), ends that one run, and the next run starts.
+- Each run is its own undo step, as if you had typed the command again. [U](/reference/commands/u/) takes back one run.
+- A name Musa CAD does not know says `Unknown command "NAME".` and asks again.
+- `MULTIPLE MULTIPLE` says `MULTIPLE cannot repeat itself. Enter another command.`
+- A command that finishes without asking anything, such as a setting, runs once and MULTIPLE ends. Otherwise it would repeat for ever.
+
+## Compared with AutoCAD
+
+MULTIPLE works the same way: it repeats the command until you cancel.
+
+## Next
+
+- Place points with [POINT](/reference/commands/point/), and choose how they look with [PTYPE](/reference/commands/ptype/).
+- Repeat a drawing with a pattern, not by hand, with [ARRAY](/reference/commands/array/).
+- Copy objects many times with [COPY](/reference/commands/copy/).

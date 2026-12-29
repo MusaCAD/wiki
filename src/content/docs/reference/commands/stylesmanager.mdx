@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "STYLESMANAGER"
-description: "The STYLESMANAGER command in Musa CAD: Make, edit and import plot style tables (.ctb), which say how each color plots. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The STYLESMANAGER command in Musa CAD opens the Plot Style Manager to make, edit, copy, import and delete plot style tables (.ctb files), which say in which colour, how strong and how thick each colour of the drawing plots."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "STYLESMANAGER"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import stylesmanagerWindow from '../../../../assets/screenshots/stylesmanager-window.png';
+
+A plot style table says how each colour of the drawing is printed. For each of the 255 index colours it can say: print in another colour, print in grey, print weaker, print with a set thickness, and what the ends of lines look like. Use it when a drawing in many colours must print in black only, when the colours should be lighter, or when thickness should follow colour, as many offices do. STYLESMANAGER opens the window where these tables are made and edited.
+
+## How it works
+
+Type `STYLESMANAGER` and press <kbd>Enter</kbd>. The **Plot Style Manager** window opens. It has a list of the plot style tables, which are `.ctb` files, and below the list the description of the selected table. The buttons are:
+
+<Screenshot src={stylesmanagerWindow} alt="The Plot Style Manager. A line at the top says that a plot style table says how each colour plots, and that AutoCAD's .ctb files can be used too. The list holds acad.ctb, grayscale.ctb, monochrome.ctb and Screening 25%, 50% and 75%.ctb. Beside it are New..., Edit..., Copy..., Import..., Delete and Open Folder, and Close." caption="The Plot Style Manager with the plot style tables Musa CAD makes for you." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **New...** | Asks for a name (`Name of the plot style table:`, `My plot styles` to begin with) and makes a table that prints every colour as it is drawn. The editor opens at once. `.ctb` is added to the name if you leave it out. |
+| **Edit...** | Opens the table in the editor. Double-clicking the table does the same. |
+| **Copy...** | Makes a copy of the selected table under a name you give. |
+| **Import...** | Reads a `.ctb` file from anywhere and adds it to the list. If a table of that name is there, it asks `NAME is already there. Replace it?` |
+| **Delete** | Deletes the selected table after asking `Delete NAME?` |
+| **Open Folder** | Opens the folder that holds the tables. |
+| **Close** | Closes the window. |
+
+The first time the window opens, Musa CAD puts six tables in the folder: `acad.ctb` (every colour as drawn), `monochrome.ctb` (all colours black), `grayscale.ctb` (colours as shades of grey) and `Screening 25%.ctb`, `Screening 50%.ctb` and `Screening 75%.ctb` (25, 50 or 75 percent of the ink for all colours).
+
+## The table editor
+
+**Edit...** and **New...** open the **Plot Style Table Editor**. It has a **Description** line at the top, a list of the colours (**Color 1** to **Color 255**, each with a small square of that colour), and the settings for them. Select one colour or several, and what you set applies to all those selected.
+
+| Setting | What it does |
+|---|---|
+| **Color** | **Use object color** prints the colour as drawn. **Black** prints it black. **Select Color...** opens a window to pick another colour to print it in. |
+| **Convert to grayscale** | Prints the colour as a shade of grey. |
+| **Screening** | How strong the colour prints, from 0 to 100 percent. 100 is the full colour and 0 is white. |
+| **Lineweight** | **Use object lineweight**, or a thickness from 0.05 mm to 2.11 mm. |
+| **Line end style** | **Use object end style**, **Butt**, **Square** or **Round**. |
+
+Click **Save** to keep the table, or **Cancel** to drop your changes.
+
+## Using a table
+
+Choose a table under **Plot style (CTB)** in the [PLOT](/reference/commands/plot/) window. The list there has **None**, **Monochrome (all black)** and **Grayscale**, and then every table in the folder. The **Edit...** button next to it opens the editor for the one chosen. The table you choose is kept with the page setup. See [PAGESETUP](/reference/commands/pagesetup/).
+
+## Good to know
+
+- A table works by colour. Objects with a true colour, one of red, green and blue values that is not one of the 255, plot as they are.
+- The table's linetypes, fill patterns, line joins, pens and dithering are kept in the file, but Musa CAD does not use them.
+- Tables by plot style name (`.stb`) are not used. Importing one says `This table has named plot styles (.stb). Only tables by color (.ctb) can be used.`
+- A file that is not a plot style table says `This is not a plot style table (.ctb or .stb).`
+- The name of a table cannot have `/`, `\` or `:` in it. A name that is taken says `There is already a plot style table named NAME.`
+- A plot style table changes only how the drawing prints. The objects and their colours on the screen do not change.
+- If a drawing names a table that is not in the folder, the Plot window lists it as `NAME (missing)`, and it plots as drawn.
+
+## Compared with AutoCAD
+
+AutoCAD's `.ctb` files work here as they are: import one and use it. Plot style tables by name (`.stb`) are not supported. The editor shows the colours as a list, not as AutoCAD's table view with a Form View tab.
+
+## Next
+
+- Print with a table in [PLOT](/reference/commands/plot/).
+- Save the choice with a page setup using [PAGESETUP](/reference/commands/pagesetup/).
+- Choose how thick new lines are with [LWEIGHT](/reference/commands/lweight/).

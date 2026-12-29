@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SUBTRACT"
-description: "The SUBTRACT (SU) command in Musa CAD: Take regions away from others. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SUBTRACT (SU) command in Musa CAD cuts one set of regions out of another, for example a round hole out of a plate, and gives you the area that is left."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SUBTRACT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SUBTRACT cuts regions out of other regions. It is the way to make a plate with a hole: take a rectangle, subtract a circle, and read the area that is left.
+
+It works on **regions**. Make them first with [REGION](/reference/commands/region/).
+
+## How it works
+
+Type `SU` and press <kbd>Enter</kbd>. You choose two sets. First the regions to keep, then the regions to cut away:
+
+```musacad
+Command: SU
+Select regions to subtract from: (click the rectangle's edge)
+1 found.
+Select regions to subtract from: ↵
+Select regions to subtract: (click the circle's edge)
+1 found.
+Select regions to subtract: ↵
+Region created. Area = 846.5708,  Perimeter = 157.1239
+```
+
+<Figure id="cmd-subtract" alt="On the left, a rectangle with a circle that overlaps its right side, drawn in black. On the right, the rectangle with a round bite taken out of its right side, filled with blue hatch lines, labelled Rectangle minus circle." caption="A 40 by 30 rectangle minus a circle of radius 15 that is centred on its right edge. The area is 1200 minus the shared 353.4292." />
+
+The regions you subtracted are taken away. The regions you subtracted from stay, now without the cut area.
+
+## Good to know
+
+- Click the edge of a region to select it.
+- If you select nothing in one of the two steps, Musa CAD says `Select at least one region to subtract from and one to subtract.`
+- If nothing is left, Musa CAD says `Null region created: no area is left, and the regions are erased.`
+- If the second region does not touch the first, the first stays as it was.
+- The area is the outline minus the holes, and the perimeter counts the holes too.
+- SUBTRACT is one undo step.
+
+## Compared with AutoCAD
+
+UNION, SUBTRACT and INTERSECT work on the regions made by REGION and ask for the selection in the same way.
+
+## Next
+
+- Make regions with [REGION](/reference/commands/region/).
+- Join regions with [UNION](/reference/commands/union/).
+- Keep only the shared part with [INTERSECT](/reference/commands/intersect/).

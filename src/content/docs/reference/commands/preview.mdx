@@ -1,15 +1,46 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PREVIEW"
-description: "The PREVIEW (PRE) command in Musa CAD: Show the plot as it will come out, with the last plot's settings. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PREVIEW (PRE) command in Musa CAD shows the plot as it will come out on paper, with the settings of your last plot. Zoom, pan by dragging, and go on to the Plot window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PREVIEW"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import previewWindow from '../../../../assets/screenshots/preview-window.png';
+
+PREVIEW shows a picture of the page as it will be plotted. Use it to check the paper, the area and the scale before you plot, so that you do not waste a sheet.
+
+## How it works
+
+Type `PREVIEW` or `PRE` and press <kbd>Enter</kbd>. The **Plot Preview** window opens. The page is drawn with the settings of your last plot, or with the defaults if you have not plotted yet.
+
+<Screenshot src={previewWindow} alt="The Plot Preview window showing a white sheet with a floor plan, two blocks and a dimension, and the buttons Zoom In, Zoom Out, Fit, Plot... and Close along the bottom." caption="Plot Preview shows the sheet as it will be plotted." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Zoom In** and **Zoom Out** | Make the page bigger or smaller. |
+| **Fit** | Fits the whole page in the window. |
+| **Plot…** | Closes the preview and opens the **Plot** window with these settings. |
+| **Close** | Closes the preview. |
+
+Drag the page with the mouse to move around it.
+
+## Good to know
+
+- The picture is made the way a plot is made, so it shows lineweights, plot style colours and the area as they come out. It is a picture for the screen. The plot itself stays vector.
+- The **Plot** window has its own **Preview…** button. That one previews the settings you have in the window right now.
+- An empty drawing says `Nothing to plot.` for the area **Extents**.
+- If the area of your last plot does not touch the drawing, Musa CAD says `Plot: the chosen area was empty or off the drawing -- using Extents instead.` and previews everything.
+- PREVIEW has no command-line form. A script cannot open the window.
+
+## Next
+
+- Plot with [PLOT](/reference/commands/plot/).
+- Keep settings with [PAGESETUP](/reference/commands/pagesetup/).
+- Put layouts in one PDF with [PUBLISH](/reference/commands/publish/).

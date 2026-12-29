@@ -1,15 +1,75 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BLEND"
-description: "The BLEND command in Musa CAD: A spline joining the ends of two objects, tangent (or smooth) to both. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BLEND command in Musa CAD draws a smooth spline between the ends of two lines, arcs, polylines or splines, leaving each one in its own direction. Choose tangent or smooth continuity."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BLEND"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BLEND joins two separate objects with a smooth curve. Use it to link two road edges, or to ease a pipe run from one level to another, where a plain line would leave a sharp corner. The curve is a spline that starts and ends on the two objects and leaves each one in the direction it was going.
+
+## How it works
+
+Type `BLEND` and press <kbd>Enter</kbd>. Click the first object near the end you want to join. Then click the second object near its end.
+
+```musacad
+Command: BLEND
+Current setting: Continuity = Tangent
+Select first object or [CONtinuity]: (click near the right end of the lower line)
+Select second object: (click near the left end of the upper line)
+Blend created.
+```
+
+<Figure id="cmd-blend" alt="Two pairs of horizontal lines, each pair with a gap and a step up between them. In each pair a blue S-shaped curve runs from the right end of the lower line to the left end of the upper line, leaving and arriving horizontally. The top pair is labelled Tangent, the default. The bottom pair is labelled Smooth, and its curve is flatter near the lines and steeper in the middle." caption="The same two lines joined with Tangent continuity and with Smooth. The blue curve is new. The lines are not changed." />
+
+The blend is a new spline, drawn with the current layer and colour. The two objects are not changed: they are not trimmed or lengthened. The blend begins at the end of each object that is nearer to where you clicked.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **CONtinuity** (`CON`) | Asks `Enter continuity [Tangent/Smooth] <Tangent>:`. See below. |
+| <kbd>Enter</kbd> | Ends the command, at the first or the second prompt. |
+
+### Tangent and Smooth
+
+- **Tangent** makes a cubic spline (degree 3). The curve leaves each object in the object's own direction, so there is no corner. This is the setting a fresh Musa CAD starts with.
+- **Smooth** makes a degree 5 spline. It also leaves each object in its own direction, and it starts out with no bend at all, so it eases in more gently than Tangent.
+
+The setting is kept until you close Musa CAD. `Current setting: Continuity = Tangent` or `Smooth` is printed each time you start BLEND.
+
+```musacad
+Command: BLEND
+Current setting: Continuity = Tangent
+Select first object or [CONtinuity]: CON
+Enter continuity [Tangent/Smooth] <Tangent>: S
+Select first object or [CONtinuity]: (click the first object)
+```
+
+## What it can join
+
+Lines, arcs, open polylines, splines and elliptical arcs. A closed polyline, a whole circle or a whole ellipse has no end to join, so Musa CAD says `Select lines, arcs, open polylines, splines or elliptical arcs.` and no blend is made.
+
+## Good to know
+
+- If the two ends are at the same point, Musa CAD says `The two ends meet; there is nothing to blend.`
+- The result is a spline. You can change its shape with [SPLINEDIT](/reference/commands/splinedit/), or grip it.
+- The blend is one undo step. [U](/reference/commands/u/) takes it away and leaves the two objects as they were.
+- An unknown answer at the continuity prompt says `Invalid option keyword.`
+
+## Compared with AutoCAD
+
+The first prompt and the Tangent and Smooth options are the same as AutoCAD's. BLEND ends after one blend. Run it again for the next pair.
+
+## Next
+
+- Round a corner of two lines with [FILLET](/reference/commands/fillet/).
+- Draw a spline by hand with [SPLINE](/reference/commands/spline/).
+- Edit the blend with [SPLINEDIT](/reference/commands/splinedit/).

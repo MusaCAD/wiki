@@ -1,15 +1,86 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-DIMSTYLE"
-description: "The -DIMSTYLE command in Musa CAD: Save, restore or list dimension styles at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -DIMSTYLE command in Musa CAD saves, restores and lists dimension styles at the command line, with no window. How to save the current style under a new name, switch styles, and print all the values of a style."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-DIMSTYLE"
-tableOfContents: false
 ---
+
+-DIMSTYLE works with dimension styles at the command line. It is the form of [DIMSTYLE](/reference/commands/dimstyle/) for scripts, or for when you would rather type than use the Dimension Style Manager. You can save the current style under a new name, make another style current, and list the settings of a style.
+
+## How it works
+
+Type `-DIMSTYLE` and press <kbd>Enter</kbd>. Musa CAD says which style is current and asks what to do.
+
+```musacad
+Command: -DIMSTYLE
+Current dimension style: Standard
+Enter a dimension style option [Save/Restore/STatus/?] <Restore>: S
+Enter name for new dimension style or [?]: Mechanical
+"Mechanical" is now the current dimension style.
+```
+
+To make a style with its own values, save a copy first. Then set the values with the dimension variables. They change the current style, and the copy is now the current one, so Standard stays as it is.
+
+```musacad
+Command: DIMTXT
+Enter new value for DIMTXT <2.5000>: 4
+DIMTXT set in "Mechanical".
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Restore** (`R`) or <kbd>Enter</kbd> | Makes a style current. Asks `Enter a dimension style name or [?] <Standard>:` with the current style as the default. A name that does not exist says `Dimension style "Nope" not found.` and asks again. <kbd>Enter</kbd> leaves the current style. |
+| **Save** (`S`) | Copies the current style under a new name, and makes the new style current. Asks `Enter name for new dimension style or [?]:`. |
+| **STatus** (`ST`) | Lists every setting of the current style, one per line. |
+| **?** | Lists the names of all the dimension styles, as `Named dimension styles: Standard Mechanical`. At the **Restore** and **Save** questions, `?` does the same. |
+
+Anything else at the first prompt says `Enter Save, Restore, STatus or ?.` and asks again.
+
+### Save a style that exists
+
+If the name is already used, Musa CAD asks `That name is already in use, redefine it? [Yes/No] <N>:`. Type `Y` to replace that style with a copy of the current one, and make it current. Anything else, or <kbd>Enter</kbd>, leaves it as it was, and Musa CAD says `Dimension style "Mechanical" left as it was.` A name of nothing says `Enter a name for the new dimension style.`
+
+### Status
+
+`ST` shows the name of the current style, and then each setting with its value and what it means.
+
+```musacad
+Command: -DIMSTYLE
+Current dimension style: Standard
+Enter a dimension style option [Save/Restore/STatus/?] <Restore>: ST
+DIMSTYLE  Standard  Current dimension style
+DIMTXT    2.5000    Text height
+DIMASZ    2.5000    Arrow size
+DIMBLK    0         Arrowhead: 0 filled, 1 tick, 2 open, 3 dot
+DIMDEC    2         Decimal places
+...
+```
+
+The list goes on through the rest of the dimension variables. The table in [DIMSTYLE](/reference/commands/dimstyle/#related-system-variables) names them and says what each sets.
+
+## Good to know
+
+- A dimension variable typed at the command line, such as `DIMTXT`, changes the current style. Musa CAD says `DIMTXT set in "Standard".` with the name of that style.
+- **Restore** makes the style current. New dimensions are drawn in it.
+- The dimension styles are saved with the drawing.
+- To give a few dimensions their own settings, use [DIMOVERRIDE](/reference/commands/dimoverride/).
+- To move styles to another drawing, use [DIMEX](/reference/commands/dimex/) and [DIMIM](/reference/commands/dimim/).
+- The window has more: rename, delete and the full style editor. See [DIMSTYLE](/reference/commands/dimstyle/).
+
+## Compared with AutoCAD
+
+The options **Save**, **Restore**, **STatus** and **?** are the same as AutoCAD's. Musa CAD has no **Variable** or **Apply** option. A dimension variable typed on the command line changes the style itself, and AutoCAD makes it an override of the style.
+
+## Next
+
+- Use the Dimension Style Manager with [DIMSTYLE](/reference/commands/dimstyle/).
+- Give single dimensions their own settings with [DIMOVERRIDE](/reference/commands/dimoverride/).
+- Carry styles to another drawing with [DIMEX](/reference/commands/dimex/).

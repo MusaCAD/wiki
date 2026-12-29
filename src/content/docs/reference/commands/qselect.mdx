@@ -1,15 +1,86 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "QSELECT"
-description: "The QSELECT command in Musa CAD: Select by object type and property (the Quick Select dialog). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The QSELECT command in Musa CAD opens the Quick Select window to select objects by type and property: every circle on one layer, all text that contains a word, every line longer than a given length."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "QSELECT"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import qselectWindow from '../../../../assets/screenshots/qselect-window.png';
+
+QSELECT selects objects by what they are and what they are like, without clicking. Use it to select every circle of radius 5, all the text on one layer, or all the block references of one block. It opens a window where you fill in the rule.
+
+## How it works
+
+Type `QSELECT` and press <kbd>Enter</kbd>, or right-click in the drawing and choose **Quick Select…**. A window called **Quick Select** opens. Set a rule, then press **OK**. The objects that match are selected and the window closes.
+
+<Screenshot src={qselectWindow} alt="The Quick Select window with Apply to: Entire drawing, Object type: Multiple, Properties: none, Operator: = Equals and an empty Value. Under How to apply, Include in new selection set is chosen, and Exclude from new selection set is the other choice. An Append to current selection set box, then OK and Cancel." caption="The Quick Select window." capturedWith="0.12.0" />
+
+The window has these parts, from top to bottom:
+
+| Part | What it does |
+|---|---|
+| **Apply to:** | **Entire drawing**, or **Current selection** to search only among the objects already selected. The second choice is only available when something is selected. |
+| **Object type:** | **Multiple** for any kind of object, or one kind: Line, Polyline, Circle, Arc, Ellipse, Spline, Text, MText, Dimension, Leader, Multileader, Block Reference, Hatch, Wipeout, Table, Image, Point or Construction Line. |
+| **Properties:** | The property the rule looks at. See below. With **(none: the object type alone)** the rule is only the object type. |
+| **Operator:** | `= Equals`, `<> Not Equal`, `> Greater than`, `< Less than` or `* Wildcard Match`. |
+| **Value:** | What to compare with. You can type it, or choose one from the list. |
+| **How to apply:** | **Include in new selection set** selects the objects that match. **Exclude from new selection set** selects the objects that do not match. |
+| **Append to current selection set** | Adds to what is already selected. Without it, the result replaces the selection. |
+
+When it is done, Musa CAD prints how many it found and how many are selected now, for example `4 found, 4 total.`
+
+## Properties
+
+| Property | What is compared | Value to give |
+|---|---|---|
+| **Color** | The object's own colour. | `ByLayer`, or three numbers for red, green and blue, such as `255,0,0`. |
+| **Layer** | The layer name. | A layer name. |
+| **Linetype** | The linetype name, also when the object takes it from its layer. | A linetype name, such as `Dashed`. |
+| **Lineweight** | The lineweight, also when it comes from the layer. | A number in hundredths of a millimetre: `25` is 0.25 mm. |
+| **Linetype scale** | The object's own linetype scale. | A number. |
+| **Radius** | Circles and arcs only. | A number. |
+| **Length** | The length of lines, arcs, polylines and similar open or closed outlines. Not circles, text, blocks, hatches or points. | A number. |
+| **Contents** | The text of Text and MText. | Any text. |
+| **Block name** | The block of a block reference. | A block name. |
+| **Height** | The height of Text and MText. | A number. |
+| **Area** | Circles, polylines, ellipses and splines. | A number. |
+
+An object that does not have the property you chose, such as a line when you ask for a radius, never matches.
+
+For the text properties (colour, layer, linetype, contents and block name), `=` and `<>` ignore capital letters. `* Wildcard Match` takes `*` for any run of characters and `?` for any one character, so `WALL*` matches `Wall`, `WALLS` and `Wall-2`. `>` and `<` are for the number properties.
+
+## Example
+
+To select all the circles with a radius larger than 5, choose **Entire drawing**, **Object type:** Circle, **Properties:** Radius, **Operator:** `> Greater than`, **Value:** 5, then **OK**. A circle of radius exactly 5 is not selected.
+
+```musacad
+Command: QSELECT
+3 found, 3 total.
+```
+
+Now the three circles are selected. Start [MOVE](/reference/commands/move/) or [PROPERTIES](/reference/commands/properties/) and they are used.
+
+## Good to know
+
+- Objects on a layer that is off, frozen or locked, and hidden objects, are never selected.
+- With **Include** and **Properties: (none: the object type alone)**, QSELECT selects all objects of one type. With **Exclude**, it selects all the others.
+- QSELECT looks at one property. To combine several conditions, use [FILTER](/reference/commands/filter/): its window has the same fields and an **Add to List** button, and an object must meet every condition.
+- To select the objects that are like one you already selected, [SELECTSIMILAR](/reference/commands/selectsimilar/) is quicker.
+- QSELECT does not change the drawing, so it is not an undo step.
+
+## Compared with AutoCAD
+
+The window follows the Quick Select window of AutoCAD, with the same fields in the same order. In Musa CAD the list of properties is the same for every object type, and an object without the property simply does not match.
+
+## Next
+
+- Select every object like the selected ones with [SELECTSIMILAR](/reference/commands/selectsimilar/).
+- Combine several conditions with [FILTER](/reference/commands/filter/).
+- Pick objects by hand with [SELECT](/reference/commands/select/).

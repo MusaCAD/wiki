@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-TABLE"
-description: "The -TABLE command in Musa CAD: Insert a table, asking its columns, rows and place on the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -TABLE command in Musa CAD inserts a table of rows and columns by asking for the number of columns, data rows, column width, row height and table style at the command line, without the Insert Table window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-TABLE"
-tableOfContents: false
 ---
+
+-TABLE inserts a table by asking its questions at the command line. It makes the same table as [TABLE](/reference/commands/table/), which uses a window instead. Use it in a script file, or when you prefer to type.
+
+## How it works
+
+Type `-TABLE` and press <kbd>Enter</kbd>. Musa CAD shows the current settings, then asks how many columns and data rows. Click the top left corner of the table.
+
+```musacad
+Command: -TABLE
+Current table style: Standard  Cell width: 63.5000  Cell height: 1 line(s)
+Enter number of columns or [Auto] <5>: 4
+Enter number of data rows or [Auto] <1>: 3
+Specify insertion point or [Style/Width/Height]: W
+Specify column width <63.5000>: 30
+Specify insertion point or [Style/Width/Height]: (click a point)
+Table placed. Double-click a cell to edit it.
+```
+
+The table has a title row and a header row above the data rows, so 3 data rows make 5 rows in all. Every cell is empty. Double-click a cell to type in it, or use [TABLEEDIT](/reference/commands/tableedit/).
+
+See the picture on the [TABLE](/reference/commands/table/) page.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A number of columns | A whole number from 1 to 500. Anything else says `Requires a whole number from 1 to 500.` |
+| A number of data rows | The same range. The title and header rows are added to it. |
+| **Auto** (`A`) | At the columns prompt: asks `Specify first corner:` and `Specify second corner:`. The table fills that window. The number of columns comes from the window's width, and the number of data rows from its height. At the rows prompt: the same, but only the number of data rows comes from the height. |
+| **Style** (`S`) | Asks `Enter a table style name or [?] <Standard>:`. `?` lists the styles, as `Table styles: Standard`. A name that does not exist says `Cannot find table style "NAME".` |
+| **Width** (`W`) | Asks `Specify column width <63.5000>:`. The width of every column. |
+| **Height** (`H`) | Asks `Specify row height in lines <1>:`. How many lines of text tall each row is. |
+
+The three options at the last prompt can come in any order, and the prompt comes back after each. The point you click ends the command. The table hangs from that point, which is its top left corner.
+
+## Good to know
+
+- A line is 9 units tall in the Standard style. It scales with the style's data text height.
+- The title is five units of text, the header 3.5 and the data 2.5 in the Standard style. Change them in [TABLESTYLE](/reference/commands/tablestyle/).
+- The settings are asked again each time you start -TABLE. They start from 5 columns, 1 data row, a width of 63.5 and 1 line.
+- A table from a data link comes from the Insert Table window of [TABLE](/reference/commands/table/), not from -TABLE.
+- Placing a table is one undo step.
+
+## Next
+
+- Use the window with [TABLE](/reference/commands/table/).
+- Type into cells with [TABLEEDIT](/reference/commands/tableedit/).
+- Count objects into a table with [-DATAEXTRACTION](/reference/commands/dash-dataextraction/).

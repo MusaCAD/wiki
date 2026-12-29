@@ -1,15 +1,67 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DELAY"
-description: "The DELAY command in Musa CAD: Pause a script, for a number of milliseconds. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DELAY command in Musa CAD pauses a script for a number of milliseconds, so you can watch a drawing being made step by step. How to use it in a .scr file, the limits, and a worked example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DELAY"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DELAY makes a [script](/reference/commands/script/) wait. The number you give is a time in milliseconds, where 1000 is one second. Use it when you run a script in the window and want to see each step appear, for example when you show a drawing being built to someone.
+
+## How it works
+
+DELAY goes inside a script. Put it on a line of its own, or on the same line as its number:
+
+```musacad
+Command: DELAY
+Enter delay time (in milliseconds): 1000
+```
+
+In a script file, `DELAY 1000` does the same. Here is a complete script that draws a flange in three steps, with one second between them:
+
+```text
+; flange.scr - draws a flange in three steps, with a pause after each
+CIRCLE 0,0 40
+DELAY 1000
+CIRCLE 0,0 12
+DELAY 1000
+CIRCLE 28,0 4
+DELAY 1000
+-ARRAY
+28,4
+
+P
+0,0
+6
+360
+Y
+TEXT -13,50 6 0 FLANGE
+
+```
+
+Run it with `SCRIPT` and the outline appears, then the hub a second later, then the hole, then the other five holes, which come from [-ARRAY](/reference/commands/dash-array/).
+
+<Figure id="cmd-delay" alt="A flange: a large outer circle, a smaller circle in the middle for the hub, six small holes spaced evenly round it, and the title FLANGE above." caption="The result of flange.scr. The pauses cannot be seen on paper, but the drawing is the same." />
+
+## Good to know
+
+- The time is a whole number from 0 to 32767. That is about 33 seconds at most. For a longer pause, put several DELAY lines one after another. A value outside that range, a decimal or text says `Requires an integer between 0 and 32767.` and stops the script.
+- `DELAY 0` does not wait.
+- Without a window, `musacad --script` waits too. A script with `DELAY 32767` takes about 33 seconds to finish. Leave DELAY out of scripts you run unattended unless you need the pause.
+
+## Compared with AutoCAD
+
+The prompt and the limit of 32767 milliseconds are the same as in AutoCAD.
+
+## Next
+
+- Run the script with [SCRIPT](/reference/commands/script/).
+- Stop with <kbd>Esc</kbd> and go on later with [RESUME](/reference/commands/resume/).
+- Set variables between the steps with [SETVAR](/reference/commands/setvar/).

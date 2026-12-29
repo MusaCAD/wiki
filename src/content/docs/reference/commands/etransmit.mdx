@@ -1,15 +1,81 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ETRANSMIT"
-description: "The ETRANSMIT command in Musa CAD: Pack the drawing with every file it uses into a folder or a ZIP file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ETRANSMIT command in Musa CAD packs a drawing with its external references, images, data link files and fonts into one ZIP file or folder, ready to send. What the window lists and what each option does."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ETRANSMIT"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import etransmitWindow from '../../../../assets/screenshots/etransmit-window.png';
+
+ETRANSMIT packs a drawing together with every file it needs: its external references, images and data link files, and, if you ask, the fonts. Use it before you email a drawing or hand it to a client, so that nothing is missing when it opens on another computer.
+
+## How it works
+
+Type `ETRANSMIT` and press <kbd>Enter</kbd>. ETRANSMIT packs the drawing as it is saved on disk. If the drawing has unsaved changes, or no name yet, Musa CAD asks **The drawing is packed as it is saved. Save it now?** Click **Save**, or **Cancel** to stop.
+
+<Screenshot src={etransmitWindow} alt="The eTransmit window. A table with the columns File, Type, Used by and Location lists demo.musa, a Drawing, at /home/you/Drawings/demo.musa. Under it: 1 file(s), none missing. Three boxes: Bind the references, Add a DXF copy of the drawing (AutoCAD 2000) and Include the font files. Buttons Save as ZIP..., Save to Folder... and Close." caption="The eTransmit window lists every file the drawing needs." capturedWith="0.12.0" />
+
+The **eTransmit** window lists every file in the package:
+
+| Column | Meaning |
+|---|---|
+| **File** | The file's name. |
+| **Type** | **Drawing**, **Reference**, **Image**, **Font** or **Data link**. |
+| **Used by** | Which file uses it. |
+| **Location** | Where it is now. A file that cannot be found says `Missing:` and the path it was looked for at, in red. |
+
+Under the list, Musa CAD says how many files there are and how many are missing. A missing file cannot be packed.
+
+Choose how to pack it with these options:
+
+| Option | What it does |
+|---|---|
+| **Bind the references: make them part of the drawing** | Puts the external references into the packed drawing, so it needs no other file. |
+| **Add a DXF copy of the drawing** | Adds a DXF file, in the AutoCAD version you pick, from R12 to 2018. |
+| **Include the font files** | Packs the fonts the texts use. Fonts that are not installed, or whose license does not allow passing them on, are left out, and the window says which. |
+
+Then click **Save as ZIP…** and choose a name, or **Save to Folder…** and choose a folder. For a folder, Musa CAD makes a new folder in it with the drawing's name.
+
+```musacad
+Command: ETRANSMIT
+(choose the options, click Save as ZIP…, and give a name)
+3 files packed into /home/you/send/plan.zip.
+```
+
+Your own files are not touched. In the copies, paths are changed so that everything opens from the new place. The package also has a text file, named after the drawing with `-files.txt`, that lists what is in it, and the fonts used.
+
+Musa CAD remembers your options for next time.
+
+## In a script
+
+In a script, ETRANSMIT packs with the plain options, and asks:
+
+```musacad
+Command: ETRANSMIT
+Enter name of ZIP file, or of a folder <same name as the drawing, .zip>: /home/you/send/plan.zip
+```
+
+A name that ends in `.zip` makes a ZIP file. Any other name makes a folder. An empty answer makes a ZIP file beside the drawing. The drawing must be saved and have no unsaved changes: otherwise a script says `save the drawing first: ETRANSMIT packs the saved file.`
+
+## Good to know
+
+- A folder that already holds a file with the same name is refused: `plan.musa is already in that folder.`
+- If the drawing's own files are in the folder you chose, Musa CAD says so and asks you to choose another one, so that it never writes over an original.
+- A ZIP file is limited in size. Past the limit, Musa CAD says `The files are too large for one ZIP file: choose a folder.`
+
+## Compared with AutoCAD
+
+The idea is the same as AutoCAD's eTransmit. Musa CAD has no transmittal setups to save; the window remembers the last options. It does not make an email.
+
+## Next
+
+- Attach references with [XREF](/reference/commands/xref/).
+- Write a DXF alone with [EXPORT](/reference/commands/export/).
+- Save the drawing with [QSAVE](/reference/commands/qsave/).

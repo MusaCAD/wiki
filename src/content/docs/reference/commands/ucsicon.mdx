@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UCSICON"
-description: "The UCSICON command in Musa CAD: Show or hide the UCS icon, at the origin or in the lower-left corner. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UCSICON command in Musa CAD shows or hides the UCS icon, the small pair of X and Y arrows that shows which way the coordinate system points, and puts it at the origin or in the lower-left corner."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UCSICON"
-tableOfContents: false
 ---
+
+UCSICON shows or hides the **UCS icon** and chooses where it sits. The icon is a pair of arrows that shows which way X and Y point in the coordinate system you are drawing in. It helps most when you have turned the system with [UCS](/reference/commands/ucs/).
+
+## How it works
+
+Type `UCSICON` and press <kbd>Enter</kbd>, then an option.
+
+```musacad
+Command: UCSICON
+Enter an option [ON/OFF/All/Noorigin/ORigin] <ON>: OFF
+```
+
+The icon starts on, at the origin.
+
+## What the icon shows
+
+The X arrow is red and the Y arrow is green. When the coordinate system is the world system, the icon has a small square at the corner where the arrows meet. When you turn the system with UCS, the icon turns with it. On a layout sheet, the icon is a small triangle instead.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **ON** | Shows the icon. |
+| **OFF** | Hides the icon. |
+| **All** (`A`) | Applies the change to every viewport. There is one icon setting for the whole window, so it makes no difference today. The options are asked again without **All**. |
+| **Noorigin** (`N`) | Keeps the icon in the lower-left corner of the drawing area. |
+| **ORigin** (`OR`) | Puts the icon at the origin of the UCS when the whole icon fits on screen. Otherwise it sits in the lower-left corner. |
+
+Press <kbd>Enter</kbd> to leave things as they are. A word it does not know says `Invalid option keyword.` and asks again.
+
+## Good to know
+
+- You can also turn the icon on and off with **UCS Icon** in the **Viewport Tools** panel of the **View** tab.
+- UCSICON changes how things look, not the drawing. It is not saved with the drawing.
+- Musa CAD starts with the icon on, at the origin, every time you open it.
+
+## Next
+
+- Move and turn the coordinate system with [UCS](/reference/commands/ucs/).
+- Read about the rest of the window in [A tour of the interface](/get-started/interface-tour/).

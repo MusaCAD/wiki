@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SELECTSIMILAR"
-description: "The SELECTSIMILAR command in Musa CAD: Select every object of the same kind and properties as the selected ones (SELECTSIMILARMODE). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SELECTSIMILAR command in Musa CAD selects every object of the same kind and properties as the objects you have selected, for example all the lines on one layer or all the references of one block."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SELECTSIMILAR"
-tableOfContents: false
 ---
+
+SELECTSIMILAR finds objects that are like the ones you chose. Pick one wall line, run SELECTSIMILAR, and every other line on the wall layer is selected too. Use it to change one kind of object everywhere in one go.
+
+## How it works
+
+Select one or more objects, then type `SELECTSIMILAR` and press <kbd>Enter</kbd>. Without a selection, Musa CAD asks for objects first.
+
+```musacad
+Command: SELECTSIMILAR
+Select objects: (click a wall line)
+1 found.
+Select objects: ↵
+12 found, 13 total.
+```
+
+The result is the objects you chose plus all the similar ones. `12 found` is how many new objects were added. `13 total` is the whole selection.
+
+You can also right-click in the drawing and choose **Select Similar**.
+
+## What similar means
+
+The objects must be the same kind. A line is only matched with lines, a circle with circles, text with text. A wipeout is only matched with wipeouts. Beyond that, the system variable [SELECTSIMILARMODE](/reference/system-variables/selectsimilarmode/) says which properties must also be the same: colour, layer, linetype, linetype scale, lineweight, style, and the block of a block reference. The starting value makes objects similar when they are on the same layer, and for block references when they are of the same block.
+
+If you chose several objects, an object is picked when it is similar to any one of them.
+
+## Good to know
+
+- Objects that cannot be selected, such as those on a layer that is off, frozen or locked, and hidden objects, are not added.
+- If nothing is selected and you press <kbd>Enter</kbd> at the first prompt, Musa CAD says nothing and the command ends.
+- SELECTSIMILAR only selects. It does not change the drawing, so it is not an undo step.
+- To select by a rule you write, such as "all circles larger than 5", use [QSELECT](/reference/commands/qselect/).
+
+## Compared with AutoCAD
+
+The command and the SELECTSIMILARMODE variable are the same idea as AutoCAD's. Bit `32`, for plot style, is accepted in 0.12.0 but does nothing.
+
+## Next
+
+- Choose what similar means with [SELECTSIMILARMODE](/reference/system-variables/selectsimilarmode/).
+- Select by a rule with [QSELECT](/reference/commands/qselect/).
+- Select objects by hand with [SELECT](/reference/commands/select/).

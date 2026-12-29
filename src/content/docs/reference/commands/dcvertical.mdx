@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DCVERTICAL"
-description: "The DCVERTICAL command in Musa CAD: Drive the vertical distance between two points. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DCVERTICAL command in Musa CAD drives the vertical distance between two points with a dimension. Type a number or an expression and the objects change to match."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DCVERTICAL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DCVERTICAL fixes the up-and-down distance between two points, whatever their position across. Use it for a height.
+
+## How it works
+
+Type `DCVERTICAL` and press <kbd>Enter</kbd>. Click near the two points, click where the dimension goes, and type the value.
+
+```musacad
+Command: DCVERTICAL
+Specify first constraint point or [Object] <Object>: (click near the start of the line)
+Specify second constraint point: (click near the end of the line)
+Specify dimension line location: (click to the right of the line)
+Enter value, expression or name=value <as measured>: 50
+```
+
+The second point moves up or down until the two are 50 apart in height.
+<Figure id="cmd-dcvertical" alt="On the left, a sloping line labelled Before: 30 high. On the right, a taller blue line with a vertical dimension reading d1=50.00 at its right, labelled After DCVERTICAL, 50." caption="Only the vertical distance changes." />
+
+## Points or an object
+
+The first prompt is `Specify first constraint point or [Object] <Object>:`. Press <kbd>Enter</kbd> to pick an object instead. Click near a point on an object, and Musa CAD takes the closest of its points: the ends and middle of a line, the centre of a circle, the ends and centre of an arc, the corners of a polyline. With **Object**, click a line to measure its two ends.
+
+## Good to know
+
+- The value is a number, a name with a value (`width=50`) or an expression (`width/2`). See [DIMCONSTRAINT](/reference/commands/dimconstraint/) for the rules, the names (`d1`, `rad1`, `dia1`, `ang1`) and the error messages.
+- The dimension shows its name and value, such as `d1=50.00`. Its look follows the current dimension style ([DIMSTYLE](/reference/commands/dimstyle/)).
+- Change the value later in the [Parameters Manager](/reference/commands/parameters/), with [-PARAMETERS](/reference/commands/dash-parameters/), or by editing the dimension's text with [TEXTEDIT](/reference/commands/textedit/). The objects follow.
+- Erase the dimension to free the objects. A value of 0 or less is refused.
+- One command is one undo step: [U](/reference/commands/u/) removes the constraint and its dimension. Constraints are saved in `.musa` drawings.
+
+## Next
+
+- Choose any kind from one prompt with [DIMCONSTRAINT](/reference/commands/dimconstraint/).
+- Related: [DCHORIZONTAL](/reference/commands/dchorizontal/) and [DCLINEAR](/reference/commands/dclinear/).

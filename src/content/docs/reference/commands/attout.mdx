@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ATTOUT"
-description: "The ATTOUT command in Musa CAD: Write the attribute values of block references to a tab-separated file, for a spreadsheet. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ATTOUT command in Musa CAD writes the attribute values of the block references you select to a tab-separated text file, one row per block, so you can edit them in a spreadsheet. ATTIN reads the file back."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ATTOUT"
-tableOfContents: false
 ---
+
+ATTOUT copies the attribute values of many blocks into a text file. Each block reference is one row, and each attribute is one column. Use it to fill in or correct a long list of values, such as the room numbers on a floor plan, in a spreadsheet instead of one block at a time. [ATTIN](/reference/commands/attin/) puts the changed values back.
+
+## How it works
+
+Type `ATTOUT` and press <kbd>Enter</kbd>. Select the block references, press <kbd>Enter</kbd>, then choose where to save the file. If you selected the blocks before you typed the command, ATTOUT goes straight to the file.
+
+```musacad
+Command: ATTOUT
+Select objects: (select the blocks) ↵
+2 block references written to /home/user/rooms.txt.
+```
+
+The file is plain text. Open it in a spreadsheet and you will see one row for each block reference:
+
+| HANDLE | BLOCKNAME | PART | MAKER |
+|---|---|---|---|
+| '1:1 | TAG | P-117 | ACME |
+| '2:1 | TAG | P-204 | Bolt-Co |
+
+The columns are separated by tab characters, and the lines end with a carriage return and a line feed. Besides the first two columns, there is a column for each attribute tag found in the selected blocks. A cell that holds `<>` means that block has no attribute with that tag.
+
+## Good to know
+
+- Only block references that have attributes are written. Anything else in the selection is left out. If none is left, Musa CAD says `No block references with attributes selected.`
+- A tab or a line break inside a value is written as a space.
+- If the file cannot be written, Musa CAD says `ATTOUT: could not write` and the path.
+- If a window for choosing the file cannot open, Musa CAD asks `Enter file name:` at the command line.
+- The first column names the block reference by a number that Musa CAD keeps only while the drawing is open and the block is unchanged. See [ATTIN](/reference/commands/attin/) for what that means for you.
+
+## Next
+
+- Read the edited file back with [ATTIN](/reference/commands/attin/).
+- Change one block's values with [ATTEDIT](/reference/commands/attedit/) or [EATTEDIT](/reference/commands/eattedit/).
+- Change one attribute on every copy of a block with [GATTE](/reference/commands/gatte/).

@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FIND"
-description: "The FIND command in Musa CAD: Find text in the drawing and replace it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The FIND command in Musa CAD finds words in the text of a drawing and can replace them. It searches text, multiline text, leaders, table cells, block attributes and dimension text, in the whole drawing or in the objects you select."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "FIND"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import findWindow from '../../../../assets/screenshots/find-window.png';
+
+FIND looks for a word or phrase in all the text of the drawing and, if you want, replaces it with another. Use it to change a room name on every sheet, to correct a part number that is written in many places, or just to see which objects mention something.
+
+## How it works
+
+Type `FIND` and press <kbd>Enter</kbd>. The **Find and Replace** window opens. Type the text to look for in **Find what**, then click **Find**. Musa CAD selects the objects that have it.
+
+<Screenshot src={findWindow} alt="The Find and Replace window: the boxes Find what and Replace with, Find where Entire drawing, the boxes Match case and Find whole words only, a line that says it searches text, multiline text, leaders, table cells, block attributes and dimension text, and the buttons Find, Replace All and Close." caption="The Find and Replace window." capturedWith="0.12.0" />
+
+```musacad
+Command: FIND
+(the Find and Replace window opens; type "Door" in Find what, click Find)
+Found 3 matches in 2 objects; they are selected.
+```
+
+To replace, type the new text in **Replace with**, then click **Replace All**.
+
+```musacad
+Replaced 3 matches in 2 objects.
+```
+
+The window stays open while you work in the drawing, so you can look at the result, change the words and search again. Click **Close** when you are done.
+
+## The window
+
+| Part of the window | What it does |
+|---|---|
+| **Find what** | The text to look for. An empty box does nothing. |
+| **Replace with** | The new text. It is put in exactly as you type it. |
+| **Find where** | **Entire drawing** or **Current selection**. It starts on Current selection when objects were selected before you opened it. |
+| **Match case** | Off: `door` also finds `Door` and `DOOR`. On: the capitals must match. |
+| **Find whole words only** | Off: `door` also finds `doorway`. On: only the whole word. |
+| **Find** | Selects the objects that have the text. It changes nothing. |
+| **Replace All** | Replaces every match in one step. |
+
+If nothing matches, Musa CAD says `No matches found for "TEXT".`
+
+## What it searches
+
+FIND looks in single-line text, multiline text, leaders, multileaders, table cells, block attributes and dimension text that you changed by hand.
+
+- It searches the text as you see it, even where the text has bold, colours or other formatting in the middle of a word. Replacing keeps the fonts and formatting.
+- It finds the values of block attributes, including values that a block reference takes from the block's definition.
+- It does not search the value a field shows, or the measurement that Musa CAD makes for a dimension. It keeps field expressions and the measurement mark in dimension text when it replaces other words in the same text.
+- A match does not run across the line of a stacked fraction.
+
+## Good to know
+
+- Replace All is one undo step. [U](/reference/commands/u/) takes all the replacements back at once.
+- Objects on locked layers are left alone, in the search too.
+- The results are written at the command line, so keep it in view.
+- FIND works in a window. A script file cannot answer it: Musa CAD stops with `"Find and Replace" is a window, and there is none here.`
+- To change the case of text use [TCASE](/reference/commands/tcase/). To change some words by hand use [TEXTEDIT](/reference/commands/textedit/).
+
+## Next
+
+- Check the spelling of the same text with [SPELL](/reference/commands/spell/).
+- Number a set of labels with [TCOUNT](/reference/commands/tcount/).
+- Edit one text with [TEXTEDIT](/reference/commands/textedit/).

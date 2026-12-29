@@ -1,15 +1,67 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ISODRAFT"
-description: "The ISODRAFT command in Musa CAD: Isometric drafting on, in a plane (Left, Top, Right), or off (Orthographic). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ISODRAFT command in Musa CAD turns isometric drafting on in the Left, Top or Right plane, or off. The snap, grid, crosshair and ORTHO then follow the isometric axes, for drawing a flat picture of a 3D object."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ISODRAFT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ISODRAFT turns **isometric drafting** on or off. An isometric drawing is a flat picture of a 3D object, with its three directions drawn at 30, 90 and 150 degrees. With isometric drafting on, the cursor, the snap and the grid follow those directions, so you can draw boxes and other parts the way they look in an isometric view.
+
+## How it works
+
+Type `ISODRAFT` and press <kbd>Enter</kbd>. Choose the plane to draw in.
+
+```musacad
+Command: ISODRAFT
+Enter isometric drafting option [Orthographic/isoplane Left/isoplane Top/isoplane Right] <Left>: T
+Current isoplane: Top
+```
+
+A box has three visible faces, and you draw on one at a time. The **isoplane** is the face you are on:
+
+| Plane | Its two axes | Faces |
+|---|---|---|
+| **Left** | 90 and 150 degrees | The left side |
+| **Top** | 30 and 150 degrees | The top |
+| **Right** | 90 and 30 degrees | The right side |
+
+Press <kbd>F5</kbd> or <kbd>Ctrl</kbd>+<kbd>E</kbd> to go to the next plane while you draw, or use [ISOPLANE](/reference/commands/isoplane/).
+
+<Figure id="cmd-isodraft" alt="An isometric box drawn with black lines, showing its top, left and right faces. A blue isometric circle, which looks like a tilted ellipse, is drawn on each face: one on the top, one on the left and one on the right." caption="A box with an isocircle in each plane. The circles look like ellipses because they lie on the sloping faces." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **isoplane Left**, **isoplane Top**, **isoplane Right** (`L`, `T`, `R`) | Turns isometric drafting on, in that plane. Musa CAD says `Current isoplane: Top`. |
+| **Orthographic** (`O`) | Turns isometric drafting off. Musa CAD says `Isometric drafting off.` |
+| <kbd>Enter</kbd> | With isometric drafting off, turns it on in the plane you used last. With it on, turns it off. |
+
+The default in the brackets shows what <kbd>Enter</kbd> does: the plane when it is off, or `Orthographic` when it is on. The first plane in a new session is **Left**. Anything else says `Invalid option keyword.`
+
+## What follows the isometric axes
+
+- The **snap** falls on the isometric lattice. See [SNAP](/reference/commands/snap/).
+- The **grid** and the **crosshair** follow the 30, 90 and 150 degree axes.
+- **ORTHO** keeps the cursor to the two axes of the current plane.
+- [ELLIPSE](/reference/commands/ellipse/) gets an **Isocircle** option. It asks `Specify center of isocircle:` and `Specify radius of isocircle or [Diameter]:`. The circle is drawn as an ellipse that fits the current plane. Without isometric drafting, ELLIPSE says `Isocircle needs isometric drafting: ISODRAFT, or SNAP Style Isometric.`
+
+## Good to know
+
+- The **ISO** button on the status bar turns isometric drafting on and off. Its arrow opens a menu to choose the plane.
+- `SNAP Style Isometric` turns it on too and also sets the spacing.
+- The setting is not saved with the drawing.
+
+## Next
+
+- Change the plane with [ISOPLANE](/reference/commands/isoplane/).
+- Set the snap spacing with [SNAP](/reference/commands/snap/).
+- Draw an isocircle with [ELLIPSE](/reference/commands/ellipse/).

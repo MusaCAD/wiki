@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HIDEOBJECTS"
-description: "The HIDEOBJECTS command in Musa CAD: Hide the selected objects until UNISOLATEOBJECTS. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The HIDEOBJECTS command in Musa CAD hides the selected objects from the drawing, so they are not drawn or pickable, until you run UNISOLATEOBJECTS to show them again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "HIDEOBJECTS"
-tableOfContents: false
 ---
+
+HIDEOBJECTS hides the objects you select. Use it to get something out of the way while you work, such as a dimension layer on a crowded detail, and bring it back later.
+
+## How it works
+
+Select the objects to hide. Type `HIDEOBJECTS` and press <kbd>Enter</kbd>. If nothing is selected, Musa CAD asks for objects first.
+
+```musacad
+Command: HIDEOBJECTS
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+1 object(s) hidden. UNISOLATEOBJECTS shows them again.
+```
+
+The circle is gone from the screen, and the selection is cleared. Type [UNISOLATEOBJECTS](/reference/commands/unisolateobjects/) to bring it back.
+
+You can also right-click and choose **Isolate**, then **Hide Objects**.
+
+## Good to know
+
+- Hidden objects are not drawn, they cannot be selected, and they are not plotted.
+- Only objects in the space you are in are hidden.
+- The objects stay on their layers. This is not the same as turning a layer off.
+- The hidden state is saved with the drawing.
+- Hiding is not an undo step. [U](/reference/commands/u/) does not bring hidden objects back. Use UNISOLATEOBJECTS.
+- Objects that are already hidden stay hidden. Run HIDEOBJECTS more than once and UNISOLATEOBJECTS shows all of them together.
+
+## Compared with AutoCAD
+
+The three commands have AutoCAD's names.
+
+## Next
+
+- Show the hidden objects with [UNISOLATEOBJECTS](/reference/commands/unisolateobjects/).
+- Hide everything except a selection with [ISOLATEOBJECTS](/reference/commands/isolateobjects/).
+- Select objects by a rule with [QSELECT](/reference/commands/qselect/).

@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-BEDIT"
-description: "The -BEDIT command in Musa CAD: Open the Block Editor on the block named at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -BEDIT command in Musa CAD opens the Block Editor on a block whose name you type at the command line, without the Edit Block Definition window. List the blocks with ? and see the messages for a missing block or an xref."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-BEDIT"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import beditWindow from '../../../../assets/screenshots/bedit-window.png';
+
+-BEDIT is [BEDIT](/reference/commands/bedit/) at the command line. You type the name of the block instead of choosing it in the **Edit Block Definition** window. Use it in a script, or when you know the name.
+
+## How it works
+
+Type `-BEDIT` and press <kbd>Enter</kbd>. Give the name of a block.
+
+<Screenshot src={beditWindow} alt="The Edit Block Definition window: Block to edit, with the block TAG chosen in a list, and OK and Cancel." caption="The window BEDIT opens to choose the block." capturedWith="0.12.0" />
+
+```musacad
+Command: -BEDIT
+Enter block name or [?]: BOX
+Block Editor: "BOX" is open. BCLOSE saves or discards it; BSAVE saves it.
+```
+
+The block opens alone. The other objects of the drawing are hidden while it is open. Edit the block with any command, then use [BSAVE](/reference/commands/bsave/) to keep the changes, or [BCLOSE](/reference/commands/bclose/) to leave. BCLOSE asks whether to save.
+
+The name is matched without regard to case.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `?` | Lists the blocks, such as `BOX, bracket`, and asks again. With none, it says `No blocks in this drawing.` |
+| A block name | Opens that block. |
+| <kbd>Enter</kbd> | Ends the command. |
+
+## Messages
+
+| Message | When |
+|---|---|
+| `Block "NOPE" not found.` | The drawing has no block of that name. |
+| `"plate" is an xref: edit its drawing, then XREF Reload.` | The block is an xref. Edit its own file instead, then reload it with [XREF](/reference/commands/xref/). |
+| `A reference is being edited: REFCLOSE it first.` | A [REFEDIT](/reference/commands/refedit/) is open. |
+
+## Good to know
+
+- The **Edit Block Definition** window is what BEDIT opens. It asks you to choose from the blocks of the drawing, under `Block to edit:`. If the drawing has no blocks, it says `The drawing has no blocks.`
+- Blocks with names that start with `*` are made by Musa CAD for copies of dynamic blocks. The window does not list them.
+- Once a block is open, the commands for parameters and states work: [BPARAMETER](/reference/commands/bparameter/), [BACTION](/reference/commands/baction/), [BVSTATE](/reference/commands/bvstate/).
+
+## Next
+
+- The window form is [BEDIT](/reference/commands/bedit/).
+- Save with [BSAVE](/reference/commands/bsave/).
+- Close the editor with [BCLOSE](/reference/commands/bclose/).

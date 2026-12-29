@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VPORTS"
-description: "The VPORTS (-VPORTS, VIEWPORTS) command in Musa CAD: Tiled model-space viewports: split the current one in 2, 3 or 4; SIngle; Join; Save, Restore, Delete and ? for named configurations. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VPORTS command in Musa CAD splits the model space window into tiled viewports, such as two or four views of the same drawing at different zooms. Single, Join, and named configurations."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VPORTS"
-tableOfContents: false
 ---
+
+VPORTS splits the drawing window into **tiled viewports**: several views of the same drawing, side by side. Each tile has its own zoom and pan. Use it to work on a detail in one tile while another shows the whole drawing.
+
+The tiles are for working on screen. They are not the viewports of a layout. Those are made with [MVIEW](/reference/commands/mview/) and are what you plot.
+
+## How it works
+
+Type `VPORTS` and press <kbd>Enter</kbd>. Choose how many tiles you want, then how to arrange them.
+
+```musacad
+Command: VPORTS
+Enter an option [Save/Restore/Delete/Join/SIngle/?/2/3/4] <3>: 2
+Enter a configuration option [Horizontal/Vertical] <Vertical>: ↵
+2 tiled viewports.
+```
+
+The split is made in the current tile, so you can split again to make more tiles. Click a tile to make it current. A bright blue border shows the current tile, and the others have a grey one. The click only chooses the tile. It does not pick an object, and a command that is running carries on in the tile you click.
+
+Every tile shows the same drawing. A selection or an edit in one shows in all of them. Each tile pans and zooms on its own, and the mouse wheel zooms the tile under the cursor.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **2** | Asks `Enter a configuration option [Horizontal/Vertical] <Vertical>:`. **Vertical** puts two tiles side by side. **Horizontal** stacks them. |
+| **3** (the default) | Asks `Enter a configuration option [Horizontal/Vertical/Above/Below/Left/Right] <Right>:`. **Right**: a large tile on the right and two stacked on the left. **Left**: the same the other way round. **Above**: a large tile above and two side by side below. **Below**: the opposite. **Vertical**: three columns. **Horizontal**: three rows. |
+| **4** | Four equal tiles. |
+| **SIngle** (`SI`) | One tile again, keeping the view of the current one. Says `Single viewport.` |
+| **Join** (`J`) | Joins two tiles that share a whole edge into one. See below. |
+| **Save** (`S`) | Asks `Enter name for new viewport configuration:` and saves the tiles as they are. |
+| **Restore** (`R`) | Asks `Enter name of viewport configuration to restore:`. |
+| **Delete** (`D`) | Asks `Enter name of viewport configuration to delete:`. |
+| `?` | Lists the saved configurations with the number of tiles: `Saved viewport configurations: duo (2).` The prompt comes back. |
+
+Each change says how many tiles there are now, such as `3 tiled viewports.` A name that is not saved says `No viewport configuration named "x".`
+
+## Joining
+
+**Join** asks `Select dominant viewport <current>:` and then `Select viewport to join:`. The dominant tile keeps its view. Press <kbd>Enter</kbd> at the first prompt to use the current tile. The two tiles must make a rectangle together, side by side with the same height or stacked with the same width. Otherwise Musa CAD says `The selected viewports do not form a rectangle.`
+
+At the prompts, give a point inside the tile as fractions of the window, from 0 to 1, with X going right and Y going up. For example, `0.2,0.8` is near the top left corner.
+
+## Other ways
+
+The **Model Viewports** panel of the **View** tab has a list of standard layouts. Choose one and it is applied to the whole window.
+
+## Good to know
+
+- VPORTS works in model space. On a layout sheet it says `VPORTS tiles the model-space window; a layout has MVIEW viewports instead.`
+- The tiles and the saved configurations are saved in the drawing.
+- `-VPORTS` and `VIEWPORTS` are the same command.
+
+## Compared with AutoCAD
+
+In AutoCAD, VPORTS opens a dialog. In Musa CAD it asks at the command line, and the **View** tab has the list of layouts.
+
+## Next
+
+- Zoom and pan in a tile with [ZOOM](/reference/commands/zoom/) and [PAN](/reference/commands/pan/).
+- Make the viewports of a sheet with [MVIEW](/reference/commands/mview/).
+- Read how model space and layouts fit together in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

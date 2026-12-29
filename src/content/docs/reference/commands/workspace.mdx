@@ -1,15 +1,78 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "WORKSPACE"
-description: "The WORKSPACE command in Musa CAD: Make a workspace current, or save, rename, delete or list them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The WORKSPACE command in Musa CAD makes a workspace current, or saves, renames, deletes or lists workspaces: saved layouts of the palettes, the ribbon and the Quick Access Toolbar. Options and messages."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "WORKSPACE"
-tableOfContents: false
 ---
+
+A workspace is a saved layout of the program's window: which palettes are open, how the ribbon is set up and which commands are on the Quick Access Toolbar. WORKSPACE switches between them and keeps them. Use it to have one layout for drawing and another for plotting.
+
+## How it works
+
+Type `WORKSPACE` and press <kbd>Enter</kbd>.
+
+```musacad
+Command: WORKSPACE
+Enter workspace option [setCurrent/SAveas/Rename/Delete/?] <setCurrent>: SA
+Enter name of workspace to save [?] <Drafting & Annotation>: Plotting
+```
+
+| Option | What it does |
+|---|---|
+| **setCurrent** (`C`, or <kbd>Enter</kbd>) | Asks `Enter name of workspace to make current [?] <NAME>:` and switches to it. An empty answer changes nothing. |
+| **SAveas** (`SA`) | Saves the window as it is now, under a name. An empty name saves over the current workspace. |
+| **Rename** (`R`) | Asks which workspace, then `Enter new name for workspace "NAME":`. |
+| **Delete** (`D`) | Asks which workspace to delete. |
+| **?** | Lists the workspaces. The current one has a star. |
+
+A `?` also works at the name prompts.
+
+```musacad
+Command: WORKSPACE
+Enter workspace option [setCurrent/SAveas/Rename/Delete/?] <setCurrent>: ?
+Workspaces:
+    Drafting & Annotation
+  * Plotting
+```
+
+Names can be typed in any case. `drafting & annotation` finds `Drafting & Annotation`.
+
+## The built-in workspace
+
+`Drafting & Annotation` is the window as Musa CAD starts. It is always first in the list, and you cannot overwrite, rename or delete it. Saving under that name asks `Workspace "Drafting & Annotation" already exists. Replace it? [Yes/No] <N>:`, and if you say yes, Musa CAD says `"Drafting & Annotation" is built in: save the workspace under another name.`
+
+Switching to it puts the window back as Musa CAD starts.
+
+## Messages
+
+| Message | Cause |
+|---|---|
+| `Workspace "NAME" not found.` | No workspace has that name. Asks again. |
+| `Workspace "NAME" already exists. Replace it? [Yes/No] <N>:` | The name is taken. Answer `Y` to save over it. |
+| `Workspace "NAME" already exists.` | The new name for Rename is taken. |
+| `"NAME" is built in: it cannot be renamed or deleted.` | You chose the built-in one. |
+| `The current workspace cannot be deleted.` | Switch to another first. |
+| `Invalid option keyword.` | The first prompt did not match an option. |
+
+## Good to know
+
+- Saving a workspace makes it the current one.
+- Musa CAD keeps saved workspaces from one session to the next, and puts back the one that was current when you closed it.
+- The status bar has a **Workspace Switching** button with the same list, and **Save Current As…**.
+- To save a workspace in a window, use [WSSAVE](/reference/commands/wssave/).
+
+## Compared with AutoCAD
+
+The prompt is AutoCAD's. A Musa CAD workspace keeps the palettes, the ribbon and the Quick Access Toolbar.
+
+## Next
+
+- Save the current layout in a window with [WSSAVE](/reference/commands/wssave/).
+- Set up the ribbon and toolbar in [CUI](/reference/commands/cui/).
+- Open the palettes with [TOOLPALETTES](/reference/commands/toolpalettes/).

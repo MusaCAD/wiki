@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DBLIST"
-description: "The DBLIST command in Musa CAD: List every object in the drawing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DBLIST command in Musa CAD lists every object in the drawing, with the same details as LIST: type, layer, handle, colour, geometry and measurements. How the list is ordered and how to read it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DBLIST"
-tableOfContents: false
 ---
+
+DBLIST prints a report of every object in the drawing, in the command line. It is [LIST](/reference/commands/list/) for all objects at once, without selecting. Use it to look for something you cannot see, or to check what a drawing holds.
+
+## How it works
+
+Type `DBLIST` and press <kbd>Enter</kbd>. It asks nothing. Each object has a block of lines:
+
+```musacad
+Command: DBLIST
+                  LINE      Layer: "0"
+                            Space: Model space
+                            Handle = 10
+                            Color: BYLAYER    Linetype: BYLAYER    Lineweight: BYLAYER
+             from (0.0000,0.0000) to (100.0000,50.0000)
+             length 111.8034
+             Length = 111.8034,  Angle in XY Plane = 27
+             Delta X = 100.0000,  Delta Y = 50.0000,  Delta Z = 0.0000
+                  CIRCLE      Layer: "0"
+                            Space: Model space
+                            Handle = 30
+                            Color: BYLAYER    Linetype: BYLAYER    Lineweight: BYLAYER
+             center (50.0000,25.0000)
+             radius 20.0000
+             area 1256.6371,  circumference 125.6637
+```
+
+The first line gives the type of object and its layer. Then come its space (model or a layout), its handle, which is its number in the drawing, its colour, linetype and lineweight, and what is special to that type: the end points of a line, the centre and radius of a circle, and so on. Lengths and areas are shown in the drawing's units.
+
+Objects of the same kind are listed together, for example all lines and then all circles. Inside one kind, they follow the order in which they were drawn.
+
+An empty drawing says `DBLIST: the drawing is empty.`
+
+## Good to know
+
+- The list can be long. Scroll the command line to read it.
+- To list only some objects, use [LIST](/reference/commands/list/). To list the objects of one kind with their properties in a table, see [DATAEXTRACTION](/reference/commands/dataextraction/).
+
+## Next
+
+- List chosen objects with [LIST](/reference/commands/list/).
+- Check for damage with [AUDIT](/reference/commands/audit/).
+- Measure a distance with [DIST](/reference/commands/dist/).

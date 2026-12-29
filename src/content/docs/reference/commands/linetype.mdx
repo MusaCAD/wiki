@@ -1,15 +1,67 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LINETYPE"
-description: "The LINETYPE (LT, LTYPE) command in Musa CAD: The Linetype Manager: the linetypes, the current one, the linetype scales, and Load... from a .lin file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LINETYPE (LT) command in Musa CAD opens the Linetype Manager to see the linetypes in the drawing, load more from a .lin file, choose the linetype new objects take, and set the global and object linetype scales."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LINETYPE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import linetypeWindow from '../../../../assets/screenshots/linetype-window.png';
+
+A linetype is the pattern a line is drawn with: solid, dashed, a centre line and so on. LINETYPE opens the Linetype Manager. Use it to see the linetypes the drawing has, to load more, to choose the one new objects get, and to change how long the dashes are.
+
+## How it works
+
+Type `LT` and press <kbd>Enter</kbd>. The **Linetype Manager** window opens.
+
+<Screenshot src={linetypeWindow} alt="The Linetype Manager. Current Linetype: ByLayer at the top with Load... and Current buttons. A table lists ByLayer, Continuous, Dashed, Center and Hidden with a sample of each. Under Details are Global scale factor 1.0000 and Current object scale 1.0000, then OK and Cancel." caption="The Linetype Manager with the built-in linetypes." capturedWith="0.12.0" />
+
+- The table lists the linetypes in the drawing, with a column for the name and a column for how it looks or a description. **ByLayer** comes first, then the four a new drawing has, **Continuous**, **Dashed**, **Center** and **Hidden**, then any you have loaded.
+- Above the table, the label `Current Linetype:` shows what new objects take now. Click a row and click **Current** to change it. This takes effect at once, without waiting for **OK**.
+- **Load...** brings in more linetypes. See below.
+- **Details** has two numbers: **Global scale factor** and **Current object scale**. Change them and click **OK**. **Cancel** closes the window without changing them.
+
+Draw something after you choose a linetype, and it has that linetype. Objects already in the drawing are not changed.
+
+## Load linetypes
+
+Click **Load...**. The **Load or Reload Linetypes** window opens, with a list of linetypes.
+
+- At first it lists Musa CAD's own linetypes, shown as `musacad.lin`. Their sizes are those of AutoCAD's `acad.lin`, or of `acadiso.lin` when [MEASUREMENT](/reference/system-variables/measurement/) is 1. The window says which.
+- Click **File...** to read a `.lin` file instead. An AutoCAD `.lin` file works as it is.
+- Select one or more linetypes in the list and click **OK**. They are added to the drawing and to the table.
+- `Continuous` is built in and is skipped. Dashed, Center and Hidden are already in the drawing, and loading them again takes their definition from the file.
+
+A drawing has room for 252 loaded linetypes. A linetype you load is saved with the drawing. A new drawing starts with ByLayer and the four built-in linetypes only.
+
+## The two scales
+
+| Number | What it sets |
+|---|---|
+| **Global scale factor** | [LTSCALE](/reference/commands/ltscale/): the scale of the dashes for the whole drawing. |
+| **Current object scale** | [CELTSCALE](/reference/system-variables/celtscale/): the scale that new objects get as they are drawn. |
+
+Both must be between 0.0001 and 1000000. The dashes you see are the global scale times the object's own.
+
+## Good to know
+
+- The linetype you choose is the system variable [CELTYPE](/reference/system-variables/celtype/). It is not saved with the drawing and not kept between sessions.
+- The table has ByLayer but not ByBlock. To make new objects take the linetype of the block they end up in, use [-LINETYPE](/reference/commands/dash-linetype/) with `Set` and `BYBLOCK`, or [CELTYPE](/reference/system-variables/celtype/).
+- To change the linetype of objects that are already drawn, use [CHPROP](/reference/commands/chprop/) or the Properties palette.
+- The window cannot make a new linetype. Use `Create` in [-LINETYPE](/reference/commands/dash-linetype/).
+
+## Compared with AutoCAD
+
+The window has the same parts as AutoCAD's Linetype Manager: the table, Load, Current, and the global and current object scale factors. It has no filter for which linetypes to show, no Delete button and no Show details switch.
+
+## Next
+
+- Do the same at the command line with [-LINETYPE](/reference/commands/dash-linetype/).
+- Set the scale of the dashes with [LTSCALE](/reference/commands/ltscale/).
+- Pick the colour of new objects with [COLOR](/reference/commands/color/) and the lineweight with [LWEIGHT](/reference/commands/lweight/).

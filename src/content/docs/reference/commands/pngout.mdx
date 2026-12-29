@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PNGOUT"
-description: "The PNGOUT (IMAGEOUT) command in Musa CAD: Save the drawing, a part of it or the layout in front as a PNG image. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PNGOUT (IMAGEOUT) command in Musa CAD saves the drawing, a part of it, or the layout in front as a PNG picture. How to set the area, the width in millimetres, the resolution in dpi and a white, dark or transparent background."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PNGOUT"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import pngoutWindow from '../../../../assets/screenshots/pngout-window.png';
+
+PNGOUT saves a picture of the drawing as a PNG file. Use it for a web page, a report, or an email, where a PDF is not what you need.
+
+## How it works
+
+Type `PNGOUT` and press <kbd>Enter</kbd>. The **Export Image** window opens.
+
+<Screenshot src={pngoutWindow} alt="The Export Image window with Format PNG, Area Extents, Width 200.0 mm, Resolution 300 dpi, Background White and Size 2362 × 1413 pixels, and the buttons Export... and Cancel." caption="The Export Image window. The size in pixels follows the width and the resolution." capturedWith="0.12.0" />
+
+| Part | What it does |
+|---|---|
+| **Format** | **PNG** or **JPEG**. PNGOUT starts on PNG; [JPGOUT](/reference/commands/jpgout/) starts on JPEG. |
+| **Area** | In the model: **Extents** (everything in the drawing) or **Display** (what you see now). **Last plot window** is added when your last plot used a window. In a layout the area is **Layout**, the whole sheet, and cannot be changed. |
+| **Width** | The width of the picture in millimetres, from 1 to 10000. The height follows the shape of the area. In a layout the width is the sheet's. Starts at 200 mm. |
+| **Resolution** | Dots per inch, from 10 to 4800. Starts at 300. |
+| **Background** | **White**, **Dark** (the colour of the drawing window) or **Transparent**. |
+| **Size** | The size of the picture in pixels, as it will be written. |
+| **Export…** | Asks for a file name and writes the picture. |
+
+At 200 mm wide and 300 dpi, the picture is about 2362 pixels wide. Musa CAD remembers the width, resolution and background.
+
+```musacad
+Command: PNGOUT
+(set the options, click Export…, and choose a name)
+Exported /home/you/pictures/plate.png.
+```
+
+The picture is painted the way the plot is, so it shows what the PDF shows: lineweights, fills, hatches and text.
+
+## In a script
+
+A script is asked for the file name only:
+
+```musacad
+Command: PNGOUT
+Enter name of image file <same name as the drawing>: /home/you/pictures/plate
+Plotted to /home/you/pictures/plate.png.
+```
+
+A name with no extension gets `.png`. The model is exported to its extents, 200 mm wide at 300 dpi, on a white background. A layout is exported as its sheet at its own size.
+
+## Good to know
+
+- Dark text and lines show on a white background, and white objects plot black, as in [PLOT](/reference/commands/plot/). On a **Dark** background, it is the other way round.
+- A picture that would be too large is refused, with the size in pixels: `the image would be … pixels, which is too large; use a smaller size or resolution`.
+- An empty drawing says `the drawing is empty.` in the window and `there is nothing to export.` in a script.
+- For a drawing that stays sharp at any size, use [SVGOUT](/reference/commands/svgout/) or [EXPORTPDF](/reference/commands/exportpdf/).
+
+## Next
+
+- Save a JPEG with [JPGOUT](/reference/commands/jpgout/).
+- Save a scalable drawing with [SVGOUT](/reference/commands/svgout/).
+- Print or save a PDF with [PLOT](/reference/commands/plot/).

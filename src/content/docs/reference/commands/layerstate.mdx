@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYERSTATE"
-description: "The LAYERSTATE (LAS) command in Musa CAD: Save, restore, rename and delete named layer states. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYERSTATE (LAS) command in Musa CAD opens the Layer States Manager, where you save, restore, rename, delete, import and export named sets of layer settings."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYERSTATE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import layerstateWindow from '../../../../assets/screenshots/layerstate-window.png';
+
+LAYERSTATE opens the Layer States Manager. A layer state is a named snapshot of how every layer is set: on or off, frozen, locked, colour, linetype, lineweight and plot. You save one when the layers look the way you want, and restore it later with one click. Use states for views of one drawing, such as "Plan", "Electrical" and "Demolition".
+
+## How it works
+
+Type `LAS` and press <kbd>Enter</kbd>. The **Layer States Manager** opens and the command ends at once. The window stays open while you work. Each button takes effect straight away.
+
+<Screenshot src={layerstateWindow} alt="The Layer States Manager. A list holds three saved states, Plan, Furniture-only and Electrical, with Plan selected. Beside it are the buttons New..., Restore, Rename..., Delete, Import... and Export..., and Close at the bottom." caption="The Layer States Manager with three saved states." capturedWith="0.12.0" />
+
+To work on layer states by typing, use [-LAYERSTATE](/reference/commands/dash-layerstate/).
+
+## The window
+
+The list shows the saved layer states by name. If there are none, it says `No layer states: New saves every layer's settings as they are now.`
+
+| Button | What it does |
+|---|---|
+| **New...** | Asks for a **Layer state name:** and saves the layers as they are now under that name. |
+| **Restore** | Puts the layers back as the selected state has them. A double-click on a name does the same. |
+| **Rename...** | Asks for a **New name:** for the selected state. |
+| **Delete** | Deletes the selected state. The layers themselves are not changed. |
+| **Import...** | Reads a state from a `.las` file. |
+| **Export...** | Writes the selected state to a `.las` file. The file name starts as the state's name. |
+| **Close** | Closes the window. |
+
+## Good to know
+
+- Restoring sets, for each layer in the state: on, frozen, locked, colour, linetype, lineweight, plot and the new-viewport freeze setting. It also makes the saved current layer current again.
+- Layers you made after saving are left as they are. Layers that no longer exist are skipped.
+- The states are saved with the drawing.
+- Restoring is a layer change that [LAYERP](/reference/commands/layerp/) can take back.
+- The messages appear at the command line, such as `Layer state "Plan" restored.`
+
+## Compared with AutoCAD
+
+The Layer States Manager has the actions AutoCAD users know: save, restore, rename, delete, import and export. AutoCAD's manager lets you choose which layer properties to restore. Musa CAD does not: every state restores the same settings.
+
+## Next
+
+- Do the same at the command line with [-LAYERSTATE](/reference/commands/dash-layerstate/).
+- Take back the last layer change with [LAYERP](/reference/commands/layerp/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

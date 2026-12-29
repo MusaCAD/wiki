@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCEQUAL"
-description: "The GCEQUAL command in Musa CAD: Keep lines the same length, or circles and arcs the same radius. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCEQUAL command in Musa CAD keeps lines the same length, or circles and arcs the same radius. Pick the first object, then the second."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCEQUAL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCEQUAL makes two lines the same length, or two circles or arcs the same radius, and keeps them equal. Use it for the legs of a table, or a row of equal holes.
+
+## How it works
+
+Type `GCEQUAL` and press <kbd>Enter</kbd>. Click the object that stays, then the one that changes.
+
+```musacad
+Command: GCEQUAL
+Select first object: (click the long line)
+Select second object: (click the short line)
+```
+
+The second line grows to the length of the first, about its middle. For circles, the second takes the first's radius.
+<Figure id="cmd-gcequal" alt="On the left, a long and a short line, and a large and a small circle, labelled Before. On the right, the two lines in blue of one length and the two circles of one size, labelled After GCEQUAL." caption="Equal lengths for the lines and equal radii for the circles." />
+
+## Good to know
+
+- Two lines, or two circles or arcs. A line and a circle cannot be equal.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Equal.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCCONCENTRIC](/reference/commands/gcconcentric/) and [DCRADIUS](/reference/commands/dcradius/).

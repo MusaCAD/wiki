@@ -1,15 +1,143 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SCRIPT"
-description: "The SCRIPT (SCR) command in Musa CAD: Run a script: a .scr text file of commands, as they are typed. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SCRIPT (SCR) command in Musa CAD runs a script: a .scr text file of commands, as if you typed them. The script rules, how errors stop a script, how to run one without a window, and a complete example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SCRIPT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SCRIPT runs a script. A script is a plain text file, usually with the ending `.scr`, that holds commands and their answers, one after the other, exactly as you would type them. Use it to repeat the same set-up in every drawing, to draw a part from a list of numbers, or to make and print a drawing from a terminal with no window at all.
+
+## How it works
+
+Type `SCR` and press <kbd>Enter</kbd>. A file window opens. It shows files that end in `.scr`; choose the script and click **Open**. Musa CAD then types the lines of the file for you, one by one. Click **Cancel** and nothing runs.
+
+The script works on the drawing that is open, with the normal commands, so every command in it can be undone with [U](/reference/commands/u/).
+
+Here is a complete script. It draws a mounting plate, saves it and prints it to a PDF:
+
+```text
+; plate.scr - a mounting plate with four holes and a hub
+; Lines that start with a semicolon are notes. Spaces and line ends both mean Enter.
+RECTANGLE 0,0 100,60
+CIRCLE 15,15 5
+CIRCLE 85,15 5
+CIRCLE 15,45 5
+CIRCLE 85,45 5
+CIRCLE 50,30 12
+; a blank line ends a command that repeats, such as LINE
+LINE 50,12 50,48
+
+LINE 32,30 68,30
+
+DIMLINEAR 0,0 100,0 50,-12
+TEXT 0,68 5 0 MOUNTING PLATE
+
+SAVEAS plate.musa
+-PLOT
+
+
+plate.pdf
+```
+
+<Figure id="cmd-script" alt="A mounting plate: a rectangle with a hole near each corner, a larger circle in the middle crossed by a horizontal and a vertical centre line, a dimension below reading 100.00, and the title MOUNTING PLATE above." caption="The drawing that plate.scr makes." />
+
+Run on the command line, with no window, the same file looks like this:
+
+```musacad
+Command: SAVEAS
+Saved 10 entities.
+Command: -PLOT
+Plotted to /work/plate.pdf.
+```
+
+## The rules of a script
+
+A script is read as a list of answers. Musa CAD takes each one and types it, then presses <kbd>Enter</kbd>.
+
+- **One answer, then a line end or a space.** `CIRCLE 50,30 12` is three answers: the command, the centre and the radius. The same three on three lines do the same. Use whichever reads better.
+- **A blank line is an <kbd>Enter</kbd> by itself.** You need it to finish a command that goes on asking, such as `LINE`, to take a default, or to end picking objects. A line with only a space does the same.
+- **A line that starts with `;` is a note.** The whole line is skipped. A `;` in the middle of a line is part of the answer, not a note.
+- **Quote a name with spaces.** `SAVEAS "site plan.musa"` saves a file called `site plan.musa`.
+- **Text keeps its spaces.** When a command asks for text, such as `TEXT`, the rest of the line is the text.
+- **Pick objects by a point on them.** A script cannot click. `100,15` selects the object that passes through that point. The selection is cleared after every command, so each command asks for its own objects.
+- **No AutoLISP.** An answer that starts with `(` stops the script with `AutoLISP expressions are not supported.` Musa CAD has no macro language. See [scripting](/scripting/) for what to use instead.
+- **Use the command-line form of a window command.** Commands that open a window (`LAYER`, `HATCH`, `OPTIONS`) cannot be answered by a script. Use `-LAYER`, `-HATCH` and so on, which ask at the command line.
+
+### Files in a script
+
+File commands do not open a window in a script. They ask for the file name instead, and the name is read from the next line. A name without a folder starts in the folder of the script.
+
+| Command | What the script gives it |
+|---|---|
+| `OPEN` | The drawing's name. |
+| `SAVEAS` | The new name. `.musa` is added if you leave it out. |
+| `QSAVE` | Nothing. The drawing needs a name already. |
+| `EXPORT` | The DXF file name, then the DXF version. A blank line takes 2000. |
+| `PNGOUT`, `JPGOUT`, `SVGOUT`, `EXPORTPDF` | The picture's file name. |
+| `-PLOT` | The layout (blank for the one in front), a page setup name (blank for none) and the file name. The ending `.pdf`, `.svg`, `.png` or `.jpg` sets the kind. |
+| `SCRIPT` | The name of another script. It replaces the one that is running: the lines after `SCRIPT` in the first file are not run. A missing `.scr` is added. |
+| `QUIT` | If the drawing has unsaved changes, `Really want to discard all changes to drawing? [Yes/No] <N>:`. `Y` ends the script and the program. |
+
+## When a script stops
+
+A script stops at the first answer that Musa CAD refuses: an unknown command, a point it cannot read, a number out of range, a name that is not there. In the window you see:
+
+```musacad
+Unknown command "NOSUCHCOMMAND".
+Script stopped: g1.scr, line 3: Unknown command "NOSUCHCOMMAND". RESUME goes on with the next entry.
+```
+
+The message names the file and the line. The command that was running is cancelled, and everything the script did before stays in the drawing. Press <kbd>Esc</kbd> while a script runs to stop it yourself: `Script stopped after line 2. RESUME goes on with it.`
+
+Then you have three choices:
+
+- [RESUME](/reference/commands/resume/) goes on with the next answer in the file.
+- [RSCRIPT](/reference/commands/rscript/) runs the script again from its first line.
+- Mend the file and run `SCRIPT` again. This is usually the best way, because RSCRIPT uses the text Musa CAD read when the script started, not the file as it is now.
+
+Only messages that turn an answer down stop a script. A message that only reports something, such as `Saved 10 entities.`, does not.
+
+## Running a script without a window
+
+`musacad --script` runs a script with no window, so it works on a server, in a scheduled job or in a build:
+
+```sh
+musacad --script plate.scr
+musacad --script fix.scr drawing.musa
+```
+
+The first form starts with a new, empty drawing. The second opens `drawing.musa` first. Nothing is saved unless the script saves it, so end a script that makes something with `SAVEAS`, `QSAVE` or `-PLOT`. The commands print what they say to the terminal. The exit code tells you how it went:
+
+| Code | Meaning |
+|---|---|
+| `0` | The script ran to the end. |
+| `2` | The drawing named on the command line could not be read. |
+| `5` | A line failed, the script could not be read, or it ended in the middle of a command. |
+| `1` | The command line itself was wrong, for example `--script` with no file. |
+
+The error goes to the error output as `musacad: NAME, line N: message`. A script that ends while a command is still asking says, for example, `musacad: b4.scr: the script ended in the middle of a command ("Specify next point or [Undo]: ").` Without a window, a command that needs one is stopped with `"Options" is a window, and there is none here. Use the command's command-line form (often its name with a hyphen, as -LAYER).` See [the command line](/scripting/command-line/) for every option and [drawings from code](/scripting/drawings-from-code/) for writing drawings from a program.
+
+## Good to know
+
+- A `SCRIPT` line in a script with no name after it says `A file name is required.` and stops the script.
+- A file that cannot be opened says `the script NAME cannot be read.` A file with binary content says `NAME is not a plain text file (save it as UTF-8).`
+- DELAY pauses a script. See [DELAY](/reference/commands/delay/).
+- [SETVAR](/reference/commands/setvar/) sets system variables from a script.
+
+## Compared with AutoCAD
+
+A space and a blank line are <kbd>Enter</kbd>, and a line that starts with `;` is a note, as in AutoCAD scripts. Musa CAD has no AutoLISP, so a script cannot use `(` expressions.
+
+## Next
+
+- Pause between steps with [DELAY](/reference/commands/delay/).
+- Go on after a stop with [RESUME](/reference/commands/resume/) or start again with [RSCRIPT](/reference/commands/rscript/).
+- Set variables in a script with [SETVAR](/reference/commands/setvar/).

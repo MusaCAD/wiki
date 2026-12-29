@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "AUTOCONSTRAIN"
-description: "The AUTOCONSTRAIN command in Musa CAD: Constrain the selected objects the way they are drawn now. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The AUTOCONSTRAIN command in Musa CAD adds the geometric constraints a drawing already satisfies: joined ends, horizontal and vertical lines, parallel, perpendicular, tangent and concentric. Select objects and they are constrained as drawn."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "AUTOCONSTRAIN"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+AUTOCONSTRAIN looks at the objects you select and adds the constraints that already hold, or nearly hold. Use it on a finished drawing to make it hold its shape when you edit it, without adding each constraint by hand.
+
+## How it works
+
+Type `AUTOCONSTRAIN` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>.
+
+```musacad
+Command: AUTOCONSTRAIN
+Select objects: (window the four lines of the rectangle)
+4 found.
+Select objects: ↵
+Applied 8 constraints to 4 objects.
+```
+
+If objects are already selected when you start, the command works on them at once without asking.
+
+<Figure id="cmd-autoconstrain" alt="Two rectangles of four lines each. On the left, labelled No constraints, the right side has been moved right and the top and bottom lines stay short, leaving a gap. On the right, in blue, labelled After AUTOCONSTRAIN, the same move has stretched the top and bottom lines and the shape is still a closed rectangle." caption="Both right sides were moved 20 units. Only the constrained rectangle stays closed." />
+
+The rectangle in the picture got eight constraints: four joined corners, two horizontal sides and two vertical sides. Move one side and the neighbours follow.
+
+## What it finds
+
+| It finds | When |
+|---|---|
+| **Coincident** | Ends of different objects are within 0.05 units of each other. |
+| **Horizontal** or **Vertical** | A line is within about one degree of level or upright. |
+| **Parallel** or **Perpendicular** | A sloping line is within about one degree of an earlier line's direction, or of a right angle to it. |
+| **Concentric** | Circles or arcs have their centres within 0.05 units. |
+| **Tangent** | A line, circle or arc touches a circle or arc at a shared end, and meets it smoothly. |
+
+Near misses are put right: a line a hair off level becomes exactly level, and ends 0.04 units apart are joined.
+
+## Good to know
+
+- It does not add collinear or equal constraints. Add those with [GCCOLLINEAR](/reference/commands/gccollinear/) and [GCEQUAL](/reference/commands/gcequal/).
+- It does not add dimensions. Use [DIMCONSTRAINT](/reference/commands/dimconstraint/) for those.
+- A constraint the objects have already is not added twice. Running it again says `Applied 0 constraints to 4 objects.`
+- If the new constraints cannot all hold, Musa CAD says `The constraints were not added: they cannot be satisfied together with the others.` and adds none.
+- You cannot use it while you edit a block in place: `Constraints are for the drawing itself: close the block being edited first.`
+- It is one undo step: [U](/reference/commands/u/) takes all the new constraints back.
+
+## Next
+
+- Add one kind by hand with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Remove constraints with [DELCONSTRAINT](/reference/commands/delconstraint/).
+- Show or hide the marks with [CONSTRAINTBAR](/reference/commands/constraintbar/).

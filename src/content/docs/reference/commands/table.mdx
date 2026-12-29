@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TABLE"
-description: "The TABLE (TB) command in Musa CAD: Insert a table of rows and columns for a BOM, revision block or parts list. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TABLE (TB) command in Musa CAD inserts a table of rows and columns for a parts list, a revision block or a schedule. Choose the table style, the number of columns and rows and the cell sizes in the Insert Table window, then click where it goes."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TABLE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import tableWindow from '../../../../assets/screenshots/table-window.png';
+
+TABLE puts a table in the drawing: a grid of cells that hold text. Use it for a parts list (BOM), a revision block, a door schedule or any list that belongs on the sheet. A table is one object. You can select it with a click in any cell, move it, and type into its cells.
+
+## How it works
+
+Type `TB` and press <kbd>Enter</kbd>. The **Insert Table** window opens. Set the size of the table and click **OK**, then click where the table goes.
+
+<Screenshot src={tableWindow} alt="The Insert Table window. At the top, Table style Standard and a preview of a table with a Title row, a row of headers and rows of data. Under it, the insert options (start from an empty table, or from a data link), the insertion behaviour (insertion point or window), Columns 5, Column width 63.5, Data rows 1, Row height 1 line, and the cell styles of the first, second and other rows. OK and Cancel at the bottom." caption="The Insert Table window with its preview." capturedWith="0.12.0" />
+
+```musacad
+Command: TB
+(the Insert Table window opens; set the columns and rows, click OK)
+Specify insertion point: (click a point)
+```
+
+The point you click is the top left corner of the table. Musa CAD then opens the first cell so you can type in it. Press **OK** in the cell window to save the text. To fill in the other cells, double-click each one, or use [TABLEEDIT](/reference/commands/tableedit/).
+
+<Figure id="cmd-table" alt="On the left, an empty table of three columns and four rows drawn with plain black lines, with labels to its right naming the rows from the top: Title row, Header row, Data row, Data row. On the right, a table made by data extraction: a header row with Count, Name, PART and MAKER, then three data rows, each with a count of 1, the block name TAG, a part number and a maker." caption="An empty table made with -TABLE, and a table filled by DATAEXTRACTION." />
+
+A new table has a **title** row on top, then a **header** row, then the data rows you asked for. The window can leave the title or the header out.
+
+## The Insert Table window
+
+| Part of the window | What it does |
+|---|---|
+| **Table style** | The style the table uses. It sets the text heights, the cell margin and the line weight. See [TABLESTYLE](/reference/commands/tablestyle/). |
+| **Preview** | A small picture of the table in the chosen style. It changes as you change the style, columns, rows and cell styles. |
+| **Start from empty table** | A table with empty cells. |
+| **From a data link** | A table filled from a linked CSV or Excel file. Pick the link in the list, or press **Data Links...** to make one. The file decides the number of rows and columns, so the size boxes are turned off. See [DATALINK](/reference/commands/datalink/). |
+| **Specify insertion point** | You click one point. The table has the sizes you set. |
+| **Specify window** | You click two corners. The table fills the window: the column width comes from its width, and the number of data rows from its height. |
+| **Columns** and **Column width** | How many columns, and how wide each one is. 5 columns of 63.5 to start with. |
+| **Data rows** and **Row height** | How many rows hold data, and how tall each row is, in lines of text. 1 data row of 1 line to start with. |
+| **Set cell styles** | What the first row is (**Title**, **Header** or **Data**) and what the second row is. All the other rows are data. |
+
+A row of one line is 9 units tall in the Standard style. In a style with larger text, a line is taller in the same proportion.
+
+## Good to know
+
+- The size boxes accept from 1 to 500 columns and from 1 to 500 data rows. A table in a drawing can have up to 65,535 rows and columns, for example from a data link or a data extraction.
+- A row grows to fit its text, and it stays taller if you make it taller with a grip.
+- Select the table and drag its grips. The first moves the whole table. The ones on the lines between columns change the column widths, and the ones on the lines between rows change the row heights.
+- Changing the table style changes every table that uses it.
+- Save the drawing as `.musa` to keep tables you can edit. A DXF file has the borders as lines and the text as text, and Musa CAD says so when it saves one: for example `2 tables converted to lines and text (table editing and data links are not retained).`
+- The table window cannot be answered from a script file. Use [-TABLE](/reference/commands/dash-table/) there.
+- Placing a table is one undo step.
+
+## Compared with AutoCAD
+
+The window has the layout AutoCAD users know: table style, insert options, insertion behaviour, columns, rows and cell styles. In Musa CAD the first two rows can be a title and a header. There are no other cell styles.
+
+## Next
+
+- Fill the table cell by cell with [TABLEEDIT](/reference/commands/tableedit/).
+- Fill a table from the drawing with [DATAEXTRACTION](/reference/commands/dataextraction/).
+- Write a table to a spreadsheet with [TABLEEXPORT](/reference/commands/tableexport/).
+- Do it all at the command line with [-TABLE](/reference/commands/dash-table/).

@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "QUICKCALC"
-description: "The QUICKCALC (QC) command in Musa CAD: The calculator palette: a number pad, scientific functions and unit conversion. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The QUICKCALC (QC) command in Musa CAD opens a calculator window with number keys, scientific functions, a history and a unit converter, and can send the answer to the command you are running."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "QUICKCALC"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import quickcalcWindow from '../../../../assets/screenshots/quickcalc-window.png';
+
+QUICKCALC opens a small calculator next to your drawing. It works out the same expressions as [CAL](/reference/commands/cal/), but you can click the keys, see what you worked out before, convert lengths, and send an answer straight to the command you are running. Use it when a number you need is a few steps away: the spacing of holes, a length in inches that has to be millimetres.
+
+## How it works
+
+Type `QC` and press <kbd>Enter</kbd>. The **QuickCalc** window opens and stays open while you draw. Type an expression in the box at the top, or click the keys, and press <kbd>Enter</kbd> or click **=**. The answer appears under the box as `= 14`.
+
+<Screenshot src={quickcalcWindow} alt="The QuickCalc window: a history area, an expression box, a keypad of numbers and operators, function keys such as sin, cos, sqrt, log, dist, ang and pi, Clear and Backspace, and under Units Conversion the boxes Value 1, Convert from inch, Convert to mm and Converted value 25.4. Paste to command line, Apply and Close at the bottom." caption="QuickCalc, here converting 1 inch to 25.4 mm." capturedWith="0.12.0" />
+
+The window has these parts:
+
+| Part | What it does |
+|---|---|
+| **History** (the list at the top) | Every expression you worked out, as `expression = answer`. Double-click one to put the expression back in the box. |
+| **Expression** box | Type here. It shows `Expression, e.g. 2*(3+4), sin(30), dist([0,0],[3,4]), cvunit(1,inch,mm)` until you type. |
+| Number keys | `0` to `9`, `.`, `,`, `+`, `-`, `*`, `/`, `^`, `(`, `)` and `=`. Each key types at the cursor. |
+| Function keys | `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sqrt`, `sqr`, `ln`, `log`, `exp`, `round`, `abs`, `dist`, `ang`, `vec`, `cvunit` and `pi`. A function key types its name and an opening bracket. |
+| **Clear**, **Backspace** | Empty the box, or remove the last character. |
+| **Units Conversion** | Type a **Value**, choose **Convert from** and **Convert to**, and the **Converted value** shows at once. The units are mm, cm, m, km, inch, foot, yard and mile. It starts at 1 inch to mm, which is `25.4`. |
+| **Paste to command line** | Sends the last answer to the command line. See below. |
+| **Apply** | Sends the last answer to the command that is running. |
+| **Close** | Closes the window. |
+
+The expressions, the functions and the points written `[x,y]` are the same as in CAL. The CAL page has the full list with worked examples. A mistake shows as `Error: ` and the reason, for example `Error: division by zero`.
+
+## Sending an answer to a command
+
+Start a command that asks for a number, such as `CIRCLE` and its radius. Work out the number in QuickCalc, then click **Apply**. The answer is typed into the prompt as if you had typed it.
+
+**Paste to command line** does the same when a command is running. When no command is running it copies the answer to the clipboard instead and says `QuickCalc: 25.4 (copied to the clipboard)`.
+
+If you have not worked out anything yet, both buttons work out the expression in the box first. After that they send the last answer, so press <kbd>Enter</kbd> or **=** again when you change the expression.
+
+## Good to know
+
+- The window is not modal. You can leave it open and keep drawing.
+- Typing `QC` again brings the same window to the front.
+- In a script, `QUICKCALC` is refused, because a script has no window: `"QuickCalc" is a window, and there is none here.` Use [CAL](/reference/commands/cal/) in scripts.
+- Units conversion works on lengths only.
+
+## Compared with AutoCAD
+
+QuickCalc has the number pad, the scientific keys, a history and units conversion. It has no variables area and no panel that reads points from the drawing.
+
+## Next
+
+- The expressions in full, with examples, are in [CAL](/reference/commands/cal/).
+- Measure a distance with [DIST](/reference/commands/dist/).
+- Look up a point with [ID](/reference/commands/id/).

@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REINIT"
-description: "The REINIT command in Musa CAD: Read your command aliases (the PGP file) again. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REINIT command in Musa CAD reads your command alias file again, after you edited it by hand, and says how many aliases it found."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REINIT"
-tableOfContents: false
 ---
+
+REINIT reads your alias file again. Use it after you changed `musacaduser.pgp` in a text editor, so the new aliases work without restarting Musa CAD.
+
+## How it works
+
+Type `REINIT` and press <kbd>Enter</kbd>. Musa CAD reads the file and says what it found:
+
+```musacad
+Command: REINIT
+1 command alias of your own read from /home/me/.config/Musa-CAD/musa_cad/musacaduser.pgp. Not commands Musa CAD has: XX (NOSUCH).
+```
+
+If you have no alias file, it says so:
+
+```musacad
+Command: REINIT
+No command aliases of your own (/home/me/.config/Musa-CAD/musa_cad/musacaduser.pgp).
+```
+
+The place of the file depends on your system. The message shows the real one.
+
+## What it does
+
+- It forgets the aliases it read before, so an alias you took out of the file stops working.
+- It reads the file and adds each alias.
+- Lines that point to a command Musa CAD does not have are not used. They are listed after `Not commands Musa CAD has:`, as `ALIAS (COMMAND)`.
+
+The **Command Aliases** window of [ALIASEDIT](/reference/commands/aliasedit/) does the same when you press **OK** or **Apply**.
+
+## Good to know
+
+- The file has one alias on each line: `CC,   *CIRCLE`. Lines starting with `;` are comments.
+- REINIT does not read an AutoCAD `acad.pgp` by itself. To use one, load it with **Load...** in ALIASEDIT.
+- REINIT can be used in a [script](/reference/commands/script/). Then the aliases are read again, and the count is not printed.
+
+## Next
+
+- Add and change aliases with [ALIASEDIT](/reference/commands/aliasedit/).
+- Give commands keys with [CUI](/reference/commands/cui/).
+- See [Customising](/user-manual/customising/).

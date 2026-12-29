@@ -1,15 +1,88 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMOVERRIDE"
-description: "The DIMOVERRIDE (DOV) command in Musa CAD: Give dimensions settings of their own (DIMTXT, DIMASZ ...), or clear theirs. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMOVERRIDE (DOV) command in Musa CAD gives chosen dimensions settings of their own, such as text height, arrow size or colour, without changing the dimension style. It can also clear those settings again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMOVERRIDE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+Every dimension follows its dimension style. DIMOVERRIDE lets a few dimensions differ from it. Use it for one dimension that needs bigger text or red arrows. The style, and every other dimension in it, stays as it is.
+
+## How it works
+
+Type `DOV` and press <kbd>Enter</kbd>. Type the name of a dimension variable and then a value. Do that for as many variables as you like, then press <kbd>Enter</kbd> and select the dimensions.
+
+```musacad
+Command: DOV
+Enter dimension variable name to override or [Clear overrides]: DIMTXT
+Enter new value for dimension variable <4.0000>: 7
+Enter dimension variable name to override: DIMASZ
+Enter new value for dimension variable <3.0000>: 5
+Enter dimension variable name to override: DIMCLRD
+Enter new value for dimension variable <BYLAYER>: 1
+Enter dimension variable name to override: ↵
+Select objects: (click the dimension, then press Enter)
+1 found.
+Overrides set on 1 dimension.
+```
+
+<Figure id="cmd-dimoverride" alt="Two horizontal dimensions of the same 80 unit part, one above the other. The lower one, labelled style, has small black text and small black arrowheads. The upper one, labelled override, has larger text and larger red arrowheads and a red dimension line, while its extension lines stay black." caption="The upper dimension has its own text height, arrow size and line colour. The lower one follows the style." />
+
+The number in the angle brackets is the value the current style has. Press <kbd>Enter</kbd> at a value prompt to leave that variable alone.
+
+## Variables you can override
+
+| Variable | What it sets |
+|---|---|
+| [DIMTXT](/reference/system-variables/dimtxt/) | Text height |
+| [DIMASZ](/reference/system-variables/dimasz/) | Arrow size |
+| [DIMBLK](/reference/system-variables/dimblk/) | Arrowhead shape |
+| [DIMDEC](/reference/system-variables/dimdec/) | Decimal places |
+| [DIMTAD](/reference/system-variables/dimtad/) | Where the text sits against the dimension line |
+| [DIMATFIT](/reference/system-variables/dimatfit/) | What to move when text and arrows do not fit |
+| [DIMCLRD](/reference/system-variables/dimclrd/) | Colour of the dimension line and the arrowheads |
+| [DIMCLRE](/reference/system-variables/dimclre/) | Colour of the extension lines |
+| [DIMCLRT](/reference/system-variables/dimclrt/) | Colour of the text |
+
+A colour is a number from 1 to 255 (an AutoCAD colour index). A dimension's own colour cannot be ByLayer. To go back to the style's colour, clear the override.
+
+Any other dimension variable is a setting of the style. Musa CAD says, for example, `DIMLUNIT is a style setting; a dimension cannot have its own.` and asks again. A name that is no dimension variable says `Unknown dimension variable.`
+
+## Clear overrides
+
+Type `C` at the first prompt. Select the dimensions. All the settings of their own are removed, and they follow the style again.
+
+```musacad
+Command: DOV
+Enter dimension variable name to override or [Clear overrides]: C
+Select objects: (click the dimension, then press Enter)
+1 found.
+Overrides cleared on 1 dimension.
+```
+
+Clear overrides takes off all of a dimension's own settings at once. You cannot clear a single one.
+
+## Good to know
+
+- A value that is not allowed is refused with the meaning of the variable and the words `that value is out of range.` For example `Text height: that value is out of range.` For a colour it adds `(an ACI colour, 1 to 255).`
+- A dimension keeps its overrides when its style changes. They win over the style.
+- If no dimension is among the objects you selected, Musa CAD says `No dimensions selected.`
+- Each use is one undo step.
+- This is not the same as typing a dimension variable such as `DIMTXT` at the command line. That changes the current style itself. See [DIMSTYLE](/reference/commands/dimstyle/).
+
+## Compared with AutoCAD
+
+The prompts are the same as AutoCAD's. AutoCAD lets a dimension override almost any dimension variable. In Musa CAD 0.12.0 it is the nine in the table above.
+
+## Next
+
+- Change the style itself in [DIMSTYLE](/reference/commands/dimstyle/).
+- Copy a dimension's settings to others with [MATCHPROP](/reference/commands/matchprop/).
+- Draw dimensions with [DIM](/reference/commands/dim/).

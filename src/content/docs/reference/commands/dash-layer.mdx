@@ -1,15 +1,80 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-LAYER"
-description: "The -LAYER (-LA) command in Musa CAD: Layers at the command line: make, set, add, rename, and switch them on, off, frozen, locked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -LAYER (-LA) command in Musa CAD works on layers at the command line: make, set, rename, switch on and off, freeze, lock, and set colour, linetype and lineweight, by name or with wild cards."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-LAYER"
-tableOfContents: false
 ---
+
+-LAYER changes layers by typing, without opening a window. It is the command-line form of [LAYER](/reference/commands/layer/). Use it in scripts, or when you know the layer names and want to change several layers in one go, such as `A-*`.
+
+## How it works
+
+Type `-LA` and press <kbd>Enter</kbd>. Choose an option. Some options ask for a value, then for the layers to apply it to. The option prompt comes back after each step. Press <kbd>Enter</kbd> at it to end.
+
+```musacad
+Command: -LA
+Enter an option [?/Make/Set/New/Rename/ON/OFF/Color/Ltype/LWeight/TRansparency/MATerial/Plot/Freeze/Thaw/LOck/Unlock/stAte/Description/rEconcile/Xref]: N
+Enter name list for new layer(s): A-WALL,A-DOOR,A-GLAZ
+3 layers added.
+Enter an option […]: C
+New color [Truecolor]: 30,60,200
+Enter name list of layer(s) for color 30,60,200 <current>: A-*
+3 layers changed.
+Enter an option […]: LW
+Enter lineweight (0.0mm - 2.11mm): 0.5
+Enter name list of layer(s) for lineweight 0.50mm <current>: A-WALL
+1 layer changed.
+Enter an option […]: ↵
+```
+
+In the transcript, `[…]` stands for the full option list shown above.
+
+## Layer names
+
+A list is names separated by commas. `*` and `?` work as wild cards: `A-*` is every layer that starts with `A-`. Names are not case sensitive. A layer name cannot contain any of these characters: `< > / \ " : ; ? * | , =` or the backquote.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `?` | Lists layers. `Enter layer name(s) to list <*>:` takes a pattern. Each line shows the name, On or Off, Frozen, Locked, No-plot, Current, the colour as red,green,blue, the linetype, the lineweight and the description. |
+| **Make** (`M`) | `Enter name for new layer (becomes the current layer):` Adds the layer if needed and makes it current. |
+| **Set** (`S`) | `Enter layer name to make current or <select object>:` Press <kbd>Enter</kbd> to click an object and use its layer. |
+| **New** (`N`) | `Enter name list for new layer(s):` Adds layers. Says `3 layers added.` |
+| **Rename** (`R`) | `Enter old layer name:` then `Enter new layer name:` |
+| **ON**, **OFF** | `Enter name list of layer(s) to turn On:` / `... to turn off <current>:` |
+| **Freeze** (`F`), **Thaw** (`T`) | `Enter name list of layer(s) to freeze:` / `... to thaw:` |
+| **LOck** (`LO`), **Unlock** (`U`) | `... to lock <current>:` / `... to unlock <current>:` |
+| **Color** (`C`) | `New color [Truecolor]:` A number from 1 to 255, a name (red, yellow, green, cyan, blue, magenta, white) or `red,green,blue` such as `30,60,200`. The word Truecolor is not an answer. |
+| **Ltype** (`L`) | `Enter a loaded linetype name [Continuous/Dashed/Center/Hidden] <Continuous>:` Any loaded linetype. |
+| **LWeight** (`LW`) | `Enter lineweight (0.0mm - 2.11mm):` In millimetres. |
+| **TRansparency** (`TR`) | `Enter transparency value (0-90):` A whole number. |
+| **Plot** (`P`) | `Enter a plotting preference [Plot/No plot] <Plot>:` |
+| **Description** (`D`) | `Enter layer description:` Kept as you type it. |
+
+Colour, Ltype, LWeight, TRansparency, Plot and Description ask for the value first, then `Enter name list of layer(s) for … <current>:`. Press <kbd>Enter</kbd> there to use the current layer. Off, Lock and Unlock also take the current layer on <kbd>Enter</kbd>. For New, Make, Rename, ON, Freeze and Thaw an empty answer goes back to the options.
+
+## Good to know
+
+- Results are reported as `1 layer changed.` or `3 layers changed.`
+- The current layer is not frozen. `7 layers changed. Cannot freeze layer "Dims". It is the CURRENT layer.`
+- A frozen layer cannot be made current: `Cannot set a frozen layer current.`
+- Other messages: `Invalid layer name: "bad/name".`, `Layer 0 cannot be renamed.`, `A layer named "0" already exists.`, `Cannot find layer "Foo".`, `No matching layers.`, `Linetype Foo is not loaded: Continuous, Dashed, Center or Hidden.`, `Requires a lineweight from 0 to 2.11 mm.`, `Requires a whole number from 0 to 90.`, `Enter a colour number (1 to 255), a colour name, or red,green,blue.`
+- **MATerial**, **stAte**, **rEconcile** and **Xref** only print a note: drawings are 2D, use [-LAYERSTATE](/reference/commands/dash-layerstate/) for states, new layers are not tracked, and xref layers are set through the xref.
+- Layer changes are not part of [U](/reference/commands/u/). Use [LAYERP](/reference/commands/layerp/) to step back.
+
+## Compared with AutoCAD
+
+The option list is AutoCAD's. The four options above do not act here. Colour takes numbers, names and red,green,blue, but not colour books.
+
+## Next
+
+- Change layers in a window with [LAYER](/reference/commands/layer/).
+- Save and restore sets of layer settings with [-LAYERSTATE](/reference/commands/dash-layerstate/).
+- Step back with [LAYERP](/reference/commands/layerp/).

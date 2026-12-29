@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "VIEW"
-description: "The VIEW (V) command in Musa CAD: Save, restore or delete named views. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The VIEW (V) command in Musa CAD opens the View Manager, where you save the view on screen under a name, come back to it later, group views in categories, and delete views."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "VIEW"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import viewWindow from '../../../../assets/screenshots/view-window.png';
+
+VIEW opens the **View Manager**, a window for named views. A named view remembers which part of the drawing you were looking at, and how big. Save one for the areas you visit often, such as a detail or a floor of a plan, and come back to it with one click.
+
+## How it works
+
+Type `V` and press <kbd>Enter</kbd>. The window lists the views saved in this drawing. Click one and click **Set Current**, or double-click it, and the drawing view changes to it.
+
+<Screenshot src={viewWindow} alt="The View Manager with an empty list and the buttons Set Current, New... and Delete, and Close. The line at the foot says: No saved views: New saves the view on screen." caption="The View Manager before any view is saved." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Set Current** | Shows the chosen view. If it was saved with a layer snapshot, the layers go back to how they were then. |
+| **New…** | Saves a view. See below. |
+| **Delete** | Deletes the chosen view, and its layer snapshot with it. |
+| **Close** | Closes the window. |
+
+With no views saved, the window says `No saved views: New saves the view on screen.` Views are listed by category, and the ones with no category come first. A view in a category shows its category in brackets after its name.
+
+## Saving a view
+
+Zoom and pan to the view you want, open the View Manager and click **New…**. The **New View** window asks for:
+
+| Field | What it does |
+|---|---|
+| **View name:** | The name of the view. Saving a view with a name that is already used replaces that view. |
+| **View category:** | A group for the view. Pick one that exists, type a new one, or leave `<None>`. |
+| **Boundary** | **Current display** saves what is on screen. **Define window** saves a rectangle that you pick. Click **Define View Window**: the windows close, you click two corners in the drawing, and they come back. |
+| **Save layer snapshot with view** | Ticked at first. The view then remembers which layers are on, off or frozen, and setting it current puts them back. |
+
+Click **OK** to save the view.
+
+## Good to know
+
+- A view holds the centre of the screen and the zoom. It does not hold the selection or the layout.
+- Named views are saved in the drawing file.
+- To work at the command line, or in a script, use [-VIEW](/reference/commands/dash-view/). In a script, VIEW stops with a message that the View Manager is a window.
+- To save the current view with only a name, type [NEWVIEW](/reference/commands/newview/).
+- The **View** tab has a **Named Views** panel with **View Manager**, **New View**, and a menu to save, restore, delete and list views.
+- Setting a view current is not an edit, so [U](/reference/commands/u/) does not undo it. **Previous** in [ZOOM](/reference/commands/zoom/) does not remember it either, so save the view you are on first if you want to come back to it.
+
+## Compared with AutoCAD
+
+Musa CAD's View Manager is smaller. It has no preview, and it works on the 2D view only, so the orthographic and UCS views are not there.
+
+## Next
+
+- Do the same at the command line with [-VIEW](/reference/commands/dash-view/).
+- Save the view in one step with [NEWVIEW](/reference/commands/newview/).
+- Move around with [ZOOM](/reference/commands/zoom/) and [PAN](/reference/commands/pan/).

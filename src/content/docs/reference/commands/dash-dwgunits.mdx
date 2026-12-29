@@ -1,15 +1,85 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-DWGUNITS"
-description: "The -DWGUNITS (DWGUNITS) command in Musa CAD: Take the drawing to another unit, scaling its objects to match. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -DWGUNITS (DWGUNITS) command in Musa CAD takes the drawing to another unit, such as millimetres to inches, and scales every object and the limits to match. The prompts, the six units and a worked example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-DWGUNITS"
-tableOfContents: false
 ---
+
+-DWGUNITS changes the unit the drawing is in, and scales the drawing to fit it. Use it when a drawing was made in millimetres and you need it in inches, or the other way round. A line that was 254 long in millimetres becomes 10 long in inches.
+
+It asks at the command line. DWGUNITS is another name for the same command. To set only how lengths and angles are shown, without scaling anything, use [UNITS](/reference/commands/units/) or [-UNITS](/reference/commands/dash-units/).
+
+## How it works
+
+Type `-DWGUNITS` and press <kbd>Enter</kbd>. Answer each prompt, or press <kbd>Enter</kbd> to take the value in the angle brackets.
+
+```musacad
+Command: -DWGUNITS
+Drawing units:
+  1. Inches
+  2. Feet
+  3. Millimeters
+  4. Centimeters
+  5. Decimeters
+  6. Meters
+Unit for length <3>: 1
+Linear display format:
+  1. Scientific  2. Decimal  3. Engineering  4. Architectural  5. Fractional
+Linear display format <2>: ↵
+Linear display precision <4>: 3
+Scale objects from other drawings upon insert? [Yes/No] <Yes>: ↵
+Match INSUNITS to drawing units? [Yes/No] <Yes>: ↵
+Scale objects in current drawing to reflect change in units? [Yes/No] <Yes>: ↵
+Units: Decimal, precision 3; angles Decimal degrees, precision 0.
+```
+
+A line 100 long in a drawing in millimetres is now 3.937 long, since 100 mm is 3.937 inches.
+
+| Prompt | What it means |
+|---|---|
+| **Unit for length** | A number from 1 to 6, for the unit the drawing is going to be in. A new drawing has no unit and starts at 3, millimetres. |
+| **Linear display format** | How lengths are shown: 1 Scientific, 2 Decimal, 3 Engineering, 4 Architectural, 5 Fractional. The default is the one in use now. |
+| **Linear display precision** | Digits after the point, from 0 to 8. |
+| **Scale objects from other drawings upon insert?** | Answering `No` only prints `Objects from other drawings are always scaled by their units here.` Blocks are always scaled by their units. |
+| **Match INSUNITS to drawing units?** | Answering `No` only prints `INSUNITS is the drawing unit here.` See [INSUNITS](/reference/system-variables/insunits/). |
+| **Scale objects in current drawing to reflect change in units?** | `Yes` scales every object in the model, and the limits, by the ratio of the two units. `No` keeps the numbers as they are and changes only the unit. |
+
+## What gets scaled
+
+With **Yes** at the last prompt, every object in model space and the drawing limits are scaled from the old unit to the new one in one step. A drawing with no unit yet is treated as millimetres. When the two units are the same, nothing is scaled.
+
+The whole change is one undo step. [U](/reference/commands/u/) takes it back.
+
+```musacad
+Command: -DWGUNITS
+Unit for length <3>: 6
+...
+Scale objects in current drawing to reflect change in units? [Yes/No] <Yes>: N
+```
+
+With **No**, a drawing in centimetres that holds a line 100 long still holds a line 100 long, now read as metres.
+
+## Messages
+
+| Message | Cause |
+|---|---|
+| `Requires a whole number from 1 to 6.` | The unit is not 1 to 6. Also from 1 to 5 for the format and 0 to 8 for the precision. |
+| `Enter Yes or No.` | A yes or no prompt got something else. |
+
+## Good to know
+
+- The six units are inches, feet, millimetres, centimetres, decimetres and metres. Other units, such as yards or kilometres, are not offered here.
+- Engineering, Architectural and Fractional formats read the numbers as inches. A drawing in millimetres shown as Architectural shows 100 as `8'-4"`. Choose Decimal for millimetres.
+- Only the model is scaled.
+
+## Next
+
+- Set how lengths and angles are displayed with [UNITS](/reference/commands/units/).
+- Scale part of a drawing with [SCALE](/reference/commands/scale/).
+- Set the block insertion unit with [INSUNITS](/reference/system-variables/insunits/).

@@ -1,15 +1,80 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "XCLIP"
-description: "The XCLIP (XC) command in Musa CAD: Show only part of a block reference or xref: a boundary, ON, OFF, Delete. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The XCLIP (XC) command in Musa CAD shows only part of a block reference or xref, inside a rectangle, polygon or polyline boundary. Turn the clip on or off, delete it, or draw its boundary as a polyline."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "XCLIP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+XCLIP hides the part of a block reference or an xref that lies outside a boundary you draw. The block itself is not changed, and the hidden part is not deleted. Use it to show one room of a large plan that you attached, or to cut a long detail short.
+
+## How it works
+
+Type `XC` and press <kbd>Enter</kbd>. Select the block references or xrefs, then choose **New boundary**, which is the default. Click two corners.
+
+```musacad
+Command: XC
+Select objects: (click the block) ↵
+Enter clipping option [ON/OFF/Delete/generate Polyline/New boundary] <New>: ↵
+Specify clipping boundary [Select polyline/Polygonal/Rectangular] <Rectangular>: ↵
+Specify first corner: (click)
+Specify opposite corner: (click)
+Clipped 1 reference.
+```
+
+<Figure id="cmd-xclip" alt="On the left, a rectangle with two circles and a horizontal line through them, which is a block reference, with a smaller red rectangle drawn across the middle of it. On the right, after XCLIP, the same block shows only the part that was inside the red rectangle: the middle of the line and the inner halves of the two circles, all in blue." caption="Only the part inside the boundary shows. The boundary itself is not drawn." />
+
+You can select several references. They all get the same boundary.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **New boundary** (`N`, the default) | Makes a boundary. It replaces the one the reference has. See below. |
+| **ON** | Turns a clip on that was turned off. |
+| **OFF** | Shows the whole reference, but keeps the boundary. |
+| **Delete** (`D`) | Removes the boundary. |
+| **generate Polyline** (`P`) | Draws the boundary as a closed polyline at the reference's place. The clip stays. |
+
+## Drawing the boundary
+
+| Choice | What you do |
+|---|---|
+| **Rectangular** (`R`, the default) | Click two opposite corners. |
+| **Polygonal** (`P`) | Click the corners one after another. From the third corner on, press <kbd>Enter</kbd> or type `C` to close. Type `U` to take back the last one. |
+| **Select polyline** (`S`) | Click a polyline that is already in the drawing. Its arcs are treated as straight lines. |
+
+The boundary must have an area and must not cross itself. If it does, Musa CAD says `XCLIP: the boundary must have an area and not cross itself.` A polygon with fewer than three corners says `A polygonal boundary needs at least three points.`
+
+## What the clip does
+
+- The part inside the boundary shows. The part outside is hidden. There is no inverted clip.
+- The boundary itself is not drawn. Use **generate Polyline** if you want to see it.
+- The boundary moves, turns and scales with the reference.
+- Hidden parts cannot be picked, and they do not show in a plot.
+- Each reference has one boundary. A new one replaces the old.
+
+## Good to know
+
+- Selecting something that is not a block reference or an xref says `XCLIP: select a block reference or an xref.`
+- ON, OFF, Delete or Polyline on a reference with no boundary says `XCLIP: no clipping boundary on what is selected.`
+- The messages are `Clipped 1 reference.`, `Clipping on for 1 reference.`, `Clipping off for 1 reference.`, `Clipping boundary deleted from 1 reference.` and `Boundary of 1 reference drawn as a polyline.`
+- The boundary is saved with the drawing.
+- To clip an image, use [IMAGECLIP](/reference/commands/imageclip/). To clip a layout viewport, use [VPCLIP](/reference/commands/vpclip/).
+
+## Compared with AutoCAD
+
+Musa CAD has no inverted clip, no clip depth, and no setting to show the boundary frame.
+
+## Next
+
+- Attach a drawing to clip with [XREF](/reference/commands/xref/).
+- Make a block with [BLOCK](/reference/commands/block/).
+- Look inside a block with [XLIST](/reference/commands/xlist/).

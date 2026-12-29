@@ -1,15 +1,65 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MLSTYLE"
-description: "The MLSTYLE command in Musa CAD: Open the Multiline Style window: the styles multilines are drawn in -- their lines, ends, joints and fill. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MLSTYLE command in Musa CAD opens the Multiline Style window to make, change, rename, delete and choose multiline styles: how many lines a multiline has, their spacing, colours and linetypes, the ends, the joints and the fill."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MLSTYLE"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import mlstyleWindow from '../../../../assets/screenshots/mlstyle-window.png';
+
+A multiline style says what a multiline looks like: how many parallel lines it has, how far apart they are, their colours and linetypes, what the ends look like, and whether the space between the outer lines is filled. MLSTYLE opens the window where you make and change them. Use it to make a style for a double wall with a centre line, or a road with a filled surface.
+
+## How it works
+
+Type `MLSTYLE` and press <kbd>Enter</kbd>. The **Multiline Style** window opens with the list of styles in the drawing. A new drawing has one, `STANDARD`, which has two lines. Below the list, `Current multiline style:` shows the one [MLINE](/reference/commands/mline/) draws with next.
+
+<Screenshot src={mlstyleWindow} alt="The Multiline Style window. A list holds STANDARD, selected. Beside it are Set Current, New..., Modify..., Rename and Delete, and Close at the bottom. Under the list: Current multiline style: STANDARD." caption="The Multiline Style window." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Set Current** | Makes the selected style the current one. Musa CAD says `"NAME" is now the current multiline style.` |
+| **New...** | Asks for a name (`New style name (starting from NAME):`), then opens the style window with the settings of the selected style, so you start from it. Click **OK** to add the style. |
+| **Modify...** | Opens the style window for the selected style. Double-clicking the style does the same. |
+| **Rename** | Asks for a new name for the selected style. |
+| **Delete** | Deletes the selected style. |
+| **Close** | Closes the window. |
+
+New and Modify open a second window, **New Multiline Style: NAME** or **Modify Multiline Style: NAME**. **OK** keeps your changes, **Cancel** drops them.
+
+## The style window
+
+| Part | What it sets |
+|---|---|
+| **Description** | A note about the style. |
+| **Caps** | What the ends look like, for the **Start** and the **End** separately: **Line** (a line across the end), **Outer arc** (an arc joining the two outer lines) and **Inner arcs** (arcs joining the inner pairs). **Angle** is the slant of the end from the path, from 10 to 170 degrees. 90 is square. |
+| **Fill color** | Fills the area between the outer lines: **None**, **ByLayer**, **ByBlock** or one of Red, Yellow, Green, Cyan, Blue, Magenta and White. |
+| **Display joints** | A line across the multiline at each corner. |
+| **Elements** | One row for each line. **Offset** is its distance from the path (the lines of the standard style are at 0.5 and -0.5). **Color** is BYLAYER, BYBLOCK, or one of the seven named colours. **Ltype** is BYLAYER, BYBLOCK, Continuous, DASHED, CENTER or HIDDEN. **Add** adds a row. **Delete** removes the selected row. A style needs at least one. |
+
+The offsets are multiplied by the scale of the multiline when it is drawn, which you set with MLINE's **Scale** option or [CMLSCALE](/reference/system-variables/cmlscale/). Where the path falls on the multiline is set with [CMLJUST](/reference/system-variables/cmljust/).
+
+## Good to know
+
+- Changing a style with **Modify...** draws all the multilines in that style again. Musa CAD says `Multiline style "NAME" changed.` A new style says `Multiline style "NAME" added.`
+- **Delete** keeps `STANDARD`, the current style and any style that multilines use. It says `Multiline style "NAME" cannot be deleted: it is STANDARD, the current style or in use.` Rename says `Multiline style "NAME" renamed to "NEW".` and `Multiline style "NAME" cannot be renamed to "NEW".` when the new name is not allowed.
+- A style needs a name and at least one element: `A multiline style needs a name.` and `A multiline style needs at least one element.`
+- Multiline styles are saved with the drawing.
+- The colour and linetype of each line come from the style. A colour set with [COLOR](/reference/commands/color/) does not change them.
+- There is no command-line form of MLSTYLE in 0.12.0.
+
+## Compared with AutoCAD
+
+The window does the same work as AutoCAD's Multiline Style window: Set Current, New, Modify, Rename and Delete, with caps, fill, joints and elements. Musa CAD has no Save or Load of styles to a `.mln` file. Its element colours are the seven named colours, not any of the 255, and its element linetypes are the four built-in ones.
+
+## Next
+
+- Draw a multiline with [MLINE](/reference/commands/mline/).
+- Join and cut multilines with [MLEDIT](/reference/commands/mledit/).
+- Set the width and the position of the path with [CMLSCALE](/reference/system-variables/cmlscale/) and [CMLJUST](/reference/system-variables/cmljust/).

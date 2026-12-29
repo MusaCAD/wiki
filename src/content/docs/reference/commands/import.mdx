@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "IMPORT"
-description: "The IMPORT (IMP, DXFIN) command in Musa CAD: Bring a DXF file into the drawing. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The IMPORT (IMP, DXFIN) command in Musa CAD opens a DXF file as a new drawing tab. How to choose the file, what the import message tells you, and how to use it in a script."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "IMPORT"
-tableOfContents: false
 ---
+
+IMPORT brings a DXF file into Musa CAD. DXF is the exchange format that most CAD programs can write, so IMPORT is how you start from a drawing made in another program.
+
+## How it works
+
+Type `IMPORT` and press <kbd>Enter</kbd>. The **Import DXF** window opens. Choose a `.dxf` file and click **Open**. The drawing opens in a new tab. The drawing you were working on is not touched.
+
+```musacad
+Command: IMPORT
+(choose a file in the Import DXF window)
+Imported 412 entities on 9 layers.
+```
+
+When something in the file cannot be read, the message names it. See [DXF files](/file-formats/dxf/) for what comes in and what is skipped.
+
+The new tab has no `.musa` name yet, so the first save asks for one. The DXF file itself is never changed.
+
+## In a script
+
+In a script, IMPORT asks for the file at the command line:
+
+```musacad
+Command: IMPORT
+Enter name of DXF file to open: /home/you/drawings/plate.dxf
+Imported 2 entities on 1 layers.
+```
+
+A name with no extension gets `.dxf`. An empty answer says `A file name is required.` A file that is not there says `Cannot open file:` and its path.
+
+## Good to know
+
+- IMPORT always makes a new tab. To put a DXF into the drawing you already have, open the DXF and copy and paste from it.
+- IMPORT reads only DXF. For DWG, use [DWGIN](/reference/commands/dwgin/). [OPEN](/reference/commands/open/) opens `.musa` files.
+- To write a DXF file, use [EXPORT](/reference/commands/export/).
+
+## Next
+
+- Write a DXF with [EXPORT](/reference/commands/export/).
+- Read about the format in [DXF files](/file-formats/dxf/).
+- Open a DWG with [DWGIN](/reference/commands/dwgin/).

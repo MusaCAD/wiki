@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYLCK"
-description: "The LAYLCK command in Musa CAD: Lock the layer of the object picked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYLCK command in Musa CAD locks the layer of an object you click, so its objects stay visible but cannot be selected or changed."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYLCK"
-tableOfContents: false
 ---
+
+LAYLCK locks the layer of an object you click. The objects on a locked layer still show, but you cannot select or change them. Use it to protect the walls while you draw the furniture on top.
+
+## How it works
+
+Type `LAYLCK` and press <kbd>Enter</kbd>. Click an object on the layer you want to lock. The command locks the layer and ends.
+
+```musacad
+Command: LAYLCK
+Select an object on the layer to be locked: (click a wall)
+Layer "Walls" has been locked.
+```
+
+## Good to know
+
+- LAYLCK locks one layer each time. Run it again for another layer.
+- You can click only what you can see. A click with nothing under it says `No object found.`
+- You can lock the current layer.
+- To unlock, use [LAYULK](/reference/commands/layulk/) and click an object on the locked layer. It can still be found, because it is still visible.
+- Locking is a layer setting, not a drawing change, so [U](/reference/commands/u/) does not undo it. Use [LAYULK](/reference/commands/layulk/) or [LAYERP](/reference/commands/layerp/).
+- At the command line, the **LOck** option of [-LAYER](/reference/commands/dash-layer/) locks layers by name, with wild cards.
+
+## Compared with AutoCAD
+
+AutoCAD's LAYLCK also locks the layer of the object you pick.
+
+## Next
+
+- Unlock a layer with [LAYULK](/reference/commands/layulk/).
+- Hide a layer instead with [LAYOFF](/reference/commands/layoff/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PSPACE"
-description: "The PSPACE (PS) command in Musa CAD: Switch to paper space (the first layout). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PSPACE (PS) command in Musa CAD goes to paper space: from model space it opens the first layout, and from inside a layout viewport it returns to the sheet, keeping the view you left as the viewport's view."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PSPACE"
-tableOfContents: false
 ---
+
+PSPACE takes you to **paper space**, the sheet of a layout. It does two jobs. In model space, it opens the first layout. Inside a viewport, it brings you back out to the sheet.
+
+## How it works
+
+Type `PS` and press <kbd>Enter</kbd>. There is nothing to answer.
+
+| Where you are | What PSPACE does | Message |
+|---|---|---|
+| Model space | Opens the first layout. | `Layout "Layout1".` |
+| Inside a viewport, after [MSPACE](/reference/commands/mspace/) | Returns to the sheet. The view you were looking at becomes the viewport's view. | `Paper space.` |
+| Inside a locked viewport | Returns to the sheet. The viewport keeps its old scale and view. | `Paper space. The viewport is locked, so it keeps its scale and view.` |
+| A layout sheet | Nothing changes. | `Already in paper space.` |
+
+A typical round trip:
+
+```musacad
+Command: MS
+Select viewport (or double-click inside one): (click inside the viewport)
+Model space through the viewport: what you draw and edit is the model; PSPACE returns to the sheet with the view you leave.
+(zoom and pan to the part you want)
+Command: PS
+Paper space.
+```
+
+## Good to know
+
+- A double-click on an empty part of the drawing, while you are inside a viewport, does the same as PSPACE.
+- "The first layout" is the first tab after **Model**. To open another one, click its tab or use [LAYOUT](/reference/commands/layout/) **Set**.
+- The viewport's scale is whatever the zoom was when you left it. To keep a viewport's scale fixed, lock it with [MVIEW](/reference/commands/mview/) **Lock**.
+
+## Next
+
+- Go into a viewport with [MSPACE](/reference/commands/mspace/).
+- Go back to the drawing with [MODEL](/reference/commands/model/).
+- Make and switch sheets with [LAYOUT](/reference/commands/layout/).

@@ -1,15 +1,66 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-VIEW"
-description: "The -VIEW (-V) command in Musa CAD: Named views at the command line: ?, Delete, Restore, Save, Window. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -VIEW (-V) command in Musa CAD saves, restores, deletes and lists named views at the command line, and saves a window you frame as a view. Use it in scripts, where the View Manager window cannot open."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-VIEW"
-tableOfContents: false
 ---
+
+-VIEW works with named views at the command line. A named view remembers which part of the drawing you were looking at, and how big. Save one, then restore it by name later. It is the command-line form of [VIEW](/reference/commands/view/), which opens the View Manager window.
+
+## How it works
+
+Type `-V` and press <kbd>Enter</kbd>, then an option.
+
+```musacad
+Command: -V
+Enter an option [?/Delete/Orthographic/Restore/Save/Ucs/Window]: S
+Enter view name to save: detail
+View "detail" saved.
+```
+
+Later, to come back to it:
+
+```musacad
+Command: -V
+Enter an option [?/Delete/Orthographic/Restore/Save/Ucs/Window]: R
+Enter view name to restore: detail
+View "detail" restored.
+```
+
+The prompt for the view name comes straight after the option, so you can also type the option and name one after the other in a script.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `?` | Lists the saved views: `Saved views: "detail" "plan"`. With none, it says `No saved views.` The prompt then comes back. |
+| **Save** (`S`) | Asks `Enter view name to save:` and saves the view on screen under that name. A name already in use is replaced. Without a name, it says `A view name is required.` |
+| **Restore** (`R`) | Asks `Enter view name to restore:` and shows that view. A name that is not there says `View "x" not found.` |
+| **Delete** (`D`) | Asks `Enter view name to delete:`. It says `View "x" deleted.` or `View "x" not found.` |
+| **Window** (`W`) | Asks `Specify first corner:` and `Specify opposite corner:`, then `Enter view name to save:`. It saves that rectangle as a view, at the zoom that fits it on screen. |
+| **Orthographic**, **Ucs** | For 3D drawings. Musa CAD says `Orthographic and UCS views do not apply to a 2D drawing.` |
+
+Anything else says `Enter ?, Delete, Restore, Save or Window.` Press <kbd>Enter</kbd> at the option prompt to end the command.
+
+## Good to know
+
+- **Save** keeps only where the view is and its zoom. It does not save the layers. [NEWVIEW](/reference/commands/newview/) and the **New View** window of [VIEW](/reference/commands/view/) can also save a snapshot of the layers with the view. When you restore such a view, Musa CAD says `Layer state "*VIEW|detail" restored.` and the layers go back as they were.
+- Named views are saved in the drawing file.
+- Restoring a view is not an edit, so [U](/reference/commands/u/) does not undo it.
+- On the **View** tab, the menu of **Named Views** runs these options for you.
+
+## Compared with AutoCAD
+
+The options and prompts follow AutoCAD's -VIEW. **Orthographic** and **Ucs** are there only to say that they do not apply.
+
+## Next
+
+- Use the window form with [VIEW](/reference/commands/view/).
+- Save a view and its layers in one step with [NEWVIEW](/reference/commands/newview/).
+- Move around with [ZOOM](/reference/commands/zoom/) and [PAN](/reference/commands/pan/).

@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FILL"
-description: "The FILL command in Musa CAD: Whether wide polylines, solids and hatches are filled (ON) or outlined (OFF). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The FILL command in Musa CAD turns the filling of wide polylines, donuts, solids and hatches on or off with ON and OFF. Turn fill off to see outlines, or to redraw a busy drawing faster."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "FILL"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+FILL decides whether filled areas are drawn filled. With fill on, a wide polyline is a solid band and a solid is a solid shape. With fill off, wide polylines show only their outline and solids and hatches are hidden. Turn fill off to make a busy drawing draw faster, or to see the outlines of wide polylines and donuts.
+
+## How it works
+
+Type `FILL` and press <kbd>Enter</kbd>. Type `ON` or `OFF`.
+
+```musacad
+Command: FILL
+Enter mode [ON/OFF] <ON>: OFF
+Fill mode off: wide polylines are outlined and hatches are hidden.
+```
+
+Turn it on again the same way:
+
+```musacad
+Command: FILL
+Enter mode [ON/OFF] <OFF>: ON
+Fill mode on: wide polylines, solids and hatches are filled.
+```
+
+The value in brackets is the current mode. Press <kbd>Enter</kbd> alone to keep it. The messages are shown each time you answer, even when the mode does not change.
+
+<Figure id="sysvar-fillmode" alt="Four objects in a row, labelled wide polyline, donut, solid and hatch. A wide L-shaped polyline is a solid black band. The donut is a solid black ring. The solid is a black triangle. The hatch is a rectangle filled with diagonal lines." caption="With fill on, everything is drawn filled." />
+
+<Figure id="sysvar-fillmode-off" alt="The same four objects, labelled wide polyline, donut, solid and hatch, with fill off. The wide polyline is shown as two outlined rectangles. The donut is shown as two circles. The solid is not shown. The hatch is not shown, only the rectangle that bounds it." caption="With fill off, the bands and rings are outlined, and the solid and the hatch are hidden." />
+
+## Good to know
+
+- The objects themselves do not change. Turn fill on again and they show as before.
+- Hatches with line patterns are hidden too, not only solid ones.
+- It affects the screen and plots.
+- The mode is saved with the drawing. A new drawing starts with fill on.
+- Anything other than `ON` or `OFF` says `Invalid option keyword.` and asks again.
+- The system variable [FILLMODE](/reference/system-variables/fillmode/) is the same setting, with `1` and `0` in place of ON and OFF.
+
+## Compared with AutoCAD
+
+The same setting as in AutoCAD, saved with the drawing as in AutoCAD. The figures show which objects are outlined and which are hidden in Musa CAD when it is off.
+
+## Next
+
+- The same setting as a number: [FILLMODE](/reference/system-variables/fillmode/).
+- Make a polyline wide with [PLINEWID](/reference/system-variables/plinewid/).
+- Fill an area with [HATCH](/reference/commands/hatch/) or [SOLID](/reference/commands/solid/).

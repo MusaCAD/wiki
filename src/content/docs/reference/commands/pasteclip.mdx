@@ -1,15 +1,62 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PASTECLIP"
-description: "The PASTECLIP command in Musa CAD: Paste the clipboard (Ctrl+V): drawing objects, an image, or text as multiline text. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PASTECLIP command in Musa CAD pastes the clipboard (Ctrl+V) at a point you click: copied drawing objects, a picture, or text from another program, which becomes multiline text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PASTECLIP"
-tableOfContents: false
 ---
+
+PASTECLIP puts what you copied back into a drawing. It works with objects copied by [COPYCLIP](/reference/commands/copyclip/), [COPYBASE](/reference/commands/copybase/), [CUTCLIP](/reference/commands/cutclip/) or [CUTBASE](/reference/commands/cutbase/), in the same drawing, in another tab, or in another Musa CAD window. It also takes a picture or text copied in another program.
+
+## How it works
+
+Press <kbd>Ctrl</kbd>+<kbd>V</kbd>, or type `PASTECLIP` and press <kbd>Enter</kbd>. The copied objects follow the cursor. Click where they should go.
+
+```musacad
+Command: PASTECLIP
+Specify insertion point: (click where the objects go)
+2 pasted.
+```
+
+The point you click takes the place of the copy's base point. That is the lower-left corner of the copied objects, or the point you gave to [COPYBASE](/reference/commands/copybase/). You can type coordinates instead of clicking, and object snaps work.
+
+Press <kbd>Enter</kbd> at the prompt to paste nothing. <kbd>Esc</kbd> cancels in the same way.
+
+The pasted objects are selected when it is done. All of them are one undo step.
+
+## Pasting into another drawing
+
+Switch to the other tab, or to the other Musa CAD window, and paste. Layers, dimension styles, text fonts, linetypes and blocks are matched by name. If the drawing has no layer with that name, Musa CAD creates it, with the same colour and settings. A block is copied in too, with the blocks it contains.
+
+Two things are adjusted for you:
+
+- If the two drawings use different drawing units (see [INSUNITS](/reference/system-variables/insunits/)), the objects are scaled to the units of the drawing you paste into.
+- Annotative objects are rescaled to the annotation scale of the place they land.
+
+## Pasting from other programs
+
+Musa CAD looks at what is on the clipboard. Drawing objects come first. Otherwise:
+
+- **A picture.** It is embedded in the drawing, with its lower-left corner at the point you click. One pixel is one drawing unit.
+- **Text.** It becomes multiline text, with its top-left corner at the point. The text height is that of the current text style, or 2.5 if the style has none.
+
+## Good to know
+
+- With nothing on the clipboard, Musa CAD asks for the point and then says `Clipboard is empty.`
+- To paste at the exact place the objects came from, use [PASTEORIG](/reference/commands/pasteorig/). To paste a copy as one block, use [PASTEBLOCK](/reference/commands/pasteblock/).
+- The clipboard stays full after a paste. You can paste again and again.
+
+## Compared with AutoCAD
+
+The prompt is the same as AutoCAD's: `Specify insertion point:`.
+
+## Next
+
+- Paste at the original coordinates with [PASTEORIG](/reference/commands/pasteorig/).
+- Paste as a single block with [PASTEBLOCK](/reference/commands/pasteblock/).
+- Copy objects with [COPYCLIP](/reference/commands/copyclip/).

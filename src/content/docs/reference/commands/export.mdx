@@ -1,15 +1,70 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "EXPORT"
-description: "The EXPORT (EXP, DXFOUT) command in Musa CAD: Write the drawing to a DXF file. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The EXPORT (EXP, DXFOUT) command in Musa CAD writes the drawing to a DXF file, in any version from AutoCAD R12 to 2018. How to choose the version, what R12 changes, and how to use it in a script."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "EXPORT"
-tableOfContents: false
 ---
+
+EXPORT saves a copy of the drawing as a DXF file, so that other CAD programs, CNC and laser software can read it. Your own `.musa` drawing stays as it is.
+
+## How it works
+
+Type `EXPORT` and press <kbd>Enter</kbd>. The **Export DXF** window opens. Type a name, choose the DXF version in the file-type list and click **Save**. Musa CAD adds `.dxf` if you leave it off.
+
+The list has one entry for each version: **R12**, **2000**, **2004**, **2007**, **2010**, **2013** and **2018**. Musa CAD starts with 2000, which almost every program reads, and remembers the version you chose last.
+
+```musacad
+Command: EXPORT
+(choose a name and a version in the Export DXF window)
+Exported 128 entities to 2018 DXF.
+```
+
+## R12 for CNC and older programs
+
+R12 is the oldest version and the simplest. Musa CAD changes what R12 cannot hold:
+
+- Splines and ellipses become polylines.
+- Hatches, dimensions, leaders and tables become lines, solids and text.
+- Multiline text becomes one text object for each line.
+- Colours become the nearest of the 255 AutoCAD colours.
+- Images, wipeouts and viewports are left out.
+
+The message names what was converted:
+
+```musacad
+Exported 2 entities to R12 DXF; converted to lines, polylines, solids and text: 2 splines and ellipses.
+```
+
+From 2007 on, text is written as UTF-8. In older versions, letters outside English are written as codes that every program reads.
+
+## In a script
+
+In a script, EXPORT asks for the file name and then the version:
+
+```musacad
+Command: EXPORT
+Enter name of DXF file <same name as the drawing>: /home/you/out/plate
+Enter DXF version [R12/2000/2004/2007/2010/2013/2018] <2000>: 2018
+Exported 2 entities to 2018 DXF.
+```
+
+An empty name writes beside the drawing, with the drawing's name. An empty version means 2000. A version that is not in the list says `Invalid option keyword.` and asks again. A drawing that has no name yet needs a name typed.
+
+## Good to know
+
+- What changes on the way out for every version is listed in [DXF files](/file-formats/dxf/).
+- To make a DWG file, use [DWGOUT](/reference/commands/dwgout/).
+- To keep working, save as `.musa` with [QSAVE](/reference/commands/qsave/) or [SAVEAS](/reference/commands/saveas/). A DXF cannot keep everything.
+
+## Next
+
+- Bring a DXF in with [IMPORT](/reference/commands/import/).
+- Save a PDF, picture or SVG with [EXPORTPDF](/reference/commands/exportpdf/), [PNGOUT](/reference/commands/pngout/) or [SVGOUT](/reference/commands/svgout/).
+- Pack a drawing with its files for sending with [ETRANSMIT](/reference/commands/etransmit/).
+- Read [DXF files](/file-formats/dxf/).

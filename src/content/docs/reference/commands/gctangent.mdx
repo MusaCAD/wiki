@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GCTANGENT"
-description: "The GCTANGENT command in Musa CAD: Keep a circle or an arc tangent to a line, a circle or an arc. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The GCTANGENT command in Musa CAD keeps a circle or arc tangent, touching without crossing, to a line, a circle or an arc."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "GCTANGENT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+GCTANGENT keeps a circle or arc touching a line, circle or arc along a smooth edge. Use it for a wheel on a road, or a fillet that meets a straight side.
+
+## How it works
+
+Type `GCTANGENT` and press <kbd>Enter</kbd>. Click the two objects. At least one must be a circle or arc.
+
+```musacad
+Command: GCTANGENT
+Select first object: (click the line)
+Select second object: (click the circle)
+```
+
+The circle moves until it just touches the line. The line stays.
+<Figure id="cmd-gctangent" alt="On the left, a horizontal line with a circle floating above it, labelled Before. On the right, a larger blue circle resting on the line, labelled After GCTANGENT." caption="The circle moves, and here also grows, until it touches the line." />
+
+## The circle can change size
+
+To satisfy the rule, Musa CAD may change the circle's radius as well as its position. In the picture the radius grew. To keep a size, give the circle a radius with [DCRADIUS](/reference/commands/dcradius/) first.
+
+A line counts as endless here, so the circle may touch the line's extension beyond its ends.
+
+## Good to know
+
+- Two lines cannot be tangent: one of the two must be round.
+- `No object there that can be constrained.` means the click was not on an object. Click on the line or the outline.
+- `That constraint cannot be between those objects: Tangent.` means the objects do not suit this rule.
+- `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` are explained under [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Musa CAD moves the objects the smallest way that satisfies the rule, so a length or a radius can change a little. The object you click first moves least.
+- One command is one undo step: [U](/reference/commands/u/) takes it back. Remove the rule later with [DELCONSTRAINT](/reference/commands/delconstraint/).
+
+## Next
+
+- Choose any kind from one prompt with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Related: [GCCONCENTRIC](/reference/commands/gcconcentric/) and [GCCOINCIDENT](/reference/commands/gccoincident/).

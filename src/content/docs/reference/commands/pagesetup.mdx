@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PAGESETUP"
-description: "The PAGESETUP command in Musa CAD: Name, change and delete page setups, and choose the one PLOT starts from. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The PAGESETUP command in Musa CAD opens the Page Setup Manager, where you name, change, delete, import and choose page setups: saved plot settings such as paper, area and scale that PLOT can start from."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "PAGESETUP"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import pagesetupWindow from '../../../../assets/screenshots/pagesetup-window.png';
+
+A page setup is a set of plot settings with a name: the paper, the orientation, the area, the scale and so on. PAGESETUP opens the **Page Setup Manager**, where you keep these in the drawing. Save the settings once, and plot the same way every time.
+
+## How it works
+
+Type `PAGESETUP` and press <kbd>Enter</kbd>. The **Page Setup Manager** opens with a list of the drawing's page setups. With none saved, it says `No page setups: New names the plot settings you choose.` Under the list it names the current one: `Current: NAME`.
+
+<Screenshot src={pagesetupWindow} alt="The Page Setup Manager with an empty list and the buttons Set Current, New..., Modify..., Delete, Import... and Close. The line at the foot says: No page setups: New names the plot settings you choose." caption="The Page Setup Manager before any page setup is saved." capturedWith="0.12.0" />
+
+| Button | What it does |
+|---|---|
+| **Set Current** | Makes the selected setup what [PLOT](/reference/commands/plot/) starts from in the model. Musa CAD says `Page setup "NAME" is current: PLOT starts from it in model space.` In a layout, it becomes that layout's own sheet and plot settings. |
+| **New…** | Asks for a name (`Setup1` is suggested), then opens the Plot window with the current settings. Change them and click **OK**. The setup is saved in the drawing. |
+| **Modify…** | Opens the selected setup in the Plot window. Change it and click **OK**. Double-clicking a setup does the same. |
+| **Delete** | Removes the selected setup. |
+| **Import…** | Takes page setups from another `.musa` drawing. Choose which ones to bring in, and click **Import**. If a name is already used, Musa CAD asks whether to **Replace** it. |
+| **Close** | Closes the manager. |
+
+The window of **New…** and **Modify…** is the **Plot** window, with **OK** in place of **Plot**. [PLOT](/reference/commands/plot/) explains each setting in it. Nothing is plotted.
+
+## Using a page setup
+
+- In the **Plot** window, the **Page setup** list fills in all the settings at once. **Save As…** there saves the current settings as a page setup.
+- [-PLOT](/reference/commands/dash-plot/) takes a page setup by name, so a script can plot with it.
+
+## Good to know
+
+- Page setups are saved in the `.musa` file, so they travel with the drawing.
+- **Import…** says `The source drawing has no named page setups.` if the other drawing has none.
+- The settings a page setup keeps are the paper size and orientation, the plot area, the scale or **Fit to paper**, the centre and offset, lineweights and the plot style.
+
+## Next
+
+- Plot with a setup in [PLOT](/reference/commands/plot/) or [-PLOT](/reference/commands/dash-plot/).
+- Look at the result first with [PREVIEW](/reference/commands/preview/).
+- Plot several sheets with [PUBLISH](/reference/commands/publish/).

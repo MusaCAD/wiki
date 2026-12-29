@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LTSCALE"
-description: "The LTSCALE (LTS) command in Musa CAD: Set the global linetype scale factor. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LTSCALE (LTS) command in Musa CAD sets the linetype scale of the whole drawing, which makes the dashes and gaps of dashed, centre and hidden lines longer or shorter. Use it when dashes look too small or too large."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LTSCALE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+LTSCALE sets how long the dashes and gaps of dashed lines are in the whole drawing. A linetype such as Dashed has a fixed pattern, say a long dash and a short gap. LTSCALE multiplies that pattern. Use it when a dashed or centre line looks like a solid line because the dashes are too small to see, or when the dashes are so long that a short line shows only one.
+
+## How it works
+
+Type `LTS` and press <kbd>Enter</kbd>. Type the new scale.
+
+```musacad
+Command: LTS
+Enter new linetype scale factor <1.0000>: 3
+Regenerating model.
+```
+
+The value in brackets is the current scale. Press <kbd>Enter</kbd> alone to keep it. Every dashed line in the drawing is drawn again at once, new and old.
+
+The pictures show the same three lines, drawn in the Dashed, Center and Hidden linetypes, at LTSCALE 1 and at 3.
+
+<Figure id="cmd-ltscale" alt="Three horizontal lines one above the other, labelled LTSCALE 1: Dashed, Center and Hidden. The dashed line has about ten dashes with short gaps. The centre line has long dashes with a short dash between. The hidden line has many short dashes." caption="LTSCALE 1, the start value: the dashes are short, and there are many along the line." />
+
+<Figure id="cmd-ltscale-3" alt="The same three lines, labelled LTSCALE 3: Dashed, Center and Hidden. The dashes and the gaps are three times as long, so the dashed line has only a few dashes and the centre line has two long dashes and one short one." caption="LTSCALE 3: every dash and every gap is three times as long." />
+
+## Good to know
+
+- A number below 1 makes the dashes shorter, and a number above 1 makes them longer. It must be above 0. A number that is not above 0 says `Value must be positive.`, and something that is not a number says `Requires a numeric scale.` Both ask again.
+- It changes the dashes of every object in the drawing. To change them for one object only, give that object its own scale with **Linetype scale** in the Properties palette, or with the `ltScale` option of [CHPROP](/reference/commands/chprop/). The dashes you see are the global scale times the object's scale. See [CELTSCALE](/reference/system-variables/celtscale/).
+- It does nothing to continuous lines.
+- LTSCALE is saved with the drawing, so each drawing has its own. A new drawing starts with `1`.
+- The same number is in the Linetype Manager, as **Global scale factor**. See [LINETYPE](/reference/commands/linetype/).
+- In a layout, the dashes seen through a viewport follow [PSLTSCALE](/reference/system-variables/psltscale/). In model space, they also follow the annotation scale when [MSLTSCALE](/reference/system-variables/msltscale/) is 1.
+- A plot is drawn with the same scale, so the dashes on paper follow it.
+
+## Compared with AutoCAD
+
+LTSCALE works as in AutoCAD: it is one number for the whole drawing, and each object's own scale multiplies it. The prompt and the message `Regenerating model.` are the same too.
+
+## Next
+
+- Give one object its own dash scale with [CELTSCALE](/reference/system-variables/celtscale/).
+- Choose a linetype with [LINETYPE](/reference/commands/linetype/) or [-LINETYPE](/reference/commands/dash-linetype/).
+- See how layouts and the annotation scale change the dashes: [PSLTSCALE](/reference/system-variables/psltscale/) and [MSLTSCALE](/reference/system-variables/msltscale/).

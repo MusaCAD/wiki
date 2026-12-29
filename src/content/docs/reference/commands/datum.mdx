@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DATUM"
-description: "The DATUM (DIMDATUM) command in Musa CAD: Place a datum feature symbol with its leader triangle. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DATUM command in Musa CAD places a datum feature symbol: a boxed datum letter with a leader and a filled triangle that points at the feature."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DATUM"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DATUM marks a feature of a part as a reference for tolerances. The symbol is a letter in a box, joined by a leader to a filled triangle that touches the feature. Use it on technical drawings, together with feature control frames.
+
+## How it works
+
+Type `DATUM` and press <kbd>Enter</kbd>. Give the letter, then the point on the feature, then the place for the box.
+
+```musacad
+Command: DATUM
+Datum identifier <A>: A
+Specify point on the feature: 30,0
+Specify datum symbol location: 30,-14
+Datum feature symbol placed.
+```
+
+<Figure id="cmd-datum" alt="A rectangle. Below the middle of its bottom edge is a boxed letter A joined by a line to a filled triangle on the edge. To the left of the middle of its left edge is a boxed letter B joined to a filled triangle on that edge." caption="Datum A on the bottom edge of a plate and datum B on its left edge." />
+
+| Prompt | What to give |
+|---|---|
+| `Datum identifier <A>:` | The letter or text for the box. <kbd>Enter</kbd> keeps the value shown. |
+| `Specify point on the feature:` | The point where the triangle touches the feature. |
+| `Specify datum symbol location:` | Where the box goes. The lower-left corner of the box is put at this point. |
+
+The leader joins the edge of the box that faces the feature.
+
+## Good to know
+
+- The symbol uses the current dimension style, so [DIMSTYLE](/reference/commands/dimstyle/) changes its look.
+- The box, the leader and the triangle are one object. [LIST](/reference/commands/list/) shows it as `DATUM FEATURE`. You can move the box and the tip with their grips.
+- `DIMDATUM` starts the same command.
+- <kbd>Esc</kbd> stops the command and says `*Cancel*`.
+
+## Next
+
+- Add tolerance frames with [TOLERANCE](/reference/commands/tolerance/).
+- Set the symbol's look with [DIMSTYLE](/reference/commands/dimstyle/).
+- Add a leader with note text with [QLEADER](/reference/commands/qleader/).

@@ -1,15 +1,76 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BREAKLINE"
-description: "The BREAKLINE command in Musa CAD: Draw a break line: a polyline with a zigzag break symbol. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BREAKLINE command in Musa CAD draws a break line: a polyline with a zigzag break symbol in it, to show that a long part of a drawing is cut short. Set the symbol size and the extension."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BREAKLINE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BREAKLINE draws the line with a zigzag in it that tells the reader "this part is longer than shown". Use it on a long pipe, a beam or a shaft that is drawn broken to save space. It is a command from the Express Tools set.
+
+## How it works
+
+Type `BREAKLINE` and press <kbd>Enter</kbd>. Click the two ends of the line. Then say where the zigzag goes, or press <kbd>Enter</kbd> to put it in the middle.
+
+```musacad
+Command: BREAKLINE
+Block= BRKLINE.DWG, Size= 1.0000, Extension= 1.2500
+Specify first point for breakline or [Block/Size/Extension]: (click the first end)
+Specify second point for breakline: (click the second end)
+Specify location for break symbol <Midpoint>: ↵
+```
+
+The first line shows the settings in force. The symbol size and extension start small, in drawing units, so set them for your drawing first (see below).
+
+<Figure id="cmd-breakline" alt="Three break lines in blue, each with a small cross at its first and second point. The top one is horizontal with the zigzag at its middle. The middle one is horizontal with the zigzag near its left end. The bottom one slants down to the right, and its zigzag is turned to follow the line." caption="Size 10 and Extension 5. At the top the zigzag is in the middle, in the middle row it is put near the first point, and at the bottom the line is slanted." />
+
+The result is one polyline on the current layer. It runs straight from the first point, takes the zigzag, and runs straight on to the second point. It goes beyond each of your two points by the extension distance. The zigzag is as long as the size along the line, and about one and a half times the size across. It turns with the line, so a slanted break line has a slanted zigzag.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Size** (`S`) | Asks `Breakline symbol size <1.0000>:`. The length of the zigzag along the line. It must be more than zero. |
+| **Extension** (`E`) | Asks `Breakline extension distance <1.2500>:`. How far the line runs past each of the two points. Zero or more. |
+| **Block** (`B`) | Not available. It says `Only the standard break symbol is drawn here.` |
+
+You can set the options before the first point:
+
+```musacad
+Command: BREAKLINE
+Specify first point for breakline or [Block/Size/Extension]: S
+Breakline symbol size <1.0000>: 10
+Specify first point for breakline or [Block/Size/Extension]: E
+Breakline extension distance <1.2500>: 5
+Specify first point for breakline or [Block/Size/Extension]: (click the first end)
+```
+
+The two values are remembered until you close Musa CAD. They are not saved in the drawing.
+
+## Where the zigzag goes
+
+At `Specify location for break symbol <Midpoint>:`, <kbd>Enter</kbd> puts the symbol halfway between the two points. A click puts the middle of the symbol at the place on the line nearest that click. The symbol never goes closer than half its size to either end.
+
+## Good to know
+
+- The second point must be farther from the first than the size. Otherwise Musa CAD says `The two points must be further apart than the break symbol.` and asks again.
+- A size of zero or less says `Requires a positive size.` A negative extension says `Requires a distance of zero or more.`
+- A break line is an ordinary polyline. You can move, stretch or erase it like any other.
+- One BREAKLINE draws one break line. All of it is one undo step.
+
+## Compared with AutoCAD
+
+BREAKLINE is the Express Tools command, with its prompts and options. In 0.12.0 only the standard zigzag is drawn, so **Block** does nothing, and the result is a plain polyline, not a block.
+
+## Next
+
+- Cut a real line in two with [BREAK](/reference/commands/break/).
+- Draw polylines with [PLINE](/reference/commands/pline/).
+- Break a dimension line where it crosses another object with [DIMBREAK](/reference/commands/dimbreak/).

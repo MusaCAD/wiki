@@ -1,15 +1,96 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMCONSTRAINT"
-description: "The DIMCONSTRAINT (DCON) command in Musa CAD: A dimension that drives what it measures, by a number or an expression. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMCONSTRAINT (DCON) command in Musa CAD adds a dimensional constraint: a dimension that drives the drawing. Type a number, a name or an expression such as width/2 and the objects change to match."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMCONSTRAINT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMCONSTRAINT adds a **dimensional constraint**: a dimension that controls the size it shows. A normal dimension reports a length. This one sets it. Change the number and the objects move to match.
+
+Use it when a size matters, for example a hole that must be 12 across, or a width that is always half of another.
+
+## How it works
+
+Type `DCON` and press <kbd>Enter</kbd>. Choose the kind of dimension, click what to measure, click where the dimension goes, then give the value.
+
+```musacad
+Command: DCON
+Enter a dimensional constraint option [LInear/Horizontal/Vertical/Aligned/ANgular/Radius/Diameter] <Aligned>: R
+Select arc or circle: (click the circle)
+Specify dimension line location: (click a point beside the circle)
+Enter value, expression or name=value <as measured>: 15
+```
+
+The circle grows to a radius of 15 and the dimension shows `rad1=R15.00`. Press <kbd>Enter</kbd> at the last prompt to keep the size it has now. The dimension is then a rule for that size.
+
+<Figure id="cmd-dcaligned" alt="On the left, a sloping line, labelled Before: 50 long. On the right, a longer blue line in the same direction with an aligned dimension reading d1=80.00, labelled After DCALIGNED, 80." caption="An aligned dimensional constraint of 80 makes the line 80 long." />
+
+## The kinds of dimension
+
+Each kind has its own command, which skips the first prompt.
+
+| Option | Command | What it fixes |
+|---|---|---|
+| **LInear** (`LI`) | [DCLINEAR](/reference/commands/dclinear/) | A horizontal or a vertical distance between two points. It is horizontal or vertical by the side you put the dimension on. |
+| **Horizontal** (`H`) | [DCHORIZONTAL](/reference/commands/dchorizontal/) | The horizontal distance between two points. |
+| **Vertical** (`V`) | [DCVERTICAL](/reference/commands/dcvertical/) | The vertical distance between two points. |
+| **Aligned** (`A`) | [DCALIGNED](/reference/commands/dcaligned/) | The distance between two points, or the length of a line, along the way they lie. |
+| **ANgular** (`AN`) | [DCANGULAR](/reference/commands/dcangular/) | The angle between two lines. |
+| **Radius** (`R`) | [DCRADIUS](/reference/commands/dcradius/) | The radius of a circle or arc. |
+| **Diameter** (`D`) | [DCDIAMETER](/reference/commands/dcdiameter/) | The diameter of a circle or arc. |
+
+Press <kbd>Enter</kbd> at the first prompt to take the default, **Aligned**.
+
+## The value
+
+The last prompt takes any of these:
+
+| You type | What happens |
+|---|---|
+| A number, `50` | The dimension is 50. |
+| An expression, `width/2` | The value is worked out from other named values. |
+| A name and a value, `d1=50` or `width=50` | The dimension gets that name and that value. |
+| <kbd>Enter</kbd> | The size it has now. |
+
+An expression can use numbers, names, `+ - * / ^`, brackets and these functions: `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sqrt`, `abs`, `round`, `trunc`, `floor`, `ceil`, `ln`, `log`, `exp`, `max`, `min`, plus the constants `pi` and `e`. Angles are in degrees.
+
+Every dimensional constraint has a name. Musa CAD gives `d1`, `d2` and so on to distances, `rad1` to radii, `dia1` to diameters and `ang1` to angles, unless you type a name. A name starts with a letter and has letters, digits and `_` only. Other values can use the name in their expressions. The dimension shows its name, as in `d1=80.00`. If its value is an expression, the text starts with `fx:`.
+
+To see or change the names and values, use the [Parameters Manager](/reference/commands/parameters/), or [-PARAMETERS](/reference/commands/dash-parameters/) at the command line:
+
+```musacad
+Command: -PAR
+Enter a parameter option [New/Edit/Rename/Delete/?] <New>: E
+Enter parameter name: d1
+Enter expression: width/2
+```
+
+Change a value and the objects follow. You can also edit the dimension's text with [TEXTEDIT](/reference/commands/textedit/). Type `70` and the dimension becomes 70.
+
+## Good to know
+
+- The object or point you click first stays where it is. The other end moves.
+- The dimension is a real dimension object in the current dimension style. [DIMSTYLE](/reference/commands/dimstyle/) changes how it looks.
+- Erase the dimension and the objects are free again. [DELCONSTRAINT](/reference/commands/delconstraint/) also removes the dimensions with the constraints.
+- A value must be above zero. `The value of "dia1" must be more than 0.` appears for 0 or a negative number.
+- A name that does not exist says `There is no parameter named "abc".` A name used already says `The name "width" is used already.` Text that is not an expression says, for example, `"50+" is not an expression.`
+- `No object there that can be constrained.`, `Those objects have that constraint already.` and `The constraint was not added: it cannot be satisfied together with the others.` work as for [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- The constraint and the dimension are one undo step. Both are saved in `.musa` drawings.
+
+## Compared with AutoCAD
+
+The command names follow AutoCAD's parametric commands.
+
+## Next
+
+- Fix the shape first with [GEOMCONSTRAINT](/reference/commands/geomconstraint/).
+- Name values and set expressions in the [Parameters Manager](/reference/commands/parameters/).
+- Dimension a drawing without constraints with [DIMLINEAR](/reference/commands/dimlinear/) and [DIMALIGNED](/reference/commands/dimaligned/).

@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SVGOUT"
-description: "The SVGOUT command in Musa CAD: Save the drawing, a part of it or the layout in front as an SVG file, in millimetres. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SVGOUT command in Musa CAD saves the drawing, a part of it, or the layout in front as an SVG file in millimetres, which laser cutters and Inkscape open at its real size. How to set the area, width and background."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SVGOUT"
-tableOfContents: false
 ---
+
+SVGOUT saves the drawing as an SVG file. SVG is a vector format, so lines stay sharp at any size. The file is in millimetres, so laser cutters, Inkscape and web pages show it at the size you chose.
+
+## How it works
+
+Type `SVGOUT` and press <kbd>Enter</kbd>. The **Export SVG** window opens. It is the window of [PNGOUT](/reference/commands/pngout/), without **Format** and **Resolution**, since a vector file has no pixels.
+
+| Part | What it does |
+|---|---|
+| **Area** | **Extents** or **Display** in the model, and **Last plot window** when your last plot used one. In a layout it is the whole sheet. |
+| **Width** | The width in millimetres, from 1 to 10000. Starts at 200. |
+| **Background** | **White**, **Dark** or **Transparent**. |
+| **Size** | The size of the page in millimetres. |
+
+Click **Export…** and choose a name. Musa CAD adds `.svg` if you leave it off.
+
+```musacad
+Command: SVGOUT
+(set the options, click Export…, and choose a name)
+Exported /home/you/laser/plate.svg.
+```
+
+A model exported at the default width has `width="200mm"` in the file, and a height that follows the shape of the drawing.
+
+## In a script
+
+```musacad
+Command: SVGOUT
+Enter name of SVG file <same name as the drawing>: /home/you/laser/plate
+Plotted to /home/you/laser/plate.svg.
+```
+
+A name with no extension gets `.svg`. The model goes out at its extents, 200 mm wide, on white. A layout goes out as its sheet.
+
+## Good to know
+
+- Colours follow the plot rules: white objects are written black, so they show on a white background.
+- For a picture made of pixels, use [PNGOUT](/reference/commands/pngout/) or [JPGOUT](/reference/commands/jpgout/).
+
+## Next
+
+- Save a PNG with [PNGOUT](/reference/commands/pngout/).
+- Save a PDF with [EXPORTPDF](/reference/commands/exportpdf/).
+- Write a DXF with [EXPORT](/reference/commands/export/).

@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYFRZ"
-description: "The LAYFRZ command in Musa CAD: Freeze the layer of each object picked. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYFRZ command in Musa CAD freezes the layer of each object you click, hiding that layer without opening the Layer Properties Manager."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYFRZ"
-tableOfContents: false
 ---
+
+LAYFRZ freezes the layer of an object you click. A frozen layer is hidden, and you cannot select or change its objects until you thaw the layer. It works like [LAYOFF](/reference/commands/layoff/), but sets **Frozen** in the layer list instead of turning the layer off.
+
+## How it works
+
+Type `LAYFRZ` and press <kbd>Enter</kbd>. Click an object on the layer you want to freeze. Musa CAD freezes its layer and asks again. Press <kbd>Enter</kbd> when you are done.
+
+```musacad
+Command: LAYFRZ
+Select an object on the layer to be frozen: (click a dimension)
+Layer "Dims" has been frozen.
+Select an object on the layer to be frozen or [Undo]: ↵
+```
+
+## Options
+
+| Option | What it does |
+|---|---|
+| Click an object | Freezes the layer that object is on. |
+| **Undo** (`U`) | Puts back the layer you froze last in this run of the command. The message is `Layer "Dims" is back as it was.` |
+| <kbd>Enter</kbd> | Ends the command. |
+
+## Good to know
+
+- The current layer cannot be frozen. Musa CAD says `Cannot freeze layer "Notes". It is the current layer.`
+- You can click only what you can see. An object on a layer that is off or frozen cannot be found. A click with nothing under it says `No object found.`
+- To thaw every frozen layer at once, use [LAYTHW](/reference/commands/laythw/). To thaw one layer, untick **Frozen** in the [Layer Properties Manager](/reference/commands/layer/).
+- Freezing is a layer setting, not a drawing change, so [U](/reference/commands/u/) does not bring it back. Use the **Undo** option, [LAYTHW](/reference/commands/laythw/), or [LAYERP](/reference/commands/layerp/).
+- At the command line, [-LAYER](/reference/commands/dash-layer/) has a **Freeze** option that takes layer names and wild cards.
+
+## Compared with AutoCAD
+
+LAYFRZ has the **Undo** option, as in AutoCAD. AutoCAD also has a **Settings** option for viewports and nested blocks. Musa CAD does not have it yet.
+
+## Next
+
+- Thaw every layer with [LAYTHW](/reference/commands/laythw/).
+- Turn a layer off instead with [LAYOFF](/reference/commands/layoff/).
+- Lock a layer so its objects stay visible but cannot change with [LAYLCK](/reference/commands/laylck/).

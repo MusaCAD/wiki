@@ -1,15 +1,96 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MVIEW"
-description: "The MVIEW (MV) command in Musa CAD: A viewport on the layout showing model space: two corners, Fit, a polygon or an object; ON, OFF, Scale, Center, Lock. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MVIEW (MV) command in Musa CAD makes a viewport on a layout that shows the model, and sets its scale, centre, boundary, lock and on/off state. Rectangle, Fit, Polygonal and Object viewports."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MVIEW"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A **viewport** is a window in a layout sheet that shows the model. MVIEW makes viewports and changes them. Use it to put the whole plan on a sheet, then a second viewport with a close-up of one detail at a bigger scale.
+
+## How it works
+
+MVIEW works on a layout, not in model space. Click a layout tab, or use [LAYOUT](/reference/commands/layout/) **Set**. Then type `MV` and press <kbd>Enter</kbd>. Click two opposite corners.
+
+```musacad
+Command: MV
+Specify corner of viewport or [ON/OFF/Fit/Scale/Center/Lock/Object/Polygonal] <Fit>: 15,40
+Specify opposite corner: 190,195
+Viewport created showing the whole model at 1.6625 mm/unit.
+```
+
+The new viewport shows the whole model, with a small margin round it. The number is the scale: paper millimetres for each model unit.
+
+Press <kbd>Enter</kbd> at the first prompt for **Fit**: a viewport that fills the sheet, keeping 10 mm to the edge of the paper.
+
+To set the scale and the centre afterwards, use **Scale** and **Center**. Here the second viewport is set to a scale of 3, centred on the table in the model:
+
+```musacad
+Command: MV
+Specify corner of viewport or [ON/OFF/Fit/Scale/Center/Lock/Object/Polygonal] <Fit>: S
+Select viewport: (click the frame of the viewport)
+Enter viewport scale (paper mm per model unit, e.g. 0.5 for 1:2): 3
+Viewport updated.
+Command: MV
+Specify corner of viewport or [ON/OFF/Fit/Scale/Center/Lock/Object/Polygonal] <Fit>: C
+Select viewport: (click the frame of the viewport)
+Specify the model point to show at the viewport's centre: (click the table)
+Viewport updated.
+```
+
+<Figure id="cmd-mview" alt="A sheet with two viewports. The large one on the left shows the whole floor plan, labelled as the whole plan at 1.5 mm per unit. The small one on the right shows only a large blue circle, the table, labelled as the table at 3." caption="Two viewports on one sheet: the whole plan at a small scale, and a close-up at a bigger scale." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| Two corners | Makes a rectangular viewport. |
+| **Fit** (`F`, or <kbd>Enter</kbd>) | A viewport that fills the sheet inside a 10 mm margin. |
+| **ON**, **OFF** | Asks `Select viewport:`. Turns the viewport on or off. Says `Viewport on.` or `Viewport off.` |
+| **Scale** (`S`) | Asks `Select viewport:` and `Enter viewport scale (paper mm per model unit, e.g. 0.5 for 1:2):`. See below. |
+| **Center** (`C`) | Asks `Select viewport:` and `Specify the model point to show at the viewport's centre:`. |
+| **Lock** (`L`) | Asks `Viewport view locking [ON/OFF] <ON>:` and `Select viewport:`. A locked viewport keeps its scale and view. |
+| **Object** (`O`) | Asks `Select object to clip viewport:`. A closed polyline, circle, ellipse or closed spline becomes the viewport's boundary. The object itself is used up. |
+| **Polygonal** (`P`) | Asks for the corners of a shape, with arcs if you want them. See below. |
+
+At `Select viewport:`, click the viewport's **frame**, not inside it. A click that misses says `Select a viewport.`
+
+## Scale
+
+The scale is the number of paper millimetres that one model unit takes up. If the drawing is in millimetres, a scale of 1:50 is `0.02`, 1:100 is `0.01`, and 1:1 is `1`. A scale of 0 or less says `Enter a scale greater than 0.` Check the result with [VPSCALE](/reference/commands/vpscale/). It prints `PS:MS == 1:50  Viewport Scale = 0.02`.
+
+Scale and Center are also set from inside the viewport. Use [MSPACE](/reference/commands/mspace/), then zoom and pan, then [PSPACE](/reference/commands/pspace/). To make several viewports match, use [VPSYNC](/reference/commands/vpsync/).
+
+## Polygonal and Object viewports
+
+**Polygonal** asks `Specify start point:`, then `Specify next point or [Arc/Undo]:` for each corner. After three points it also offers `Close`, and <kbd>Enter</kbd> closes the shape. `Arc` draws the next side as an arc, and `Line` goes back to a straight side. A shape with fewer than three points says `A polygonal boundary needs at least three points.` A shape that crosses itself says `The boundary must have an area and not cross itself.`
+
+**Object** says `Select a closed polyline, circle, ellipse or closed spline.` if you pick something else.
+
+To change the shape of a viewport that exists, use [VPCLIP](/reference/commands/vpclip/).
+
+## Good to know
+
+- In model space, MVIEW says `MVIEW works on a layout: pick a layout tab (or LAYOUT Set) first.`
+- A new viewport takes the layers that were set to be frozen in new viewports by [VPLAYER](/reference/commands/vplayer/) **Vpvisdflt** and **Newfrz**.
+- If the model has nothing in it, the viewport is made and says `Viewport created (the model is empty).`
+- A locked viewport refuses a new scale or centre: `That viewport is locked (MVIEW Lock).` It still lets you switch it on and off, and unlock it with **Lock** and **OFF**.
+- When you lock a viewport, Musa CAD says `Viewport locked: its scale and view stay.` When you unlock it, `Viewport unlocked.`
+- Each of these changes can be undone with [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The options are AutoCAD's, apart from **Layer**, **Shadeplot**, **Restore**, **2**, **3** and **4**. In Musa CAD, the scale is given in paper millimetres for each model unit, not as a ratio. The **Object** option uses up the object.
+
+## Next
+
+- Change the shape of a viewport with [VPCLIP](/reference/commands/vpclip/).
+- Hide layers in one viewport with [VPLAYER](/reference/commands/vplayer/).
+- Read how it all fits in [Layouts, viewports and plotting](/user-manual/layouts-and-plotting/).

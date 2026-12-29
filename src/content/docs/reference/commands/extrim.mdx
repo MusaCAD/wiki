@@ -1,15 +1,70 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "EXTRIM"
-description: "The EXTRIM command in Musa CAD: Trim everything crossing a cutting edge on one side of it. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The EXTRIM command in Musa CAD trims every object that crosses a cutting edge you pick, on the side of the edge you choose, in one go. Use a line, circle or polyline as the edge and click the side to cut away."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "EXTRIM"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+EXTRIM cuts away everything on one side of an edge. Pick a line, and click the side to trim. All the objects that cross that line are cut at it, and the parts on the side you clicked are removed. With [TRIM](/reference/commands/trim/) you would click every object one by one.
+
+## How it works
+
+Type `EXTRIM` and press <kbd>Enter</kbd>. Click the object that is the cutting edge. Then click a point on the side that you want to cut away.
+
+```musacad
+Command: EXTRIM
+Pick a POLYLINE, LINE, CIRCLE, ARC, ELLIPSE, IMAGE or TEXT for cutting edge..: (click the vertical line)
+Specify the side to trim on: (click a point to the right of the line)
+3 objects trimmed.
+```
+
+<Figure id="cmd-extrim" alt="Two copies of a vertical line with three crossing objects: a horizontal line, a slightly sloping line and a circle that the vertical line passes through. On the left, before: the crossing objects run on both sides of the vertical line. On the right, after: the vertical line is black and the two lines and the circle, now blue, stop at it. Only the parts left of the vertical line remain, and the circle is a half circle." caption="Click the vertical line as the edge, then a point on its right. Everything to the right of the line is cut away." />
+
+## What is trimmed
+
+Only objects that cross the edge are cut. An object that lies wholly on one side is not touched, and neither is the edge itself. The edge is not extended: an object that would only cross the edge if the edge were longer is left alone.
+
+The objects that are cut can be lines, arcs, circles, polylines and ellipses. Other kinds, such as text, blocks and splines, are left as they are.
+
+The cutting edge can be a line, a circle, an arc, a polyline or an ellipse. Which side is "the side" depends on the edge:
+
+- **A circle, a closed polyline or a whole ellipse.** The two sides are inside and outside. Click inside to cut away what is inside, or outside to cut away what is outside. With a circle as the edge and a click in the middle, everything inside the circle is cut away:
+
+```musacad
+Command: EXTRIM
+Pick a POLYLINE, LINE, CIRCLE, ARC, ELLIPSE, IMAGE or TEXT for cutting edge..: (click the circle)
+Specify the side to trim on: (click in the middle of the circle)
+2 objects trimmed.
+```
+
+- **A line, an arc or an open polyline.** The two sides are the left and the right of the edge, seen along its direction. Click on the side you want cut away.
+
+If an object crosses the edge more than once, each part on the side you clicked is cut out, up to the next crossing or to the end of the object.
+
+## Good to know
+
+- If nothing crosses the edge on that side, Musa CAD says `Nothing crosses the cutting edge on that side.`
+- If the first click is not on a line, circle, arc, polyline or ellipse, Musa CAD says `Pick a polyline, line, circle, arc or ellipse for the cutting edge.` after the second click, and the command ends. Start it again.
+- The first prompt names IMAGE and TEXT. In 0.12.0 they cannot be the cutting edge: they give the message above.
+- The count is of objects trimmed, as in `1 object trimmed.` and `2 objects trimmed.`
+- The whole job is one undo step. [U](/reference/commands/u/) restores everything it cut.
+- EXTRIM ends after one use.
+- Press <kbd>Enter</kbd> at the first prompt to end the command.
+
+## Compared with AutoCAD
+
+The prompts are those of the Express Tools EXTRIM. Where it differs: in 0.12.0 an image or a text cannot be the cutting edge, although the prompt lists them.
+
+## Next
+
+- Trim object by object, with extended edges if you like, using [TRIM](/reference/commands/trim/).
+- Lengthen objects up to an edge with [EXTEND](/reference/commands/extend/).
+- Cut one object at a point with [BREAK](/reference/commands/break/).

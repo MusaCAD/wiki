@@ -1,15 +1,62 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BVSTATE"
-description: "The BVSTATE command in Musa CAD: The block's visibility states: make, rename, order and delete them. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BVSTATE command in Musa CAD opens the Visibility States window of a block in the Block Editor, where you make, rename, reorder, delete and switch the visibility states that decide which objects of the block show."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BVSTATE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BVSTATE manages the visibility states of a block. A visibility state is a named choice of which objects of the block show. One table block can have a state with four chairs, a state with none and a state with two. Each copy of the block in the drawing shows one state, and you pick it from the copy's grip.
+
+<Figure id="cmd-bvstate" alt="Three copies of a table drawn as a rectangle in blue. On the left, labelled With chairs, four small circles stand around it, two above and two below. In the middle, labelled Table only, the rectangle has no chairs. On the right, labelled Two chairs, same side, two circles stand above the rectangle." caption="One block in three visibility states: each state shows different objects." />
+
+BVSTATE works only in the Block Editor, and only on a block that has a visibility parameter. Add one with [BPARAMETER](/reference/commands/bparameter/) and the type `V`. Without one, Musa CAD says `The block has no visibility parameter (BPARAMETER Visibility first).` Outside the Block Editor, it says `** BEDIT needed: this command works in the Block Editor. **`
+
+## How it works
+
+1. Open the block with [BEDIT](/reference/commands/bedit/) and add a visibility parameter. It starts with one state, `VisibilityState0`, that shows everything.
+2. Type `BVSTATE` and press <kbd>Enter</kbd>. The **Visibility States** window opens.
+3. Click **New...** to make a state, such as `Table only`. It becomes the current state.
+4. Hide the objects that this state should not show with [BVHIDE](/reference/commands/bvhide/). Bring hidden objects back with [BVSHOW](/reference/commands/bvshow/).
+5. Click **Set Current** on another state to see and change it.
+6. Save the block with [BSAVE](/reference/commands/bsave/) or [BCLOSE](/reference/commands/bclose/).
+
+The Block Editor always shows the current state. The parameter's name and the state show beside it, such as `Visibility1: Table only`.
+
+## The Visibility States window
+
+The window lists the states of the block. The current one is in bold. It has these buttons:
+
+| Button | What it does |
+|---|---|
+| **Set Current** | Makes the chosen state the current one. A double-click does the same. |
+| **New...** | Asks for a name, then what the new state starts with: `Leave the objects as they are in the current state`, `Hide all the objects` or `Show all the objects`. The new state becomes current. |
+| **Rename...** | Asks for a new name. |
+| **Delete** | Deletes the chosen state. It cannot be used when only one state is left. |
+| **Move Up**, **Move Down** | Change the order of the list. |
+| **Close** | Closes the window. |
+
+A note in the window says that BVHIDE and BVSHOW hide and show objects in the current state.
+
+## Good to know
+
+- A block keeps at least one state. Deleting the last says `A visibility parameter keeps at least one state.`
+- State names are matched without regard to case. A name already in use says `There is already a visibility state named "Open".`
+- Objects hidden in the current state cannot be picked. Use [BVSHOW](/reference/commands/bvshow/) to bring them back for a moment.
+- An attribute definition hidden in a state stays in the block and is only made invisible, so copies keep the values they have.
+- On a copy of the block, click the parameter's grip and pick a state from the list. The Properties palette has the same list on its Custom tab.
+- At the command line, use [-BVSTATE](/reference/commands/dash-bvstate/). It has no way to reorder the list.
+- Ribbon: **Visibility States** is on the **Visibility** panel of the **Block Editor** tab.
+
+## Next
+
+- Hide objects in a state with [BVHIDE](/reference/commands/bvhide/) and show them with [BVSHOW](/reference/commands/bvshow/).
+- Do the same at the command line with [-BVSTATE](/reference/commands/dash-bvstate/).
+- Add the visibility parameter with [BPARAMETER](/reference/commands/bparameter/).

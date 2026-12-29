@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "STYLE"
-description: "The STYLE (ST) command in Musa CAD: Create or change a named text style and make it current. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The STYLE (ST) command in Musa CAD opens the Text Style window to make and change named text styles: font, fixed height, width factor, oblique angle, upside down, backwards and vertical. Choose the style new text uses."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "STYLE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
+import styleWindow from '../../../../assets/screenshots/style-window.png';
+
+A text style is a named set of settings for text: the font, the height, how wide the letters are, how much they slant, and whether they are flipped. STYLE opens the Text Style window, where you make and change styles and choose the one new text uses. Use it to write notes in a narrow font, or to keep titles and labels the same everywhere.
+
+## How it works
+
+Type `ST` and press <kbd>Enter</kbd>. The **Text Style** window opens. The list on the left has the styles in the drawing. Click one to see its settings on the right. The line at the foot shows `Current text style:`, the one that [TEXT](/reference/commands/text/) uses next.
+
+<Screenshot src={styleWindow} alt="The Text Style window. The Styles list on the left holds Standard. In the middle are Font name Standard (stroke), Height 0.0000, an Annotative box, Width factor 1.0000, Oblique angle 0.00 and the Effects boxes Upside down, Backwards and Vertical. On the right are Set Current, New... and Delete; Apply and Close at the bottom." caption="The Text Style window with the Standard style selected." capturedWith="0.12.0" />
+
+| Setting | What it does |
+|---|---|
+| **Font name** | The font. `Standard (stroke)` is Musa CAD's own built-in font. The list also has the fonts installed on your computer, and you can type a name. |
+| **Height** | A fixed height for all text in this style. With `0`, TEXT asks for the height each time. |
+| **Annotative** | New text of this style has its height on paper, at every annotation scale. |
+| **Width factor** | How wide the letters are. `1` is normal, `0.6` is narrower, `2` is twice as wide. Must be from 0.01 to 100. |
+| **Oblique angle** | The slant of the letters in degrees, from -85 to 85. A positive angle leans to the right. |
+| **Upside down** | The text is turned upside down. |
+| **Backwards** | The text is mirrored left to right. |
+| **Vertical** | The letters are written one below the other. Only the built-in font and `.shx` fonts can do this; for other fonts the box is greyed out. |
+
+<Figure id="cmd-style" alt="Six lines of text one above the other, each in a different text style. Standard is the normal built-in font. The second line, with a width factor of 0.6, has narrow letters. The third, with an oblique angle of 15, leans to the right. The fourth, Backwards, is mirrored and reads from right to left. The fifth, Upside down, is turned over. The sixth is written in the TrueType font Arimo, with filled round letters." caption="One line in each of six styles: Standard, a narrow one, a slanted one, backwards, upside down and a TrueType font." />
+
+The buttons:
+
+- **Set Current** makes the style current. It also keeps any change you made in the settings.
+- **New...** asks for a name (the window offers `Style1`) and makes a new style with the settings shown. It does not make it current. A name that is already there says `A text style named NAME already exists.`
+- **Delete** removes the style. Musa CAD keeps `Standard` (`Standard cannot be deleted.`) and any style that is current or that text uses (`NAME is the current style or text uses it, so it stays.`).
+- **Apply** keeps the changes to the selected style without making it current.
+- **Close** closes the window.
+
+## Good to know
+
+- Changing a style changes all the text that uses it. If a style gets a width factor of 0.5, every text in that style becomes narrower. Change the text itself with [TEXTEDIT](/reference/commands/textedit/).
+- Text styles are saved with the drawing, and so is the current one.
+- A font that Musa CAD cannot find is drawn in the built-in font.
+- The height you give TEXT is kept in [TEXTSIZE](/reference/system-variables/textsize/) and has no effect for a style with a fixed height.
+- Typing `-ST` asks for the same settings at the command line. See [-STYLE](/reference/commands/dash-style/).
+
+## Compared with AutoCAD
+
+The settings are the ones in AutoCAD's Text Style window. This window has no preview, and the font is one name, not a font name and a font style.
+
+## Next
+
+- Make or change a style at the command line with [-STYLE](/reference/commands/dash-style/).
+- Write text with [TEXT](/reference/commands/text/).
+- Change the case, width or position of text already in the drawing with [TCASE](/reference/commands/tcase/) and [TEXTFIT](/reference/commands/textfit/).

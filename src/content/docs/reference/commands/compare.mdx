@@ -1,15 +1,77 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "COMPARE"
-description: "The COMPARE (-COMPARE) command in Musa CAD: Show what changed between this drawing and another, in a drawing of its own. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The COMPARE (-COMPARE) command in Musa CAD shows what changed between this drawing and another, in a new drawing: green only here, red only there, gray in both, with a cloud around each change. Tolerance, text, hatch and layer options."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "COMPARE"
-tableOfContents: false
 ---
+
+
+import Figure from '../../../../components/Figure.astro';
+
+COMPARE shows what is different between two drawings. Use it to see what a colleague changed in a drawing, or what changed between two versions of your own. Neither drawing is changed. The result opens as a drawing of its own.
+
+## How it works
+
+Type `COMPARE` and press <kbd>Enter</kbd>. Give the other drawing, then press <kbd>Enter</kbd> to compare.
+
+```musacad
+Command: COMPARE
+Enter drawing to compare with (~ for the file dialog): /home/you/drawings/plate-v1.musa
+Press Enter to compare or [Tolerance/tEXt/Hatches/Layers]: ↵
+COMPARE: 3 changes; 2 only here (green), 2 only in plate-v1.musa (red), 2 in both (gray).
+```
+
+The other drawing can be a `.musa` or `.dxf` file, or the name of a drawing that is open in another tab, such as `Drawing2`. Type `~`, or press <kbd>Enter</kbd> at the first prompt, to choose a file in a window.
+
+A new tab opens, called `Compare THIS - OTHER`. It shows both drawings on top of each other:
+
+| Colour | Meaning |
+|---|---|
+| Green | Only in the drawing you compared from, "here". |
+| Red | Only in the other drawing. |
+| Gray | The same in both. |
+| Amber cloud | A change. Each one is drawn in a cloud on the layer `Comparison`. |
+
+<Figure id="cmd-compare" alt="A plate outline with three round holes shown in gray where they are the same in both versions. Three amber clouds mark the changes: a small red circle at the top left that is only in the other drawing, a small green circle at the top centre that is only in this drawing, and a pair of circles at the right, a green larger one around a red smaller one, showing a hole whose size changed. A legend below says gray means in both drawings, green only in this drawing, red only in the other drawing." caption="The result of a comparison: a hole was removed, one was added, and one got larger." />
+
+An object that moved or changed size shows twice, in green and in red, inside one cloud, so a move is one change and not two.
+
+When nothing differs, Musa CAD says `COMPARE: no differences; 4 objects are the same.`
+
+## Options
+
+At the second prompt, type the first letters of an option. After you set an option, the prompt comes back. <kbd>Enter</kbd> then starts the comparison.
+
+| Option | What it does |
+|---|---|
+| **Tolerance** (`T`) | How near two coordinates must be to count as the same. Asks `Enter how near coordinates must be to be the same:`. It starts at 0.000001. It must be more than 0, or Musa CAD says `Enter a distance greater than 0.` |
+| **tEXt** (`EX`, `TEXT`) | `Compare text? [Yes/No] <Yes>:` With **No**, text and multiline text are left out. |
+| **Hatches** (`H`) | `Compare hatches? [Yes/No] <Yes>:` With **No**, hatches are left out. |
+| **Layers** (`L`) | `Enter layers to leave out, with commas between them <none>:` Objects on those layers are not compared. |
+
+A larger tolerance ignores smaller differences between two objects.
+
+## Going through the changes
+
+Each change is saved as a named view: `Change 1`, `Change 2`, and so on, from the top of the drawing down. [COMPARENEXT](/reference/commands/comparenext/) zooms to the next one and [COMPAREPREV](/reference/commands/compareprev/) to the one before. [VIEW](/reference/commands/view/) lists them too.
+
+## Good to know
+
+- Only the model is compared. Layouts and what is in them are not.
+- A file that cannot be read says `COMPARE: cannot read "NAME":` and the reason. Musa CAD finds this out after you press <kbd>Enter</kbd> to compare, not when you type the name.
+- The result is not marked as changed, so closing it does not ask to save. If you edit it, or want to keep it, use [SAVEAS](/reference/commands/saveas/).
+- Blocks from the other drawing come in with its name added, such as `HOLE (plate-v1.musa)`, so they do not mix with yours.
+- To take a change over into your drawing, copy the object from the result and paste it into your drawing.
+- With the Block Editor open, COMPARE says `COMPARE: close the Block Editor first.`
+
+## Next
+
+- Go through the changes with [COMPARENEXT](/reference/commands/comparenext/) and [COMPAREPREV](/reference/commands/compareprev/).
+- Save the result with [SAVEAS](/reference/commands/saveas/).
+- List the saved views with [VIEW](/reference/commands/view/).

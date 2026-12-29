@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OPTIONS"
-description: "The OPTIONS (OP) command in Musa CAD: Change application settings: update checks and the performance overlay. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The OPTIONS (OP) command in Musa CAD opens the Options window: the language, automatic update checks, how often drawings are saved automatically, and the performance overlay."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "OPTIONS"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import optionsWindow from '../../../../assets/screenshots/options-window.png';
+
+OPTIONS holds the settings that belong to the program, not to one drawing. They are kept for you and stay the same in every drawing.
+
+## How it works
+
+Type `OP` and press <kbd>Enter</kbd>. The **Options** window opens. Change what you need and click **OK**. **Cancel** closes it without changes.
+
+<Screenshot src={optionsWindow} alt="The Options window with four groups. Language: The system's, taking effect at the next start. Updates: a Check for updates automatically box and a Check Now button. Automatic Save: Minutes between saves 10. Display: a Show performance overlay box. OK and Cancel at the bottom." caption="The Options window." capturedWith="0.12.0" />
+
+| Group | What it sets |
+|---|---|
+| **Language** | The language of the menus and windows. The first choice is **The system's**. A change takes effect the next time Musa CAD starts. Commands keep their English names, and their options also work in English with an underscore, as in `_Close`. |
+| **Updates** | **Check for updates automatically**: once a day, in the background, Musa CAD asks github.com for the latest version number and sends nothing else. A new version shows in the status bar and never interrupts your work. **Check Now** asks straight away. |
+| **Automatic Save** | **Minutes between saves**: how often Musa CAD keeps a copy of each drawing that has unsaved changes. The value is the [SAVETIME](/reference/system-variables/savetime/) system variable. The standard is 10. Set it to 0 and the box shows `Off`. After a crash or a power cut, Musa CAD offers the copies the next time it starts. Your own files change only when you save them. |
+| **Display** | **Show performance overlay**: shows the frame rate and frame time in the corner of the drawing area, and the frame rate and build date in the title bar. Off by default. |
+
+On some systems the window has more groups. They are shown only where they apply.
+
+- **Files**: helps make Musa CAD the program that opens `.musa`, `.dxf` and `.dwg` files. On Windows, **Choose Default Programs…** opens the Windows settings. With the AppImage, **Add to the Desktop** adds Musa CAD to the menu and to the programs that open those files.
+- **Terminal**: adds the `musacad` command, so you can check, plot and convert drawings from a terminal without a window. With the Flatpak, the button **Copy Command** copies a line for you to run once in a terminal.
+
+## Good to know
+
+- Your choices are kept per user, not in the drawing.
+- Automatic updates are off in builds made from source.
+- OPTIONS is a window, so a [script](/reference/commands/script/) run with `musacad --script` stops on it.
+- Settings that belong to the drawing, such as units, are set by [UNITS](/reference/commands/units/) and the commands that go with them.
+
+## Compared with AutoCAD
+
+AutoCAD's OPTIONS window has many pages. In Musa CAD it holds only the few settings above. Drawing settings such as the grid and snap are in their own commands and in the status bar.
+
+## Next
+
+- Read about [SAVETIME](/reference/system-variables/savetime/) and the other system variables on the [system variables](/reference/system-variables/) page.
+- Set keys of your own with [CUI](/reference/commands/cui/).
+- Change a variable by name with [SETVAR](/reference/commands/setvar/).

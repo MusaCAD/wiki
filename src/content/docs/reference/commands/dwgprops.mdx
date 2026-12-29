@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DWGPROPS"
-description: "The DWGPROPS command in Musa CAD: The drawing's properties: title, subject, author, keywords, comments and custom fields, with its statistics. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DWGPROPS command in Musa CAD opens the Drawing Properties window: title, subject, author, keywords, comments, hyperlink base, your own custom fields, and the drawing's times. Saved in the .musa file."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DWGPROPS"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import dwgpropsWindow from '../../../../assets/screenshots/dwgprops-window.png';
+
+DWGPROPS opens the **Drawing Properties** window. Use it to put a title, an author and other facts about the drawing into the file, so that you and others can find out what the drawing is without opening it.
+
+## How it works
+
+Type `DWGPROPS` and press <kbd>Enter</kbd>. The window has four tabs.
+
+<Screenshot src={dwgpropsWindow} alt="The Drawing Properties window on its General tab: Name demo.musa, Location /home/you/Drawings, Size 2527 bytes and the date it was modified. The other tabs are Summary, Statistics and Custom. OK and Cancel at the bottom." caption="The General tab of Drawing Properties." capturedWith="0.12.0" />
+
+| Tab | What it holds |
+|---|---|
+| **General** | The file's name, its folder, its size in bytes and when it was last changed. You cannot edit these. A drawing that was never saved shows `(not saved yet)`. |
+| **Summary** | **Title**, **Subject**, **Author**, **Keywords**, **Comments** and **Hyperlink base**. Type in any of them. |
+| **Statistics** | **Created**, **Last saved** and **Total editing time**, as days and hours:minutes:seconds. You cannot edit these. |
+| **Custom** | Your own name and value pairs. **Add** makes a row named `Property`; type the name and the value. **Delete** removes the row that is selected. Rows with an empty name are dropped. |
+
+Click **OK** to keep the changes, or **Cancel** to leave the properties as they were. After OK, Musa CAD says `Drawing properties updated.` and marks the drawing as changed.
+
+## Good to know
+
+- The properties are saved in the `.musa` file. A DXF file made with [EXPORT](/reference/commands/export/) does not carry them.
+- The **FIELD** window offers these properties (Title, Subject, Author, Keywords, Comments, Hyperlink base and each custom property) as fields you can put into text. See [FIELD](/reference/commands/field/).
+- DWGPROPS has no command-line form. In a script, it says that the window is not available.
+- The times in **Statistics** are the same ones [TIME](/reference/commands/time/) shows.
+
+## Compared with AutoCAD
+
+The four tabs are the same as AutoCAD's. Musa CAD's General tab shows the file's name, folder, size and date, and has no other items.
+
+## Next
+
+- Show a property in the drawing with [FIELD](/reference/commands/field/).
+- See the drawing's times with [TIME](/reference/commands/time/).
+- Save with [QSAVE](/reference/commands/qsave/).

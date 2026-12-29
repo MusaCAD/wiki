@@ -1,15 +1,71 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-PARAMETERS"
-description: "The -PARAMETERS (-PAR) command in Musa CAD: Make, edit, rename, delete and list parameters at the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -PARAMETERS (-PAR) command in Musa CAD makes, edits, renames, deletes and lists named parameters and expressions at the command line, without the Parameters Manager window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-PARAMETERS"
-tableOfContents: false
 ---
+
+-PARAMETERS is [PARAMETERS](/reference/commands/parameters/) at the command line. You type the name and the expression instead of editing a table. A parameter is a named value, such as `width = 80`. Dimensional constraints use it, and so can other parameters: `half = width/2`. Use -PARAMETERS in a script, or when you prefer to type.
+
+## How it works
+
+Type `-PAR` and press <kbd>Enter</kbd>. Choose an option, then give the name and the expression.
+
+```musacad
+Command: -PARAMETERS
+Enter a parameter option [New/Edit/Rename/Delete/?] <New>: N
+Enter parameter name: width
+Enter expression: 100
+Command: -PARAMETERS
+Enter a parameter option [New/Edit/Rename/Delete/?] <New>: N
+Enter parameter name: half
+Enter expression: width/2
+Command: -PARAMETERS
+Enter a parameter option [New/Edit/Rename/Delete/?] <New>: ?
+width = 100
+half = width/2  (50)
+```
+
+The list shows each name and its expression. When the expression is not just a number, the value follows in brackets. User parameters come first, then the names of dimensional constraints.
+
+## Options
+
+| Option | Prompts | What it does |
+|---|---|---|
+| **New** (`N`, the default) | `Enter parameter name:`, `Enter expression:` | Adds a parameter. |
+| **Edit** (`E`) | `Enter parameter name:`, `Enter expression:` | Gives an existing parameter a new expression. A name that does not exist is added, as with New. |
+| **Rename** (`R`) | `Enter parameter name:`, `Enter new name:` | Renames a parameter. The expressions that use it follow the new name. |
+| **Delete** (`D`) | `Enter parameter name:` | Deletes a parameter. |
+| `?` | | Lists the parameters. With none, it says `There are no parameters.` |
+
+An empty name ends the command. A dimensional constraint has a name too, such as `d1`. Edit it, for example to `75`, and the dimension takes that value and the objects follow.
+
+## Messages
+
+| Message | When |
+|---|---|
+| `There is a parameter of that name already.` | New, with a name that is in use. |
+| `A name starts with a letter and has letters, digits and _ only.` | New, with a name that is not allowed. |
+| `A number or an expression is required.` | An empty expression. |
+| `A name is required.` | Rename, with an empty new name. |
+| `There is no parameter named "zz".` | Delete or Rename with a name that does not exist, or an expression that uses one. |
+| `"d1" belongs to a dimension: erase the dimension to delete it.` | Delete, on the name of a dimensional constraint. |
+| `"a" depends on itself.` | An expression that goes round in a circle. |
+
+The rules for expressions, names and the functions you can use are on the [PARAMETERS](/reference/commands/parameters/) page.
+
+## Good to know
+
+- The parameters are saved with the drawing.
+- A change that the objects cannot take says `The value was not changed: the constraints cannot be satisfied with it.`
+
+## Next
+
+- The window form is [PARAMETERS](/reference/commands/parameters/).
+- Make a dimensional constraint with [DIMCONSTRAINT](/reference/commands/dimconstraint/).

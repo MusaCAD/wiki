@@ -1,15 +1,40 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYON"
-description: "The LAYON command in Musa CAD: Turn on every layer. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYON command in Musa CAD turns on every layer in the drawing at once, so all hidden layers show again."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYON"
-tableOfContents: false
 ---
+
+LAYON turns every layer on. Use it after [LAYOFF](/reference/commands/layoff/) or [LAYISO](/reference/commands/layiso/) when you want to see everything again.
+
+## How it works
+
+Type `LAYON` and press <kbd>Enter</kbd>. There are no prompts.
+
+```musacad
+Command: LAYON
+All layers have been turned on.
+```
+
+## Good to know
+
+- LAYON only changes the **On** setting. A layer that is frozen stays hidden until you thaw it with [LAYTHW](/reference/commands/laythw/). Locked layers stay locked.
+- It is not an undo step. [U](/reference/commands/u/) does not switch the layers off again. To take it back, use [LAYERP](/reference/commands/layerp/).
+- To turn on only the layers that [LAYISO](/reference/commands/layiso/) turned off, use [LAYUNISO](/reference/commands/layuniso/). That leaves other layers you had switched off as they are.
+- For one layer, or a list of layers, use the **ON** option of [-LAYER](/reference/commands/dash-layer/).
+
+## Compared with AutoCAD
+
+AutoCAD's LAYON also turns on every layer.
+
+## Next
+
+- Thaw every layer with [LAYTHW](/reference/commands/laythw/).
+- Hide a layer by clicking an object on it with [LAYOFF](/reference/commands/layoff/).
+- Change layers in a window with [LAYER](/reference/commands/layer/).

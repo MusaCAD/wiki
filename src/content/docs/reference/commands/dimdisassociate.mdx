@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMDISASSOCIATE"
-description: "The DIMDISASSOCIATE (DDA) command in Musa CAD: Dimensions no longer follow the objects they measure. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMDISASSOCIATE (DDA) command in Musa CAD cuts the link between a dimension and the objects it measures, so the dimension no longer changes when those objects are moved or stretched."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMDISASSOCIATE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+A dimension that is drawn on the points of an object follows that object. Move or stretch the object and the dimension moves with it and shows the new length. DIMDISASSOCIATE cuts that link. The dimension stays as it is, with the number it has now. Use it when you want a dimension to stay where it is while you change the drawing.
+
+## How it works
+
+Type `DDA` and press <kbd>Enter</kbd>. Select the dimensions and press <kbd>Enter</kbd>.
+
+```musacad
+Command: DDA
+Select dimensions to disassociate: (click the dimension, then press Enter)
+1 found.
+1 disassociated.
+```
+
+<Figure id="cmd-dimdisassociate" alt="Two horizontal lines, each 60 long, with a dimension reading 60.00 on each. Both lines have been moved 40 to the right. The lower dimension, labelled follows, moved with its line and still sits on it. The upper dimension, labelled stays, was disassociated first. It stayed where it was, at the left, and now only partly lies under its line." caption="Both lines were moved to the right. The dimension that was disassociated did not move with its line." />
+
+If you have already selected dimensions before you type the command, DDA uses them and does not ask.
+
+## Good to know
+
+- The message tells you how many dimensions were changed. A dimension that was not linked is not counted: if none were, you see `0 disassociated.`
+- The dimension keeps measuring the points it has. It does not look at the object any more, so the number stays the same when the object changes.
+- To link a dimension to objects again, use [DIMREASSOCIATE](/reference/commands/dimreassociate/).
+- New dimensions are made without a link when [DIMASSOC](/reference/system-variables/dimassoc/) is 1.
+- Changing a dimension's link is one undo step.
+
+## Compared with AutoCAD
+
+The prompt and the idea are the same as AutoCAD's.
+
+## Next
+
+- Link dimensions to objects again with [DIMREASSOCIATE](/reference/commands/dimreassociate/).
+- Draw dimensions with [DIMLINEAR](/reference/commands/dimlinear/).
+- Choose whether new dimensions are linked with [DIMASSOC](/reference/system-variables/dimassoc/).

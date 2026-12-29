@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BCLOSE"
-description: "The BCLOSE (ARRAYCLOSE) command in Musa CAD: Close the Block Editor, saving the block or not. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BCLOSE (ARRAYCLOSE) command in Musa CAD closes the Block Editor and asks whether to save the changes to the block. Say Yes to keep them in the block, or No to throw them away and go back to the drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BCLOSE"
-tableOfContents: false
 ---
+
+BCLOSE ends a Block Editor session. You choose to save your changes to the block, or to drop them, and the rest of the drawing comes back.
+
+## How it works
+
+Type `BCLOSE` and press <kbd>Enter</kbd>. Press <kbd>Enter</kbd> to save, or type `N` to discard.
+
+```musacad
+Command: BCLOSE
+Save changes to block? [Yes/No] <Yes>: ↵
+Block "TAG" saved.
+```
+
+With **No**:
+
+```musacad
+Command: BCLOSE
+Save changes to block? [Yes/No] <Yes>: N
+Block "TAG": changes discarded.
+```
+
+After either answer the editor closes. The objects of the drawing, which were hidden while you edited, show again, and the copies of the block show the saved definition.
+
+## Options
+
+| Answer | What it does |
+|---|---|
+| **Yes** (`Y`, or <kbd>Enter</kbd>) | Saves the changes into the block definition and closes the editor. |
+| **No** (`N`) | Closes the editor and leaves the block as it was at your last [BSAVE](/reference/commands/bsave/), or as it was when you opened it. |
+
+## Good to know
+
+- Anything else says `Enter Yes or No.`
+- With no Block Editor open, you are still asked the question. After your answer, Musa CAD says `The Block Editor is not open (BEDIT first).`
+- While a block test is open (see [BTESTBLOCK](/reference/commands/btestblock/)), BCLOSE says `Close the block test (BCLOSETEST) before editing or saving the definition.` Use [BCLOSETEST](/reference/commands/bclosetest/) first.
+- `ARRAYCLOSE` does the same.
+- Closing the drawing or quitting waits for the Block Editor to close, so your choice is not skipped.
+
+## Next
+
+- Save and stay in the editor with [BSAVE](/reference/commands/bsave/).
+- Open a block to edit with [BEDIT](/reference/commands/bedit/).
+- Try the block first with [BTESTBLOCK](/reference/commands/btestblock/).

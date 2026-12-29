@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FILTER"
-description: "The FILTER (FI) command in Musa CAD: Select by several type and property conditions at once. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The FILTER (FI) command in Musa CAD opens the Object Selection Filters window, where you build a list of conditions and select every object that meets all of them."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "FILTER"
-tableOfContents: false
 ---
+
+import Screenshot from '../../../../components/Screenshot.astro';
+import filterWindow from '../../../../assets/screenshots/filter-window.png';
+
+FILTER selects objects by their kind and properties, with more than one rule at a time. Use it to select, for example, every circle on layer `HOLES` with a radius above 5. For one rule only, [QSELECT](/reference/commands/qselect/) is quicker.
+
+## How it works
+
+Type `FI` and press <kbd>Enter</kbd>. The **Object Selection Filters** window opens. It has the same fields as [QSELECT](/reference/commands/qselect/), and a list of conditions under them.
+
+<Screenshot src={filterWindow} alt="The Object Selection Filters window: Apply to Entire drawing, Object type Multiple, Properties, Operator = Equals and Value, the How to apply choices, an Append to current selection set box, an empty Conditions list where every condition must hold, an Add to List button, and Apply and Cancel." caption="The Object Selection Filters window." capturedWith="0.12.0" />
+
+| Part | What it does |
+|---|---|
+| **Apply to:** | **Entire drawing**, or **Current selection** to search only among objects already selected. |
+| **Object type:** | **Multiple** for any kind of object, or one kind, such as Circle or Text. |
+| **Properties:** | The property to compare: Color, Layer, Linetype, Lineweight, Linetype scale, Radius, Length, Contents, Block name, Height or Area. |
+| **Operator:** | `= Equals`, `<> Not Equal`, `> Greater than`, `< Less than` or `* Wildcard Match`. |
+| **Value:** | What to compare with. |
+| **Include in new selection set** / **Exclude from new selection set** | Select the objects that match, or the ones that do not. |
+| **Append to current selection set** | Adds to what is already selected, instead of replacing it. |
+| **Conditions (every one must hold):** | The list of conditions you have added. |
+| **Add to List** | Adds the condition set by the fields above to the list. |
+| **Apply** | Runs the filter and closes the window. |
+| **Cancel** | Closes the window and selects nothing. |
+
+Set the fields for one condition and click **Add to List**. Do that for each condition. Every condition must hold for an object to be selected: each one narrows the result of the last. Then click **Apply**.
+
+When it is done, Musa CAD says how many it found and how many are selected now:
+
+```musacad
+Command: FI
+2 found, 5 total.
+```
+
+The properties, the operators and the way the text is compared are described on the [QSELECT](/reference/commands/qselect/) page.
+
+## Good to know
+
+- The selected objects are ready for the next command. Start [MOVE](/reference/commands/move/), [ERASE](/reference/commands/erase/) or [PROPERTIES](/reference/commands/properties/) and it uses them at once.
+- FILTER is a window, so a [script](/reference/commands/script/) run with `musacad --script` stops on it. A script can select objects by clicking points instead.
+- `FILTER` and `QSELECT` are different windows. **Apply** here is the **OK** of QSELECT.
+
+## Next
+
+- Select by one rule with [QSELECT](/reference/commands/qselect/).
+- Select objects like one you click with [SELECTSIMILAR](/reference/commands/selectsimilar/).
+- Change what you selected with [PROPERTIES](/reference/commands/properties/).

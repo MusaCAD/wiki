@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LAYMRG"
-description: "The LAYMRG (-LAYMRG) command in Musa CAD: Merge layers: their objects moved to a target layer. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LAYMRG command in Musa CAD merges layers: it moves every object from the layers you choose onto a target layer. Pick objects or type layer names."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LAYMRG"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+LAYMRG merges one or more layers into another. Every object on the layers you merge moves to the target layer, and takes on its colour, linetype and lineweight when those are ByLayer. Use it to clean up a drawing that has two layers for the same thing, such as `Walls` and `Old-walls`.
+
+## How it works
+
+Type `LAYMRG` and press <kbd>Enter</kbd>. Click an object on the layer you want to merge away. Press <kbd>Enter</kbd> when you have chosen all the layers to merge. Then click an object on the target layer. Musa CAD shows a warning and asks you to confirm.
+
+```musacad
+Command: LAYMRG
+Select object on layer to merge or [Name]: (click a green wall)
+Select object on layer to merge or [Name/Undo]: ↵
+Select object on target layer or [Name]: (click a red wall)
+******** WARNING ********
+You are about to merge 1 layer(s) into the target layer.
+Do you wish to continue? [Yes/No] <No>: Y
+1 object merged from "Old-walls" into "Walls". The empty layer stays until PURGE (so UNDO can bring the objects back).
+```
+
+<Figure id="cmd-laymrg" alt="On the left, two rectangles side by side, the first red and the second green, labelled Before: red Walls, green Old-walls. On the right, two rectangles side by side, both red, labelled After LAYMRG: all on Walls." caption="The objects of the Old-walls layer move to Walls and turn red with it." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| Click an object | Chooses the layer of that object, as a layer to merge or as the target. |
+| **Name** (`N`) | Asks `Enter layer name:` so you can type a layer name instead of clicking. At the source prompt it asks again for more names. |
+| **Undo** (`U`) | Appears once you have chosen a source layer. It drops the last one you chose. |
+| <kbd>Enter</kbd> | At the source prompt, finishes the list of layers to merge. At the target prompt, ends the command. |
+
+The confirmation defaults to **No**. Press <kbd>Enter</kbd> instead of `Y` and nothing happens.
+
+## Good to know
+
+- You can merge several layers into one target in a single run: choose each source, then the target.
+- The merged layer is not deleted. It stays in the list, empty, until you run [PURGE](/reference/commands/purge/). This lets [U](/reference/commands/u/) bring all the objects back in one step.
+- Layer 0 and the current layer cannot be merged. Musa CAD says `Layer "0" cannot be merged.` or `The current layer cannot be merged.`
+- A layer cannot be merged into itself: `A layer cannot be merged into itself.`
+- A name that does not exist says `No layers found to merge.` for a source and `Target layer not found.` for the target.
+- `-LAYMRG` is the same command, with the same prompts.
+- To remove a layer's objects instead of moving them, use [LAYDEL](/reference/commands/laydel/).
+
+## Compared with AutoCAD
+
+The prompts, the warning and the **Name** and **Undo** options follow AutoCAD's LAYMRG. In Musa CAD the emptied layer stays until you purge it.
+
+## Next
+
+- Delete a layer and its objects with [LAYDEL](/reference/commands/laydel/).
+- Remove the empty layer afterwards with [PURGE](/reference/commands/purge/).
+- Move only some objects to another layer with [LAYMCH](/reference/commands/laymch/).

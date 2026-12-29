@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "-COLOR"
-description: "The -COLOR (-COL, -COLOUR) command in Musa CAD: The colour new objects take, on the command line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The -COLOR (-COL) command in Musa CAD sets the colour that new objects take at the command line, with an index number, a colour name, BYLAYER, BYBLOCK or a true colour. It is the typed form of the COLOR window."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "-COLOR"
-tableOfContents: false
 ---
+
+-COLOR sets the colour for the objects you draw next, by typing it instead of picking it in a window. It is the typed form of [COLOR](/reference/commands/color/). Use it in scripts, or when you already know the colour you want.
+
+## How it works
+
+Type `-COL` and press <kbd>Enter</kbd>. Type the colour.
+
+```musacad
+Command: -COL
+Enter default object color [Truecolor/COlorbook] <BYLAYER>: red
+```
+
+Musa CAD prints no message. The next object you draw has the new colour. The colour in brackets is the current one, so you see what is set now. Press <kbd>Enter</kbd> alone to keep it.
+
+For a colour that is not one of the 255 index colours, type `T` for **Truecolor**:
+
+```musacad
+Command: -COL
+Enter default object color [Truecolor/COlorbook] <BYLAYER>: T
+Red, Green, Blue: 10,20,30
+```
+
+## What you can type
+
+| You type | The new objects are |
+|---|---|
+| `BYLAYER` | In the colour of their layer. This is the value a new drawing starts with. |
+| `BYBLOCK` | In the colour of the block reference they end up in. |
+| `RED`, `YELLOW`, `GREEN`, `CYAN`, `BLUE`, `MAGENTA` or `WHITE` | In that colour. These are index colours 1 to 7. |
+| A number from `1` to `255` | In that index colour. `5` is blue, `7` is white. |
+| `T` or `TRUECOLOR` | In a colour you give as red, green and blue. Musa CAD asks `Red, Green, Blue:`. Answer with three numbers from 0 to 255, separated by commas. |
+
+Names are not case sensitive.
+
+## Good to know
+
+- Only objects you draw afterwards get the colour. Objects already in the drawing keep theirs. To recolour them, use [CHPROP](/reference/commands/chprop/).
+- A wrong answer says `Enter a colour number from 1 to 255, a colour name, BYLAYER or Truecolor.` and asks again. A true colour that is not three numbers from 0 to 255 says `Enter red, green and blue, 0 to 255 each.` and asks again.
+- Colour books are not in Musa CAD. `CO` says `Color books are not available; use a colour number or Truecolor.` and asks again.
+- The colour in the prompt is shown as a name when it is one of the seven named colours, as `BYLAYER` or `BYBLOCK`, or as `r,g,b` for any other colour. It does not show the number you typed.
+- It is the same setting as the system variable [CECOLOR](/reference/system-variables/cecolor/). It is not saved with the drawing and not kept between sessions.
+
+## Compared with AutoCAD
+
+The prompt, the colour names and the numbers are the same as in AutoCAD's -COLOR. Color books are not supported.
+
+## Next
+
+- Pick the colour in a window with [COLOR](/reference/commands/color/).
+- Set the linetype and lineweight of new objects with [-LINETYPE](/reference/commands/dash-linetype/) and [-LWEIGHT](/reference/commands/dash-lweight/).
+- The same setting as a system variable: [CECOLOR](/reference/system-variables/cecolor/).
