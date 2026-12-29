@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "EDGEMODE"
-description: "The EDGEMODE system variable in Musa CAD: Whether TRIM and EXTEND's chosen edges count along their extension (1) or only as drawn (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The EDGEMODE system variable in Musa CAD decides whether the edges chosen for TRIM and EXTEND count along their extension (1) or only where they are drawn (0)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "EDGEMODE"
-tableOfContents: false
 ---
+
+EDGEMODE decides how far a cutting or boundary edge reaches in [TRIM](/reference/commands/trim/) and [EXTEND](/reference/commands/extend/). With `1`, an edge that stops short still cuts, as if it went on. With `0`, an edge only works where it is really drawn.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | **No extend.** Edges count only where they are drawn. A session starts with this. |
+| `1` | **Extend.** Edges count along their extension too. |
+
+## Changing it
+
+Type `EDGEMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: EDGEMODE
+Enter new value for EDGEMODE <0>: 1
+```
+
+For example, with a short vertical edge that does not reach a horizontal line, in Standard mode:
+
+```musacad
+Command: TRIMEXTENDMODE
+Enter new value for TRIMEXTENDMODE <1>: 0
+Command: EDGEMODE
+Enter new value for EDGEMODE <0>: 1
+Command: TR
+Current settings: Projection=UCS, Edge=Extend, Mode=Standard
+Select cutting edges ...
+```
+
+Choose the short vertical line as the edge, press <kbd>Enter</kbd>, and click the horizontal line beyond it. The line is trimmed at the place where the edge would reach it. With EDGEMODE `0`, the same click says `Trim: no crossing edge found.`
+
+## Good to know
+
+- It works in Standard mode only, see [TRIMEXTENDMODE](/reference/system-variables/trimextendmode/). In Quick mode every object is an edge as drawn, and EDGEMODE changes nothing, even though the first line of TRIM shows `Edge=Extend`.
+- The **Edge** option of TRIM and EXTEND sets it too: **Extend** is `1` and **No extend** is `0`.
+- TRIM and EXTEND share it.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+EDGEMODE `0` and `1` mean the same as in AutoCAD: no extension, or extension.
+
+## Related
+
+- [TRIMEXTENDMODE](/reference/system-variables/trimextendmode/): Quick or Standard mode.
+- [TRIM](/reference/commands/trim/) and [EXTEND](/reference/commands/extend/): the commands it affects.

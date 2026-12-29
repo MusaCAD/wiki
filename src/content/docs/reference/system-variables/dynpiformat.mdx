@@ -1,15 +1,45 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DYNPIFORMAT"
-description: "The DYNPIFORMAT system variable in Musa CAD: Pointer input shows a next point polar (0, distance<angle) or Cartesian (1, x,y). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DYNPIFORMAT system variable in Musa CAD sets how pointer input shows the next point while you draw: polar, as distance<angle (0), or Cartesian, as x,y from the last point (1). Values and examples."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DYNPIFORMAT"
-tableOfContents: false
 ---
+
+When you draw with [Dynamic Input](/user-manual/dynamic-input/), the box at the cursor shows where the cursor is, so you can type a point in the same form. For a point 50 units from the last point at 30 degrees, polar form is `50<30` and Cartesian form is about `43.3,25`. DYNPIFORMAT picks the form for the second and later points of a command, such as the next point of a `LINE`.
+
+## Values
+
+| Value | The box shows | Form |
+|---|---|---|
+| `0` | Polar: the distance from the last point, then `<`, then the angle. This is the value a fresh install starts with. | distance`<`angle |
+| `1` | Cartesian: how far right (X) and up (Y) from the last point. | X`,`Y |
+
+Both are measured from the last point. The first point of a command always shows the cursor's own coordinates, as `x,y`.
+
+## Changing it
+
+Type `DYNPIFORMAT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DYNPIFORMAT
+Enter new value for DYNPIFORMAT <0>: 1
+```
+
+## Good to know
+
+- What you type is a separate setting. A typed `50<30` or `43.3,25` for a second point is measured from the last point unless you start it with `#` for absolute. [DYNPICOORDS](/reference/system-variables/dynpicoords/) changes that.
+- It only matters while Dynamic Input is on (<kbd>F12</kbd>) and the pointer input part is on ([DYNMODE](/reference/system-variables/dynmode/) `1` or `3`).
+- Any value but `0` or `1` says `Value out of range for DYNPIFORMAT.` and asks again. Something that is not a whole number says `Requires an integer value.`
+- DYNPIFORMAT is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [DYNPICOORDS](/reference/system-variables/dynpicoords/): what a typed second point means.
+- [DYNMODE](/reference/system-variables/dynmode/): the parts of Dynamic Input.
+- [Dynamic Input](/user-manual/dynamic-input/)

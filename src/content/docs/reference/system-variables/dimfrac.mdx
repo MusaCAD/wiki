@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMFRAC"
-description: "The DIMFRAC system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMFRAC system variable in Musa CAD sets the fraction format for dimension text in the fractional and architectural unit formats: horizontal, diagonal or not stacked. What it does in 0.12.0 and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMFRAC"
-tableOfContents: false
 ---
+
+DIMFRAC sets how fractions are written in dimension text when the unit format is Architectural or Fractional (see [DIMLUNIT](/reference/system-variables/dimlunit/)): stacked with a horizontal bar, stacked with a diagonal bar, or in one line.
+
+## Values
+
+| Value | Format |
+|---|---|
+| `0` | Horizontal. A new drawing starts with this. |
+| `1` | Diagonal. |
+| `2` | Not stacked. |
+
+In Musa CAD 0.12.0, dimensions are drawn the same way at all three values: a fraction is written in one line, for example `37 1/2`. The value is kept in the style and saved with the drawing, so a drawing made with `1` or `2` keeps it.
+
+## Changing it
+
+Type `DIMFRAC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMFRAC
+Enter new value for DIMFRAC <0>: 2
+DIMFRAC set in "Standard".
+```
+
+## Good to know
+
+- DIMFRAC sets one value of the **current dimension style**, and `DIMFRAC set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Fraction format:**, where the choices are **Horizontal**, **Diagonal** and **Not stacked**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value other than `0`, `1` or `2` says `Fractions: 0 horizontal, 1 diagonal, 2 not stacked: that value is out of range.` and asks again.
+- It is also written to a DXF file, as group code 276.
+
+## Compared with AutoCAD
+
+The three values have the same numbers as in AutoCAD, which draws stacked fractions. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMLUNIT](/reference/system-variables/dimlunit/): the unit format.
+- [DIMDEC](/reference/system-variables/dimdec/): how fine the fraction is.

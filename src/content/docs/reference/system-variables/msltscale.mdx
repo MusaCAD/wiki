@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MSLTSCALE"
-description: "The MSLTSCALE system variable in Musa CAD: 1: model-space linetypes follow the annotation scale. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The MSLTSCALE system variable in Musa CAD sets whether the dashes of linetypes in model space follow the annotation scale (CANNOSCALE), so they look the same size on paper. 1 means they follow it, 0 means they do not."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "MSLTSCALE"
-tableOfContents: false
 ---
+
+MSLTSCALE decides if the dashes in model space follow the annotation scale. With `1`, a dashed line looks the same on paper at `1:10` as at `1:1`, because its dashes are made ten times longer in the drawing. With `0`, the dashes keep the size [LTSCALE](/reference/commands/ltscale/) gives them in the drawing, and at `1:10` they print ten times too small.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | In model space, the dashes are multiplied by the annotation scale. At `1:50` they are 50 times as long. This is the value a new drawing starts with. |
+| `0` | The dashes are not changed by the annotation scale. |
+
+Any other number says `Enter 0 or 1.` and asks again.
+
+## Changing it
+
+Type `MSLTSCALE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: MSLTSCALE
+Enter new value for MSLTSCALE <1>: 0
+```
+
+Set the annotation scale first with [CANNOSCALE](/reference/system-variables/cannoscale/). With CANNOSCALE at `1:10` and a dashed line 1000 units long, `MSLTSCALE 1` gives 6 dashes along it and `MSLTSCALE 0` gives 53.
+
+## Good to know
+
+- It matters only when CANNOSCALE is not `1:1`. At `1:1` the scale is 1 and nothing changes.
+- It works on the model-space view and its plots. Layout viewports have their own setting, [PSLTSCALE](/reference/system-variables/psltscale/).
+- MSLTSCALE is saved with the drawing.
+- Setting it does not print a message.
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD.
+
+## Related
+
+- [CANNOSCALE](/reference/system-variables/cannoscale/): the annotation scale.
+- [PSLTSCALE](/reference/system-variables/psltscale/): the same for layout viewports.
+- [CELTSCALE](/reference/system-variables/celtscale/): the scale of the dashes of a single object.

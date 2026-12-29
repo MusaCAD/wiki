@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTFAC"
-description: "The DIMTFAC system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMTFAC system variable in Musa CAD sets the scaling for height of tolerance text in dimensions, as a factor of the dimension text height. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMTFAC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTFAC sets how tall the tolerance text is compared with the dimension text. A tolerance is the allowed error written after a dimension, such as `+0.20` and `-0.10`. Set it to `0.5` to make the tolerance half as tall as the value.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | The tolerance text is as tall as the value. The Standard style has this, and a new drawing starts with it. |
+| More than `0` | The tolerance text is this many times the height of the value, which is set by [DIMTXT](/reference/system-variables/dimtxt/). |
+
+DIMTFAC only has an effect when the style has a tolerance. In the picture the style has a **Deviation** tolerance of `+0.20` and `-0.10`, which you set on the **Tolerances** tab of the style editor in [DIMSTYLE](/reference/commands/dimstyle/).
+
+<Figure id="sysvar-dimtfac" alt="Three dimensions of the same 24 unit wide box, side by side, labelled DIMTFAC 0.5, 1 and 1.5, each with a plus 0.20 and minus 0.10 tolerance. With 0.5 the tolerance is small, stacked beside the value. With 1 it is the same size as the value. With 1.5 it is larger than the value." caption="The same Deviation tolerance with DIMTFAC 0.5, 1 and 1.5." />
+
+## Changing it
+
+Type `DIMTFAC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMTFAC
+Enter new value for DIMTFAC <1>: 0.5
+DIMTFAC set in "Standard".
+```
+
+## Good to know
+
+- DIMTFAC sets one value of the **current dimension style**, and `DIMTFAC set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Tolerances** > **Scaling for height:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- It scales the text of a **Symmetrical**, **Deviation** or **Limits** tolerance. A **Basic** dimension, which is the value in a box, is drawn the same at every value, and so is a style with no tolerance.
+- A value of `0` or less says `Tolerance text height over the dimension text's: that value is out of range.` and asks again.
+
+## Compared with AutoCAD
+
+The value means the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMTXT](/reference/system-variables/dimtxt/): the height of the dimension text.
+- [DIMSTYLE](/reference/commands/dimstyle/): the tolerance settings are on the Tolerances tab.
+- [TOLERANCE](/reference/commands/tolerance/): feature control frames, a different thing from the tolerance in a dimension.

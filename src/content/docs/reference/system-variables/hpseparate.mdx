@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HPSEPARATE"
-description: "The HPSEPARATE system variable in Musa CAD: Whether one HATCH makes one hatch of the areas picked or selected (0), or one each (1). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The HPSEPARATE system variable in Musa CAD decides whether one HATCH command makes a single hatch of all the areas you pick (0) or a separate hatch for each area (1)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "HPSEPARATE"
-tableOfContents: false
 ---
+
+HPSEPARATE decides how many hatch objects one [HATCH](/reference/commands/hatch/) makes when you pick several areas at once. With `0` they are one hatch. With `1` each area gets a hatch of its own, so you can move or delete them one by one.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | One hatch for all the areas you pick. This is the value a fresh install starts with. |
+| `1` | A separate hatch for each area. |
+
+## Changing it
+
+Type `HPSEPARATE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: HPSEPARATE
+Enter new value for HPSEPARATE <0>: 1
+```
+
+For example, draw two rectangles, run `HATCH`, click inside each one and press <kbd>Enter</kbd>. With `0` you get one hatch. With `1` you get two.
+
+## Good to know
+
+- An area with islands inside it counts as one area, with its islands.
+- The **separate Hatches** option under **Advanced** in [-HATCH](/reference/commands/dash-hatch/) asks `Create separate hatches? [Yes/No]` and sets this same variable.
+- Musa CAD remembers it the next time it starts. It is not saved with the drawing.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+
+## Compared with AutoCAD
+
+HPSEPARATE `0` and `1` mean the same as in AutoCAD.
+
+## Related
+
+- [HPASSOC](/reference/system-variables/hpassoc/): hatches that follow their boundaries.
+- [HATCH](/reference/commands/hatch/): fill an area with a pattern.

@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMLUNIT"
-description: "The DIMLUNIT system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMLUNIT system variable in Musa CAD sets the unit format of dimension text: scientific, decimal, engineering, architectural or fractional. The values, a picture of each, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMLUNIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMLUNIT sets the unit format of the lengths in dimension text: plain decimals such as `37.50`, feet and inches such as `3'-1 1/2"`, or fractions such as `37 1/2`.
+
+## Values
+
+| Value | Format | A length of 37.5 reads |
+|---|---|---|
+| `1` | Scientific | `3.75E+01` |
+| `2` | Decimal. The Standard style has this, and a new drawing starts with it. | `37.50` |
+| `3` | Engineering: feet and decimal inches | `3'-1.50"` |
+| `4` | Architectural: feet and fractional inches | `3'-1 1/2"` |
+| `5` | Fractional | `37 1/2` |
+
+In the two feet-and-inches formats, one drawing unit is one inch. The number of decimals, or how fine the fraction is, comes from [DIMDEC](/reference/system-variables/dimdec/). The reading above is with the Standard style's `2`.
+
+<Figure id="sysvar-dimlunit" alt="Five dimensions of the same 37.5 unit length, one above the other, each labelled with its DIMLUNIT value. The text reads 3.75E+01 for scientific, 37.50 for decimal, 3'-1.50 inches for engineering, 3'-1 1/2 inches for architectural and 37 1/2 for fractional." caption="A length of 37.5 with DIMLUNIT 1, 2, 3, 4 and 5." />
+
+## Changing it
+
+Type `DIMLUNIT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMLUNIT
+Enter new value for DIMLUNIT <2>: 4
+DIMLUNIT set in "Standard".
+```
+
+## Good to know
+
+- DIMLUNIT sets one value of the **current dimension style**, and `DIMLUNIT set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Unit format:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- Zero suppression, [DIMZIN](/reference/system-variables/dimzin/), decides whether `0'-6"` is written as `6"`.
+- A value of `6` is accepted, and draws the same as `2`. The message for a value outside `1` to `6`, for example `0`, is `Linear units: 1 scientific, 2 decimal, 3 engineering, 4 architectural, 5 fractional: that value is out of range.`
+- The unit format of angles is [DIMAUNIT](/reference/system-variables/dimaunit/), and of the alternate units [DIMALTU](/reference/system-variables/dimaltu/).
+
+## Compared with AutoCAD
+
+The values `1` to `5` mean the same as in AutoCAD. AutoCAD uses `6` for the Windows desktop format. Musa CAD accepts `6` and draws it as decimal. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMFRAC](/reference/system-variables/dimfrac/): the fraction format.
+- [DIMDEC](/reference/system-variables/dimdec/): the number of decimal places.
+- [DIMDSEP](/reference/system-variables/dimdsep/): the decimal separator.
+- [UNITS](/reference/commands/units/): the units of the whole drawing.

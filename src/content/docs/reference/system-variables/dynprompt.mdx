@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DYNPROMPT"
-description: "The DYNPROMPT system variable in Musa CAD: Dynamic Input shows the command's prompt at the cursor (1) or only the value (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DYNPROMPT system variable in Musa CAD chooses whether Dynamic Input shows the command's prompt text at the cursor (1) or only the value you type (0). Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DYNPROMPT"
-tableOfContents: false
 ---
+
+With [Dynamic Input](/user-manual/dynamic-input/) on, Musa CAD shows the prompt of the running command next to the cursor, such as `Specify next point or [Close/Undo]:`. DYNPROMPT turns that text off for people who know the prompts and want a smaller box.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | The prompt text shows at the cursor. This is the value a fresh install starts with. |
+| `0` | The prompt text is left out. The box with the value you type stays. |
+
+## Changing it
+
+Type `DYNPROMPT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DYNPROMPT
+Enter new value for DYNPROMPT <1>: 0
+```
+
+## Good to know
+
+- It only matters while Dynamic Input is on (<kbd>F12</kbd>). With it off, the classic command line at the bottom of the window shows every prompt as usual.
+- When the length and angle boxes are showing for a command such as `LINE`, the prompt box beside them is not drawn with DYNPROMPT `0`.
+- Any value but `0` or `1` says `Value out of range for DYNPROMPT.` and asks again. Something that is not a whole number says `Requires an integer value.`
+- DYNPROMPT is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [DYNMODE](/reference/system-variables/dynmode/): turn Dynamic Input and its parts on or off.
+- [Dynamic Input](/user-manual/dynamic-input/): how to work with it.

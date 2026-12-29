@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHAMFERC"
-description: "The CHAMFERC system variable in Musa CAD: CHAMFER's length, by the Angle method. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CHAMFERC system variable in Musa CAD sets the chamfer length used by CHAMFER's Angle method: how far back from the corner the bevel starts on the first line."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CHAMFERC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CHAMFERC is the length of [CHAMFER](/reference/commands/chamfer/)'s Angle method. It is how far back from the corner the bevel starts on the first line you pick. The angle of the bevel is [CHAMFERD](/reference/system-variables/chamferd/).
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` or more | The length, in drawing units. A session starts with `0`. |
+
+CHAMFERC is only used when [CHAMMODE](/reference/system-variables/chammode/) is `1`. Choosing **Angle** in CHAMFER sets that for you.
+
+<Figure id="sysvar-chamferc" alt="On the left, before: a horizontal line and a vertical line meeting at a right-angled corner, labelled 1st line and 2nd line. On the right, after: a blue bevel cuts the corner. It starts 30 units back from the corner on the horizontal line, labelled C = 30, and leaves the line at an angle of 30 degrees." caption="CHAMFERC = 30 and CHAMFERD = 30. The bevel starts 30 back from the corner and leaves the first line at 30 degrees." />
+
+## Changing it
+
+Type `CHAMFERC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CHAMFERC
+Enter new value for CHAMFERC <0.0000>: 30
+```
+
+Or use the **Angle** option inside CHAMFER, which asks for the length and the angle and switches to the Angle method:
+
+```musacad
+Command: CHA
+(TRIM mode) Current chamfer Dist1 = 0.0000, Dist2 = 0.0000
+Select first line or [Undo/Polyline/Distance/Angle/Trim/mEthod/Multiple]: A
+Specify chamfer length on the first line <0.0000>: 30
+Specify chamfer angle from the first line <0>: 30
+```
+
+After that, the first line of CHAMFER reads `(TRIM mode) Current chamfer Length = 30.0000, Angle = 30`.
+
+## Good to know
+
+- A negative value, or something that is not a number, says `Requires a value of 0 or more.` and asks again.
+- Setting CHAMFERC does not switch the method. Set [CHAMMODE](/reference/system-variables/chammode/) to `1` too, or use the **Angle** option.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+CHAMFERC and CHAMFERD are the length and angle of the Angle method, as in AutoCAD. AutoCAD saves them with the drawing. Musa CAD does not.
+
+## Related
+
+- [CHAMFERD](/reference/system-variables/chamferd/): the angle.
+- [CHAMMODE](/reference/system-variables/chammode/): distances, or length and angle.
+- [CHAMFER](/reference/commands/chamfer/): bevel a corner.

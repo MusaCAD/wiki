@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HIGHLIGHT"
-description: "The HIGHLIGHT system variable in Musa CAD: Whether selected objects are highlighted (0 off, 1 on). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The HIGHLIGHT system variable in Musa CAD turns the highlight on selected objects on or off. The values, the starting value, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "HIGHLIGHT"
-tableOfContents: false
 ---
+
+HIGHLIGHT controls whether the objects you have selected are drawn in the selection colour. When you turn it off, a selected object looks like any other object.
+
+## Values
+
+| Value | Selected objects |
+|---|---|
+| `0` | Drawn as usual, with no highlight. They are still selected. |
+| `1` | Drawn in the selection colour. This is the value a fresh install starts with. |
+
+## Changing it
+
+```musacad
+Command: HIGHLIGHT
+Enter new value for HIGHLIGHT <1>: 0
+```
+
+Click a line. It does not change colour, but its grips appear, and commands such as `ERASE` still work on it. Set HIGHLIGHT back to `1` to see the selection again.
+
+## Good to know
+
+- Grips are not part of the highlight. [GRIPS](/reference/system-variables/grips/) turns them on and off.
+- It is easy to forget that something is selected when HIGHLIGHT is `0`. If a command acts on objects you did not expect, check this value first.
+- The highlight of the object under the cursor, before you click, is a different thing and does not change with HIGHLIGHT.
+- HIGHLIGHT is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value other than `0` or `1` says `Value out of range for HIGHLIGHT.` and asks again.
+
+## Related
+
+- [GRIPS](/reference/system-variables/grips/): grips on the selected objects.
+- [SELECTIONPREVIEW](/reference/system-variables/selectionpreview/): the preview while you drag a box.

@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKAUTO"
-description: "The PICKAUTO system variable in Musa CAD: Whether a click on empty space starts a window or crossing box (0 off, 1 on). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKAUTO system variable in Musa CAD sets whether a click on empty space starts a selection box, so you can click two corners instead of dragging. The values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKAUTO"
-tableOfContents: false
 ---
+
+PICKAUTO lets you draw a selection box by clicking twice instead of dragging. Click on empty space, move the mouse, and click again at the opposite corner.
+
+## Values
+
+| Value | A click on empty space |
+|---|---|
+| `0` | Does not start a box. It is a click that picks nothing. |
+| `1` | Starts a box. The next click is the opposite corner. This is the value a fresh install starts with. |
+
+The box is a window when the second corner is to the right of the first, and a crossing box when it is to the left. A window selects the objects that are fully inside it. A crossing box selects the objects inside it and the ones it touches.
+
+Musa CAD takes the values `0` to `3` and treats every value above `0` as `1`.
+
+## Changing it
+
+```musacad
+Command: PICKAUTO
+Enter new value for PICKAUTO <1>: 0
+```
+
+To try the default again, set it back to `1`. Then click on an empty part of the drawing, move the mouse to see the box, and click again.
+
+## Good to know
+
+- A click on an object always selects that object. PICKAUTO only decides what a click on empty space does.
+- Dragging a box with the button held down does not depend on PICKAUTO.
+- With [PICKDRAG](/reference/system-variables/pickdrag/) set to `1`, the two-click box is off whatever PICKAUTO says.
+- Right-click or <kbd>Esc</kbd> abandons a box you have started.
+- PICKAUTO is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `0` to `3` says `Value out of range for PICKAUTO.` and asks again.
+
+## Related
+
+- [PICKDRAG](/reference/system-variables/pickdrag/): how a selection box is drawn.
+- [SELECTIONPREVIEW](/reference/system-variables/selectionpreview/): see what a box would select before you finish it.

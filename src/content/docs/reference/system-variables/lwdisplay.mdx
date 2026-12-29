@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LWDISPLAY"
-description: "The LWDISPLAY system variable in Musa CAD: Lineweights shown on screen or not (LWT on the status bar). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The LWDISPLAY system variable in Musa CAD turns the display of lineweights (line thickness) on the screen on or off, the same as the LWT button on the status bar. The values, how to change it, and what it does not affect."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "LWDISPLAY"
-tableOfContents: false
 ---
+
+LWDISPLAY decides whether lines are drawn on the screen as thick as their lineweight. With `ON`, a line with a lineweight of 0.50 mm looks thicker than one of 0.25 mm. With `OFF`, every line is drawn one pixel wide. Turn it off when the thick lines get in the way while you draw, and on again to check the weights.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `ON` or `1` | Lineweights show on the screen. This is the value Musa CAD starts with. |
+| `OFF` or `0` | Every line is drawn one pixel wide on the screen. |
+
+The prompt shows the current value as `ON` or `OFF`. Anything else says `Enter ON or OFF.` and asks again.
+
+## Changing it
+
+Type `LWDISPLAY` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: LWDISPLAY
+Enter new value for LWDISPLAY <ON>: OFF
+```
+
+You can also click **LWT** on the status bar, or use **Display Lineweight** in the Lineweight Settings window ([LWEIGHT](/reference/commands/lweight/)). All three change the same setting.
+
+## Good to know
+
+- LWDISPLAY changes only how lines look on the screen. The lineweights of the objects are not touched. A PDF made with [EXPORTPDF](/reference/commands/exportpdf/) has the lineweights whether LWDISPLAY is on or off.
+- LWDISPLAY is not saved with the drawing and is not kept between sessions. Musa CAD starts with it `ON`, and a new drawing keeps the value you have set.
+
+## Related
+
+- [LWEIGHT](/reference/commands/lweight/): the Lineweight Settings window.
+- [CELWEIGHT](/reference/system-variables/celweight/): the lineweight new objects take.

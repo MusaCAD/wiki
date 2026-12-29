@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKADD"
-description: "The PICKADD system variable in Musa CAD: 2 (default): a click adds to the selection and Shift+click removes; 0: a click replaces it. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKADD system variable in Musa CAD sets whether a click on an object replaces the selection or adds to it, and what Shift does when you click. The values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKADD"
-tableOfContents: false
 ---
+
+PICKADD decides how a click on an object, or a box you drag, treats what is already selected. It also decides what <kbd>Shift</kbd> does.
+
+## Values
+
+| Value | A click on an object | <kbd>Shift</kbd>+click |
+|---|---|---|
+| `0` | Selects that object and drops the rest of the selection. | Adds the object to the selection. |
+| `1` | Adds the object to the selection. | Adds it too. No click takes an object out. |
+| `2` | Selects that object and drops the rest of the selection. This is the value a fresh install starts with. | Takes the object out if it is selected. Adds it if it is not. |
+
+A box you drag, a window or a crossing box, follows the same rule: with `0` or `2` it replaces the selection, unless you hold <kbd>Shift</kbd> to add to it.
+
+These rules are for clicking with no command running. At a `Select objects:` prompt, a click always adds, and <kbd>Shift</kbd>+click takes the object out if it is selected and adds it if it is not.
+
+## Changing it
+
+To make every click add to the selection:
+
+```musacad
+Command: PICKADD
+Enter new value for PICKADD <2>: 1
+```
+
+Then try it. Click one line, then click another: both are selected. Click a third: three are selected.
+
+## Good to know
+
+- The new value works at once.
+- PICKADD is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- The value must be `0`, `1` or `2`. Anything else says `Value out of range for PICKADD.` and asks again. A number with decimals, or text, says `Requires an integer value.`
+- It only matters when [PICKFIRST](/reference/system-variables/pickfirst/) is `1`, because that is what lets you select with no command running.
+
+## Related
+
+- [PICKFIRST](/reference/system-variables/pickfirst/): whether you can select with no command running.
+- [PICKDRAG](/reference/system-variables/pickdrag/): how a selection box is drawn.
+- [SELECT](/reference/commands/select/): select objects with the keyword options.

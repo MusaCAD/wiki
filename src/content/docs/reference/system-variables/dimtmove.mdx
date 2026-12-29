@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTMOVE"
-description: "The DIMTMOVE system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMTMOVE system variable in Musa CAD sets what a dimension does when its text is moved away from its place: the dimension line follows the text, the text gets a leader, or the text moves alone."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMTMOVE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTMOVE sets what happens when you move the text of a dimension, for example by dragging its grip or with [DIMTEDIT](/reference/commands/dimtedit/). You can let the dimension line follow the text, keep the line where it is and join the text to it with a leader, or move the text alone.
+
+## Values
+
+| Value | What the dimension does |
+|---|---|
+| `0` | The dimension line moves with the text. A new drawing starts with this. |
+| `1` | The text moves alone and a leader line joins it to the dimension line. |
+| `2` | The text moves alone, with no leader. |
+
+<Figure id="sysvar-dimtmove" alt="Three dimensions of the same box, side by side, each with its text moved up and to the right. With DIMTMOVE 0 the dimension line has moved up to the height of the text. With DIMTMOVE 1 the dimension line stays on the box and a thin leader line joins it to the text. With DIMTMOVE 2 the dimension line stays and the text floats above it with nothing joining them." caption="The same text move with DIMTMOVE 0, 1 and 2." />
+
+## Changing it
+
+Type `DIMTMOVE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMTMOVE
+Enter new value for DIMTMOVE <0>: 1
+DIMTMOVE set in "Standard".
+```
+
+The setting is used when the text is moved. A dimension whose text has not been moved looks the same at every value.
+
+## Good to know
+
+- DIMTMOVE sets one value of the **current dimension style**, and `DIMTMOVE set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Fit** > **Text placement**, where the choices are **Beside the dimension line (the line moves with it)**, **Over the dimension line, with a leader** and **Over the dimension line, without a leader**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value that is not `0`, `1` or `2` says `Moved text: 0 with its dimension line, 1 with a leader, 2 alone: that value is out of range.` and asks again.
+- [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value: it says `DIMTMOVE is a style setting; a dimension cannot have its own.`
+
+## Compared with AutoCAD
+
+The three values mean the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMTEDIT](/reference/commands/dimtedit/): move, slide or turn the text of a dimension.
+- [DIMATFIT](/reference/system-variables/dimatfit/): what moves outside when the text does not fit.
+- [DIMJUST](/reference/system-variables/dimjust/): where the text sits along the line.

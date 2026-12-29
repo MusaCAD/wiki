@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PEDITACCEPT"
-description: "The PEDITACCEPT system variable in Musa CAD: Whether PEDIT turns a line or arc picked into a polyline without asking (1) or asks (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PEDITACCEPT system variable in Musa CAD decides whether PEDIT turns a line or arc you pick into a polyline without asking (1) or asks first (0)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PEDITACCEPT"
-tableOfContents: false
 ---
+
+[PEDIT](/reference/commands/pedit/) edits polylines. When you pick a line or an arc, it first has to be turned into a polyline. PEDITACCEPT decides whether Musa CAD asks you about that.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | PEDIT asks `Do you want to turn it into one? <Y>` after you pick the line or arc. A session starts with this. |
+| `1` | PEDIT turns the line or arc into a polyline at once and goes on to the options. |
+
+## Changing it
+
+Type `PEDITACCEPT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PEDITACCEPT
+Enter new value for PEDITACCEPT <0>: 1
+```
+
+If you work on lines and arcs a lot, set it to `1` and you are not asked each time.
+
+## Good to know
+
+- Either way, the line or arc becomes a polyline for good. Answering **No** at the question leaves it as it is.
+- It only matters when you click a line or an arc with the mouse. A polyline is never asked about.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+PEDITACCEPT `0` and `1` mean the same as in AutoCAD.
+
+## Related
+
+- [PEDIT](/reference/commands/pedit/): edit a polyline.
+- [JOIN](/reference/commands/join/): join lines and arcs into a polyline.

@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "3DOSMODE"
-description: "The 3DOSMODE system variable in Musa CAD: The 3D object snaps: 2 vertex, 4 midpoint on edge, 8 centre of face, 16 knot, 32 perpendicular, 64 nearest to face; 1 all off (F4). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The 3DOSMODE system variable in Musa CAD holds the 3D object snap settings as a bit number, and F4 turns them on or off. Every bit, a worked example, and why it has no effect on a 2D drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "3DOSMODE"
-tableOfContents: false
 ---
+
+3DOSMODE keeps the settings of **3D object snap**: snaps that find the vertices, edges and faces of 3D solids. Musa CAD 0.12.0 draws in 2D, so a drawing has no solids for these snaps to find. The variable is there so that the setting is stored, and <kbd>F4</kbd> switches it, but you will not see a change on the drawing.
+
+## Values
+
+3DOSMODE is a sum of bits. Add the values you want.
+
+| Add | Meaning |
+|---|---|
+| `1` | Turns all the 3D object snaps off. This is what <kbd>F4</kbd> flips. |
+| `2` | Vertex |
+| `4` | Midpoint on an edge |
+| `8` | Center of a face |
+| `16` | Knot |
+| `32` | Perpendicular to a face |
+| `64` | Nearest to a face |
+
+The value a fresh install starts with is `11`: bit `1` is set, so 3D object snap is off, and Vertex (`2`) and Center of a face (`8`) are the snaps that will be on when it is turned on.
+
+### Adding the values
+
+| You want | Sum | 3DOSMODE |
+|---|---|---|
+| Vertex, Midpoint on an edge and Center of a face, switched on | 2 + 4 + 8 | `14` |
+| The same, switched off | 1 + 2 + 4 + 8 | `15` |
+| Every snap, switched on | 2 + 4 + 8 + 16 + 32 + 64 | `126` |
+
+## Changing it
+
+Type `3DOSMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: 3DOSMODE
+Enter new value for 3DOSMODE <11>: 14
+```
+
+Press <kbd>F4</kbd> to flip bit `1`. The command line says `<3D Object Snap on>` or `<3D Object Snap off>`. From `11`, <kbd>F4</kbd> gives `10`, and pressing it again gives `11`.
+
+## Good to know
+
+- A value that is not a whole number from 0 to 127 says `Requires an integer between 0 and 127.` and asks again.
+- 3DOSMODE is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [OSMODE](/reference/system-variables/osmode/): the 2D running object snaps, which are the ones that do work on a drawing.
+- [UCSDETECT](/reference/system-variables/ucsdetect/): Dynamic UCS, the other 3D setting on a function key.
+- [OSNAP](/reference/commands/osnap/)

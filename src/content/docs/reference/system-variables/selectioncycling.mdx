@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SELECTIONCYCLING"
-description: "The SELECTIONCYCLING system variable in Musa CAD: Overlapping objects under a pick: 2 offers the list (Ctrl+W toggles), 0 picks the nearest. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SELECTIONCYCLING system variable in Musa CAD sets whether a click on objects lying on top of each other offers a list to choose from. Ctrl+W toggles it. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SELECTIONCYCLING"
-tableOfContents: false
 ---
+
+When objects lie on top of each other, a click can only pick one, and it may not be the one you wanted. With selection cycling on, a click there also shows a small list of everything under the cursor, and you choose.
+
+## Values
+
+| Value | A click on overlapping objects |
+|---|---|
+| `0` | Picks the nearest object. No list. |
+| `2` | Picks the nearest object and shows the list. This is the value a fresh install starts with. |
+
+Musa CAD takes the values `-2` to `2`. Every value other than `0` works as `2`.
+
+## Changing it
+
+The quick way is <kbd>Ctrl</kbd>+<kbd>W</kbd>, or the **SC** button on the status bar. Musa CAD prints `<Selection cycling on>` or `<Selection cycling off>`. You can also type the variable:
+
+```musacad
+Command: SELECTIONCYCLING
+Enter new value for SELECTIONCYCLING <2>: 2
+```
+
+Then draw two lines that cross or share a stretch, and click the place where they meet. A list appears at the cursor with one line for each object, written as the kind of object and its layer in brackets. Click the one you want.
+
+## Good to know
+
+- The list only appears when two or more objects are within the pick distance of your click. A click on a single object just picks it. That distance is [PICKBOX](/reference/system-variables/pickbox/).
+- The nearest object is selected as soon as you click. The list is there so you can choose another.
+- Ctrl+W changes the value between `0` and `2`.
+- SELECTIONCYCLING is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `-2` to `2` says `Value out of range for SELECTIONCYCLING.` and asks again.
+
+## Related
+
+- [PICKBOX](/reference/system-variables/pickbox/): how near a click must be.
+- [SELECT](/reference/commands/select/): select objects with the keyword options.

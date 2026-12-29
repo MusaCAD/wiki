@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKDRAG"
-description: "The PICKDRAG system variable in Musa CAD: How a selection box is drawn: 0 click and click, 1 press and drag, 2 both (press-and-drag is a lasso). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKDRAG system variable in Musa CAD sets how you draw a selection box: press and drag a window or a freehand lasso, or click two corners. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKDRAG"
-tableOfContents: false
 ---
+
+PICKDRAG decides what happens when you press the mouse button on empty space and drag, and whether you can click two corners instead.
+
+## Values
+
+| Value | Press and drag | Click, then click again |
+|---|---|---|
+| `0` | Draws a box. | Works, when [PICKAUTO](/reference/system-variables/pickauto/) is on. |
+| `1` | Draws a box. | Does not start a box. |
+| `2` | Draws a freehand lasso. This is the value a fresh install starts with. | Works, when PICKAUTO is on. |
+
+A box dragged to the right is a window: it selects the objects fully inside. A box dragged to the left is a crossing box: it also selects the objects it touches.
+
+With a lasso, you draw any shape. Release the button and the shape closes itself. A lasso that starts toward the left is a crossing lasso, and one that starts toward the right is a window lasso. While you are drawing it, press <kbd>Space</kbd> to go through the three kinds in turn: window, crossing and fence. A fence selects only the objects its line crosses.
+
+## Changing it
+
+To draw plain boxes when you drag:
+
+```musacad
+Command: PICKDRAG
+Enter new value for PICKDRAG <2>: 1
+```
+
+Then press on an empty spot, drag to the right and release. You get a window box. Drag to the left for a crossing box.
+
+## Good to know
+
+- Values `0` and `1` both draw a box when you press and drag. They differ only in whether the two-click box is allowed.
+- Dragging less than about 4 pixels counts as a click, not a drag.
+- A box or lasso also follows [PICKADD](/reference/system-variables/pickadd/): it adds to the selection, or replaces it.
+- Right-click or <kbd>Esc</kbd> abandons a selection in progress.
+- PICKDRAG is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `0` to `2` says `Value out of range for PICKDRAG.` and asks again.
+
+## Related
+
+- [PICKAUTO](/reference/system-variables/pickauto/): start a box with a click on empty space.
+- [SELECTIONPREVIEW](/reference/system-variables/selectionpreview/): see what the box would select.

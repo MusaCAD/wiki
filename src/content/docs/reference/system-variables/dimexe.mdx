@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMEXE"
-description: "The DIMEXE system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMEXE system variable in Musa CAD sets how far the extension lines of a dimension run past the dimension line. The values, a picture of three settings, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMEXE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMEXE sets how far the extension lines run past the dimension line. The extension lines are the two thin lines that reach out from the points you measure. A longer stub makes the dimension easier to read when the dimension line sits close to other lines.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `0` | The extension lines stop at the dimension line. |
+| More than `0` | The extension lines run this far past the dimension line, in drawing units. The Standard style has `1.25`, and a new drawing starts with it. |
+
+<Figure id="sysvar-dimexe" alt="Three dimensions of the same 20 unit wide box, side by side. With DIMEXE 0 the extension lines stop at the dimension line. With DIMEXE 1.25 they run a little past it. With DIMEXE 5 they run well past it." caption="The same dimension with DIMEXE at 0, 1.25 and 5." />
+
+## Changing it
+
+Type `DIMEXE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMEXE
+Enter new value for DIMEXE <1.2500>: 3
+DIMEXE set in "Standard".
+```
+
+## Good to know
+
+- DIMEXE sets one value of the **current dimension style**, and `DIMEXE set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Lines** > **Extend beyond dim lines:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value below `0` says `Extension beyond the dimension line: that value is out of range.` and asks again. Text that is not a number says `Enter a number.`
+- The size is in drawing units, so it does not change with the zoom.
+- DIMEXE is a setting of the style. [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value: it says `DIMEXE is a style setting; a dimension cannot have its own.`
+
+## Compared with AutoCAD
+
+The value means the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMEXO](/reference/system-variables/dimexo/): the gap between the measured point and the start of the extension line.
+- [DIMASZ](/reference/system-variables/dimasz/): the size of the arrowheads.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

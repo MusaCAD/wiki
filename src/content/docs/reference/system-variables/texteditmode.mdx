@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEXTEDITMODE"
-description: "The TEXTEDITMODE system variable in Musa CAD: Whether TEXTEDIT repeats (0) or edits one object (1). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TEXTEDITMODE system variable in Musa CAD sets whether the TEXTEDIT command keeps asking for the next text (0, Multiple) or ends after one text (1, Single). The values, how to change it, and how long it lasts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TEXTEDITMODE"
-tableOfContents: false
 ---
+
+TEXTEDITMODE decides what [TEXTEDIT](/reference/commands/textedit/) does after you change a text. With `0`, it asks for the next text, so you can fix several in a row. With `1`, it ends after one.
+
+## Values
+
+| Value | Mode | Effect |
+|---|---|---|
+| `0` | Multiple | TEXTEDIT keeps asking `Select an annotation object or [Undo/Mode]:` until you press <kbd>Enter</kbd>. This is the value Musa CAD starts with. |
+| `1` | Single | TEXTEDIT ends after one text is edited. |
+
+Anything but `0` or `1` says `Requires 0 or 1.` and asks again.
+
+## Changing it
+
+Type `TEXTEDITMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TEXTEDITMODE
+Enter new value for TEXTEDITMODE <0>: 1
+```
+
+The `Mode` option inside TEXTEDIT changes the same setting. TEXTEDIT shows it when it starts, as `Current settings: Edit mode = Multiple` or `Edit mode = Single`.
+
+## Good to know
+
+- It is not saved with the drawing. Musa CAD keeps it until you close it, so it applies to every drawing you open meanwhile. The next start begins at `0` again.
+- It affects only the TEXTEDIT command. Double-clicking a text to edit it is not changed.
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD.
+
+## Related
+
+- [TEXTEDIT](/reference/commands/textedit/): change the words of a text.
+- [TEXTSIZE](/reference/system-variables/textsize/): the height TEXT offers.

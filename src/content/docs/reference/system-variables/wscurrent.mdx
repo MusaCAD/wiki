@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "WSCURRENT"
-description: "The WSCURRENT system variable in Musa CAD: The current workspace. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The WSCURRENT system variable in Musa CAD is the name of the current workspace, the saved arrangement of the window: panels, ribbon and quick access toolbar. Type a name to switch to that workspace. How to use it, and how long it lasts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "WSCURRENT"
-tableOfContents: false
 ---
+
+WSCURRENT is the name of the workspace you are using. A workspace is a saved arrangement of the window: where the panels are docked, whether the ribbon is minimised and how it is laid out, and the quick access toolbar. Type the name of another workspace to switch to it. Musa CAD starts with one workspace, `Drafting & Annotation`. You make more with [WSSAVE](/reference/commands/wssave/).
+
+## Values
+
+The name of a workspace. Names are not case sensitive. Type `?` to list the workspaces. The current one is marked with `*`. This example has a workspace called `Review`, which was saved and is now current:
+
+```musacad
+Command: WSCURRENT
+Enter new value for WSCURRENT <"Review">: ?
+Workspaces:
+    Drafting & Annotation
+  * Review
+Enter new value for WSCURRENT <"Review">: drafting & annotation
+```
+
+A name that does not exist says `Workspace "name" not found.` and asks again. Press <kbd>Enter</kbd> alone to keep the current workspace.
+
+## Changing it
+
+Type `WSCURRENT` and press <kbd>Enter</kbd>, then the name of the workspace. The window changes at once to that arrangement.
+
+[WORKSPACE](/reference/commands/workspace/) does the same with its `setCurrent` option, and can also save, rename and delete workspaces.
+
+## Good to know
+
+- Your workspaces and the one in use are kept between sessions, in your Musa CAD settings. They are not saved in a drawing.
+- `Drafting & Annotation` is built in. It cannot be saved over, renamed or deleted.
+- WSCURRENT only works in the drawing window. [SETVAR](/reference/commands/setvar/) does not know it in 0.12.0, so type `WSCURRENT` itself.
+
+## Compared with AutoCAD
+
+It works as in AutoCAD: it holds the name of the current workspace, and a name switches to it. The workspaces hold the arrangement of Musa CAD's window.
+
+## Related
+
+- [WORKSPACE](/reference/commands/workspace/): switch, save, rename and delete workspaces.
+- [WSSAVE](/reference/commands/wssave/): save the arrangement as a workspace.

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CELWEIGHT"
-description: "The CELWEIGHT system variable in Musa CAD: The lineweight new objects take: -1 ByLayer, -3 Default, or hundredths of a millimetre. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CELWEIGHT system variable in Musa CAD sets the lineweight (line thickness) new objects take: -1 for ByLayer, -2 for ByBlock, -3 for the default, or a thickness in hundredths of a millimetre from 0 to 211."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CELWEIGHT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CELWEIGHT is the lineweight, the thickness a line is printed with, that new objects get. With the start value, `-1` (ByLayer), a new object is as thick as its layer says. Set a number when what you draw next should be thicker or thinner, for example `50` for a 0.5 mm outline.
+
+## Values
+
+| Value | The new objects are |
+|---|---|
+| `-1` | As thick as their layer says. This is the value a new drawing starts with. |
+| `-2` | As thick as the block reference they end up in. |
+| `-3` | At the default lineweight, 0.25 mm. The prompt then shows `25`. |
+| `0` to `211` | That thickness in hundredths of a millimetre. `50` is 0.50 mm. |
+
+A number between the standard lineweights goes to the nearest one. The standard lineweights are 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200 and 211. So `14` becomes `13`. You can also type the words `BYLAYER`, `BYBLOCK` or `DEFAULT`.
+
+<Figure id="sysvar-celweight" alt="Five horizontal lines one above the other, each with a label above it: CELWEIGHT 0, 25, 50, 100 and 211. The lines get thicker from top to bottom. The first is a hairline, the last is a heavy bar about eight times as thick as the 25 line." caption="Lines drawn with CELWEIGHT 0, 25, 50, 100 and 211, as they print." />
+
+## Changing it
+
+Type `CELWEIGHT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CELWEIGHT
+Enter new value for CELWEIGHT <-1>: 50
+```
+
+Type `?` to see the standard lineweights in millimetres. Press <kbd>Enter</kbd> alone to keep the value in brackets.
+
+## Good to know
+
+- CELWEIGHT only changes objects you draw after it. To change objects that are already there, use the Properties palette or [CHPROP](/reference/commands/chprop/).
+- Something that is not `-1`, `-2`, `-3` or a number from 0 to 211 says `Requires -1, -3 or 0 to 211.` and asks again.
+- On the screen, lineweights show only when [LWDISPLAY](/reference/system-variables/lwdisplay/) is on.
+- CELWEIGHT is not saved with the drawing and is not kept between sessions. A new drawing starts at `-1` again.
+- [LWEIGHT](/reference/commands/lweight/) opens the Lineweight Settings window. `-LWEIGHT` asks the same thing in millimetres, for example `0.5`, at the prompt `Enter default lineweight for new objects or [?]:`.
+
+## Compared with AutoCAD
+
+The values `-1`, `-2` and `-3` and the standard lineweights are the same as in AutoCAD.
+
+## Related
+
+- [LWEIGHT](/reference/commands/lweight/): the Lineweight Settings window.
+- [LWDISPLAY](/reference/system-variables/lwdisplay/): show lineweights on the screen or not.
+- [CECOLOR](/reference/system-variables/cecolor/) and [CELTYPE](/reference/system-variables/celtype/): the colour and linetype new objects take.

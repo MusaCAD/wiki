@@ -1,15 +1,76 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "INSUNITS"
-description: "The INSUNITS system variable in Musa CAD: The drawing unit blocks and images are scaled to on insertion (0 unitless, 4 millimeters, 1 inches ...). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The INSUNITS system variable in Musa CAD sets the unit of the drawing for blocks and drawings you insert, such as 4 for millimeters or 1 for inches. Blocks made in other units are scaled to it. The full table of unit codes, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "INSUNITS"
-tableOfContents: false
 ---
+
+INSUNITS is the unit this drawing is measured in, as far as inserted content is concerned. A block made in millimeters and inserted into a drawing in inches is scaled by 1/25.4, so it keeps its real size. A new drawing starts at `4` (millimeters).
+
+Changing INSUNITS only changes this label. It does not move or scale anything that is already in the drawing. To scale the objects, use [SCALE](/reference/commands/scale/).
+
+## Values
+
+Type the number. The names are the ones Musa CAD shows in the Drawing Units window.
+
+| Code | Unit |
+|---|---|
+| `0` | Unitless. Nothing is scaled. |
+| `1` | Inches |
+| `2` | Feet |
+| `3` | Miles |
+| `4` | Millimeters. This is the value a new drawing starts with. |
+| `5` | Centimeters |
+| `6` | Meters |
+| `7` | Kilometers |
+| `8` | Microinches |
+| `9` | Mils |
+| `10` | Yards |
+| `11` | Angstroms |
+| `12` | Nanometers |
+| `13` | Microns |
+| `14` | Decimeters |
+| `15` | Decameters |
+| `16` | Hectometers |
+| `17` | Gigameters |
+| `18` | Astronomical units (shown as `Astronomical`) |
+| `19` | Light years |
+| `20` | Parsecs |
+
+A value that is not a whole number from 0 to 20 says `Enter a value from 0 to 20 (0 unitless, 1 inches, 2 feet, 4 millimeters, 5 centimeters, 6 meters ...).` and asks again.
+
+## Changing it
+
+Type `INSUNITS` and press <kbd>Enter</kbd>. Musa CAD says what it set:
+
+```musacad
+Command: INSUNITS
+Enter new value for INSUNITS <4>: 1
+INSUNITS = 1 (Inches)
+```
+
+You can also use the **Insertion scale** list in the Drawing Units window ([UNITS](/reference/commands/units/)).
+
+## Good to know
+
+- When a block is inserted, it is scaled by the units it was made in compared with the units of the drawing. A block takes the INSUNITS of the drawing it is made in. For example, a 100 long line in a block made at `4` (millimeters), inserted at scale 1 into a drawing at `1` (inches), comes in 3.937 long. Blocks made in a unitless drawing (`0`) are not scaled.
+- If this drawing is unitless (`0`), [INSUNITSDEFTARGET](/reference/system-variables/insunitsdeftarget/) stands in for it. If the inserted drawing is unitless, [INSUNITSDEFSOURCE](/reference/system-variables/insunitsdefsource/) stands in for it.
+- INSUNITS is saved with the drawing, and in DXF files as `$INSUNITS`.
+- The [MEASUREINIT](/reference/system-variables/measureinit/) setting decides the units of a new drawing: `4` for metric, `1` for imperial.
+- `-UNITS` does not ask for it. Use INSUNITS or the window.
+
+## Compared with AutoCAD
+
+The numbers 0 to 20 are the same as in AutoCAD. AutoCAD also has 21 to 24, the US survey units. INSUNITS in Musa CAD does not accept those.
+
+## Related
+
+- [UNITS](/reference/commands/units/): the Drawing Units window.
+- [INSERT](/reference/commands/insert/): put a block in the drawing.
+- [INSUNITSDEFSOURCE](/reference/system-variables/insunitsdefsource/) and [INSUNITSDEFTARGET](/reference/system-variables/insunitsdeftarget/): what a unitless drawing counts as.

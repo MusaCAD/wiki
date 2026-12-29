@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHAMMODE"
-description: "The CHAMMODE system variable in Musa CAD: CHAMFER's method: 0 two distances, 1 a length and an angle. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CHAMMODE system variable in Musa CAD chooses how CHAMFER sizes the bevel: by two distances (0) or by a length and an angle (1)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CHAMMODE"
-tableOfContents: false
 ---
+
+CHAMMODE chooses how [CHAMFER](/reference/commands/chamfer/) sizes the bevel. Use two distances for a bevel measured along each line. Use a length and an angle when the bevel must leave the first line at a set angle.
+
+## Values
+
+| Value | Method |
+|---|---|
+| `0` | **Distance.** CHAMFER uses [CHAMFERA](/reference/system-variables/chamfera/) and [CHAMFERB](/reference/system-variables/chamferb/). A session starts with this. |
+| `1` | **Angle.** CHAMFER uses [CHAMFERC](/reference/system-variables/chamferc/) as the length and [CHAMFERD](/reference/system-variables/chamferd/) as the angle. |
+
+## Changing it
+
+Type `CHAMMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CHAMMODE
+Enter new value for CHAMMODE <0>: 1
+```
+
+The first line of CHAMFER shows the method in use:
+
+```musacad
+Command: CHA
+(TRIM mode) Current chamfer Length = 30.0000, Angle = 30
+```
+
+With `0` it reads `Current chamfer Dist1 = 20.0000, Dist2 = 10.0000`.
+
+## Good to know
+
+- The options of CHAMFER change it too. **Distance** sets it to `0`, **Angle** sets it to `1`, and **mEthod** switches between the two without changing any value.
+- Each method keeps its own numbers. Switching the method does not lose the distances or the length and angle.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+CHAMMODE `0` and `1` mean the same as in AutoCAD: distances, or length and angle.
+
+## Related
+
+- [CHAMFERA](/reference/system-variables/chamfera/) and [CHAMFERB](/reference/system-variables/chamferb/): the two distances.
+- [CHAMFERC](/reference/system-variables/chamferc/) and [CHAMFERD](/reference/system-variables/chamferd/): the length and the angle.
+- [CHAMFER](/reference/commands/chamfer/): bevel a corner.

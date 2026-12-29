@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMLWD"
-description: "The DIMLWD system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMLWD system variable in Musa CAD sets the lineweight (thickness) of dimension lines and extension lines, in hundredths of a millimetre. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMLWD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMLWD sets how thick the lines of a dimension are drawn and printed. The number is in hundredths of a millimetre, so `25` is 0.25 mm.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| A whole number from `0` to `211` | The thickness in hundredths of a millimetre. |
+
+The Standard style has `25` (0.25 mm), and a new drawing starts with it. The **Lineweight:** list in the Dimension Style Manager offers these standard weights: 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200 and 211.
+
+<Figure id="sysvar-dimlwd" alt="Three dimensions of the same box, side by side, labelled DIMLWD 25, 50 and 100. The lines get heavier from left to right. In the last one the text and arrowheads are heavy too." caption="The same dimension with DIMLWD 25, 50 and 100." />
+
+## Changing it
+
+Type `DIMLWD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMLWD
+Enter new value for DIMLWD <25>: 50
+DIMLWD set in "Standard".
+```
+
+## Good to know
+
+- DIMLWD sets one value of the **current dimension style**, and `DIMLWD set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Lines** > **Dimension lines** > **Lineweight:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- The one value is used for the dimension lines and the extension lines. At a heavy weight, such as `100`, the text and the arrowheads are drawn heavier too, as in the picture.
+- A negative value, or one above `211`, says `Dimension lineweight (1/100 mm): that value is out of range.` and asks again.
+- DIMLWD is a setting of the style. [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value.
+
+## Compared with AutoCAD
+
+The weights are in hundredths of a millimetre, as in AutoCAD. AutoCAD also accepts `-1` (ByLayer), `-2` (ByBlock) and `-3` (default). Musa CAD does not: a dimension style has a plain weight. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMCLRD](/reference/system-variables/dimclrd/) and [DIMCLRE](/reference/system-variables/dimclre/): the colours of the lines.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

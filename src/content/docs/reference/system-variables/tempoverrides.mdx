@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEMPOVERRIDES"
-description: "The TEMPOVERRIDES system variable in Musa CAD: Whether the temporary override keys (Shift, Shift + A, ...) are read. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TEMPOVERRIDES system variable in Musa CAD turns the temporary override keys on or off: hold Shift, or Shift with A, X, Q, D, E, V or C, to change a drafting aid for one point. Values and the full key list."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TEMPOVERRIDES"
-tableOfContents: false
 ---
+
+TEMPOVERRIDES switches the **temporary override keys** on or off. While you hold one of these keys at a point prompt, a drafting aid works the other way round for that one point, and goes back when you let go. It saves a trip to the status bar when you need, say, ortho off for a single click.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | The override keys work. This is the value a new session starts with. |
+| `0` | The override keys are ignored. |
+
+## The keys
+
+Hold the key while you pick the point.
+
+| Hold | Effect while held |
+|---|---|
+| <kbd>Shift</kbd> | Ortho the other way: on if it was off, off if it was on. |
+| <kbd>Shift</kbd>+<kbd>A</kbd> | Object snap the other way. |
+| <kbd>Shift</kbd>+<kbd>X</kbd> | Polar tracking the other way. |
+| <kbd>Shift</kbd>+<kbd>Q</kbd> | Object snap tracking the other way. |
+| <kbd>Shift</kbd>+<kbd>D</kbd> or <kbd>Shift</kbd>+<kbd>L</kbd> | No snapping or tracking at all: the bare cursor. |
+| <kbd>Shift</kbd>+<kbd>E</kbd> or <kbd>Shift</kbd>+<kbd>P</kbd> | Endpoint snap only. |
+| <kbd>Shift</kbd>+<kbd>V</kbd> or <kbd>Shift</kbd>+<kbd>M</kbd> | Midpoint snap only. |
+| <kbd>Shift</kbd>+<kbd>C</kbd> | Center snap only. |
+
+## Changing it
+
+Type `TEMPOVERRIDES` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TEMPOVERRIDES
+Enter new value for TEMPOVERRIDES <1>: 0
+```
+
+## Good to know
+
+- The keys are read only while a command is asking for a point, for example `Specify next point:`. At other times, such as when you type a name, select objects or pick a value, the keys are ordinary typing, so capital letters and <kbd>Shift</kbd> still work as usual.
+- Setting TEMPOVERRIDES to `0` lets go of any override that is held at that moment.
+- Any value but `0` or `1` says `Requires 0 or 1.` and asks again.
+- TEMPOVERRIDES is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `1`.
+
+## Related
+
+- [OSNAP](/reference/commands/osnap/): the object snaps, and the one-click keywords.
+- [ORTHO](/reference/commands/ortho/): hold the cursor to horizontal and vertical.
+- [AUTOSNAP](/reference/system-variables/autosnap/): polar and object snap tracking on or off.
+- [Precision and drafting aids](/user-manual/precision/)

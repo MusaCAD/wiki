@@ -1,15 +1,87 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OSMODE"
-description: "The OSMODE system variable in Musa CAD: The running object snaps as a bit sum (1 END, 2 MID, 4 CEN, 8 NOD, 16 QUA, 32 INT, ...). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The OSMODE system variable in Musa CAD sets which running object snaps are on (endpoint, midpoint, center, intersection and more) as one number. Every bit, a worked example of adding them, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "OSMODE"
-tableOfContents: false
 ---
+
+OSMODE chooses the **running object snaps**: the snaps that pull the cursor onto exact points, such as the end of a line or the center of a circle, every time Musa CAD asks for a point. It keeps them all in one number. Each snap has its own value, and OSMODE is the sum of the snaps that are on.
+
+You can set the same snaps with the check boxes in [Drafting Settings](/reference/commands/osnap/) or with [-OSNAP](/reference/commands/dash-osnap/). OSMODE is the quick way when you know the number.
+
+## Values
+
+Every snap adds its own value. Add the values of the snaps you want.
+
+| Add | Snap | Keyword |
+|---|---|---|
+| `1` | Endpoint | `END` |
+| `2` | Midpoint | `MID` |
+| `4` | Center | `CEN` |
+| `8` | Node | `NOD` |
+| `16` | Quadrant | `QUA` |
+| `32` | Intersection | `INT` |
+| `64` | Insertion | `INS` |
+| `128` | Perpendicular | `PER` |
+| `256` | Tangent | `TAN` |
+| `512` | Nearest | `NEA` |
+| `1024` | Geometric Center | `GCEN` |
+| `2048` | Apparent Intersection | `APP` |
+| `4096` | Extension | `EXT` |
+| `8192` | Parallel | `PAR` |
+
+- `0` means no running snaps at all.
+- `16383` means every snap.
+- A new session starts with `4263`: Endpoint, Midpoint, Center, Intersection, Perpendicular and Extension.
+
+### Adding the values
+
+To get Endpoint, Midpoint, Center and Intersection, add their values:
+
+`1` + `2` + `4` + `32` = `39`
+
+To change the starting set, add or take away one value at a time:
+
+| You want | Sum | OSMODE |
+|---|---|---|
+| The starting set, without Extension | 4263 − 4096 | `167` |
+| The starting set, with Node added | 4263 + 8 | `4271` |
+| Only Endpoint and Midpoint | 1 + 2 | `3` |
+
+To see whether a snap is in a number, take its value away from the biggest value that fits, and carry on down the table. `167` is `128` + `32` + `4` + `2` + `1`: Perpendicular, Intersection, Center, Midpoint and Endpoint.
+
+## Changing it
+
+Type `OSMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: OSMODE
+Enter new value for OSMODE <4263>: 39
+```
+
+The new snaps work at once. Press <kbd>Enter</kbd> alone to keep the value.
+
+## Good to know
+
+- OSMODE only says which snaps are ready. Whether snapping is on at all is the **OSNAP** button on the status bar, or <kbd>F3</kbd>. OSMODE does not change it, and it is not part of the number.
+- A value that is not a whole number from 0 to 32767 says `Requires an integer between 0 and 32767.` and asks again. The values `16384` and `32768` are accepted but match no snap, so they are not kept.
+- The snaps you chose by clicking in Drafting Settings, in the menu on the **OSNAP** button, or with -OSNAP show up here, and the other way round.
+- OSMODE is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `4263`.
+- To use one snap for a single click, type its keyword at the point prompt. See [OSNAP](/reference/commands/osnap/).
+
+## Compared with AutoCAD
+
+Musa CAD starts with a few more snaps on than AutoCAD does. AutoCAD's smaller starting set (Endpoint, Center, Intersection and Extension) is `4133`, which you can type to get it.
+
+## Related
+
+- [OSNAP](/reference/commands/osnap/): Drafting Settings, every snap, and the one-click keywords.
+- [-OSNAP](/reference/commands/dash-osnap/): set the running snaps with a list of keywords.
+- [AUTOSNAP](/reference/system-variables/autosnap/): polar tracking and object snap tracking.
+- [Precision and drafting aids](/user-manual/precision/): all the ways to place exact points.

@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PLINEWID"
-description: "The PLINEWID system variable in Musa CAD: The width new polylines start with. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PLINEWID system variable in Musa CAD sets the width new polylines start with. 0 draws a thin line. The value, how to change it, and what different widths look like."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PLINEWID"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+PLINEWID is the width that [PLINE](/reference/commands/pline/) gives a new polyline. At `0` the polyline is a thin line. At more than `0` it is a band, which is handy for borders, thick outlines and arrows.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | A thin line with no width. A session starts with this. |
+| More than `0` | The width of the band, in drawing units. |
+
+<Figure id="sysvar-plinewid" alt="Three polylines in a row, each three segments in a square U shape, labelled PLINEWID = 0, PLINEWID = 2 and PLINEWID = 6. The first is a thin line, the second is a band, and the third is a much thicker band." caption="The same polyline drawn with PLINEWID 0, 2 and 6." />
+
+## Changing it
+
+Type `PLINEWID` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PLINEWID
+Enter new value for PLINEWID <0.0000>: 2
+```
+
+PLINE shows the width when it starts:
+
+```musacad
+Command: PL
+Current line-width is 2.0000
+```
+
+## Good to know
+
+- The **Width** option inside PLINE sets the width of the next segments. The ending width you give there becomes the new PLINEWID, so the next PLINE starts with it.
+- It does not change polylines that are already drawn. To change those, use [PEDIT](/reference/commands/pedit/) with **Width**, or the Properties palette.
+- A negative value, or something that is not a number, says `Requires a width of zero or more.` and asks again.
+- Whether wide polylines are filled or only outlined is [FILLMODE](/reference/system-variables/fillmode/).
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+PLINEWID works as in AutoCAD, including the **Width** option changing it. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [FILLMODE](/reference/system-variables/fillmode/): filled or outlined bands.
+- [PLINE](/reference/commands/pline/): draw a polyline.
+- [PEDIT](/reference/commands/pedit/): change the width of a polyline.

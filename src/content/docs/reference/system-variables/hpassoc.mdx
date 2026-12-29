@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "HPASSOC"
-description: "The HPASSOC system variable in Musa CAD: Whether the hatches made follow their boundaries. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The HPASSOC system variable in Musa CAD decides whether new hatches follow their boundaries when the boundaries are moved or changed (1) or stay as they are drawn (0)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "HPASSOC"
-tableOfContents: false
 ---
+
+HPASSOC decides whether a new [hatch](/reference/commands/hatch/) is associative. An associative hatch is tied to its boundary: when you move or change the boundary, the hatch goes with it. A hatch that is not associative stays where it was made.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | **Associative.** New hatches follow their boundaries. A session starts with this. |
+| `0` | **Not associative.** New hatches stay as made. |
+
+## Changing it
+
+Type `HPASSOC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: HPASSOC
+Enter new value for HPASSOC <1>: 0
+```
+
+For example, draw a rectangle, hatch it, and then [MOVE](/reference/commands/move/) only the rectangle. With `1` the hatch moves with it. With `0` the hatch stays behind.
+
+## Good to know
+
+- The value counts when the hatch is made. Each hatch keeps what HPASSOC was when you made it, and changing HPASSOC later does not change hatches you already have.
+- The **Associativity** option under **Advanced** in [-HATCH](/reference/commands/dash-hatch/) asks `Do you want associativity? [Yes/No]` and sets this same variable.
+- See the [HATCH](/reference/commands/hatch/) page for which edits a hatch follows.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+HPASSOC `1` and `0` mean the same as in AutoCAD, and it starts at `1`.
+
+## Related
+
+- [HPSEPARATE](/reference/system-variables/hpseparate/): one hatch or one for each area.
+- [HATCH](/reference/commands/hatch/): fill an area with a pattern.

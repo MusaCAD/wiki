@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTXT"
-description: "The DIMTXT system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMTXT system variable in Musa CAD sets the height of dimension text, in drawing units. Values, a picture of three heights, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMTXT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTXT sets how tall the dimension text is, in drawing units. Make it larger when the text is hard to read at the size you plot, or smaller when it crowds the drawing.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| More than `0` | The text height in drawing units. The Standard style has `2.5`, and a new drawing starts with it. |
+
+<Figure id="sysvar-dimtxt" alt="Three dimensions of the same 24 unit wide box, side by side, labelled DIMTXT 1.5, 2.5 and 5. The text is small in the first, medium in the second and large in the third. The arrowheads and lines are the same size in all three." caption="The same dimension with DIMTXT 1.5, 2.5 and 5." />
+
+## Changing it
+
+Type `DIMTXT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMTXT
+Enter new value for DIMTXT <2.5000>: 3.5
+DIMTXT set in "Standard".
+```
+
+Dimensions you have already drawn in the style take the new height at once.
+
+## Good to know
+
+- DIMTXT sets one value of the **current dimension style**, and `DIMTXT set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Text** > **Text height:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value of `0` or less says `Text height: that value is out of range.` and asks again.
+- The arrowheads do not grow with the text. Their size is [DIMASZ](/reference/system-variables/dimasz/).
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give a single dimension its own text height.
+
+## Compared with AutoCAD
+
+The value means the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMASZ](/reference/system-variables/dimasz/): the size of the arrowheads.
+- [DIMTAD](/reference/system-variables/dimtad/): where the text sits against the line.
+- [DIMTFAC](/reference/system-variables/dimtfac/): the height of tolerance text.
+- [DIMOVERRIDE](/reference/commands/dimoverride/): a setting for single dimensions.

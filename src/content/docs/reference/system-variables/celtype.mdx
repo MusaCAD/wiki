@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CELTYPE"
-description: "The CELTYPE system variable in Musa CAD: The linetype new objects take. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CELTYPE system variable in Musa CAD sets the linetype new objects take as you draw them: BYLAYER, BYBLOCK, or the name of a loaded linetype such as Dashed, Center or Hidden. The values, how to change it, and what it does not change."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CELTYPE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CELTYPE is the linetype that new objects get. A linetype is the pattern of a line: solid, dashed, a centre line and so on. With the start value, `BYLAYER`, a new object uses the linetype of its layer. Set another one when what you draw next should look different, for example a dashed line for a hidden edge.
+
+## Values
+
+| You type | The new objects are |
+|---|---|
+| `BYLAYER` | In the linetype of their layer. This is the value a new drawing starts with. |
+| `BYBLOCK` | In the linetype of the block reference they end up in. |
+| The name of a loaded linetype | In that linetype. A new drawing has `Continuous`, `Dashed`, `Center` and `Hidden`. Others you load with `-LINETYPE` are added to the list. |
+
+Names are not case sensitive. Type `?` to list what you can use:
+
+```musacad
+Command: CELTYPE
+Enter new value for CELTYPE <"BYLAYER">: ?
+Linetypes: BYLAYER, Continuous, Dashed, Center, Hidden
+```
+
+<Figure id="sysvar-celtype" alt="Four horizontal lines one above the other, each with a label above it. The label CELTYPE Continuous has a solid line. CELTYPE Dashed has a line of long dashes with short gaps. CELTYPE Center has a line of one long dash, a short dash and another long dash, repeating. CELTYPE Hidden has a line of short dashes with short gaps." caption="One line drawn with each of the four linetypes a new drawing has." />
+
+## Changing it
+
+Type `CELTYPE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CELTYPE
+Enter new value for CELTYPE <"BYLAYER">: dashed
+```
+
+Press <kbd>Enter</kbd> alone to keep the value in brackets. The prompt shows the current linetype as `"BYLAYER"`, `"BYBLOCK"` or the name.
+
+## Good to know
+
+- CELTYPE only changes objects you draw after it. To change objects that are already there, use the Properties palette or [CHPROP](/reference/commands/chprop/).
+- A name that is not loaded says, for example, `Linetype foo is not loaded: Continuous, Dashed, Center or Hidden.` and the prompt stays.
+- How long the dashes are depends on [LTSCALE](/reference/commands/ltscale/) and [CELTSCALE](/reference/system-variables/celtscale/).
+- CELTYPE is not saved with the drawing and is not kept between sessions. A new drawing starts at `BYLAYER` again.
+- [LINETYPE](/reference/commands/linetype/) opens the Linetype Manager, where you can also make a linetype current. `-LINETYPE` has the option `Set` for the same thing at the command line.
+
+## Compared with AutoCAD
+
+The values `BYLAYER`, `BYBLOCK` and a linetype name work as in AutoCAD.
+
+## Related
+
+- [LINETYPE](/reference/commands/linetype/): the Linetype Manager.
+- [CELTSCALE](/reference/system-variables/celtscale/): the scale of the dashes.
+- [CECOLOR](/reference/system-variables/cecolor/) and [CELWEIGHT](/reference/system-variables/celweight/): the colour and lineweight new objects take.

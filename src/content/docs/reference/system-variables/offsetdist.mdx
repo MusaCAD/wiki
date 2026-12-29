@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OFFSETDIST"
-description: "The OFFSETDIST system variable in Musa CAD: The distance OFFSET offers; a negative value offers Through. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The OFFSETDIST system variable in Musa CAD is the distance OFFSET offers by default. A value of 0 or less means Through, where you click the point the copy passes through."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "OFFSETDIST"
-tableOfContents: false
 ---
+
+OFFSETDIST is the distance [OFFSET](/reference/commands/offset/) offers when it starts. It holds the last distance you used, so you can press <kbd>Enter</kbd> to use it again. When it is not a distance, OFFSET offers **Through** instead.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| More than `0` | The offset distance, in drawing units. |
+| `0` or less | **Through.** OFFSET asks you to click the point the copy passes through. A session starts with this. |
+
+The variable reads as `-1.0000` when it is set to Through, whatever negative number or `0` you gave.
+
+## Changing it
+
+Type `OFFSETDIST` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: OFFSETDIST
+Enter new value for OFFSETDIST <-1.0000>: 6
+```
+
+OFFSET then offers it at the distance prompt:
+
+```musacad
+Command: O
+Current settings: Erase source=No  Layer=Source  OFFSETGAPTYPE=0
+Specify offset distance or [Through/Erase/Layer] <6.0000>: ↵
+Select object to offset or [Exit/Undo] <Exit>:
+```
+
+## Good to know
+
+- OFFSET changes it as you work. A distance you type, or give with two points, becomes the new value. The **Through** option sets it back to Through.
+- Text that is not a number says `Requires a value of 0 or more.` and asks again, but a negative number is accepted and means Through.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+OFFSETDIST works as in AutoCAD: a negative value means Through, and the variable reads `-1` for it.
+
+## Related
+
+- [OFFSETGAPTYPE](/reference/system-variables/offsetgaptype/): what fills the corners of an offset polyline.
+- [OFFSET](/reference/commands/offset/): make a parallel copy.

@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHAMFERA"
-description: "The CHAMFERA system variable in Musa CAD: CHAMFER's first distance. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CHAMFERA system variable in Musa CAD sets the first chamfer distance: how far back from the corner CHAMFER cuts the first line. The value, how to change it, and how it works with CHAMFERB."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CHAMFERA"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CHAMFERA is the first distance of [CHAMFER](/reference/commands/chamfer/). It is how far back from the corner the bevel starts on the first line you pick. Set it when you want to chamfer many corners the same way.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` or more | The distance, in drawing units. A session starts with `0`. |
+
+The second line uses [CHAMFERB](/reference/system-variables/chamferb/). With both at `0`, CHAMFER does not make a bevel. It trims or extends the two lines to a sharp corner.
+
+<Figure id="sysvar-chamfera" alt="On the left, before: a horizontal line and a vertical line meeting at a right-angled corner, labelled 1st line and 2nd line. On the right, after: a blue bevel cuts the corner. It starts 20 units back from the corner on the horizontal line, labelled A = 20, and ends 10 units up the vertical line, labelled B = 10." caption="CHAMFERA = 20 and CHAMFERB = 10. The first line you pick gets the first distance." />
+
+## Changing it
+
+Type `CHAMFERA` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CHAMFERA
+Enter new value for CHAMFERA <0.0000>: 20
+```
+
+You can also set it from inside CHAMFER with the **Distance** option, which asks for both distances. CHAMFER shows the distances on its first line:
+
+```musacad
+Command: CHA
+(TRIM mode) Current chamfer Dist1 = 20.0000, Dist2 = 10.0000
+```
+
+## Good to know
+
+- CHAMFERA is used when CHAMFER works by distance. To work by length and angle instead, see [CHAMMODE](/reference/system-variables/chammode/), [CHAMFERC](/reference/system-variables/chamferc/) and [CHAMFERD](/reference/system-variables/chamferd/). CHAMFERA keeps its value meanwhile.
+- The value is shown with four decimals, such as `7.1235`.
+- A negative value, or something that is not a number, says `Requires a value of 0 or more.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+CHAMFERA and CHAMFERB are the first and second distance, as in AutoCAD. AutoCAD saves them with the drawing. Musa CAD does not.
+
+## Related
+
+- [CHAMFERB](/reference/system-variables/chamferb/): the second distance.
+- [CHAMMODE](/reference/system-variables/chammode/): distances, or length and angle.
+- [CHAMFER](/reference/commands/chamfer/): bevel a corner.

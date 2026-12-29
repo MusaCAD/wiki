@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CMLSCALE"
-description: "The CMLSCALE system variable in Musa CAD: MLINE's scale: the multiline style's offsets times it (negative: the other way round). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CMLSCALE system variable in Musa CAD sets the scale of new multilines: the multiline style's line spacing is multiplied by it. A negative scale draws the lines on the other side."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CMLSCALE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CMLSCALE is the width factor of a multiline drawn with [MLINE](/reference/commands/mline/). The spacing between its lines is the spacing in the multiline style times CMLSCALE. With the standard style, the two lines are CMLSCALE units apart.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| More than `0` | The factor. `8` puts the two lines of the standard style 8 units apart. |
+| Less than `0` | The same width, but the lines fall on the other side of the path. |
+| `0` | The lines fall on top of each other. |
+
+A new drawing starts with `20`.
+
+<Figure id="sysvar-cmlscale" alt="Three horizontal double lines one under another, labelled CMLSCALE = 4, 8 and 16. The two lines of each pair are 4, 8 and 16 units apart, so the pairs get wider from top to bottom." caption="The same path drawn with CMLSCALE 4, 8 and 16." />
+
+## Changing it
+
+Type `CMLSCALE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CMLSCALE
+Enter new value for CMLSCALE <20.0000>: 8
+```
+
+MLINE shows it on its first line, and its **Scale** option sets the same value:
+
+```musacad
+Command: ML
+Current settings: Justification = Top, Scale = 8.00, Style = STANDARD
+```
+
+## Good to know
+
+- It is saved with the drawing. A drawing you open has its own value.
+- A multiline already drawn keeps the scale it was drawn with.
+- With a negative scale and Top justification, a multiline drawn from left to right has its second line above the path, not below.
+- Text that is not a number says `Requires a value of 0 or more.` and asks again, but a negative number is accepted.
+
+## Compared with AutoCAD
+
+CMLSCALE works as in AutoCAD, including the negative scale. As in AutoCAD, the setting is kept in the drawing.
+
+## Related
+
+- [CMLJUST](/reference/system-variables/cmljust/): where the path falls on the multiline.
+- [MLINE](/reference/commands/mline/): draw a multiline.
+- [MLSTYLE](/reference/commands/mlstyle/): the multiline style.

@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MEASUREINIT"
-description: "The MEASUREINIT system variable in Musa CAD: Imperial (0) or metric (1): what a new drawing's MEASUREMENT starts as. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The MEASUREINIT system variable in Musa CAD sets whether a new drawing starts as imperial (0, inches) or metric (1, millimeters). It is kept between sessions. The values, how to change it, and what it changes."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "MEASUREINIT"
-tableOfContents: false
 ---
+
+MEASUREINIT is the unit system that a new drawing starts with. With the start value `1`, a new drawing is metric. Set it to `0` if you work in inches and want every new drawing to be imperial from the start.
+
+## Values
+
+| Value | A new drawing starts as |
+|---|---|
+| `1` | Metric: [MEASUREMENT](/reference/system-variables/measurement/) `1`, [INSUNITS](/reference/system-variables/insunits/) `4` (millimeters), and linetypes at the sizes of `acadiso.lin`. This is the value Musa CAD starts with. |
+| `0` | Imperial: MEASUREMENT `0`, INSUNITS `1` (inches), and linetypes at the sizes of `acad.lin`. |
+
+Any other number says `Requires an integer between 0 and 1.` and asks again.
+
+## Changing it
+
+Type `MEASUREINIT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: MEASUREINIT
+Enter new value for MEASUREINIT <1>: 0
+```
+
+The drawing that is open does not change. The next [NEW](/reference/commands/new/) drawing, and the next time you start Musa CAD, use the new value.
+
+## Good to know
+
+- With MEASUREINIT `0`, the `Dashed` linetype of a new drawing has dashes 0.5 long. With `1`, they are 12.7 long.
+- MEASUREINIT is kept between sessions, in your Musa CAD settings. It is not saved in a drawing.
+- A drawing you open from a file keeps its own MEASUREMENT and INSUNITS.
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD.
+
+## Related
+
+- [MEASUREMENT](/reference/system-variables/measurement/): the setting of the drawing that is open.
+- [INSUNITS](/reference/system-variables/insunits/): the unit of the drawing.
+- [NEW](/reference/commands/new/): start a new drawing.

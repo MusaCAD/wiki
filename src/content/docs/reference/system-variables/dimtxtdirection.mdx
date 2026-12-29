@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTXTDIRECTION"
-description: "The DIMTXTDIRECTION system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMTXTDIRECTION system variable in Musa CAD sets the reading direction of dimension text: left to right, or right to left, which writes the characters in the other order. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMTXTDIRECTION"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTXTDIRECTION sets the direction the dimension text reads. Leave it at `0` for most languages. Set it to `1` for text that reads from right to left.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `0` | Left to right. A new drawing starts with this. |
+| `1` | Right to left. The characters of the text are written in the opposite order. |
+
+<Figure id="sysvar-dimtxtdirection" alt="Two dimensions of the same 24 unit wide box, side by side. With DIMTXTDIRECTION 0 the text reads 24.00. With DIMTXTDIRECTION 1 the characters are in the opposite order and the text reads 00.42." caption="The same dimension with DIMTXTDIRECTION 0 and 1." />
+
+## Changing it
+
+Type `DIMTXTDIRECTION` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMTXTDIRECTION
+Enter new value for DIMTXTDIRECTION <0>: 1
+DIMTXTDIRECTION set in "Standard".
+```
+
+## Good to know
+
+- DIMTXTDIRECTION sets one value of the **current dimension style**, and `DIMTXTDIRECTION set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Text** > **View Direction:**, where the choices are **Left-to-Right** and **Right-to-Left**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value other than `0` or `1` says `Text reading direction: 0 left to right, 1 right to left: that value is out of range.` and asks again.
+- Only the order of the characters changes. The text is not mirrored.
+- DIMTXTDIRECTION is a setting of the style. [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value.
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMTAD](/reference/system-variables/dimtad/) and [DIMJUST](/reference/system-variables/dimjust/): where the text sits.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MEASUREMENT"
-description: "The MEASUREMENT system variable in Musa CAD: Imperial (0) or metric (1): the size of the standard hatch patterns and of the linetypes loaded from now on. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The MEASUREMENT system variable in Musa CAD sets imperial (0) or metric (1) for the standard hatch patterns and the linetypes loaded from now on. It decides how big the patterns come out. The values, how to change it, and what it does not change."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "MEASUREMENT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MEASUREMENT chooses between the imperial and the metric versions of the standard hatch patterns and linetypes. The imperial ones are made for a drawing in inches, the metric ones for a drawing in millimeters. They are not the same size: the metric version of a pattern is 25.4 times as large. A drawing in millimeters with imperial patterns gets lines packed almost solid, as the right-hand hatch below shows.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | Metric. The patterns have the sizes of `acadiso.pat` and `acadiso.lin`. This is the value a new drawing starts with. |
+| `0` | Imperial. The patterns have the sizes of `acad.pat` and `acad.lin`. |
+
+Any other number says `Requires an integer between 0 and 1.` and asks again.
+
+<Figure id="sysvar-measurement" alt="Two square areas side by side, both hatched with ANSI31, the diagonal line pattern at scale 1. The left one, labelled MEASUREMENT 1, has widely spaced diagonal lines. The right one, labelled MEASUREMENT 0, is packed so close with diagonal lines that it looks almost solid." caption="The same pattern at the same scale, hatched with MEASUREMENT 1 (left) and MEASUREMENT 0 (right)." />
+
+## Changing it
+
+Type `MEASUREMENT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: MEASUREMENT
+Enter new value for MEASUREMENT <1>: 0
+```
+
+## What it changes
+
+- **Hatches.** A new [hatch](/reference/commands/hatch/) with a standard pattern, such as ANSI31, is made at the size MEASUREMENT gives. The hatch keeps that size. It is worked out again only when you change its pattern, scale or angle in the Properties palette.
+- **Linetypes.** When you load linetypes from Musa CAD's own set with `-LINETYPE`, `Load`, they come in at the imperial or the metric size.
+
+## Good to know
+
+- Changing it does not change hatches or linetypes that are already in the drawing. The `Dashed`, `Center` and `Hidden` linetypes that the drawing has stay as they are.
+- It does not change [INSUNITS](/reference/system-variables/insunits/) or anything else about the units.
+- MEASUREMENT is saved with the drawing, and in DXF files as `$MEASUREMENT`.
+- A new drawing starts with the value of [MEASUREINIT](/reference/system-variables/measureinit/).
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD: `0` is imperial and `1` is metric.
+
+## Related
+
+- [MEASUREINIT](/reference/system-variables/measureinit/): the value a new drawing starts with.
+- [HATCH](/reference/commands/hatch/): fill an area with a pattern.
+- [INSUNITS](/reference/system-variables/insunits/): the unit of the drawing.

@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMALT"
-description: "The DIMALT system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMALT system variable in Musa CAD turns alternate units on or off. When on, each dimension shows its length a second time in square brackets, in other units."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMALT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMALT switches alternate units on or off. With alternate units on, a dimension of 100 mm also shows the length in inches, in square brackets after the main value. This is common on drawings that are read in two unit systems.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` | Off. Only the main value is written. This is the value a new drawing starts with. |
+| `1` | On. The length is written again in square brackets, converted with [DIMALTF](/reference/system-variables/dimaltf/), in the format of [DIMALTU](/reference/system-variables/dimaltu/), with [DIMALTD](/reference/system-variables/dimaltd/) places and rounded as [DIMALTRND](/reference/system-variables/dimaltrnd/) says. |
+
+<Figure id="sysvar-dimalt" alt="Three horizontal dimensions of 100 units, one above the other. With DIMALT 0 the text reads 100.00. With DIMALT 1 it reads 100.00 followed by 2540.00 in square brackets. With DIMALT 1, DIMALTF 0.03937 and DIMALTD 3 it reads 100.00 followed by 3.937 in square brackets." caption="Alternate units off and on. With the multiplier set to 0.03937, the bracket shows inches." />
+
+## Changing it
+
+Type `DIMALT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMALT
+Enter new value for DIMALT <0>: 1
+DIMALT set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+The standard multiplier (`25.4`) is meant for a drawing in inches, so on a millimetre drawing set [DIMALTF](/reference/system-variables/dimaltf/) too, as in the figure.
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- Only `0` and `1` are allowed. Otherwise Musa CAD says `Alternate units shown: that value is out of range.` and asks again.
+- Alternate units apply to measured lengths. An angular dimension does not show them.
+- The Dimension Style Manager has the same setting on its **Alternate Units** tab, where **Placement** can put the second value below the first.
+
+## Compared with AutoCAD
+
+The setting works as in AutoCAD. The brackets and the 25.4 multiplier are the same.
+
+## Related
+
+- [DIMALTF](/reference/system-variables/dimaltf/), [DIMALTU](/reference/system-variables/dimaltu/), [DIMALTD](/reference/system-variables/dimaltd/), [DIMALTRND](/reference/system-variables/dimaltrnd/): how the second value is made.
+- [DIMLINEAR](/reference/commands/dimlinear/): draw a dimension.

@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UCSDETECT"
-description: "The UCSDETECT system variable in Musa CAD: Dynamic UCS on (1) or off (0) (F6). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The UCSDETECT system variable in Musa CAD turns Dynamic UCS on (1) or off (0), and F6 switches it. Dynamic UCS follows the faces of 3D solids, so it has no effect on a 2D drawing. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "UCSDETECT"
-tableOfContents: false
 ---
+
+UCSDETECT is the setting behind **Dynamic UCS**, which moves the UCS onto the face of a 3D solid under the cursor. Musa CAD 0.12.0 draws in 2D, so a drawing has no solids for it to follow. The variable is there so that the setting is stored and <kbd>F6</kbd> switches it, but you will not see a change on the drawing.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | Dynamic UCS is on. This is the value a fresh install starts with. |
+| `0` | Dynamic UCS is off. |
+
+## Changing it
+
+Type `UCSDETECT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: UCSDETECT
+Enter new value for UCSDETECT <1>: 0
+```
+
+Press <kbd>F6</kbd> to switch it the other way. The command line says `<Dynamic UCS on>` or `<Dynamic UCS off>`.
+
+## Good to know
+
+- A value other than `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- UCSDETECT is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [3DOSMODE](/reference/system-variables/3dosmode/): the 3D object snaps, switched by <kbd>F4</kbd>.
+- [UCS](/reference/commands/ucs/): set the user coordinate system yourself.

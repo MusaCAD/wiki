@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMLFAC"
-description: "The DIMLFAC system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMLFAC system variable in Musa CAD sets the measurement scale factor of dimensions: every measured length is multiplied by it before it is written. Use it to show other units or a drawing made at another scale."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMLFAC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMLFAC is the measurement scale factor. Musa CAD multiplies each length it measures by this number before it writes the dimension text. With `1`, the text is the length of the drawn object. With `2`, a line 25 units long is dimensioned as `50.00`.
+
+Use it when the drawing is not at full size (for an object drawn at half size, set `2`), or to show another unit (a drawing in inches that is to read millimetres: `25.4`).
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | The text shows the true length. The Standard style has this, and a new drawing starts with it. |
+| More than `0` | The text shows the length times this number. |
+
+<Figure id="sysvar-dimlfac" alt="Three dimensions of the same line, one above the other, each labelled with its DIMLFAC value. With DIMLFAC 1 the text reads 25.00. With DIMLFAC 2 it reads 50.00. With DIMLFAC 0.5 it reads 12.50." caption="A line 25 units long dimensioned with DIMLFAC 1, 2 and 0.5." />
+
+## Changing it
+
+Type `DIMLFAC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMLFAC
+Enter new value for DIMLFAC <1.0000>: 25.4
+DIMLFAC set in "Standard".
+```
+
+## Good to know
+
+- DIMLFAC sets one value of the **current dimension style**, and `DIMLFAC set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Measurement scale factor:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- It changes the text only. The drawing and the points you pick stay as they are.
+- It applies to lengths, radii and diameters. It does not change angles.
+- A value of `0` or less says `Measurement scale factor: that value is out of range.` and asks again.
+- To show a second value in other units next to the first one, use the alternate units instead: [DIMALT](/reference/system-variables/dimalt/) and [DIMALTF](/reference/system-variables/dimaltf/).
+
+## Compared with AutoCAD
+
+A value above 0 works as in AutoCAD. AutoCAD also accepts a negative value, which applies only to dimensions in paper space viewports. Musa CAD does not accept one. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMRND](/reference/system-variables/dimrnd/): rounding the text.
+- [DIMDEC](/reference/system-variables/dimdec/): the number of decimal places.
+- [DIMALTF](/reference/system-variables/dimaltf/): the multiplier for alternate units.

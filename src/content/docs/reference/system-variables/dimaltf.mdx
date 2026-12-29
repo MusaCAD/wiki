@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMALTF"
-description: "The DIMALTF system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMALTF system variable in Musa CAD sets the multiplier that turns a dimension's length into its alternate units value when DIMALT is on."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMALTF"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMALTF is the number the length is multiplied by to make the second value that [DIMALT](/reference/system-variables/dimalt/) writes in square brackets. To show millimetres on an inch drawing, use `25.4`. To show inches on a millimetre drawing, use `0.03937`.
+
+## Values
+
+| Value | Result |
+|---|---|
+| More than `0` | The multiplier. `25.4` is the value a new drawing starts with. |
+
+<Figure id="sysvar-dimaltf" alt="Three horizontal dimensions of 40 units with alternate units on. With DIMALTF 0.5 the text reads 40.00 followed by 20.00 in square brackets, with DIMALTF 2 it reads 80.00 in brackets, and with DIMALTF 25.4 it reads 1016.00 in brackets." caption="The bracketed value is the length times DIMALTF." />
+
+## Changing it
+
+Type `DIMALTF` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMALTF
+Enter new value for DIMALTF <25.4000>: 0.03937
+DIMALTF set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value must be above 0. Zero, a negative number or a value that is not a number is refused: `Alternate units multiplier: that value is out of range.` for a number, `Enter a number.` otherwise.
+- The length is multiplied by [DIMLFAC](/reference/system-variables/dimlfac/) first, then by DIMALTF.
+- The prompt shows the value to four decimal places.
+
+## Compared with AutoCAD
+
+The setting works as in AutoCAD.
+
+## Related
+
+- [DIMALT](/reference/system-variables/dimalt/): alternate units on or off.
+- [DIMALTU](/reference/system-variables/dimaltu/), [DIMALTD](/reference/system-variables/dimaltd/), [DIMALTRND](/reference/system-variables/dimaltrnd/): format, places and rounding of the second value.

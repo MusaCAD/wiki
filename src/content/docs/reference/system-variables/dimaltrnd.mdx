@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMALTRND"
-description: "The DIMALTRND system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMALTRND system variable in Musa CAD rounds the alternate units value of a dimension to a multiple of a number, such as 0.5 or 5."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMALTRND"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMALTRND rounds the second value that [DIMALT](/reference/system-variables/dimalt/) writes in square brackets to the nearest multiple of a number. Use it when the second value should read as a neat number, such as the nearest 5.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` | No rounding. This is the value a new drawing starts with. |
+| More than `0` | The second value is rounded to the nearest multiple of this number. `0.5` gives 37.0, 37.5, 38.0 and so on. |
+
+<Figure id="sysvar-dimaltrnd" alt="Three horizontal dimensions of 37.3 units with alternate units on and a multiplier of 1. With DIMALTRND 0 the text reads 37.30 followed by 37.30 in square brackets, with DIMALTRND 0.5 the bracketed value is 37.50, and with DIMALTRND 5 it is 35.00." caption="The bracketed value is rounded to a multiple of DIMALTRND." />
+
+## Changing it
+
+Type `DIMALTRND` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMALTRND
+Enter new value for DIMALTRND <0.0000>: 0.5
+DIMALTRND set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value must be 0 or more. A negative number says `Rounding of alternate units: that value is out of range.` and asks again.
+- It rounds only the second value, after the multiplier. The main value is rounded by [DIMRND](/reference/system-variables/dimrnd/).
+- The number of places is still set by [DIMALTD](/reference/system-variables/dimaltd/), so rounding to `0.5` with `2` places reads `37.50`.
+
+## Compared with AutoCAD
+
+The setting works as in AutoCAD.
+
+## Related
+
+- [DIMRND](/reference/system-variables/dimrnd/): rounding of the main value.
+- [DIMALT](/reference/system-variables/dimalt/), [DIMALTF](/reference/system-variables/dimaltf/), [DIMALTD](/reference/system-variables/dimaltd/).

@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PROJMODE"
-description: "The PROJMODE system variable in Musa CAD: TRIM and EXTEND's projection: 0 None, 1 UCS, 2 View (a 2D drawing is the same in all three). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PROJMODE system variable in Musa CAD is the projection setting for TRIM and EXTEND: 0 None, 1 UCS, 2 View. In a 2D drawing all three give the same result. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PROJMODE"
-tableOfContents: false
 ---
+
+PROJMODE is the **projection mode** that TRIM and EXTEND show in their `Current settings:` line. In 3D drawing it decides whether objects that do not touch in space still cut or extend each other when they line up on screen. Musa CAD draws in 2D, so every object is already flat, and the three values give the same result.
+
+## Values
+
+| Value | Projection |
+|---|---|
+| `0` | None |
+| `1` | UCS. This is the value a new session starts with. |
+| `2` | View |
+
+## Changing it
+
+Type `PROJMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PROJMODE
+Enter new value for PROJMODE <1>: 2
+```
+
+TRIM and EXTEND show it in the line they print when they start:
+
+```musacad
+Command: TRIM
+Current settings: Projection=View, Edge=None, Mode=Quick
+```
+
+You can also change it from inside TRIM or EXTEND with the **Project** option. It asks `Enter a projection option [None/Ucs/View] <Ucs>: ` and the change is the same one PROJMODE makes.
+
+## Good to know
+
+- Changing PROJMODE changes nothing about how objects are trimmed or extended. The value is only kept and shown.
+- A value that is not 0, 1 or 2 says `Requires an integer between 0 and 2.` and asks again.
+- PROJMODE is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `1`.
+
+## Related
+
+- [TRIM](/reference/commands/trim/): cut objects at other objects.
+- [EXTEND](/reference/commands/extend/): lengthen objects up to other objects.
+- [EDGEMODE](/reference/system-variables/edgemode/): whether cutting edges count along their extension.
+- [TRIMEXTENDMODE](/reference/system-variables/trimextendmode/): Quick or Standard mode.

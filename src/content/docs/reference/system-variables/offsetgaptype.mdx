@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "OFFSETGAPTYPE"
-description: "The OFFSETGAPTYPE system variable in Musa CAD: What joins a polyline's segments where an offset has parted them: 0 extend, 1 arc, 2 bevel. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The OFFSETGAPTYPE system variable in Musa CAD sets how OFFSET closes the gaps at the outside corners of a polyline: 0 extends the segments to a sharp corner, 1 adds an arc, 2 adds a bevel."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "OFFSETGAPTYPE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+When OFFSET copies a polyline outwards, its straight segments move apart at the outside corners and leave gaps. OFFSETGAPTYPE says what joins them.
+
+## Values
+
+| Value | Corner |
+|---|---|
+| `0` | **Extend.** The segments are carried on until they meet, so the corner stays sharp. A session starts with this. |
+| `1` | **Fillet.** An arc joins the segments, so the corner is rounded. |
+| `2` | **Chamfer.** A straight bevel joins the segments. |
+
+<Figure id="sysvar-offsetgaptype" alt="Three copies of a rectangle drawn in black, each with a blue copy 6 units outside it. Labelled OFFSETGAPTYPE = 0, 1 and 2. With 0 the blue copy has sharp square corners. With 1 the blue corners are rounded. With 2 the blue corners are cut across with a bevel." caption="The same rectangle offset by 6 outwards with each value." />
+
+## Changing it
+
+Type `OFFSETGAPTYPE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: OFFSETGAPTYPE
+Enter new value for OFFSETGAPTYPE <0>: 1
+```
+
+OFFSET shows the value on its first line:
+
+```musacad
+Command: O
+Current settings: Erase source=No  Layer=Source  OFFSETGAPTYPE=1
+```
+
+## Good to know
+
+- It matters at outside corners of a polyline, where the offset pulls the segments apart. Inside corners always run on to meet.
+- A line, an arc or a circle has no corners, so the value does not change them.
+- Something that is not `0`, `1` or `2` says `Requires an integer between 0 and 2.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+The three values mean the same as in AutoCAD: extend, fillet and chamfer.
+
+## Related
+
+- [OFFSETDIST](/reference/system-variables/offsetdist/): the distance OFFSET offers.
+- [OFFSET](/reference/commands/offset/): make a parallel copy.

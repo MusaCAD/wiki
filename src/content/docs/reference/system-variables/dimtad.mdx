@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTAD"
-description: "The DIMTAD system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMTAD system variable in Musa CAD sets whether dimension text sits on the dimension line, above it, outside it or below it. The five values, a picture of each, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMTAD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTAD sets where the text sits against the dimension line: centred on the line, above it, below it, or on the side away from what you measure.
+
+## Values
+
+| Value | Where the text goes |
+|---|---|
+| `0` | Centred on the dimension line. The line runs through the text. |
+| `1` | Above the line. The Standard style has this, and a new drawing starts with it. |
+| `2` | Outside: on the side of the line away from the points you measure. |
+| `3` | JIS. Musa CAD places it the same as `1`, above the line. |
+| `4` | Below the line. |
+
+"Above" and "below" are as you read the text. Outside depends on the object: in the picture, the top dimension has its text above the line and the bottom dimension has it below, because in both cases that is away from the box.
+
+<Figure id="sysvar-dimtad" alt="Five pairs of dimensions of the same box, one dimension above the box and one below it, each pair labelled with its DIMTAD value. For 0 the text is centred on the dimension line. For 1 and 3 the text is above both lines. For 2 the text is on the side of each line away from the box: above the top line and below the bottom line. For 4 the text is below both lines." caption="A dimension above and a dimension below a box, with DIMTAD 0, 1, 2, 3 and 4." />
+
+## Changing it
+
+Type `DIMTAD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMTAD
+Enter new value for DIMTAD <1>: 0
+DIMTAD set in "Standard".
+```
+
+## Good to know
+
+- DIMTAD sets one value of the **current dimension style**, and `DIMTAD set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Text** > **Vertical:**, where the choices are **Centered**, **Above**, **Outside**, **JIS** and **Below**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value that is not a whole number from `0` to `4` says `Text above the dimension line (0 centred): that value is out of range.` and asks again.
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give a single dimension its own DIMTAD, but a dimension's own value keeps only two choices: `0` and `4` centre the text, and `1`, `2` and `3` put it above the line.
+
+## Compared with AutoCAD
+
+The five values have the same numbers as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMJUST](/reference/system-variables/dimjust/): where the text sits along the line.
+- [DIMTXT](/reference/system-variables/dimtxt/): the height of the text.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

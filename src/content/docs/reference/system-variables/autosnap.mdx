@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "AUTOSNAP"
-description: "The AUTOSNAP system variable in Musa CAD: AutoSnap and AutoTrack: 8 polar tracking, 16 object snap tracking. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The AUTOSNAP system variable in Musa CAD turns polar tracking and object snap tracking on or off as a bit number. Every bit, a worked example of adding them, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "AUTOSNAP"
-tableOfContents: false
 ---
+
+AUTOSNAP holds the settings for the aids that help you aim the cursor: the snap marker and tooltips, and the two tracking aids. Polar tracking locks the cursor onto lines at set angles. Object snap tracking lets you line a point up with a snap point you rested on. In Musa CAD, AUTOSNAP is mainly a second way to turn the two tracking aids on and off.
+
+## Values
+
+AUTOSNAP is a sum of bits. Add the values you want.
+
+| Add | What it is | In Musa CAD |
+|---|---|---|
+| `1`, `2`, `4`, `32` | The snap marker, the magnet and the tooltips | Always on. They are part of every value you read. |
+| `8` | Polar tracking | On when this bit is set. Same as <kbd>F10</kbd> and the **POLAR** button. |
+| `16` | Object snap tracking | On when this bit is set. Same as <kbd>F11</kbd> and the **OTRACK** button. |
+
+The bits `1`, `2`, `4` and `32` cannot be turned off, so the value you read is never below `39` (1 + 2 + 4 + 32). A new session starts with both tracking aids off, so AUTOSNAP starts at `39`.
+
+### Adding the values
+
+| You want | Sum | AUTOSNAP |
+|---|---|---|
+| Both tracking aids off | 39 | `39` |
+| Polar tracking only | 39 + 8 | `47` |
+| Object snap tracking only | 39 + 16 | `55` |
+| Both on | 39 + 8 + 16 | `63` |
+
+Only bits `8` and `16` are read when you set a value. Typing `8` alone turns polar tracking on and object snap tracking off, and typing `0` turns both off.
+
+## Changing it
+
+Type `AUTOSNAP` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: AUTOSNAP
+Enter new value for AUTOSNAP <39>: 63
+```
+
+The **POLAR** and **OTRACK** buttons on the status bar follow at once.
+
+## Good to know
+
+- Turning polar tracking on this way also turns **ORTHO** off, as <kbd>F10</kbd> does. The two cannot be on together.
+- A value that is not a whole number from 0 to 63 says `Requires an integer between 0 and 63.` and asks again.
+- AUTOSNAP is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `39`.
+- The angles polar tracking uses are set by [POLARANG](/reference/system-variables/polarang/) and its related variables.
+
+## Related
+
+- [POLARANG](/reference/system-variables/polarang/): the angle polar tracking steps by.
+- [POLARMODE](/reference/system-variables/polarmode/): how polar tracking measures its angles.
+- [OSMODE](/reference/system-variables/osmode/): the running object snaps.
+- [ORTHO](/reference/commands/ortho/): hold the cursor to horizontal and vertical.
+- [Precision and drafting aids](/user-manual/precision/)

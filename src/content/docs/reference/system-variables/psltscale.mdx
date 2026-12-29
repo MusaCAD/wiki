@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PSLTSCALE"
-description: "The PSLTSCALE system variable in Musa CAD: 1: linetypes seen through layout viewports are scaled by the viewport scale. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PSLTSCALE system variable in Musa CAD sets whether the dashes of linetypes seen through layout viewports are scaled by the viewport scale, so they print the same length on the sheet in every viewport. 1 means they are, 0 means they are not."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PSLTSCALE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+PSLTSCALE decides how long dashes are when you look at model space through a viewport on a layout. A viewport shows the model at a scale, such as 0.1 sheet millimetres for every drawing unit. With `1`, the dashes are the same length on the sheet whatever the scale of the viewport. With `0`, the dashes are drawn in drawing units, so a small-scale viewport shrinks them with everything else.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | Dashes are as long on the sheet as the linetype and [LTSCALE](/reference/commands/ltscale/) say. This is the value a new drawing starts with. |
+| `0` | Dashes are as long in the drawing as the linetype and LTSCALE say. On the sheet they are that length times the viewport scale. |
+
+With the default Dashed linetype and LTSCALE `1`, the dashes are 12.7 mm on the sheet at PSLTSCALE `1`. At PSLTSCALE `0` in a viewport at scale `0.1`, they are 1.27 mm. Any other number says `Enter 0 or 1.` and asks again.
+
+<Figure id="sysvar-psltscale" alt="A layout sheet with two wide viewports, one above the other, each showing the same long dashed line from the model. Above the top viewport a label says Viewport scale 0.1: the dashed line is 100 mm long on the sheet. Above the lower one a label says Viewport scale 0.25: the dashed line is 250 mm long on the sheet. The line in the lower viewport is two and a half times as long, but the dashes in both are the same length, with about six dashes in the top line and fourteen in the bottom one." caption="PSLTSCALE 1: two viewports at different scales, and the dashes are the same length in both." />
+
+## Changing it
+
+Type `PSLTSCALE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PSLTSCALE
+Enter new value for PSLTSCALE <1>: 0
+Regenerating model.
+```
+
+## Good to know
+
+- It changes only what is seen through layout viewports. In model space the dashes are not changed by it. See [MSLTSCALE](/reference/system-variables/msltscale/) for model space and the annotation scale.
+- A viewport at scale `1` shows no difference, since the scale does not change anything.
+- PSLTSCALE is saved with the drawing.
+- The viewport scale is set with [MVIEW](/reference/commands/mview/) (option `Scale`, in sheet millimetres per drawing unit). [VPSCALE](/reference/commands/vpscale/) shows the scale of a viewport.
+
+## Compared with AutoCAD
+
+The two values mean the same as in AutoCAD.
+
+## Related
+
+- [MSLTSCALE](/reference/system-variables/msltscale/): the same for model space and the annotation scale.
+- [LTSCALE](/reference/commands/ltscale/): the scale for the whole drawing.
+- [LAYOUT](/reference/commands/layout/): layouts and their viewports.

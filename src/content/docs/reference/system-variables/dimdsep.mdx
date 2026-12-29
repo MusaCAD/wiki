@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMDSEP"
-description: "The DIMDSEP system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMDSEP system variable in Musa CAD sets the decimal separator in dimension text: a period (37.50) or a comma (37,50). Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMDSEP"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMDSEP sets the character that separates the whole part of a number from the decimals in dimension text. Use a comma if your drawings are read where `37,50` is the usual way to write 37.5.
+
+## Values
+
+| You type | Dimension text | Notes |
+|---|---|---|
+| `.` or `46` | `37.50` | The period. The Standard style has this, and a new drawing starts with it. |
+| `,` or `44` | `37,50` | The comma. |
+
+Only these two are accepted. The prompt shows the current separator itself, as `<.>`.
+
+<Figure id="sysvar-dimdsep" alt="Two dimensions of the same length, one above the other. The first has the text 37.50 with a period and is labelled DIMDSEP period. The second has the text 37,50 with a comma and is labelled DIMDSEP comma." caption="The same dimension with DIMDSEP set to a period and to a comma." />
+
+## Changing it
+
+Type `DIMDSEP` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMDSEP
+Enter new value for DIMDSEP <.>: ,
+DIMDSEP set in "Standard".
+```
+
+## Good to know
+
+- DIMDSEP sets one value of the **current dimension style**, and `DIMDSEP set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Decimal separator:**, where the choices are **'.' (Period)** and **',' (Comma)**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- Anything else says `Decimal separator: that value is out of range.` (a number) or `Enter a number.` (text).
+- It changes only how the number is written in dimension text.
+
+## Compared with AutoCAD
+
+AutoCAD accepts any single character as the separator. Musa CAD accepts only the period and the comma. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMDEC](/reference/system-variables/dimdec/): the number of decimal places.
+- [DIMZIN](/reference/system-variables/dimzin/): leaving out zeros.
+- [DIMLUNIT](/reference/system-variables/dimlunit/): the unit format.

@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRIPSIZE"
-description: "The GRIPSIZE system variable in Musa CAD: The size of a grip, in pixels from its centre to its edge (1 to 255). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The GRIPSIZE system variable in Musa CAD sets the size of a grip, the small square on a selected object, in pixels from its centre to its edge. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "GRIPSIZE"
-tableOfContents: false
 ---
+
+GRIPSIZE sets how big the grips are. It is the distance in screen pixels from the centre of a grip to its edge, so the square is twice as wide as the number. The grips are the same size at every zoom.
+
+## Values
+
+| Value | Grip |
+|---|---|
+| `1` to `255` | The half-width in pixels. The default is `5`, a square 10 pixels wide. |
+
+## Changing it
+
+If the grips are hard to see on a large monitor, make them bigger:
+
+```musacad
+Command: GRIPSIZE
+Enter new value for GRIPSIZE <5>: 8
+```
+
+Select an object. The grips are now bigger.
+
+## Good to know
+
+- The new value works at once.
+- GRIPSIZE is only about how big a grip is drawn. How near a click must be to grab a grip is [PICKBOX](/reference/system-variables/pickbox/).
+- GRIPSIZE is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `1` to `255` says `Value out of range for GRIPSIZE.` and asks again. A value that is not a whole number says `Requires an integer value.`
+
+## Related
+
+- [GRIPS](/reference/system-variables/grips/): show or hide grips.
+- [GRIPCOLOR](/reference/system-variables/gripcolor/): the colour of grips.

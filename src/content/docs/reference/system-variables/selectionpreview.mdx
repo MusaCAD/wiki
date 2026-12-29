@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SELECTIONPREVIEW"
-description: "The SELECTIONPREVIEW system variable in Musa CAD: Rollover and box preview highlighting: 0 off, 1 when no command is active, 2 when a command asks, 3 both. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SELECTIONPREVIEW system variable in Musa CAD sets whether a selection box or lasso lights up the objects it would select while you draw it. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SELECTIONPREVIEW"
-tableOfContents: false
 ---
+
+SELECTIONPREVIEW shows you what a box would select before you finish it. While you drag a window, a crossing box or a lasso, the objects it would pick are drawn in light blue.
+
+## Values
+
+SELECTIONPREVIEW is a sum of two parts.
+
+| Value | The preview shows |
+|---|---|
+| `0` | Never. |
+| `1` | When no command is running. |
+| `2` | At a command's `Select objects:` prompt. |
+| `3` | In both cases. This is the value a fresh install starts with. |
+
+## Changing it
+
+To see the preview only inside commands:
+
+```musacad
+Command: SELECTIONPREVIEW
+Enter new value for SELECTIONPREVIEW <3>: 2
+```
+
+Then press the mouse on empty space and drag. With no command running, the box draws but nothing lights up. Type `ERASE` and drag again: the objects the box would catch light up.
+
+## Good to know
+
+- The preview is for boxes and lassos. In 0.12.0 the highlight of the object under the cursor before you click is not controlled by this variable.
+- With no command running, the preview only shows when nothing was selected at the moment you pressed the button.
+- SELECTIONPREVIEW is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `0` to `3` says `Value out of range for SELECTIONPREVIEW.` and asks again.
+
+## Related
+
+- [PICKDRAG](/reference/system-variables/pickdrag/): how a selection box is drawn.
+- [PICKAUTO](/reference/system-variables/pickauto/): start a box with a click.
+- [HIGHLIGHT](/reference/system-variables/highlight/): the highlight of selected objects.

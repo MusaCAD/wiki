@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DYNPICOORDS"
-description: "The DYNPICOORDS system variable in Musa CAD: Dynamic Input's second and next points as relative (0) or absolute (1) coordinates. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DYNPICOORDS system variable in Musa CAD sets whether a second or later point typed into Dynamic Input's pointer input is relative to the last point (0) or absolute (1). Values, the # and @ prefixes, examples."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DYNPICOORDS"
-tableOfContents: false
 ---
+
+When Dynamic Input asks for a point, you can type it as `x,y` or as `distance<angle`. DYNPICOORDS decides what a point that you type for the **second or later** point of a command means: a step from the last point, or a position on the drawing.
+
+## Values
+
+| Value | A typed second or later point is |
+|---|---|
+| `0` | Relative: measured from the last point. This is the value a fresh install starts with. |
+| `1` | Absolute: a position on the drawing. |
+
+The first point of a command is always absolute.
+
+### An example
+
+Draw a `LINE` from `10,10`, and at the next-point prompt type `30,20`:
+
+| DYNPICOORDS | `30,20` means | The point is |
+|---|---|---|
+| `0` | 30 right and 20 up from `10,10` | `40,30` |
+| `1` | the position `30,20` | `30,20` |
+
+## Changing it
+
+Type `DYNPICOORDS` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DYNPICOORDS
+Enter new value for DYNPICOORDS <0>: 1
+```
+
+## Good to know
+
+- Whatever the value, you can say what you mean. Start with `#` for an absolute point (`#30,20`) or with `@` for a relative one (`@30,20`).
+- It only applies to what you type as a coordinate, with a comma or a `<` in it. A plain number, such as a distance, is read as always.
+- It only applies to Dynamic Input (<kbd>F12</kbd>). At the classic command line at the bottom, `30,20` is absolute and `@30,20` is relative, as ever.
+- Any value but `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- DYNPICOORDS is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [DYNPIFORMAT](/reference/system-variables/dynpiformat/): how the next point is shown.
+- [DYNMODE](/reference/system-variables/dynmode/): the parts of Dynamic Input.
+- [Dynamic Input](/user-manual/dynamic-input/)

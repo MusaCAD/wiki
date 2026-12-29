@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMBLK"
-description: "The DIMBLK system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMBLK system variable in Musa CAD picks the arrowhead shape of dimensions: filled, architectural tick, open or dot, in the current dimension style."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMBLK"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMBLK chooses the shape at the ends of a dimension line. Mechanical drawings usually use the filled arrow, and architectural drawings the tick.
+
+## Values
+
+| Value | Arrowhead |
+|---|---|
+| `0` | Closed filled arrow. This is the value a new drawing starts with. |
+| `1` | Architectural tick: a short slanted stroke across the dimension line. |
+| `2` | Open arrow: two lines, not filled. |
+| `3` | Dot: a small filled mark at the point, drawn as a small diamond. |
+
+<Figure id="sysvar-dimblk" alt="Four horizontal dimensions of 50 units side by side, labelled DIMBLK 0 to 3, with an arrow size of 4. DIMBLK 0 has filled arrowheads, DIMBLK 1 has short slanted ticks, DIMBLK 2 has open arrowheads made of two lines, and DIMBLK 3 has small filled diamonds at the ends." caption="The four arrowheads, at an arrow size of 4." />
+
+## Changing it
+
+Type `DIMBLK` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMBLK
+Enter new value for DIMBLK <0>: 1
+DIMBLK set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- Only `0` to `3` are allowed. Otherwise Musa CAD says `Arrowhead: 0 filled, 1 tick, 2 open, 3 dot: that value is out of range.` and asks again.
+- The size is [DIMASZ](/reference/system-variables/dimasz/). Leaders and multileaders drawn in the style use the same arrowheads.
+- The arrowhead takes the colour of the dimension line, [DIMCLRD](/reference/system-variables/dimclrd/).
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give chosen dimensions their own arrowhead.
+
+## Compared with AutoCAD
+
+In AutoCAD, DIMBLK is the name of a block used as the arrowhead, and it can be any block. In Musa CAD it is a number, and only these four arrowheads exist; you cannot use your own block.
+
+## Related
+
+- [DIMASZ](/reference/system-variables/dimasz/): the arrow size.
+- [DIMSTYLE](/reference/commands/dimstyle/): the **Arrowheads:** list on the Symbols and Arrows tab.
