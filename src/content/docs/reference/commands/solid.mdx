@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SOLID"
-description: "The SOLID (SO) command in Musa CAD: Draw filled triangles and quadrilaterals. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SOLID (SO) command in Musa CAD draws filled triangles and four-sided shapes from three or four corner points, and carries on in a strip. Use it for arrowheads, fills and flat colour areas."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SOLID"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SOLID draws a flat area filled with colour, with three or four corners. Use it for an arrowhead, a coloured tab on a title block, or any small filled shape. For a larger area with a curved or complicated edge, use [HATCH](/reference/commands/hatch/) with the **Solid** pattern.
+
+## How it works
+
+Type `SO` and press <kbd>Enter</kbd>. Click the corners one at a time.
+
+```musacad
+Command: SO
+Specify first point: 0,0
+Specify second point: 0,20
+Specify third point: 20,0
+Specify fourth point or <exit>: 20,20
+Specify third point: 40,0
+Specify fourth point or <exit>: 40,20
+Specify third point: ↵
+```
+
+The third and fourth points are **across** from the first and second, not next to them. Click the two ends of one side, then the two ends of the opposite side, in the same direction. In the example, the points 1 and 2 are the left side and 3 and 4 are the right side. The corners are joined in the order 1, 2, 4, 3.
+
+<Figure id="cmd-solid" alt="On the left, two joined filled blue rectangles side by side, with six numbered points: 1 and 2 at the left, 3 and 4 in the middle, 5 and 6 at the right, labelled six points: two solids. On the right, a filled blue triangle with three numbered points, labelled three points, Enter: a triangle." caption="Six points make two solids that share an edge. Three points and Enter make a triangle." />
+
+After the fourth point, Musa CAD makes the solid and goes on: your third and fourth points become the first and second of the next solid. So you only need to click two more points for each new piece, and a long strip is quick to draw. Press <kbd>Enter</kbd> to stop.
+
+## Triangles
+
+Click three points, then press <kbd>Enter</kbd> at the `Specify fourth point or <exit>:` prompt. Musa CAD fills the triangle and the command ends.
+
+```musacad
+Command: SO
+Specify first point: 70,0
+Specify second point: 100,0
+Specify third point: 85,25
+Specify fourth point or <exit>: ↵
+```
+
+## Good to know
+
+- Press <kbd>Enter</kbd> before you have given a third point and nothing is drawn.
+- A solid is a hatch with the solid pattern. [LIST](/reference/commands/list/) calls it a `HATCH`, and its area is the area of the filled shape.
+- [FILLMODE](/reference/system-variables/fillmode/) controls whether solids show. With fill off they are hidden.
+- The fill uses the object's colour. Change it with [PROPERTIES](/reference/commands/properties/) or [CHPROP](/reference/commands/chprop/).
+- <kbd>Esc</kbd> ends the command. Solids already drawn stay.
+- Each solid is its own undo step.
+
+## Compared with AutoCAD
+
+The prompts and the order of the points (1, 2, 4, 3) are the same as AutoCAD's.
+
+## Next
+
+- Fill any closed area with [HATCH](/reference/commands/hatch/).
+- Draw a filled ring or disc with [DONUT](/reference/commands/donut/).
+- Turn fills on or off with [FILLMODE](/reference/system-variables/fillmode/).

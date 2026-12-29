@@ -1,15 +1,46 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ID"
-description: "The ID command in Musa CAD: Report the coordinates of a point. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ID command in Musa CAD reports the X, Y and Z coordinates of a point you click or type. Use it to read the exact position of an endpoint, a centre or any snapped point."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ID"
-tableOfContents: false
 ---
+
+ID tells you the coordinates of a point. Use it to read the exact position of an endpoint or a centre. It only reports; nothing in the drawing changes.
+
+## How it works
+
+Type `ID` and press <kbd>Enter</kbd>. Click a point, snap to an object, or type coordinates. Musa CAD prints the point and the command ends.
+
+```musacad
+Command: ID
+Specify point: 20,10
+X = 20.0000     Y = 10.0000     Z = 0.0000
+```
+
+Z is always 0, because Musa CAD drawings are flat.
+
+The numbers use the drawing's units. By default, lengths show four decimals. Change this with [UNITS](/reference/commands/units/).
+
+## Good to know
+
+- Use an object snap to read an exact place. For the centre of a circle, snap to **Center** when Musa CAD asks for the point.
+- A point that cannot be read says `Malformed coordinate (expected x,y).` and the prompt asks again.
+- With [LIMITS](/reference/commands/limits/) checking on, a point outside the limits is refused with `**Outside limits`.
+- ID changes nothing, so it adds no undo step.
+- <kbd>Esc</kbd> ends the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+ID prints the same three figures as AutoCAD. Z is always zero because Musa CAD is 2D.
+
+## Next
+
+- Measure between two points with [DIST](/reference/commands/dist/).
+- Find an area and perimeter with [AREA](/reference/commands/area/).
+- See everything about an object with [LIST](/reference/commands/list/).

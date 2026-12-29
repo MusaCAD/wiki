@@ -1,15 +1,79 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SCALETEXT"
-description: "The SCALETEXT command in Musa CAD: Scale the selected text, each about a point of its own. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SCALETEXT command in Musa CAD changes the size of several text objects at once, each about its own point, without moving them. Give a new height, a scale factor, a reference length, or match the height of another text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SCALETEXT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SCALETEXT makes text bigger or smaller. Unlike [SCALE](/reference/commands/scale/), it scales each text about a point of its own, so a row of labels stays where it is and each label just grows or shrinks. Use it to bring labels from different sources to one height, or to enlarge all the notes on a drawing by half.
+
+## How it works
+
+Type `SCALETEXT` and press <kbd>Enter</kbd>. Select the text and press <kbd>Enter</kbd>. Choose the point each text is scaled about (press <kbd>Enter</kbd> for the default), then say the new size.
+
+This example gives every selected text a height of 10:
+
+```musacad
+Command: SCALETEXT
+Select objects: ALL
+2 found.
+Select objects: ↵
+Enter a base point option for scaling [Existing/Left/Center/Middle/Right/TL/TC/TR/ML/MC/MR/BL/BC/BR] <Existing>: ↵
+Specify new model height or [Paper height/Match object/Scale factor] <2.5000>: 10
+2 texts scaled.
+```
+
+<Figure id="cmd-scaletext" alt="Two small black words Pump, each with a larger blue Pump over it, and a vertical grey line at the point each word is scaled about. On the left, labelled Pivot: left end, the grey line is at the left edge, and the blue word grows to the right from it. On the right, labelled Pivot: centre, the grey line is at the middle of the word, and the blue word grows equally to both sides." caption="The same text scaled to three times its size. On the left it is scaled about its left end. On the right it is scaled about its centre." />
+
+## Base point
+
+The base point is the point of each text that stays fixed while it grows.
+
+| Answer | The fixed point is |
+|---|---|
+| **Existing** (`E`, the default) | The text's own insertion point: its start point, or the point its justification uses. |
+| **Left**, **Center**, **Middle**, **Right** | That point on each text. |
+| **TL**, **TC**, **TR**, **ML**, **MC**, **MR**, **BL**, **BC**, **BR** | The top, middle or bottom, and left, centre or right, of each text. |
+
+Align and Fit are not offered here, because those two justifications are set by two points. Typing one says `Invalid option keyword.`
+
+## Size
+
+| Answer | What it does |
+|---|---|
+| A number | Sets every selected text to this height. The default shown is 2.5 the first time, then the last height you typed here. |
+| **Match object** (`M`) | Asks `Select a text object with the desired height:`. Click a text, and every selected text gets its height. |
+| **Scale factor** (`S`) | Asks `Specify scale factor or [Reference] <...>:`. Every height is multiplied by the factor. |
+| **Reference** (`R`) | At the scale factor question. Asks `Specify reference length <1>:` and `Specify new length:`. The scale factor is the new length divided by the reference length. |
+| **Paper height** (`P`) | For annotative text. With none selected, Musa CAD says `Paper height applies to annotative objects; none are selected.` |
+
+A scale factor of 2 on texts of height 5 and 8 gives heights 10 and 16. A reference of 2 and a new length of 6 gives a factor of 3, so a height of 5 becomes 15.
+
+## Good to know
+
+- The message tells you how many texts it scaled: `2 texts scaled.` or `1 text scaled.`
+- A height, factor or length that is zero or negative says `Value must be positive and nonzero.`
+- If you click something that is not a text at **Match object**, Musa CAD says `SCALETEXT: pick a text to match.`
+- SCALETEXT changes single-line text. Multiline text and other objects in the selection are not changed. If nothing in the selection is single-line text, Musa CAD says `SCALETEXT: no text in the selection.`
+- The text stays selected afterwards.
+- If objects are already selected when you start, SCALETEXT goes straight to the base point question.
+- All the text of one SCALETEXT is one undo step. [U](/reference/commands/u/) takes it back.
+- <kbd>Esc</kbd> cancels without changing anything.
+
+## Compared with AutoCAD
+
+The base point and height questions follow AutoCAD's. In 0.12.0 SCALETEXT does not change multiline text.
+
+## Next
+
+- Change where text is anchored without moving it with [JUSTIFYTEXT](/reference/commands/justifytext/).
+- Change height, wording or style of text with [CHANGE](/reference/commands/change/) or [TEXTEDIT](/reference/commands/textedit/).
+- Scale any objects about one point with [SCALE](/reference/commands/scale/).

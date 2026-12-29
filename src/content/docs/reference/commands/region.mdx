@@ -1,15 +1,71 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REGION"
-description: "The REGION (REG) command in Musa CAD: Make regions of closed shapes, or of objects whose ends meet. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REGION (REG) command in Musa CAD turns closed shapes (lines, arcs, polylines, circles, ellipses and splines that form a loop) into regions: flat objects with an area that you can add, subtract and measure."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REGION"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+REGION turns a closed shape into a **region**: a flat object that knows its own area. Regions can be added, subtracted and intersected with [UNION](/reference/commands/union/), [SUBTRACT](/reference/commands/subtract/) and [INTERSECT](/reference/commands/intersect/), which is a fast way to build an outline with holes and then read its area. For example, make a plate from a rectangle, subtract a circle for the hole, and ask for the area.
+
+## How it works
+
+Type `REG` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. If objects are already selected when you start, Musa CAD uses them at once.
+
+```musacad
+Command: REG
+Select objects: (select the rectangle and the circle)
+2 found.
+2 regions created.
+```
+
+Every closed shape made by the selected objects becomes its own region, and the objects you selected are taken away. Four lines whose ends meet make one region, and so does a circle or a closed polyline. Lines and arcs stay exact. Ellipses and splines turn into short straight segments.
+
+If a shape is open, it cannot become a region. For one open line, Musa CAD says `0 regions created. 1 object is not part of a closed loop.`
+
+## Building a plate with a hole
+
+Make one region from the rectangle and one from the circle, then take the circle away:
+
+```musacad
+Command: REG
+Select objects: (select both)
+2 found.
+2 regions created.
+Command: SUBTRACT
+Select regions to subtract from: (click the rectangle's edge)
+1 found.
+Select regions to subtract: (click the circle's edge)
+1 found.
+Region created. Area = 2085.8407,  Perimeter = 262.8319
+```
+
+<Figure id="cmd-region" alt="On the left, a rectangle with a circle in the middle, drawn in black, labelled rectangle and circle. On the right, the same shapes in blue after REGION and SUBTRACT, with diagonal hatch lines filling the rectangle but not the circle, labelled REGION, SUBTRACT, then HATCH, with a hole, area 2085.84." caption="A 60 by 40 rectangle with a circle of radius 10 subtracted. The area is 2400 minus 314.16." />
+
+The area of a region is its outline minus its holes, and the perimeter counts the holes too. To read them, use [AREA](/reference/commands/area/) with its **Object** option, or [LIST](/reference/commands/list/) or [MASSPROP](/reference/commands/massprop/).
+
+## Good to know
+
+- Click the edge of a region to select it. Clicking in the middle of one does not select it.
+- [HATCH](/reference/commands/hatch/) fills a region with its **Select objects** option, and leaves the holes clear, as in the picture.
+- [EXPLODE](/reference/commands/explode/) turns a region back into polylines.
+- [BOUNDARY](/reference/commands/boundary/) makes a region, or polylines, from the area round a point, so you do not have to select the edges.
+- If you select nothing, Musa CAD says `0 regions created.`
+- Each REGION is one undo step.
+
+## Compared with AutoCAD
+
+REGION, UNION, SUBTRACT and INTERSECT ask the same questions as in AutoCAD.
+
+## Next
+
+- Add, subtract or intersect regions with [UNION](/reference/commands/union/), [SUBTRACT](/reference/commands/subtract/) and [INTERSECT](/reference/commands/intersect/).
+- Make a region from the area round a point with [BOUNDARY](/reference/commands/boundary/).
+- Fill it with [HATCH](/reference/commands/hatch/).

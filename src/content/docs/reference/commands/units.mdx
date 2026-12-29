@@ -1,15 +1,92 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "UNITS"
-description: "The UNITS (UN) command in Musa CAD: Set the display format and precision of lengths and angles (the Drawing Units dialog). How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The UNITS (UN) command in Musa CAD sets how lengths and angles are shown: decimal, architectural or fractional lengths, degrees or radians, how many decimals, and where angle 0 points."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "UNITS"
-tableOfContents: false
 ---
+
+UNITS decides how Musa CAD writes down lengths and angles. Use it when you want `1'-3 1/2"` instead of `15.5000`, or when you want fewer decimals in your reports. It changes only how numbers are shown. The objects in the drawing stay exactly as they are.
+
+## How it works
+
+Type `UN` and press <kbd>Enter</kbd>. The **Drawing Units** window opens. Change what you need and click **OK**. **Cancel** closes it without changes.
+
+| Part of the window | What you set |
+|---|---|
+| **Length: Type** | **Scientific**, **Decimal**, **Engineering**, **Architectural** or **Fractional**. |
+| **Length: Precision** | For the first three types, from 0 to 8 decimals. For Architectural and Fractional, the smallest fraction shown, from 0 down to 1/256. |
+| **Angle: Type** | **Decimal Degrees**, **Deg/Min/Sec**, **Grads**, **Radians** or **Surveyor's Units**. |
+| **Angle: Precision** | From 0 to 8 decimals. |
+| **Clockwise** | Tick it to measure angles clockwise instead of anticlockwise. |
+| **Direction…** | Opens **Direction Control**, where you choose which way angle 0 points: **East** (0), **North** (90), **West** (180), **South** (270) or **Other**. |
+| **Insertion scale** | The units used to scale content that is inserted into this drawing. This is the [INSUNITS](/reference/system-variables/insunits/) setting. |
+| **Sample Output** | A line that shows how a length and an angle will look with your choices. |
+
+## On the command line
+
+Use `-UNITS` to answer the same questions as prompts. This is also how a script sets units. Press <kbd>Enter</kbd> at a prompt to keep the value in angle brackets. This example sets decimal lengths with 3 decimals, and decimal degrees with 2 decimals:
+
+```musacad
+Command: -UNITS
+Report formats:      (Examples)
+1.  Scientific       1.55E+01
+2.  Decimal          15.50
+3.  Engineering      1'-3.50"
+4.  Architectural    1'-3 1/2"
+5.  Fractional       15 1/2
+Enter choice, 1 to 5 <2>: 2
+Enter number of digits to right of decimal point (0 to 8) <4>: 3
+Systems of angle measure:      (Examples)
+1.  Decimal degrees          45.0000
+2.  Degrees/minutes/seconds  45d0'0"
+3.  Grads                    50.0000g
+4.  Radians                  0.7854r
+5.  Surveyor's units         N 45d0'0" E
+Enter choice, 1 to 5 <1>: 1
+Enter number of fractional places for display of angles (0 to 8) <0>: 2
+Direction for angle 0:
+   East    3 o'clock =    0
+   North  12 o'clock =   90
+   West    9 o'clock =  180
+   South   6 o'clock =  270
+Enter direction for angle 0 <0.0000>: ↵
+Do you want angles measured clockwise? [Yes/No] <N>: ↵
+Units: Decimal, precision 3; angles Decimal degrees, precision 2.
+```
+
+For Architectural and Fractional, the second question is `Enter denominator of smallest fraction to display (1, 2, 4, 8, 16, 32, 64, 128, or 256) <16>:`. A wrong answer is refused with a message such as `Enter a choice from 1 to 5.` or `Enter a value from 0 to 8.`, and the question is asked again.
+
+Now a distance shows with the new format:
+
+```musacad
+Command: DIST
+Specify first point or [Multiple points]: 0,0
+Specify second point or [Multiple points]: @10,10
+Distance = 14.142,  Angle in XY Plane = 45.00,  Angle from XY Plane = 0.00
+Delta X = 10.000,  Delta Y = 10.000,  Delta Z = 0.000
+```
+
+## Good to know
+
+- The settings belong to the drawing and are saved in its file.
+- Units show up in the reports and messages of commands such as [DIST](/reference/commands/dist/), [LIST](/reference/commands/list/) and [AREA](/reference/commands/area/).
+- `-UNITS` does not ask for the insertion scale. Set that in the window, or with INSUNITS.
+- To convert the drawing's objects to other units and scale them, use [-DWGUNITS](/reference/commands/dash-dwgunits/). UNITS never moves or scales anything.
+- <kbd>Esc</kbd> stops `-UNITS` and says `*Cancel*`.
+- In a script, `UNITS` says that Drawing Units is a window and there is none. Use `-UNITS` there.
+
+## Compared with AutoCAD
+
+The five length formats, the five angle systems, the direction for angle 0 and the clockwise question are the same. The command-line form is `-UNITS`, as in AutoCAD.
+
+## Next
+
+- Measure with [DIST](/reference/commands/dist/) and see the format at work.
+- Set the units of inserted content with [INSUNITS](/reference/system-variables/insunits/).
+- Use the command-line form [-UNITS](/reference/commands/dash-units/).

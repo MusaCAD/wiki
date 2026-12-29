@@ -1,15 +1,73 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ALIGN"
-description: "The ALIGN (AL) command in Musa CAD: Move, rotate and optionally scale a selection onto two destination points. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ALIGN (AL) command in Musa CAD moves and turns objects so that two points on them land on two points you choose, and can scale them to fit. How to line up a part with another part in one step."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ALIGN"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ALIGN fits objects onto something else in one step. You say which two points on the objects should end up on which two points in the drawing, and Musa CAD moves and turns the objects to match. Use it to place a part on a sloping wall, or to line a detail up with an edge, when MOVE and ROTATE would take two steps and some arithmetic.
+
+## How it works
+
+Type `AL` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Then give pairs of points: a **source** point on the objects, and the **destination** where it should go. The first pair decides where the objects move to. The second pair decides how far they turn.
+
+```musacad
+Command: AL
+Select objects: (click the rectangle)
+1 found.
+Select objects: ↵
+Specify first source point: 0,0
+Specify first destination point: 60,10
+Specify second source point or <continue>: 30,0
+Specify second destination point: 90,40
+Specify third source point or <continue>: ↵
+Scale objects based on alignment points? [Yes/No] <N>: ↵
+Aligned 1 object.
+```
+
+The first source point goes onto the first destination point. Then the objects turn about that point until the line from the first to the second source point lies along the line from the first to the second destination point.
+
+<Figure id="cmd-align" alt="On the left, a black rectangle with its two bottom corners marked 1 and 2. On the right, a long diagonal line rising to the upper right with points 1 and 2 marked on it. A blue copy of the rectangle sits on the line, turned to follow it, with its bottom edge along the line starting at point 1." caption="The rectangle's bottom corners 1 and 2 are aligned onto points 1 and 2 on the diagonal line." />
+
+## Options
+
+ALIGN has no keyword options. It asks for points one pair at a time, and the answers you can give are these.
+
+| Prompt | What it does |
+|---|---|
+| `Specify second source point or <continue>:` | Press <kbd>Enter</kbd> to use one pair only. The objects are moved by the distance between the first source and destination points, and are not turned. |
+| `Specify third source point or <continue>:` | Press <kbd>Enter</kbd> to carry on to the scale question. |
+| `Scale objects based on alignment points? [Yes/No] <N>:` | **Yes** (`Y`) also scales the objects so that the distance between the two source points becomes the distance between the two destination points. Anything else keeps their size. |
+
+## Scaling to fit
+
+Answer **Yes** to the scale question when the part must stretch or shrink to fit the gap. The scale factor is the distance between the destination points divided by the distance between the source points. The objects are scaled about the first source point, then moved.
+
+For example, a line 40 long, with source points at its two ends (0,0 and 40,0) and destination points 0,50 and 0,150, ends up as a line 100 long running from 0,50 to 0,150.
+
+## Good to know
+
+- If objects are already selected when you start ALIGN, it goes straight to the first source point.
+- If you give the same point twice as the two source points, or twice as the two destination points, Musa CAD says `Align: the two source points and the two destination points must differ.` and changes nothing. You only see this after the scale question.
+- A third pair of points is accepted so that AutoCAD habits work, but it is not used in a 2D drawing: the first two pairs decide the result, and the objects are not scaled.
+- The objects stay selected after the command.
+- One ALIGN is one undo step. [U](/reference/commands/u/) takes it back.
+- Use object snaps when you pick points, so that the source and destination points land exactly on corners and ends.
+
+## Compared with AutoCAD
+
+The questions are AutoCAD's. AutoCAD uses the third pair of points to align in 3D. Musa CAD works in the drawing plane, so it does not use them.
+
+## Next
+
+- Move objects by a distance or between two points with [MOVE](/reference/commands/move/).
+- Turn objects about a point with [ROTATE](/reference/commands/rotate/).
+- Resize objects with [SCALE](/reference/commands/scale/).

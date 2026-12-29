@@ -1,15 +1,84 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ARRAYRECT"
-description: "The ARRAYRECT command in Musa CAD: Create a rectangular pattern of copies in rows and columns. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ARRAYRECT command in Musa CAD copies objects into a grid of rows and columns as one array object. How to set the number of rows and columns, the spacing, and a unit cell, and how to build a grid downward or to the left."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ARRAYRECT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ARRAYRECT copies objects into a grid. Use it for a row of windows, the bolt holes of a flange laid out in a square, or a parking lot of identical bays. It is the Rectangular type of [ARRAY](/reference/commands/array/), started without the question about the type.
+
+## How it works
+
+Type `ARRAYRECT` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Musa CAD makes a grid of 4 columns and 3 rows at once, as a preview, and asks what to change. Type an option to change it, and the preview follows. Press <kbd>Enter</kbd> when the grid looks right.
+
+This example turns one circle into 5 columns and 3 rows, 20 units apart across and 15 units apart downward.
+
+```musacad
+Command: ARRAYRECT
+Select objects: (click the circle)
+1 found.
+Select objects: ↵
+Type = Rectangular  Associative = Yes
+Select grip to edit array or [ASsociative/Base point/COUnt/Spacing/COLumns/Rows/Levels/eXit]<eXit>: COU
+Enter the number of columns or [Expression] <4>: 5
+Enter the number of rows or [Expression] <3>: ↵
+Select grip to edit array or [ASsociative/Base point/COUnt/Spacing/COLumns/Rows/Levels/eXit]<eXit>: S
+Specify the distance between columns or [Unit cell] <12.0000>: 20
+Specify the distance between rows <12.0000>: -15
+Select grip to edit array or [ASsociative/Base point/COUnt/Spacing/COLumns/Rows/Levels/eXit]<eXit>: ↵
+Array created: 5 columns, 3 rows.
+```
+
+<Figure id="cmd-arrayrect" alt="Fifteen blue circles in a grid of 5 columns and 3 rows. The word original is written above the top left circle. A line of text under the grid says 5 columns 20 apart, 3 rows -15 apart." caption="The original circle is the top left one. A row distance of -15 builds the rows downward." />
+
+The original objects are the first item, at the start of the first row. The array is one object. Change it later with [ARRAYEDIT](/reference/commands/arrayedit/), in Properties, or with its grips, and use [EXPLODE](/reference/commands/explode/) to turn it into separate objects.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **COUnt** (`COU`) | Asks for the number of columns, then the number of rows. |
+| **Spacing** (`S`) | Asks for the distance between columns, then between rows. At the first question, **Unit cell** (`U`) asks for two corners of a box instead. The width and height of the box become the two distances. |
+| **COLumns** (`COL`) | Asks for the number of columns and the distance between them. Type **Total** (`T`) to give the distance from the first column to the last instead. |
+| **Rows** (`R`) | Asks for the number of rows and the distance between them (or **Total**), then an elevation between rows. The elevation is a 3D height, so it changes nothing in a 2D drawing. |
+| **ASsociative** (`AS`) | Asks `Create associative array [Yes/No] <Yes>:`. **No** makes separate copies instead of one array object. |
+| **Base point** (`B`) | Accepted so that AutoCAD habits work. In a rectangular array it changes nothing. |
+| **Levels** (`L`) | Levels stack copies upward in 3D. A 2D drawing keeps one level. |
+| **eXit** (`X`) | Makes the array and ends the command. <kbd>Enter</kbd> does the same. |
+
+Type at least the capital letters of an option. Any number prompt also takes **Expression** (`E`): Musa CAD asks `Enter an expression:` and you can type a sum such as `2*3`.
+
+## Spacing and direction
+
+The default spacing is one and a half times the size of what you selected. For a circle 8 across, that is 12 from one centre to the next.
+
+Columns run to the right and rows go up. Give a negative distance to build the grid to the left or downward, as the figure does with `-15`. With **Total**, the distance is measured from the first column (or row) to the last, and Musa CAD divides it between them.
+
+## Good to know
+
+- A count must be a whole number of 1 or more, or Musa CAD says `Requires a positive integer.` A distance that is not a number says `Requires a number.`
+- A grid with more than 100,000 objects is refused with `Array exceeds the limit of 100,000 objects. Reduce the item count or increase the spacing.` Nothing changes.
+- A 1 by 1 grid is not an array. Depending on the **ASsociative** setting Musa CAD makes a one-item array (`Array created: 1 column, 1 row.`) or says `Array: a 1x1 array adds nothing.`
+- With **ASsociative** set to No, Musa CAD says `Array created: 11 copies.` for a 4 by 3 grid, because the original is the twelfth object.
+- If objects are already selected when you start, ARRAYRECT skips the selection question.
+- One array is one undo step. <kbd>Esc</kbd> removes the preview and makes nothing.
+- Objects on layers that are off, frozen or locked cannot be selected.
+- The answer to **ASsociative** is kept in [ARRAYASSOCIATIVITY](/reference/system-variables/arrayassociativity/).
+
+## Compared with AutoCAD
+
+The questions and keywords are AutoCAD's. Levels, row elevation and Z direction are accepted but do nothing in a 2D drawing.
+
+## Next
+
+- See the polar and path types, and how selection works, on the [ARRAY](/reference/commands/array/) page.
+- Copy objects around a centre with [ARRAYPOLAR](/reference/commands/arraypolar/).
+- Change an array you already made with [ARRAYEDIT](/reference/commands/arrayedit/).

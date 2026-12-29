@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REVERSE"
-description: "The REVERSE command in Musa CAD: Make lines, polylines and splines run the other way. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REVERSE command in Musa CAD turns lines, polylines and splines around so they start where they ended and end where they started. Use it to flip the direction of a path before an array, or to fix objects drawn the wrong way."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REVERSE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+Every line, polyline and spline has a start and an end, set by the order you drew its points. REVERSE swaps them. The shape on the screen does not change. Use it when something depends on the direction of an object and you drew it the other way round, for example the end an array starts from.
+
+## How it works
+
+Type `REVERSE` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. They are reversed at once.
+
+```musacad
+Command: REVERSE
+Select objects: (click the line)
+1 found.
+Select objects: ↵
+1 object reversed.
+```
+
+You will not see a difference on the screen. You can check with [LIST](/reference/commands/list/): a line drawn from 0,0 to 10,0 lists as `from (10.0000,0.0000) to (0.0000,0.0000)` afterwards.
+
+Here is a case where it matters. A path array starts at the start of its path. Both paths below are lines drawn from left to right, and the copies are placed every 30 units. The lower line was reversed before the array was made, so its copies start at the right-hand end.
+
+<Figure id="cmd-reverse" alt="Two horizontal lines one above the other, each with four circles on it spaced 30 units apart. On the top line the circles start exactly at the left end of the line. On the bottom line they start exactly at the right end, so the left end of the line has no circle. The captions say the copies are placed every 30 from the left end, and from the right end after the path was reversed." caption="The same path array on two copies of a line. REVERSE on the lower line makes the copies count from its right end." />
+
+## What it reverses
+
+| Object | What REVERSE does |
+|---|---|
+| Line | Swaps the two end points. |
+| Polyline | Turns the order of the vertices around. Arc segments keep their shape, and the start and end widths of each segment swap with them. |
+| Spline | Turns the order of its control points around. |
+
+Other objects in the selection, such as circles, arcs and text, are left as they are. They do not stop the command.
+
+## Good to know
+
+- The message tells you how many objects it changed: `1 object reversed.` or `2 objects reversed.`
+- If nothing in the selection can be reversed, Musa CAD says `No lines, polylines or splines selected.` Arcs fall in this group.
+- If objects are already selected when you start REVERSE, it works on them without asking.
+- All the objects of one REVERSE are one undo step. [U](/reference/commands/u/) takes it back.
+- A polyline with widths keeps its look. A segment that grew from 0 to 4 wide in the old direction now runs from 4 to 0 in the new one.
+- To flip a single spline edit, [SPLINEDIT](/reference/commands/splinedit/) has its own **Reverse** option.
+
+## Compared with AutoCAD
+
+REVERSE works on lines, polylines and splines, as it does in AutoCAD.
+
+## Next
+
+- Space copies along a path with [ARRAYPATH](/reference/commands/arraypath/).
+- Edit a polyline with [PEDIT](/reference/commands/pedit/).
+- Edit a spline with [SPLINEDIT](/reference/commands/splinedit/).

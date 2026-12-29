@@ -1,15 +1,78 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MASSPROP"
-description: "The MASSPROP command in Musa CAD: The area, perimeter, bounding box, centroid, moments of inertia and radii of gyration of closed shapes. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MASSPROP command in Musa CAD reports the area, perimeter, bounding box, centroid, moments of inertia, radii of gyration and principal moments of the closed shapes you select."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MASSPROP"
-tableOfContents: false
 ---
+
+MASSPROP works out the area properties of closed shapes: the area, the centroid and how the area is spread around it. Use it to find the centre of a plate outline, or the moment of inertia of a section. It only reports; nothing in the drawing changes.
+
+## How it works
+
+Type `MASSPROP` and press <kbd>Enter</kbd>. Select one or more closed shapes, then press <kbd>Enter</kbd>. If shapes are already selected when you start, MASSPROP uses them at once.
+
+```musacad
+Command: MASSPROP
+Select objects: (click the rectangle) ↵
+1 found.
+----------------   REGIONS   ----------------
+Area:                    800.0000
+Perimeter:               120.0000
+Bounding box:         X: 0.0000  --  40.0000
+                      Y: 0.0000  --  20.0000
+Centroid:             X: 20.0000
+                      Y: 10.0000
+Moments of inertia:   X: 106666.6667
+                      Y: 426666.6667
+Product of inertia:  XY: 160000.0000
+Radii of gyration:    X: 11.5470
+                      Y: 23.0940
+Principal moments and X-Y directions about centroid:
+                      I: 106666.6667 along [0.0000 -1.0000]
+                      J: 26666.6667 along [1.0000 0.0000]
+```
+
+The example is a rectangle 40 wide and 20 high with one corner at 0,0.
+
+A few words for the report. The **centroid** is the centre of the area, the point where a cut-out of the shape would balance. The **moment of inertia** says how far the area is spread from an axis: the further out it sits, the larger the number. Engineers use it to judge how stiff a section is.
+
+## Reading the report
+
+| Part | What it tells you |
+|---|---|
+| **Area**, **Perimeter** | The total for all the shapes you selected. |
+| **Bounding box** | The smallest X and Y range that holds the shapes. |
+| **Centroid** | The centre of the area. |
+| **Moments of inertia** | How the area is spread about the X and Y axes through the origin of the drawing, not through the centroid. |
+| **Product of inertia** | The XY product, also about the origin. |
+| **Radii of gyration** | The square root of each moment divided by the area. |
+| **Principal moments** | The largest and smallest moments of inertia about the centroid, `I` and `J`, each with the direction it acts along. |
+
+## Which objects count
+
+MASSPROP uses circles, closed polylines, ellipses and closed splines. It also uses regions made with [REGION](/reference/commands/region/). Open objects are left out.
+
+If nothing you selected is a closed shape, MASSPROP says `MASSPROP: select regions or closed objects (circles, closed polylines, ellipses or closed splines).`
+
+## Good to know
+
+- All figures use the drawing's units. Moments are in units to the fourth power. Change how many decimals are shown with [UNITS](/reference/commands/units/).
+- Curved shapes are measured from the same outline that is drawn on screen, finely enough for the figures to be read.
+- MASSPROP changes nothing, so it adds no undo step.
+- If you press <kbd>Enter</kbd> without selecting anything, the command ends and prints nothing.
+
+## Compared with AutoCAD
+
+The report is laid out like AutoCAD's report for regions, under the heading `REGIONS`. Musa CAD drawings are flat, so there are no volumes or masses.
+
+## Next
+
+- Measure just the area and perimeter with [AREA](/reference/commands/area/).
+- Read all the facts about one object with [LIST](/reference/commands/list/).
+- Measure a distance with [DIST](/reference/commands/dist/).

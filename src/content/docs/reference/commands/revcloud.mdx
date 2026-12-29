@@ -1,15 +1,102 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "REVCLOUD"
-description: "The REVCLOUD command in Musa CAD: Draw a revision cloud, or turn an object into one. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The REVCLOUD command in Musa CAD draws a revision cloud, a closed outline of small arcs that marks a changed area on a drawing, from a rectangle, a polygon or a path, or turns an existing object into one."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "REVCLOUD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+REVCLOUD draws a revision cloud: an outline made of small arcs, like a cloud. Reviewers draw one round the part of a drawing that has changed, so that others can see it at a glance. You can draw the cloud yourself, or turn a rectangle, circle or other shape you already have into one.
+
+## How it works
+
+Type `REVCLOUD` and press <kbd>Enter</kbd>. Musa CAD first prints the current settings. Choose a type, then click the cloud's corners.
+
+```musacad
+Command: REVCLOUD
+Minimum arc length: 0.5000   Maximum arc length: 0.5000   Style: Normal   Type: Freehand
+Specify first point or [Arc length/Object/Rectangular/Polygonal/Freehand/Style/Modify] <Object>: A
+Specify minimum length of arc <0.5000>: 4
+Specify maximum length of arc <4.0000>: ↵
+Specify first point or [Arc length/Object/Rectangular/Polygonal/Freehand/Style/Modify] <Object>: R
+Specify first corner point or [Arc length/Object/Rectangular/Polygonal/Freehand/Style/Modify] <Object>: 0,0
+Specify opposite corner: 60,40
+Revision cloud created.
+```
+
+The first prompt changes with the type in force: `Specify first corner point` for Rectangular, `Specify start point` for Polygonal and `Specify first point` for Freehand. The type and the other settings you choose are kept until you close Musa CAD.
+
+<Figure id="cmd-revcloud" alt="Three blue revision clouds in a row, outlines made of small arcs. The first is a rectangle, labelled Rectangular. The second is a five-sided polygon, labelled Polygonal. The third is a circle turned into a cloud, labelled Object (circle)." caption="A rectangular cloud, a polygonal cloud, and a circle converted into a cloud." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Arc length** (`A`) | Sets the minimum and then the maximum length of one arc. The cloud uses the middle of the two. |
+| **Object** (`O`) | Turns an object into a cloud. This is the choice if you just press <kbd>Enter</kbd>. See below. |
+| **Rectangular** (`R`) | Click two opposite corners. |
+| **Polygonal** (`P`) | Click the corners one by one. Press <kbd>Enter</kbd> to close the cloud. Use `U` to take back the last corner. |
+| **Freehand** (`F`) | Click points one by one as with Polygonal. <kbd>Enter</kbd> closes the cloud. |
+| **Style** (`S`) | `Normal` or `Calligraphy`. Calligraphy draws each arc from nothing at one end to a thicker stroke at the other, like a pen. |
+| **Modify** (`M`) | Redraws one stretch of a cloud. See below. |
+
+Choosing Rectangular, Polygonal or Freehand sets the type and asks the first prompt again. A smaller arc length gives a more finely scalloped cloud. Longer arcs give a coarser one.
+
+## Turning an object into a cloud
+
+Choose **Object**, or press <kbd>Enter</kbd> at the first prompt, and click a line, arc, circle, polyline or spline:
+
+```musacad
+Command: REVCLOUD
+Specify first point or [Arc length/Object/Rectangular/Polygonal/Freehand/Style/Modify] <Object>: ↵
+Select object: (click the circle)
+Converted to a revision cloud of 28 arcs.
+Reverse direction [Yes/No] <No>: ↵
+```
+
+The cloud replaces the object and keeps its layer, colour and other properties. A closed object becomes a closed cloud and an open object becomes an open one. Answer `Y` to `Reverse direction` to turn every arc the other way round.
+
+## Modify
+
+Choose **Modify** to redraw part of a cloud or polyline, for example to cut a notch out of it:
+
+```musacad
+Command: REVCLOUD
+Specify first point or [Arc length/Object/Rectangular/Polygonal/Freehand/Style/Modify] <Object>: M
+Select polyline: (click the cloud where the new stretch starts)
+Specify next point or [Undo]: 10,-8
+Specify next point or [Undo]: 20,-8
+Specify next point or [Undo]: 20,0
+Specify next point or [Undo]: ↵
+Pick a side to erase: (click the part of the cloud to remove)
+Reverse direction [Yes/No] <No>: ↵
+Revision cloud modified.
+```
+
+The stretch starts at the point on the polyline nearest your first click and returns to it at the point nearest your last click. On a closed cloud, Musa CAD then asks which side to erase, because the new stretch cuts the cloud into two parts.
+
+## Good to know
+
+- A cloud is a polyline of arc segments. [PEDIT](/reference/commands/pedit/) and [EXPLODE](/reference/commands/explode/) work on it.
+- Fewer than three points say `A cloud needs at least three points.`
+- A maximum shorter than the minimum says `The maximum must be at least the minimum length.`
+- A click on empty space at the **Object** prompt says `Revision cloud: no object under the pick.` and asks `Reverse direction` anyway. Press <kbd>Enter</kbd> to end the command.
+- An arc length too large for the shape says `Revision cloud: the arc length is too large for that shape.`
+- The whole cloud is one undo step.
+
+## Compared with AutoCAD
+
+The options and prompts are the same as AutoCAD's.
+
+## Next
+
+- Hide what is behind a note with [WIPEOUT](/reference/commands/wipeout/).
+- Edit a cloud as a polyline with [PEDIT](/reference/commands/pedit/).
+- Draw a plain rectangle with [RECTANG](/reference/commands/rectang/).

@@ -1,15 +1,69 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "QLEADER"
-description: "The QLEADER (LE, QL) command in Musa CAD: Draw a quick leader with an arrowhead and annotation. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The QLEADER (LE) command in Musa CAD draws a quick leader: an arrow, the leader points, and a multi-line note, with a settings window for the arrowhead, number of points and angles. How to draw one and set it up."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "QLEADER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+QLEADER draws a leader with a note in a few clicks. Its settings, such as how many points a leader takes, are in a window that you open once and that is kept for the session.
+
+## How it works
+
+Type `LE` and press <kbd>Enter</kbd>. Click the arrow point, where the arrowhead goes. Click the next points. By default the leader takes three points, so two clicks follow the first one. Then Musa CAD asks for a text width, and for the lines of text.
+
+```musacad
+Command: LE
+Specify first leader point, or [Settings] <Settings>: 60,25
+Specify next point: 80,45
+Specify next point: 100,45
+Specify text width <0.0000>: ↵
+Enter first line of annotation text <Mtext>: BREAK EDGES
+Enter next line of annotation text: ↵
+Leader placed.
+```
+
+Press <kbd>Enter</kbd> on an empty line to finish. The text sits at the last point.
+
+<Figure id="cmd-qleader" alt="A rectangle on the left with a blue leader from its right edge going up and to the right, then horizontally, with the text BREAK EDGES at the end. On the right, a circle with a similar leader and the two lines DRILL THRU and REAM." caption="Three points and one line of text (left), three points and two lines (right)." />
+
+The leader is a multileader object, the same kind that [MLEADER](/reference/commands/mleader/) draws.
+
+## Settings
+
+Press <kbd>Enter</kbd> or type `S` at the first prompt to open **Leader Settings**. It has two tabs.
+
+| Tab | Setting | What it does |
+|---|---|---|
+| Annotation | MText or None | Whether the leader carries text. With **None**, the leader is drawn as soon as you have given the points. |
+| Annotation | Prompt for width | Asks for the text width after the points. |
+| Annotation | Always left justify | Text always starts at the leader's end, even when the leader came in from the right. |
+| Leader Line & Arrow | Arrowhead | From the dimension style, or one of closed filled, architectural tick, open and dot. |
+| Leader Line & Arrow | Number of points | The most points the leader takes, from 2 up, or **No limit**. With no limit, press <kbd>Enter</kbd> after the last point. |
+| Leader Line & Arrow | First segment, Second segment | Hold that segment to multiples of an angle: any angle, horizontal, 90, 45, 30 or 15 degrees. |
+
+When the window closes with OK, the first prompt comes back. In a script or anywhere without the drawing window, the command says `Leader Settings need the drawing window.`
+
+## Good to know
+
+- With **No limit**, or after fewer points than the limit, press <kbd>Enter</kbd> at `Specify next point:` to stop. At least two points are needed.
+- An empty first line of text gives a leader with no note.
+- The text height comes from the current dimension style.
+- One undo step: [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The prompts and the idea of a Leader Settings window follow AutoCAD's QLEADER.
+
+## Next
+
+- Draw a leader without a settings window using [LEADER](/reference/commands/leader/).
+- Draw leaders with a named style using [MLEADER](/reference/commands/mleader/).
+- Change the look of leaders with [MLEADERSTYLE](/reference/commands/mleaderstyle/).

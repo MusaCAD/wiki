@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DRAWORDER"
-description: "The DRAWORDER (DR) command in Musa CAD: Draw the objects selected over or under the rest: Front, Back, or above or under objects you pick. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DRAWORDER (DR) command in Musa CAD changes which objects are drawn on top when they overlap. How to bring objects to the front, send them to the back, or put them just above or under other objects you pick."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DRAWORDER"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+Every object in a drawing has a place in a stack. When two objects overlap, the one higher in the stack is drawn over the other, on the screen and on paper. You see this with filled objects: a solid fill hides what is under it. DRAWORDER changes the stack. Use it when a fill is covering a part that should show, or a label is hidden behind a shape.
+
+## How it works
+
+Type `DR` and press <kbd>Enter</kbd>. Select the objects to move and press <kbd>Enter</kbd>. Choose where they go. Pressing <kbd>Enter</kbd> alone sends them to the back.
+
+```musacad
+Command: DR
+Select objects: (click the red square)
+1 found.
+Select objects: ↵
+Enter object ordering option [Above objects/Under objects/Front/Back] <Back>: A
+Select reference objects: (click the blue square)
+1 found.
+Select reference objects: ↵
+```
+
+Here the red square goes just above the blue one. Anything that was above the blue square, such as the green square in the picture, stays above the red one too.
+
+<Figure id="cmd-draworder" alt="Two groups of three overlapping solid squares, red, blue and green, each group offset up and to the right. On the left, titled Before: red lowest, green top, the red square is under the blue one and the blue is under the green one. On the right, titled Red moved above blue, the red square now covers part of the blue square, but the green square still covers part of the red one." caption="Moving the red square above the blue one with the Above option. The green square is still on top." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Above objects** (`A`) | Asks `Select reference objects:`. The objects you selected go just above the topmost of the reference objects, and under whatever was over them. |
+| **Under objects** (`U`) | Asks `Select reference objects:`. The objects go just under the lowest of the reference objects. |
+| **Front** (`F`) | The objects go above everything else in the drawing. |
+| **Back** (`B`) | The objects go under everything else. This is the default: <kbd>Enter</kbd> does the same. |
+
+You can also type `FRONT`, `BACK`, `ABOVE` or `UNDER` at the first `Select objects:` prompt, before you select. Musa CAD uses it as your answer once you have selected the objects.
+
+## Good to know
+
+- DRAWORDER shows only where objects cover each other. Lines and outlines do not hide anything, so moving them changes nothing you can see.
+- New objects start on top: the object you draw last is the highest. A copy you make is put on top of the drawing. Moving, rotating or otherwise editing an object keeps its place in the stack.
+- The selection is cleared when the command ends.
+- If you press <kbd>Enter</kbd> without selecting reference objects, Musa CAD says `No reference objects selected.` The reference objects must be different from the objects you move: picking the same object says `No objects to move: select them first.`
+- If the objects cannot be placed, Musa CAD says `No room in the draw order there.` after the choice.
+- If you select nothing at the first prompt and press <kbd>Enter</kbd>, the command ends and nothing changes.
+- A word that is not an option says `Invalid option keyword.`
+- One DRAWORDER is one undo step. [U](/reference/commands/u/) takes it back.
+- To bring all text, dimensions and leaders to the front in one go, use [TEXTTOFRONT](/reference/commands/texttofront/). [HATCHTOBACK](/reference/commands/hatchtoback/) sends all hatches to the back.
+
+## Compared with AutoCAD
+
+The options are AutoCAD's. The new order shows at once on the screen and in a plot.
+
+## Next
+
+- Bring annotation to the front with [TEXTTOFRONT](/reference/commands/texttofront/).
+- Send hatches to the back with [HATCHTOBACK](/reference/commands/hatchtoback/).
+- Cover part of a drawing with [WIPEOUT](/reference/commands/wipeout/).

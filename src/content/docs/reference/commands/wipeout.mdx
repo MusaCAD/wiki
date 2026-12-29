@@ -1,15 +1,96 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "WIPEOUT"
-description: "The WIPEOUT command in Musa CAD: Mask what lies beneath a polygon (text still shows through); [Frames] and [Polyline]. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The WIPEOUT command in Musa CAD draws a blank area that hides the lines, hatches and text under it, from points you click or from a closed polyline. Use it to clear room for a note, or to hide part of a drawing."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "WIPEOUT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+WIPEOUT draws a blank area in the colour of the page. Whatever lies under it is hidden, but not deleted. Use it to clear room for a note on a busy drawing, or to hide part of a drawing without erasing it.
+
+## How it works
+
+Type `WIPEOUT` and press <kbd>Enter</kbd>. Click the corners of the area one by one. After the third corner, type `C` or press <kbd>Enter</kbd> to close it.
+
+```musacad
+Command: WIPEOUT
+Specify first point or [Frames/Polyline] <Polyline>: 115,8
+Specify next point: 145,8
+Specify next point or [Undo]: 145,32
+Specify next point or [Close/Undo]: 115,32
+Specify next point or [Close/Undo]: C
+Wipeout created.
+```
+
+<Figure id="cmd-wipeout" alt="Two copies of a drawing: two crossing diagonal lines, a circle and the word NOTE. On the left, before, everything is visible. On the right, after, a blank rectangle covers the middle: the circle and the lines are cut off at its edge and the end of NOTE is hidden. The word NEW, written afterwards, shows on top of the blank rectangle." caption="A wipeout over the middle hides the circle, the lines and the end of NOTE. NEW, written after the wipeout, stays visible." />
+
+## What it hides
+
+A wipeout hides what is under it in the **draw order**: the order in which objects are drawn, with the newest on top. It hides lines, curves, hatches and text that were drawn before it. Anything drawn after it shows on top. In the picture, NOTE was written before the wipeout and is hidden, and NEW was written after it and is not.
+
+To change what is on top, use [DRAWORDER](/reference/commands/draworder/).
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Polyline** (`P`) | Makes the wipeout from a closed polyline you pick. This is the choice if you just press <kbd>Enter</kbd> at the first prompt. |
+| **Frames** (`F`) | Shows or hides the outline of every wipeout. See below. |
+| `U` | Takes back the last corner. |
+
+### From a polyline
+
+```musacad
+Command: WIPEOUT
+Specify first point or [Frames/Polyline] <Polyline>: ↵
+Select a closed polyline: (click the polyline)
+Erase polyline? [Yes/No] <No>: Y
+Wipeout created.
+```
+
+With **Yes**, the polyline is erased and only the wipeout stays. With **No**, the polyline stays on top as an outline. Picking something that is not a closed polyline says `Wipeout: select a closed polyline.`
+
+### Frames
+
+A wipeout has an outline, called its frame, so that you can find and select it. Type `F`:
+
+```musacad
+Command: WIPEOUT
+Specify first point or [Frames/Polyline] <Polyline>: F
+Enter mode [ON/OFF/Display but not plot] <ON>: OFF
+Wipeout frames off.
+```
+
+| Mode | Result | Message |
+|---|---|---|
+| **ON** | Frames show and plot. | `Wipeout frames on.` |
+| **OFF** | Frames are hidden. | `Wipeout frames off.` |
+| **Display but not plot** | Frames show on screen but not on paper. | `Wipeout frames shown, not plotted.` |
+
+The setting is saved with the drawing, and applies to all wipeouts in it. With the frames off, clicking where the edge was no longer selects the wipeout, so turn them back on before you edit one.
+
+## Good to know
+
+- After one or two corners, <kbd>Enter</kbd> says `A wipeout needs at least three points.` and the command stays open. Add a point, or press <kbd>Esc</kbd>.
+- A wipeout is an object of its own. It shows as a wipeout in [LIST](/reference/commands/list/) and in the Properties palette.
+- [EXPLODE](/reference/commands/explode/) turns a wipeout into the lines of its frame.
+- [TEXTMASK](/reference/commands/textmask/) puts a wipeout behind selected text.
+- Hatch fills and wipeouts also hide what is under them on paper.
+- The whole wipeout is one undo step.
+
+## Compared with AutoCAD
+
+The options and the three frame modes are the same as AutoCAD's.
+
+## Next
+
+- Put a mask behind text with [TEXTMASK](/reference/commands/textmask/).
+- Change what is drawn on top with [DRAWORDER](/reference/commands/draworder/).
+- Mark a changed area with [REVCLOUD](/reference/commands/revcloud/).

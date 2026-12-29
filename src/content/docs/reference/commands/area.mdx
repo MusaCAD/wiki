@@ -1,15 +1,109 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "AREA"
-description: "The AREA (AA) command in Musa CAD: The area and perimeter of an object or of picked points (Arc, Length, Undo), with Add and Subtract running totals. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The AREA (AA) command in Musa CAD measures the area and perimeter of an object or of points you pick, and keeps a running total with Add area and Subtract area. How to read its report."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "AREA"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+AREA tells you how large a shape is. Pick the corners of the shape one by one, or click an object that already exists. Use it to check a floor area, or to add up several shapes and take some away. It only reports; nothing in the drawing changes.
+
+## How it works
+
+Type `AA` and press <kbd>Enter</kbd>. Click the corners, or type their coordinates. Press <kbd>Enter</kbd> when you have given the last one. Musa CAD closes the shape from the last point back to the first and prints the area and the perimeter.
+
+```musacad
+Command: AA
+Specify first corner point or [Object/Add area/Subtract area] <Object>: 0,0
+Specify next point or [Arc/Length/Undo]: 60,0
+Specify next point or [Arc/Length/Undo]: 60,20
+Specify next point or [Arc/Length/Undo/Total] <Total>: 30,20
+Specify next point or [Arc/Length/Undo/Total] <Total>: 30,40
+Specify next point or [Arc/Length/Undo/Total] <Total>: 0,40
+Specify next point or [Arc/Length/Undo/Total] <Total>: ↵
+Area = 1800.0000,  Perimeter = 200.0000
+```
+
+While you pick, the shape so far is drawn on screen. With fewer than three points there is no area: the report shows `Area = 0.0000` and the length of the path.
+
+## Measuring an object
+
+Type `O` at the first prompt, or just press <kbd>Enter</kbd>, because Object is the default. Click the outline of the object. Click on its edge, not inside it.
+
+```musacad
+Command: AA
+Specify first corner point or [Object/Add area/Subtract area] <Object>: ↵
+Select objects: (click the circle)
+Area = 1256.6371,  Circumference = 125.6637
+```
+
+<Figure id="cmd-area" alt="On the left, an L-shaped outline made of six straight sides, with a blue cross at each of its six corners, labelled: L-shape, 6 points picked, area 1800, perimeter 200. On the right, a circle labelled: circle picked as an object, area 1256.6371." caption="The same command measures points you pick and objects you click." />
+
+What you get depends on the object:
+
+| Object | Report |
+|---|---|
+| A circle | `Area` and `Circumference`. |
+| A closed polyline or other closed shape | `Area` and `Perimeter`. |
+| An open shape, such as an open polyline, an arc or a line | `Area` and `Length`. The area is worked out as if a straight line joined the end to the start. A single line has an area of 0. |
+
+If the click misses every object, Musa CAD says `AREA: no object found at that point.`
+
+## Adding and subtracting areas
+
+Type `A` (Add area) or `S` (Subtract area) at the first prompt. From then on, each shape you measure is added to or taken from a running total. After every shape Musa CAD prints the total.
+
+```musacad
+Command: AA
+Specify first corner point or [Object/Add area/Subtract area] <Object>: A
+Specify first corner point or [Object/Subtract area/eXit] <Object>: O
+Select objects: (click the circle)
+Area = 1256.6371,  Circumference = 125.6637
+Total area = 1256.6371
+Specify first corner point or [Object/Subtract area/eXit] <Object>: S
+Specify first corner point or [Object/Add area/eXit] <Object>: O
+Select objects: (click the rectangle)
+Area = 1000.0000,  Perimeter = 130.0000
+Total area = 256.6371
+Specify first corner point or [Object/Add area/eXit] <Object>: X
+```
+
+In these modes you can measure either way, by clicking an object (`O`) or by picking corners. Type `X` (eXit) to finish. The total starts again from zero each time you start AREA.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Object** (`O`) | Measures an object you click. This is the default. |
+| **Add area** (`A`) | Adds each shape you measure to a running total. |
+| **Subtract area** (`S`) | Takes each shape you measure from the running total. |
+| **eXit** (`X`) | Ends the command. It is offered once you have chosen Add area or Subtract area. |
+| **Arc** (`A`, after the first point) | Continues with a curved segment. It asks `Specify endpoint of arc or [Second pt/Line/Undo]:`. Choose **Line** to go back to straight segments. |
+| **Length** (`L`) | Asks `Specify length of line:`. Type a length, and the next point is that far along the direction the cursor points. |
+| **Undo** (`U`) | Takes back the last point or arc. When there is nothing left to take back, it says `Nothing to undo.` |
+| **Total** (`T`) | Closes the shape and prints the result. <kbd>Enter</kbd> does the same. It appears once you have three points. |
+
+## Good to know
+
+- Lengths and areas use the drawing's units. By default they show four decimals. Change this with [UNITS](/reference/commands/units/).
+- AREA changes nothing, so it adds no undo step.
+- For the area times a height, use the **Volume** option of [MEASUREGEOM](/reference/commands/measuregeom/).
+- For the centroid and moments of inertia as well, use [MASSPROP](/reference/commands/massprop/).
+- <kbd>Esc</kbd> ends the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+The options and the report follow AutoCAD's AREA, including the Add and Subtract totals.
+
+## Next
+
+- Measure a distance with [DIST](/reference/commands/dist/).
+- See everything about an object, area included, with [LIST](/reference/commands/list/).
+- Find the centroid and moments of closed shapes with [MASSPROP](/reference/commands/massprop/).

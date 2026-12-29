@@ -1,15 +1,84 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ARRAYPOLAR"
-description: "The ARRAYPOLAR command in Musa CAD: Create a circular pattern of copies about a centre point. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The ARRAYPOLAR command in Musa CAD copies objects around a centre point, in a full circle or part of one, as one array object. How to set the centre, the number of items, the fill angle and whether the copies turn."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "ARRAYPOLAR"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+ARRAYPOLAR copies objects around a centre point. Use it for the bolt holes of a flange, the seats around a round table, or the spokes of a wheel. It is the Polar type of [ARRAY](/reference/commands/array/), started without the question about the type.
+
+## How it works
+
+Type `ARRAYPOLAR` and press <kbd>Enter</kbd>. Select the objects and press <kbd>Enter</kbd>. Click the centre point. Musa CAD makes 6 items, counting the original, spread evenly round a full circle, and shows them as a preview. Type an option to change the array. Press <kbd>Enter</kbd> when it looks right.
+
+This example makes 5 items over half a circle, from a small rectangle 20 units from the centre:
+
+```musacad
+Command: ARRAYPOLAR
+Select objects: (click the rectangle)
+1 found.
+Select objects: ↵
+Type = Polar  Associative = Yes
+Specify center point of array or [Base point/Axis of rotation]: 0,0
+Select grip to edit array or [ASsociative/Base point/Items/Angle between/Fill angle/ROWs/Levels/ROTate items/eXit]<eXit>: I
+Enter number of items in array or [Expression] <6>: 5
+Select grip to edit array or [ASsociative/Base point/Items/Angle between/Fill angle/ROWs/Levels/ROTate items/eXit]<eXit>: F
+Specify the angle to fill (+=ccw, -=cw) or [EXpression] <360>: 180
+Select grip to edit array or [ASsociative/Base point/Items/Angle between/Fill angle/ROWs/Levels/ROTate items/eXit]<eXit>: ↵
+Polar array created: 5 items.
+```
+
+<Figure id="cmd-arraypolar" alt="Two half circles of five blue rectangles each, around a small cross that marks the centre. On the left, titled Rotate items: Yes, the rectangles turn as they go round: the left and right ones lie flat, the top one stands upright and the two between are tilted. On the right, titled Rotate items: No, all five rectangles lie flat." caption="The same array with 5 items over 180 degrees. On the left the items turn as they go round. On the right they keep the angle of the original." />
+
+The array is one object. Change its items and angle later with [ARRAYEDIT](/reference/commands/arrayedit/), in Properties, or with its grips. [EXPLODE](/reference/commands/explode/) turns it into separate objects.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Items** (`I`) | The number of items, counting the original. One item is refused with `Polar array: need at least two items.` |
+| **Angle between** (`A`) | The angle from one item to the next, in degrees. The default is shown, for example `<60>` for 6 items round a full circle. |
+| **Fill angle** (`F`) | How far round the items go: 360 for a full circle, less for part of one. A positive angle goes counter-clockwise and a negative one clockwise. |
+| **ROWs** (`ROW`) | More rings of copies, each one further out from the centre. Asks for the number of rows, the distance between them (or **Total**), and an elevation that a 2D drawing ignores. |
+| **ROTate items** (`ROT`) | **Yes**, the default, turns each copy as it goes round, so it faces the centre the way the original does. **No** keeps every copy at the angle of the original. |
+| **ASsociative** (`AS`) | **No** makes separate copies instead of one array object. |
+| **Base point** (`B`) | Asks `Specify base point or [Key point] <centroid>:`. The array turns this point of the selection about the centre. <kbd>Enter</kbd> uses the centre of the selection. |
+| **Levels** (`L`) | Levels stack copies upward in 3D. A 2D drawing keeps one level. |
+| **eXit** (`X`) | Makes the array and ends the command. <kbd>Enter</kbd> does the same. |
+
+At the centre prompt you can type **Base point** first, to pick the base point before the centre.
+
+## Full circle and part of a circle
+
+On a full circle (a fill angle of 360 or -360) the items are spread evenly and no item is doubled at the end. On part of a circle, the first and last items sit at the two ends of the arc, as the figure shows.
+
+**Angle between** is the fill angle shared out between the items. The **Angle between** question shows the value that goes with the current fill angle and number of items.
+
+## Good to know
+
+- A fill angle of 0, or more than 360 either way, is refused with `Requires an angle between -360 and 360, not 0.`
+- A count must be a whole number of 1 or more, or Musa CAD says `Requires a positive integer.`
+- The **Axis of rotation** option at the centre prompt is for 3D. Musa CAD says `An axis of rotation is for 3D: a 2D array turns about a centre point.`
+- An array of more than 100,000 objects is refused with `Array exceeds the limit of 100,000 objects. Reduce the item count or increase the spacing.` Nothing changes.
+- With **ASsociative** set to No, the message counts copies: `Polar array created: 4 copies.` for 5 items.
+- If objects are already selected when you start, ARRAYPOLAR skips the selection question.
+- One array is one undo step. <kbd>Esc</kbd> removes the preview and makes nothing.
+- Pick the centre with an object snap, such as the centre of a circle, so the ring is exact.
+
+## Compared with AutoCAD
+
+The questions and keywords are AutoCAD's. Levels, row elevation and the axis of rotation are accepted but do nothing in a 2D drawing.
+
+## Next
+
+- See the rectangular and path types, and how selection works, on the [ARRAY](/reference/commands/array/) page.
+- Copy objects into rows and columns with [ARRAYRECT](/reference/commands/arrayrect/).
+- Space copies along a curve with [ARRAYPATH](/reference/commands/arraypath/).

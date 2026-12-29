@@ -1,15 +1,63 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMJOGGED"
-description: "The DIMJOGGED (DJO) command in Musa CAD: Create a jogged radius dimension for a large arc. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMJOGGED (DJO) command in Musa CAD adds a jogged radius dimension for a large arc or circle whose centre is far away or off the sheet. How to pick the arc, show a new centre, and place the jog."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMJOGGED"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMJOGGED gives the radius of a large arc whose centre is too far away to draw the dimension to. You show a new centre closer in, and the dimension line is drawn from there with a zigzag, the jog, to say that it is not to scale.
+
+## How it works
+
+Type `DJO` and press <kbd>Enter</kbd>. There are four clicks:
+
+1. The arc or circle.
+2. The **center location override**: a point near the arc that stands in for the real centre.
+3. The dimension line location, where the dimension line and its text go.
+4. The jog location, a point on the dimension line where the zigzag goes.
+
+```musacad
+Command: DJO
+Select arc or circle: (click the arc)
+Specify center location override: 30,30
+Specify dimension line location or [Mtext/Text/Angle]: 52,62
+Specify jog location: 47,52
+Dimension created from object.
+```
+
+<Figure id="cmd-dimjogged" alt="A large arc of radius 100 drawn from about 20 to 80 degrees. Its real centre is marked with a cross at the lower left, far from the arc. A second cross, labelled Centre override, sits nearer the arc. A blue dimension line runs from the override cross to the arc with an arrowhead at the arc, a small zigzag in the middle and the text R100.00." caption="The dimension line starts at the centre override, not at the real centre." />
+
+The text shows the radius of the arc itself, `R100.00` here, not the distance to the override.
+
+## Options
+
+These are offered at the dimension line prompt.
+
+| Option | What it does |
+|---|---|
+| **Mtext** (`M`) or **Text** (`T`) | Type your own text. Asks `Enter dimension text (<> for the measurement):`. Type `<>` where the value should go. |
+| **Angle** (`A`) | Turns the text. Asks `Specify angle of dimension text:`. |
+
+## Good to know
+
+- It works on arcs, circles and polyline arc segments.
+- The object is found after the last click. If the first click was not on an arc or circle, Musa CAD says `Could not dimension that object -- select a circle, arc or polyline arc segment.` and draws nothing.
+- [U](/reference/commands/u/) removes the dimension in one step.
+
+## Compared with AutoCAD
+
+The four prompts and their order are the same as AutoCAD's DIMJOGGED.
+
+## Next
+
+- Dimension an ordinary radius with [DIMRADIUS](/reference/commands/dimradius/).
+- Show the length along an arc with [DIMARC](/reference/commands/dimarc/).
+- Put a jog in a linear dimension line with [DIMJOGLINE](/reference/commands/dimjogline/).

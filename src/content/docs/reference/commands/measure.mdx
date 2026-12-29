@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MEASURE"
-description: "The MEASURE (ME) command in Musa CAD: Mark a curve at set intervals with points. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The MEASURE (ME) command in Musa CAD marks a line, arc, circle, polyline or spline with points or blocks at a fixed distance apart, starting from the end you click near."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "MEASURE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MEASURE puts marks along a curve at a fixed distance from each other. Use it to place fence posts every 2.5 m, or holes every 30 mm along an edge. The curve itself stays whole: MEASURE only adds points, or blocks if you ask for them.
+
+## How it works
+
+Type `ME` and press <kbd>Enter</kbd>. Click the curve near the end you want to start from, then type the distance.
+
+```musacad
+Command: ME
+Select object to measure: (click the line near its left end)
+Specify length of segment or [Block]: 30
+Measured: 3 points placed.
+```
+
+The first point is one distance from the start, never at the start itself. Points follow every distance after that, as far as the curve goes. Whatever is left over at the far end is shorter than the distance. On a closed curve, such as a circle or a closed polyline, MEASURE starts from the curve's own start point, wherever you clicked.
+
+<Figure id="cmd-measure" alt="A horizontal line 100 long with three small crosses at 30, 60 and 90 from its left end. The label says: picked near the left end, a point every 30 from the left, and 10 left over at the right." caption="A 100 long line measured every 30 from the left gets three points, with 10 left over." />
+
+The points are ordinary point objects on the current layer. Snap to them with the **Node** object snap, select them, or erase them like anything else.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A number | The distance between marks, more than 0. |
+| **Block** (`B`) | Puts a block at each mark instead of a point. See below. |
+
+## Placing blocks
+
+Type `B` at the distance prompt:
+
+```musacad
+Command: ME
+Select object to measure: (click the polyline)
+Specify length of segment or [Block]: B
+Enter name of block to insert: POST
+Align block with object? [Yes/No] <Y>: ↵
+Specify length of segment: 2500
+Measured: 8 blocks placed.
+```
+
+With **Yes**, each block is turned to follow the direction of the curve at its mark. With **No**, every block keeps the angle it was drawn at. The block must already be in the drawing. A name it does not have says, once you have typed the distance, `Block "POST" not found.` and places nothing.
+
+## Good to know
+
+- MEASURE works on lines, arcs, circles, ellipses, polylines and splines.
+- A distance longer than the curve says `Measure: the segment length is longer than the curve.` A distance of 0 or less says `Enter a positive segment length.` and asks again.
+- A click that misses every object is only found out after you type the distance: Musa CAD says `Measure: no curve under the pick.` and places nothing.
+- If the distance fits a whole number of times, the last mark lands on the far end.
+- With the default point style, a point is a single dot and hard to see. Pick a cross or a circle with [PTYPE](/reference/commands/ptype/), or set [PDMODE](/reference/system-variables/pdmode/) and [PDSIZE](/reference/system-variables/pdsize/).
+- All the marks from one MEASURE are one undo step.
+
+## Compared with AutoCAD
+
+The prompts and the Block option are the same as AutoCAD's, and so is starting from the end nearer the click. AutoCAD also lets you show the distance with two clicks; in Musa CAD, type it.
+
+## Next
+
+- Split a curve into equal parts instead with [DIVIDE](/reference/commands/divide/).
+- Copy objects along a curve at a set spacing with [ARRAYPATH](/reference/commands/arraypath/).

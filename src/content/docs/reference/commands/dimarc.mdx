@@ -1,15 +1,56 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMARC"
-description: "The DIMARC (DAR) command in Musa CAD: Create an arc length dimension. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMARC (DAR) command in Musa CAD adds an arc length dimension that gives the length measured along an arc, with an optional leader. How to dimension a whole arc or part of one."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMARC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMARC measures along a curve. It gives the length of an arc, not the straight distance between its ends. Use it for a curved edge, such as a bent strip, where the number you need is the length of material.
+
+## How it works
+
+Type `DAR` and press <kbd>Enter</kbd>. Click the arc, or an arc segment of a polyline. Then click where the dimension should go. The dimension line is drawn as an arc concentric with the one you picked, at the distance of your click.
+
+```musacad
+Command: DAR
+Select arc or polyline arc segment: (click the arc)
+Specify arc length dimension location, or [Mtext/Text/Angle/Partial/Leader]: (click outside the arc)
+Dimension created from object.
+```
+
+<Figure id="cmd-dimarc" alt="Two quarter-circle arcs of radius 30. On the left, a blue dimension arc outside the arc reads 47.12, the length of the whole arc, with a short extension line at each end. On the right, a blue dimension covers only part of the arc and reads 31.42, with a straight leader from its text in to the arc." caption="The whole arc (left), and a part of it with a leader (right)." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Mtext** (`M`) or **Text** (`T`) | Type your own text. Asks `Enter dimension text (<> for the measurement):`. Type `<>` where the measured length should go. |
+| **Angle** (`A`) | Turns the text. Asks `Specify angle of dimension text:`. Type degrees, or `0` for the normal way. |
+| **Partial** (`P`) | Dimensions only a part of the arc. Click two points on it: `Specify first point for arc length dimension:` and `Specify second point for arc length dimension:`. Then place the dimension as before. |
+| **Leader** (`L`) | Draws a straight leader from the text in to the arc. The option then reads **No leader**: choose it to take the leader off again. |
+
+You can use the options in any order before you place the dimension. The prompt comes back each time.
+
+## Good to know
+
+- The value follows the current dimension style, so a quarter of a circle of radius 30 reads `47.12`.
+- If the click was not on an arc, Musa CAD says `Could not dimension that object -- select an arc or polyline arc segment.` and draws nothing. A circle is not accepted: use [DIMRADIUS](/reference/commands/dimradius/) or [DIMDIAMETER](/reference/commands/dimdiameter/).
+- [U](/reference/commands/u/) removes the dimension in one step.
+
+## Compared with AutoCAD
+
+The prompt and its options are the same as AutoCAD's DIMARC.
+
+## Next
+
+- Measure the angle of an arc with [DIMANGULAR](/reference/commands/dimangular/).
+- Dimension a large arc whose centre is off the sheet with [DIMJOGGED](/reference/commands/dimjogged/).
+- Change the look of the dimension with [DIMSTYLE](/reference/commands/dimstyle/).

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMTEDIT"
-description: "The DIMTEDIT (DIMTED) command in Musa CAD: Move or rotate a dimension's text, or slide it Left, Right or to the Center. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIMTEDIT (DIMTED) command in Musa CAD moves or turns the text of one dimension, or slides it to the left, right or centre of its dimension line. How to pick the dimension and where to put the text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIMTEDIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMTEDIT moves the text of a dimension that you have already drawn. Use it when the text covers something, or when you want it at one end of the dimension line.
+
+## How it works
+
+Type `DIMTED` and press <kbd>Enter</kbd>. Click the dimension. Then click the new place for the text, or choose one of the options.
+
+```musacad
+Command: DIMTED
+Select dimension: (click the dimension)
+Specify new location for dimension text or [Left/Right/Center/Home/Angle]: R
+1 dimension edited.
+```
+
+<Figure id="cmd-dimtedit" alt="Four flat plates in a row, each with a horizontal dimension of 60.00 below it, all in blue. In the first the text sits at the left end of the dimension line. In the second it sits at the right end. In the third the dimension line and its text were moved down and to the right to a point that was picked. In the fourth the text is turned 45 degrees." caption="Left, Right, a point you pick, and Angle 45 degrees." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A point | Puts the text there, as dragging the text grip would. In the picture, the dimension line moved to the height of the point too. |
+| **Left** (`L`) | Slides the text along the dimension line to the first extension line. Linear and aligned dimensions only. |
+| **Right** (`R`) | Slides it to the second extension line. Linear and aligned dimensions only. |
+| **Center** (`C`) | Slides it to the middle. Linear and aligned dimensions only. |
+| **Home** (`H`) | Puts the text back where the style lays it out, and at its own angle. |
+| **Angle** (`A`) | Turns the text. Asks `Specify angle for dimension text:`. Type degrees. |
+
+## Good to know
+
+- Press <kbd>Enter</kbd> at `Select dimension:` to end the command.
+- Pick near the dimension. A click on nothing says `No dimension found.`
+- **Left**, **Right** and **Center** do nothing to other kinds of dimension, such as a radius. The message says so: `0 dimensions edited; 1 left as they were (Left, Right and Center work on linear and aligned dimensions).`
+- The text does not follow the cursor while you choose its place. Click the point, or use an option.
+- One undo step: [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The prompt and options match AutoCAD's DIMTEDIT. The text does not move with the cursor while you choose.
+
+## Next
+
+- Change the text itself, or slant extension lines, with [DIMEDIT](/reference/commands/dimedit/).
+- Even out rows of dimensions with [DIMSPACE](/reference/commands/dimspace/).
+- Draw dimensions with [DIMLINEAR](/reference/commands/dimlinear/).

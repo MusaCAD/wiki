@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "RAY"
-description: "The RAY command in Musa CAD: Draw a semi-infinite construction line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The RAY command in Musa CAD draws a construction line that starts at a point and runs on without end in one direction. Use it for sight lines and projection lines."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "RAY"
-tableOfContents: false
 ---
+
+RAY draws a construction line with one end. It starts at a point you choose and goes on forever in the direction you give. Use it as a guide that must start at a known place, such as a sight line from a corner. A ray is a normal object: you can select, move or erase it.
+
+## How it works
+
+Type `RAY` and press <kbd>Enter</kbd>. Click the start point, then click a point the ray passes through.
+
+```musacad
+Command: RAY
+Specify start point: 1,1
+Specify through point: 5,5
+Specify through point: 8,2
+Specify through point: ↵
+```
+
+Every through point makes another ray from the same start point, so this example draws two rays that fan out from `1,1`. Press <kbd>Enter</kbd> to finish.
+
+## Good to know
+
+- A through point that is the same as the start point says `The through point must differ from the first point.` and asks again.
+- Each ray is one undo step. [U](/reference/commands/u/) takes back the last.
+- RAY has no options. For a line with no ends at both sides, or for horizontal, vertical, angled and offset guides, use [XLINE](/reference/commands/xline/).
+
+## Compared with AutoCAD
+
+RAY asks the same two questions as AutoCAD's.
+
+## Next
+
+- Draw a line with no ends in both directions with [XLINE](/reference/commands/xline/).
+- Draw real lines along your guide with [LINE](/reference/commands/line/).

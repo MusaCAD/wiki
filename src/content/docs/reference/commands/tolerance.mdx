@@ -1,15 +1,61 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TOLERANCE"
-description: "The TOLERANCE (TOL) command in Musa CAD: Create a feature control frame with geometric tolerance symbols. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The TOLERANCE (TOL) command in Musa CAD adds a feature control frame, the box of geometric tolerance symbols used in engineering drawings, from a Geometric Tolerance window. How to fill in the cells and place the frame."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "TOLERANCE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TOLERANCE draws a feature control frame, the small box on a drawing that says how exactly a feature must be made: for example that a surface must be flat to 0.02 or a hole must sit within 0.05 of its position. Its cells hold a symbol, a tolerance value and up to three datum letters.
+
+## How it works
+
+Type `TOL` and press <kbd>Enter</kbd>. The **Geometric Tolerance** window opens. Fill in the cells, press OK, then click where the frame should go at `Enter tolerance location:`.
+
+<Figure id="cmd-tolerance" alt="Three small boxes divided into cells. The first holds a position symbol, a diameter sign with 0.05, and the datum letters A and B. The second holds a perpendicularity symbol, 0.05 and the datum letter A. The third holds a flatness symbol and 0.02." caption="Three frames: position, perpendicularity and flatness." />
+
+The frame has at most five cells, left to right:
+
+| Cell | What it holds |
+|---|---|
+| 1 | The characteristic: the symbol that says which kind of tolerance. |
+| 2 | The tolerance value, for example `%%c0.05` for a diameter zone of 0.05. |
+| 3 to 5 | Up to three datum references, such as `A`, `B`, `C`. |
+
+The window has a row of cells with these headings: **Sym**, **Tolerance 1**, **Tolerance 2**, **Datum 1**, **Datum 2**, **Datum 3**. Under the cells are **Height**, **Projected Tolerance Zone** and **Datum Identifier**. A second row makes a composite frame.
+
+## Symbols
+
+The cells are ordinary text, so you can type the codes yourself. These codes give the symbols in the picture:
+
+| Type | To get |
+|---|---|
+| `\U+2316` | Position |
+| `\U+27C2` | Perpendicularity |
+| `\U+23E5` | Flatness |
+| `%%c` | The diameter sign, as in `%%c0.05` |
+
+## Good to know
+
+- The size of the frame follows the text height of the current dimension style. The borders and dividers are drawn for you.
+- A frame is one object.
+- A frame with no characteristic is refused: `A feature control frame needs at least a characteristic symbol.` More than five cells says `A feature control frame carries at most five cells.`
+- Without a window, for example in a script, the cells are asked on the command line: `Characteristic (e.g. \U+2316 position, \U+27C2 perpendicularity):`, then `Tolerance (e.g. %%c0.05 \U+24C2), or Enter to finish:`, then `Datum reference (e.g. A), or Enter to finish:`. After the location it says `Feature control frame placed.`
+- One undo step: [U](/reference/commands/u/).
+
+## Compared with AutoCAD
+
+The window with its cells and the placement prompt are like AutoCAD's. The symbols come from Musa CAD's own text font.
+
+## Next
+
+- Add a datum symbol with [DATUM](/reference/commands/datum/).
+- Add a leader to point at the feature with [LEADER](/reference/commands/leader/).
+- Set the text height with [DIMSTYLE](/reference/commands/dimstyle/).

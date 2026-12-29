@@ -1,15 +1,65 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SKETCH"
-description: "The SKETCH command in Musa CAD: Draw freehand: press and drag; each stroke becomes lines, a polyline or a spline. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The SKETCH command in Musa CAD draws freehand: press and drag with the mouse and each stroke becomes a series of lines, a polyline or a spline. Settings set the type of object and the spacing of its points."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "SKETCH"
-tableOfContents: false
 ---
+
+SKETCH lets you draw freehand, like a pencil. You press the mouse button, drag, and let go. Musa CAD turns each stroke into real objects: a run of short lines, a polyline or a spline. Use it for a rough outline, a signature or an irregular shape such as a river bank on a site plan.
+
+## How it works
+
+Type `SKETCH` and press <kbd>Enter</kbd>. Musa CAD prints the current settings. Press and drag on the drawing to draw a stroke. Press <kbd>Enter</kbd> when you are done.
+
+```musacad
+Command: SKETCH
+Type = Line  Increment = 1.0000  Tolerance = 0.5000
+Specify sketch or [Type/increment/toLerance]: (drag across the drawing)
+Specify sketch or [Type/increment/toLerance]: ↵
+1 sketch stroke recorded.
+```
+
+Each stroke is made of points at least one **increment** apart, so a small increment follows your hand closely and a large one gives a rougher shape. A stroke ends at the point where you let go. The strokes you draw in one SKETCH belong to one undo step.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Type** (`T`) | What a stroke becomes: `Line` (a run of separate lines), `Polyline` (one polyline) or `Spline` (one smooth spline). |
+| **increment** (`I`) | The spacing between the points of a stroke, in drawing units. Must be more than 0. |
+| **toLerance** (`L`) | The spline fit tolerance, more than 0. |
+
+Each option asks one question:
+
+```musacad
+Specify sketch or [Type/increment/toLerance]: T
+Enter sketch type [Line/Polyline/Spline] <Line>: P
+Specify sketch or [Type/increment/toLerance]: I
+Specify sketch increment <1.0000>: 2.5
+```
+
+The settings are kept until you close Musa CAD. The first time, the type is Line, the increment is 1 and the tolerance is 0.5.
+
+## Good to know
+
+- Choose the **Polyline** type if you want a stroke you can edit as one object with [PEDIT](/reference/commands/pedit/). A **Line** stroke is made of many separate lines.
+- Typing anything else at the prompt says `Press and drag to sketch, or enter Type, increment or toLerance.`
+- A value of 0 or less, or text, for the increment or tolerance says `Requires a positive value.` and asks again.
+- When you press <kbd>Enter</kbd>, Musa CAD says how many strokes you drew: `1 sketch stroke recorded.` or, for any other number, `N sketch strokes recorded.`
+- <kbd>Esc</kbd> ends the command.
+
+## Compared with AutoCAD
+
+AutoCAD's SKETCH has more options, such as Connect and Erase. Musa CAD has only the three above, and you draw by pressing and dragging.
+
+## Next
+
+- Edit a sketched polyline with [PEDIT](/reference/commands/pedit/).
+- Draw smooth curves from points with [SPLINE](/reference/commands/spline/).
+- Draw a polyline with [PLINE](/reference/commands/pline/).

@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "POINT"
-description: "The POINT (PO) command in Musa CAD: Place point objects; Esc ends. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The POINT (PO) command in Musa CAD places a point object at a location you click or type. Points mark positions, such as survey spots, drill centres or reference marks, and can be snapped to."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "POINT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+POINT places a point object: a mark at one exact position. Use points to mark survey spots, drill centres or anything you want to find again, because you can snap to them with the **Node** object snap.
+
+## How it works
+
+Type `PO` and press <kbd>Enter</kbd>. Click where the point goes, or type its coordinates.
+
+```musacad
+Command: PO
+Current point modes:  PDMODE=0  PDSIZE=0.0000
+Specify a point: 10,0
+```
+
+POINT places one point and ends. To place several in a row, type `MULTIPLE`, press <kbd>Enter</kbd>, then type `POINT`. Each click then places another point, and <kbd>Esc</kbd> ends it. The ribbon's **Multiple Points** does the same in one click. See [MULTIPLE](/reference/commands/multiple/).
+
+<Figure id="cmd-point" alt="A horizontal line with four small blue marks spaced along it, each a cross inside a circle. The label says: four points on a line, shown as a cross in a circle, PDMODE 35, PDSIZE 4." caption="Four points on a line, drawn as a cross in a circle (PDMODE 35, PDSIZE 4)." />
+
+## Good to know
+
+- With the first settings, a point is a single dot, which is easy to miss. The first line POINT prints, `Current point modes:`, shows the two values that decide how points look. Change them with [PTYPE](/reference/commands/ptype/), or with [PDMODE](/reference/system-variables/pdmode/) and [PDSIZE](/reference/system-variables/pdsize/).
+- The look is the same for every point in the drawing, and it is saved with the drawing. Change it and all your points change with it.
+- A mode that draws nothing hides the points, but they are still in the drawing.
+- [DIVIDE](/reference/commands/divide/) and [MEASURE](/reference/commands/measure/) place points along a curve.
+- <kbd>Esc</kbd> cancels the command.
+
+## Compared with AutoCAD
+
+POINT works as in AutoCAD: one point at a time, and the look is set with PDMODE and PDSIZE.
+
+## Next
+
+- Choose how points look with [PTYPE](/reference/commands/ptype/).
+- Mark a curve into equal parts with [DIVIDE](/reference/commands/divide/).
+- Place many points in a row with [MULTIPLE](/reference/commands/multiple/).

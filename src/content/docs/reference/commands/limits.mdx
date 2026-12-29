@@ -1,15 +1,70 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "LIMITS"
-description: "The LIMITS command in Musa CAD: The drawing's limits, and whether points outside them are refused. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The LIMITS command in Musa CAD sets the drawing limits, the rectangle you plan to draw in, and turns limits checking on or off so that points outside the rectangle are refused."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "LIMITS"
-tableOfContents: false
 ---
+
+LIMITS sets a rectangle that marks the working area of the drawing, for example the sheet you will print on. With limits checking on, Musa CAD refuses any point outside it. That stops a stray click or a mistyped coordinate from putting an object far from the rest of the drawing.
+
+## How it works
+
+Type `LIMITS` and press <kbd>Enter</kbd>. Give the lower left corner and the upper right corner. The numbers in angle brackets are the current limits. For a new drawing they are `0.0000,0.0000` and `420.0000,297.0000`, an A3 sheet in millimetres.
+
+```musacad
+Command: LIMITS
+Reset Model space limits (limits checking off):
+Specify lower left corner or [ON/OFF] <0.0000,0.0000>: 0,0
+Specify upper right corner <420.0000,297.0000>: 594,420
+Limits set.
+```
+
+Press <kbd>Enter</kbd> at a prompt to keep the value shown. The first line tells you whether limits checking is on or off. The limits are for model space.
+
+## Turning checking on
+
+Type `ON` at the first prompt. From then on, a point outside the limits is refused.
+
+```musacad
+Command: LIMITS
+Reset Model space limits (limits checking off):
+Specify lower left corner or [ON/OFF] <0.0000,0.0000>: ON
+Limits checking on.
+Command: LINE
+Specify first point: 10,10
+Specify next point or [Undo]: 700,500
+**Outside limits
+Specify next point or [Undo]:
+```
+
+The point is not used and the prompt asks again. Type `OFF` to turn checking off. Turning checking on or off keeps the limits you set.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **ON** | Refuses points outside the limits. |
+| **OFF** | Accepts any point. This is the default for a new drawing. |
+| Lower left, then upper right | Sets the limits. The upper right corner must be above and to the right of the lower left one, or Musa CAD says `The upper right corner must be above and to the right of the lower left.` and asks again. |
+
+## Good to know
+
+- The limits are saved in the drawing file, in `.musa` and in DXF.
+- The check applies to points you type or pick for commands. It does not move or remove objects that are already outside.
+- <kbd>Esc</kbd> ends the command and says `*Cancel*`.
+
+## Compared with AutoCAD
+
+LIMITS has the same two prompts and the ON and OFF options.
+
+## Next
+
+- Set the units the numbers are shown in with [UNITS](/reference/commands/units/).
+- Draw inside the limits with [LINE](/reference/commands/line/).
+- Read a coordinate with [ID](/reference/commands/id/).

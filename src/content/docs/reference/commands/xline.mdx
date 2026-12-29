@@ -1,15 +1,102 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "XLINE"
-description: "The XLINE (XL) command in Musa CAD: Draw an infinite construction line. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The XLINE (XL) command in Musa CAD draws an infinite construction line through a point, horizontal, vertical, at an angle, halving an angle, or parallel to an object. Use it as a guide line while you draw."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "XLINE"
-tableOfContents: false
 ---
+
+XLINE draws a construction line: a straight line with no ends, running in both directions without limit. Use it as a guide. For example, run one through a point at 30 degrees, and then draw your real lines along it. A construction line is not part of the finished drawing, but it is a normal object: you can select it, move it or erase it.
+
+## How it works
+
+Type `XL` and press <kbd>Enter</kbd>. Click a point the line must pass through, then click a second point to set its direction.
+
+```musacad
+Command: XL
+Specify a point or [Hor/Ver/Ang/Bisect/Offset]: 0,0
+Specify through point: 10,5
+Specify through point: 5,-5
+Specify through point: ↵
+```
+
+The second line in this example also passes through the first point, `0,0`. XLINE keeps the first point and makes one more line for each through point you give, so you can fan out several lines from one point. Press <kbd>Enter</kbd> to finish.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Hor** (`H`) | Horizontal lines. Click a through point for each one. |
+| **Ver** (`V`) | Vertical lines. Click a through point for each one. |
+| **Ang** (`A`) | Lines at an angle you type. See below. |
+| **Bisect** (`B`) | A line that halves an angle. See below. |
+| **Offset** (`O`) | A line parallel to a line you pick. See below. |
+
+Horizontal and vertical follow the current UCS. If you have turned the UCS, **Hor** and **Ver** follow its axes.
+
+## Angle
+
+Type `A`, then the angle in degrees:
+
+```musacad
+Command: XL
+Specify a point or [Hor/Ver/Ang/Bisect/Offset]: A
+Enter angle of xline (0) or [Reference]: 30
+Specify through point: 5,5
+Specify through point: ↵
+```
+
+Each through point makes a new line at 30 degrees. For a line at an angle to an existing line, type `R` for **Reference**. Musa CAD asks `Select a line object:`, then `Enter angle of xline <0>:`, and the angle is measured from the line you picked, counter-clockwise. Each through point after that makes a line at that angle to the picked line.
+
+## Bisect
+
+Type `B` to halve an angle. Give the corner of the angle, then a point on each of its two sides:
+
+```musacad
+Command: XL
+Specify a point or [Hor/Ver/Ang/Bisect/Offset]: B
+Specify angle vertex point: 0,0
+Specify angle start point: 10,0
+Specify angle end point: 0,10
+Specify angle end point: ↵
+```
+
+The line goes through the corner. More end points give more bisectors from the same corner and start point. If the two sides point in opposite directions, Musa CAD says `The two directions are opposite: no bisector.`
+
+## Offset
+
+Type `O` to draw a line parallel to a line you pick:
+
+```musacad
+Command: XL
+Specify a point or [Hor/Ver/Ang/Bisect/Offset]: O
+Specify offset distance or [Through] <Through>: 3
+Select a line object: (click the line)
+Specify side to offset: (click on the side you want)
+Select a line object: ↵
+```
+
+With **Through**, you give a point instead of a distance, and the new line passes through it: the prompt is `Specify through point:`. You can pick a line or a polyline segment. Anything else says `Select a line object.` The command keeps asking for lines until you press <kbd>Enter</kbd>. The distance you typed is the default next time.
+
+## Good to know
+
+- Two points that are the same say `The through point must differ from the first point.` and ask again.
+- A text that is not a number at the angle prompt says `Enter an angle in degrees.`
+- A distance of 0 or less says `Value must be positive and nonzero.`
+- Each construction line is one undo step. [U](/reference/commands/u/) takes back the last.
+- [RAY](/reference/commands/ray/) draws a line that starts at a point and goes on without end in one direction only.
+
+## Compared with AutoCAD
+
+The options are the same as AutoCAD's, including Reference under Ang.
+
+## Next
+
+- Draw a line with one end using [RAY](/reference/commands/ray/).
+- Copy a line, circle or polyline parallel to itself with [OFFSET](/reference/commands/offset/).
+- Draw real lines along your guide with [LINE](/reference/commands/line/).

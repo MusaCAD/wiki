@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BREAKATPOINT"
-description: "The BREAKATPOINT command in Musa CAD: Split a curve at one point, leaving no gap. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BREAKATPOINT command in Musa CAD splits a line, arc or polyline into two objects at one point, with no gap. Use it to give each piece its own colour or layer, to move or delete one part, or to start a new segment at an exact spot."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BREAKATPOINT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BREAKATPOINT cuts one object into two at a point you pick. The shape does not change, and there is no gap, but you now have two objects that you can move, delete or change one by one. Use it to take away only the part of a line that you do not need, or to put the second half of a wall on another layer.
+
+## How it works
+
+Type `BREAKATPOINT` and press <kbd>Enter</kbd>. Click the object. Then click the point where it should be split. Pick the point with an object snap if it must be exact.
+
+```musacad
+Command: BREAKATPOINT
+Select object: (click the line)
+Specify break point: 25,0
+Split into 2 objects.
+```
+
+<Figure id="cmd-breakatpoint" alt="Two horizontal lines one above the other, 60 units long. The upper one is labelled Before: one line. The lower one is labelled After: two lines (the right one moved down). It is cut at a cross: the left part stays on the line, and the right part is lower, to show that it is a separate object." caption="A line cut at the cross is two objects. The right-hand one was moved down here only to show that it is separate." />
+
+A line 0,0 to 40,0 cut at 25,0 becomes one line from 0,0 to 25,0 and another from 25,0 to 40,0. A polyline is cut into two polylines. An arc is cut into two arcs.
+
+## Good to know
+
+- The break point does not have to be exactly on the object. Musa CAD uses the nearest point on it: a click at 25,5 on that line cuts it at 25,0.
+- Musa CAD works out which object you meant when you give the break point. If your first click was not on an object, it says `Break: no curve under the pick.` after the second point.
+- A circle has no ends to leave, so it is refused: `Break: a circle needs two different break points.` Use [BREAK](/reference/commands/break/) to cut a piece out of a circle.
+- A break point at an end of the object cuts nothing. Musa CAD says `Split into 1 objects.` and the object is unchanged.
+- The two parts keep the layer, colour and other properties of the original.
+- One BREAKATPOINT is one undo step. [U](/reference/commands/u/) joins the parts again.
+- To cut a piece out, leaving a gap, use [BREAK](/reference/commands/break/). To join pieces again, use [JOIN](/reference/commands/join/).
+
+## Compared with AutoCAD
+
+The prompts are AutoCAD's: you pick the object, then the break point.
+
+## Next
+
+- Cut a gap in an object with [BREAK](/reference/commands/break/).
+- Join pieces that meet end to end with [JOIN](/reference/commands/join/).
+- Mark equal parts along a curve with [DIVIDE](/reference/commands/divide/).

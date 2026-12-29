@@ -1,15 +1,74 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIVIDE"
-description: "The DIVIDE (DIV) command in Musa CAD: Mark a curve into a number of equal segments with points. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The DIVIDE (DIV) command in Musa CAD marks a line, arc, circle, polyline or spline into equal parts with points or blocks. How to pick the curve, set the number of segments, and place blocks aligned to the curve."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "DIVIDE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIVIDE puts marks along a curve so that it is split into equal parts. Use it to space holes evenly along an edge, or to find the points that split an arc into thirds. The curve itself stays whole: DIVIDE only adds points, or blocks if you ask for them.
+
+## How it works
+
+Type `DIV` and press <kbd>Enter</kbd>. Click the curve, then type how many parts you want.
+
+```musacad
+Command: DIV
+Select object to divide: (click the line)
+Enter the number of segments or [Block]: 5
+Divided: 4 points placed.
+```
+
+An open curve, such as a line or an arc, gets one point fewer than the number of segments, because its two ends already bound the first and the last part. A closed curve, such as a circle or a closed polyline, has no ends, so it gets as many points as segments.
+
+<Figure id="cmd-divide" alt="On the left, a horizontal line with four small crosses spaced evenly along it, labelled: open line, 5 segments, 4 points. On the right, a circle with six crosses evenly around it, labelled: closed circle, 6 segments, 6 points." caption="Five segments on a line give four points. Six on a circle give six." />
+
+The points are ordinary point objects on the current layer. Snap to them with the **Node** object snap, select them, or erase them like anything else.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| A number | The number of equal segments, 2 or more. |
+| **Block** (`B`) | Puts a block at each mark instead of a point. See below. |
+
+## Placing blocks
+
+Type `B` at the number prompt:
+
+```musacad
+Command: DIV
+Select object to divide: (click the arc)
+Enter the number of segments or [Block]: B
+Enter name of block to insert: HOLE
+Align block with object? [Yes/No] <Y>: ↵
+Enter the number of segments: 6
+Divided: 5 blocks placed.
+```
+
+With **Yes**, each block is turned to follow the direction of the curve at its mark. With **No**, every block keeps the angle it was drawn at. The block must already be in the drawing. A name it does not have says, once you have typed the number, `Block "HOLE" not found.` and places nothing.
+
+## Good to know
+
+- DIVIDE works on lines, arcs, circles, ellipses, polylines and splines. An object with no length says `That entity has no length to divide.`
+- A click that misses every object is only found out after you type the number: Musa CAD says `Divide: no curve under the pick.` and places nothing.
+- A number below 2 says `Enter a number of segments of 2 or more.` and asks again.
+- With the default point style, a point is a single dot and hard to see. Pick a cross or a circle with [PTYPE](/reference/commands/ptype/), or set [PDMODE](/reference/system-variables/pdmode/) and [PDSIZE](/reference/system-variables/pdsize/).
+- All the marks from one DIVIDE are one undo step. [U](/reference/commands/u/) takes them all back.
+
+## Compared with AutoCAD
+
+The prompts, the Block option and the rule of one point fewer on an open curve are the same as AutoCAD's.
+
+## Next
+
+- Mark a curve at a fixed distance instead of into equal parts with [MEASURE](/reference/commands/measure/).
+- Copy objects evenly along a curve with [ARRAYPATH](/reference/commands/arraypath/).
+- Cut a curve at a point with [BREAKATPOINT](/reference/commands/breakatpoint/).

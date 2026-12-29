@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "RENAME"
-description: "The RENAME (REN) command in Musa CAD: Change the name of a block, dimension style, layer, text style, table style or view. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The RENAME (REN) command in Musa CAD changes the name of a block, layer, text style, dimension style, table style or view. How to rename, and which names cannot be changed."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "RENAME"
-tableOfContents: false
 ---
+
+RENAME gives a named thing in your drawing a new name. Use it to fix a typing mistake in a layer name, or to tidy a block library. A renamed layer keeps its colour, linetype and objects.
+
+## How it works
+
+Type `REN` and press <kbd>Enter</kbd>. Say what kind of item it is, then give the old name and the new name.
+
+```musacad
+Command: REN
+Enter object type to rename [Block/Dimstyle/LAyer/LType/Material/multileadeRstyle/Plotstyle/textStyle/Tablestyle/Ucs/VPort/View]: LA
+Enter old layer name: OLD
+Enter new layer name: WALLS
+Layer "OLD" renamed to "WALLS".
+```
+
+The same works for a block:
+
+```musacad
+Command: REN
+Enter object type to rename [Block/Dimstyle/LAyer/LType/Material/multileadeRstyle/Plotstyle/textStyle/Tablestyle/Ucs/VPort/View]: B
+Enter old block name: BOLT
+Enter new block name: SCREW
+Block "BOLT" renamed to "SCREW".
+```
+
+Press <kbd>Enter</kbd> at any of the three prompts to stop without renaming. RENAME works on the command line. It opens no window, and `-RENAME` does the same.
+
+## Options
+
+| Type | Letters | What is renamed |
+|---|---|---|
+| **Block** | `B` | A block definition. |
+| **Dimstyle** | `D` | A dimension style. |
+| **LAyer** | `LA` | A layer. |
+| **textStyle** | `S` | A text style. |
+| **Tablestyle** | `T` | A table style. |
+| **View** | `V` | A saved view. |
+
+`LType`, `Material`, `multileadeRstyle`, `Plotstyle`, `Ucs` and `VPort` are in the list, but in 0.12.0 they have nothing to rename. Musa CAD says `Those have no names to change here: the drawing has none of its own.` Any other word says `Invalid option keyword.`
+
+## Good to know
+
+- When the old name does not exist, the new name is already used, or the name would not change, Musa CAD says, for example, `Layer "OLD" was not renamed: there is none by that name, "WALLS" is taken, or it keeps its name.`
+- Layer `0` and the `Standard` text and dimension styles cannot be renamed. They get the same not renamed message.
+- Type the old name exactly as it is written.
+- [U](/reference/commands/u/) does not take a layer rename back in 0.12.0. Rename it again to undo it.
+
+## Compared with AutoCAD
+
+In Musa CAD the command has no window, and linetypes, materials, multileader styles, plot styles, UCSs and viewports cannot be renamed.
+
+## Next
+
+- Use the command-line form [-RENAME](/reference/commands/dash-rename/).
+- Manage layers with [LAYER](/reference/commands/layer/).
+- Remove unused items with [PURGE](/reference/commands/purge/).

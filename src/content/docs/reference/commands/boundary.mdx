@@ -1,15 +1,68 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "BOUNDARY"
-description: "The BOUNDARY (BO, -BOUNDARY) command in Musa CAD: Closed polylines round the area enclosing a point, and its islands. How to start it, where it is on the ribbon, and what it asks first."
-tier: generated
+description: "The BOUNDARY (BO) command in Musa CAD creates a closed polyline or a region round the area that contains a point you click, and round any islands inside it. Use it to trace an outline made of separate lines and arcs."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: command
 command: "BOUNDARY"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+BOUNDARY traces the outline of an area for you. Click inside an area that is closed all the way round, and Musa CAD draws a new closed polyline along its edge, with one more polyline round each island inside it. Use it when you need a single outline of a room or a part that is built from separate lines and arcs, for example to measure its area, or to offset or hatch it.
+
+## How it works
+
+Type `BO` and press <kbd>Enter</kbd>. Click inside the area. Click inside more areas if you like, then press <kbd>Enter</kbd> to finish.
+
+```musacad
+Command: BO
+Pick internal point or [Object type]: (click inside the rectangle, outside the circle)
+BOUNDARY created 2 polylines.
+Pick internal point or [Object type]: ↵
+```
+
+There is no window: the command line is all there is. The new polylines lie on top of the objects they follow, which stay as they are. The areas found are the same ones [HATCH](/reference/commands/hatch/) would fill when you click there.
+
+<Figure id="cmd-boundary" alt="On the left, a rectangle made of four lines with a circle in the middle, in black. On the right, the same shapes in blue after BOUNDARY: a polyline round the rectangle's inside and one round the circle. The original lines have been switched off so that only the new polylines show." caption="One click inside the rectangle makes two polylines: one round the area, one round the circle island." />
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Object type** (`O`) | Chooses what BOUNDARY makes: `Polyline` or `Region`. |
+
+Type `O` to change the type:
+
+```musacad
+Command: BO
+Pick internal point or [Object type]: O
+Enter type of boundary object [Region/Polyline] <Polyline>: R
+Pick internal point or [Object type]: (click inside the shape)
+BOUNDARY created 1 region.
+```
+
+With **Region**, one region is made instead of polylines. The islands become holes in it. Its area comes out without the islands. See [REGION](/reference/commands/region/).
+
+## Good to know
+
+- Click where there is no closed area, or where the shape has a gap, and Musa CAD says `No closed boundary found round that point.` and asks again.
+- The polylines are made on the current layer, whichever layers the edges are on.
+- A circle or an arc becomes short straight segments in the polyline. A polyline made this way follows the curve closely, but it is not an exact arc.
+- Each click is its own undo step. [U](/reference/commands/u/) takes back the last one.
+- The type you choose is remembered until you leave the command.
+- `-BOUNDARY` is another name for BOUNDARY.
+
+## Compared with AutoCAD
+
+AutoCAD opens a window with Pick Points, an island detection setting and a boundary set. Musa CAD has no window and always finds the islands. Curved edges come out as short straight segments.
+
+## Next
+
+- Fill an area with [HATCH](/reference/commands/hatch/).
+- Make regions with [REGION](/reference/commands/region/).
+- Measure an area with [AREA](/reference/commands/area/).

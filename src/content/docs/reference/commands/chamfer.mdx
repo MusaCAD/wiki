@@ -72,7 +72,7 @@ The distances, the length and angle, the method and the Trim mode are kept for t
 - Parallel lines are refused with `Chamfer: the two lines are parallel.`
 - With both distances 0 and Trim on, the lines are trimmed or extended to meet in a sharp corner, the same as a <kbd>Shift</kbd> pick. With **No trim**, there is nothing to add: `Chamfer: nothing to add with zero distances in No trim mode.`
 - On a polyline corner, distances longer than the segments are refused with `Chamfer: distances too large for that corner.` With **Polyline**, corners that are too short are skipped and counted at the end of the message.
-- The trimmed lines keep their layer, colour and linetype. The bevel takes the lines' properties when both are on the same layer; otherwise it goes on the current layer.
+- The trimmed lines keep their layer, colour and linetype. The bevel goes on the lines' layer when both are on the same layer, otherwise on the current layer. Its colour is ByLayer, even when the lines have a colour of their own.
 - At the Trim mode prompt, <kbd>Enter</kbd> keeps the mode shown in the brackets. Type `T` or `N` to choose one.
 
 ## Compared with AutoCAD
