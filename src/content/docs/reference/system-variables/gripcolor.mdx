@@ -1,15 +1,43 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRIPCOLOR"
-description: "The GRIPCOLOR system variable in Musa CAD: The colour of the grips, an AutoCAD colour number (1 to 255). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The GRIPCOLOR system variable in Musa CAD sets the colour of the grips on selected objects, as an AutoCAD colour number from 1 to 255. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "GRIPCOLOR"
-tableOfContents: false
 ---
+
+GRIPCOLOR sets the colour of grips that are not picked and not under the cursor. You give it a colour number, the same 1 to 255 numbers as the AutoCAD colour index.
+
+## Values
+
+| Value | Colour |
+|---|---|
+| `1` to `255` | That colour number. |
+
+The prompt starts at `150`. Until you give a value, the grips are drawn in the theme's own grip colour, a blue, and the prompt shows `150` as the number to start from. Once you type a number, grips use that colour.
+
+## Changing it
+
+```musacad
+Command: GRIPCOLOR
+Enter new value for GRIPCOLOR <150>: 3
+```
+
+Select an object. The grips are green, colour number 3.
+
+## Good to know
+
+- The new value works at once.
+- GRIPCOLOR is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `1` to `255` says `Value out of range for GRIPCOLOR.` and asks again. A value that is not a whole number says `Requires an integer value.`
+
+## Related
+
+- [GRIPHOT](/reference/system-variables/griphot/): the colour of a picked grip.
+- [GRIPHOVER](/reference/system-variables/griphover/): the colour of a grip under the cursor.
+- [GRIPSIZE](/reference/system-variables/gripsize/): the size of a grip.

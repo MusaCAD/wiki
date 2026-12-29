@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PDMODE"
-description: "The PDMODE system variable in Musa CAD: How points are drawn: 0 a dot, 1 nothing, 2 a plus, 3 a cross, 4 a tick; +32 in a circle, +64 in a square. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PDMODE system variable in Musa CAD sets how point objects look: a dot, nothing, a plus, a cross or a tick, with a circle or a square around it. The values, how to change them, and what they look like."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PDMODE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+PDMODE sets how point objects are drawn. A point starts as a single dot, which is easy to lose. Set PDMODE to 3 and every point becomes a cross you can see and click.
+
+## Values
+
+Pick a shape, then add 32 for a circle around it or 64 for a square, or 96 for both.
+
+| Value | Shape |
+|---|---|
+| `0` | A dot. This is the value a new drawing starts with. |
+| `1` | Nothing. The points are still there and still snap, but are not drawn. |
+| `2` | A plus. |
+| `3` | A cross. |
+| `4` | A short tick up from the point. |
+| `+32` | A circle around the shape, for example `34` is a plus in a circle. |
+| `+64` | A square around the shape, for example `67` is a cross in a square. |
+
+<Figure id="sysvar-pdmode" alt="Eight point markers in a row, each labelled with its PDMODE value: 2 a plus, 3 a cross, 4 a short vertical tick, 34 a plus in a circle, 35 a cross in a circle, 66 a plus in a square, 67 a cross in a square, and 99 a cross in both a circle and a square." caption="Point styles for some PDMODE values." />
+
+## Changing it
+
+Type `PDMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PDMODE
+Enter new value for PDMODE <0>: 3
+```
+
+Every point in the drawing changes at once: PDMODE is one setting for the whole drawing, not a property of each point. For a window with the styles to click on, use [PTYPE](/reference/commands/ptype/). How big the markers are is set by [PDSIZE](/reference/system-variables/pdsize/).
+
+## Good to know
+
+- PDMODE is saved with the drawing.
+- A value that is not one of the above says `Requires 0, 1, 2, 3 or 4, with 32 or 64 added for a circle or a square round it.` and asks again.
+- The shape is only how the point looks. The **Node** object snap finds the point itself, whatever PDMODE is.
+- Points made by [DIVIDE](/reference/commands/divide/) and [MEASURE](/reference/commands/measure/) are drawn the same way.
+
+## Compared with AutoCAD
+
+The values mean the same as in AutoCAD, and the drawing keeps the setting in the same way.
+
+## Related
+
+- [PDSIZE](/reference/system-variables/pdsize/): the size of the markers.
+- [POINT](/reference/commands/point/): place a point.

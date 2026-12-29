@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CETRANSPARENCY"
-description: "The CETRANSPARENCY system variable in Musa CAD: The transparency new objects take: ByLayer, ByBlock, or 0 to 90 percent. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CETRANSPARENCY system variable in Musa CAD sets the transparency new objects take: ByLayer, ByBlock, or a whole number of percent from 0 (solid) to 90 (nearly see-through). The values, how to change it, and what it does to plots."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CETRANSPARENCY"
-tableOfContents: false
 ---
+
+CETRANSPARENCY is how see-through new objects are. With the start value, `ByLayer`, a new object is as transparent as its layer. Set a percentage when what you draw next, such as a filled area, should let the drawing behind it show through.
+
+## Values
+
+| You type | The new objects are |
+|---|---|
+| `ByLayer` | As transparent as their layer. This is the value a new drawing starts with. |
+| `ByBlock` | As transparent as the block reference they end up in, and solid when they are not in one. |
+| `0` to `90` | That many percent transparent. `0` is solid. `50` lets half of what is behind show through. |
+
+The words are not case sensitive. A number must be whole: `40` works, `40.5` and `95` do not. They say `Requires ByLayer, ByBlock, or an integer between 0 and 90.` and the prompt asks again.
+
+## Changing it
+
+Type `CETRANSPARENCY` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CETRANSPARENCY
+Enter new value for CETRANSPARENCY <"ByLayer">: 40
+```
+
+Press <kbd>Enter</kbd> alone to keep the value in brackets. The prompt shows a number as `"40"`.
+
+## Good to know
+
+- CETRANSPARENCY only changes objects you draw after it. To change objects that are already there, use **Transparency** in the Properties palette. A layer has its own transparency in the Layer Properties Manager.
+- An object with its own transparency uses it. An object that is `ByLayer` uses the transparency of its layer.
+- Transparency is saved with each object, in the drawing and in DXF files.
+- Transparency shows on the screen only while [TRANSPARENCYDISPLAY](/reference/system-variables/transparencydisplay/) is on.
+- Plots are always solid: an object made with `50` plots at full strength.
+- CETRANSPARENCY itself is not saved with the drawing and is not kept between sessions. A new drawing starts at `ByLayer` again.
+
+## Compared with AutoCAD
+
+The values and the range of 0 to 90 are the same as in AutoCAD.
+
+## Related
+
+- [TRANSPARENCYDISPLAY](/reference/system-variables/transparencydisplay/): show transparency on the screen or not.
+- [CECOLOR](/reference/system-variables/cecolor/), [CELTYPE](/reference/system-variables/celtype/) and [CELWEIGHT](/reference/system-variables/celweight/): the other properties new objects take.

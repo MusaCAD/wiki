@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SPLINESEGS"
-description: "The SPLINESEGS system variable in Musa CAD: The straight pieces a segment of a spline-fit polyline is drawn with (PEDIT Spline). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SPLINESEGS system variable in Musa CAD sets how many straight pieces draw each segment of a spline-fit polyline made by PEDIT Spline. More pieces give a smoother curve."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SPLINESEGS"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+When [PEDIT](/reference/commands/pedit/) turns a polyline into a spline curve, the curve is drawn as many short straight pieces. SPLINESEGS is how many pieces it uses for each segment between two vertices. More pieces look smoother, and the polyline has more vertices.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` to `32767` | The number of pieces for each segment. A session starts with `8`. |
+
+<Figure id="sysvar-splinesegs" alt="Three smooth S-shaped curves in a row made from the same four points, labelled SPLINESEGS = 2, 4 and 16. The first is made of a few visibly straight pieces, the second of more, and the third looks like a smooth curve." caption="The same spline-fit polyline with SPLINESEGS 2, 4 and 16." />
+
+## Changing it
+
+Type `SPLINESEGS` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: SPLINESEGS
+Enter new value for SPLINESEGS <8>: 16
+```
+
+Then use **Spline** in PEDIT:
+
+```musacad
+Command: PEDIT
+Select polyline or [Multiple]: (click the polyline)
+Enter an option [Close/Open/Join/Width/Edit vertex/Fit/Spline/Decurve/Ltype gen/Reverse/Undo]: S
+Spline fit.
+```
+
+A polyline with 4 vertices has 3 segments. At `8`, the curve has 24 pieces, 25 vertices. At `4`, it has 13 vertices.
+
+## Good to know
+
+- It is used at the moment you choose **Spline**. A curve you made earlier keeps the number it had.
+- The curve is a smooth approximation. It starts and ends at the end vertices and is pulled towards the others, so it does not pass through them. [SPLINETYPE](/reference/system-variables/splinetype/) chooses the kind of curve.
+- Only whole numbers from 1 to 32767 are accepted. Anything else says `Requires an integer between 1 and 32767.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+SPLINESEGS is the number of pieces for each segment, as in AutoCAD, and also starts at 8. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [SPLINETYPE](/reference/system-variables/splinetype/): quadratic or cubic curve.
+- [PEDIT](/reference/commands/pedit/): its **Spline** option.

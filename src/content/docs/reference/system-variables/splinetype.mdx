@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SPLINETYPE"
-description: "The SPLINETYPE system variable in Musa CAD: PEDIT Spline's curve: 5 a quadratic, 6 a cubic B-spline. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SPLINETYPE system variable in Musa CAD chooses the curve made by PEDIT Spline: 5 for a quadratic B-spline, 6 for a cubic B-spline."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SPLINETYPE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+SPLINETYPE chooses the kind of curve that [PEDIT](/reference/commands/pedit/) makes with its **Spline** option. The cubic curve (`6`) is the smoother of the two and follows the polyline loosely. The quadratic curve (`5`) stays closer to it.
+
+## Values
+
+| Value | Curve |
+|---|---|
+| `5` | A quadratic B-spline. |
+| `6` | A cubic B-spline. A session starts with this. |
+
+<Figure id="sysvar-splinetype" alt="Two copies of the same four-vertex zigzag in blue, each with a black smooth curve drawn from its first to its last vertex. On the left, SPLINETYPE = 5: the curve follows the zigzag more closely. On the right, SPLINETYPE = 6: the curve is flatter and pulled less towards the middle vertices." caption="The same zigzag, curved by PEDIT Spline with SPLINETYPE 5 and 6." />
+
+## Changing it
+
+Type `SPLINETYPE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: SPLINETYPE
+Enter new value for SPLINETYPE <6>: 5
+```
+
+Then use **Spline** in PEDIT. The curve starts and ends at the end vertices and is pulled towards the others without passing through them. How many straight pieces draw it is [SPLINESEGS](/reference/system-variables/splinesegs/).
+
+## Good to know
+
+- It is used at the moment you choose **Spline**. A curve you made earlier does not change.
+- Any other value says `Requires an integer between 5 and 6.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+The values `5` and `6` mean the same as in AutoCAD. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [SPLINESEGS](/reference/system-variables/splinesegs/): how smooth the curve is drawn.
+- [PEDIT](/reference/commands/pedit/): its **Spline** option.

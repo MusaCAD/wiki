@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMALTU"
-description: "The DIMALTU system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMALTU system variable in Musa CAD sets the unit format of the alternate units value of a dimension: scientific, decimal, engineering, architectural or fractional."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMALTU"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMALTU sets how the second value that [DIMALT](/reference/system-variables/dimalt/) writes in square brackets is written: as a decimal number, as feet and inches, as a fraction, and so on.
+
+## Values
+
+| Value | Format |
+|---|---|
+| `1` | Scientific, such as `4.05E+01`. |
+| `2` | Decimal, such as `40.50`. This is the value a new drawing starts with. |
+| `3` | Engineering: feet and decimal inches, such as `3'-4.50"`. |
+| `4` | Architectural: feet and fractions of an inch, such as `3'-4 1/2"`. |
+| `5` | Fractional: a whole number and a fraction, such as `40 1/2`. |
+| `6` | Accepted, and written as decimal, the same as `2`. |
+
+<Figure id="sysvar-dimaltu" alt="Four horizontal dimensions of 40.5 units with alternate units on and a multiplier of 1. The bracketed value reads 40.50 for DIMALTU 2 decimal, 4.05E+01 for 1 scientific, 3 foot 4 and one half inch for 4 architectural, and 40 1/2 for 5 fractional." caption="The same length in four alternate unit formats." />
+
+## Changing it
+
+Type `DIMALTU` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMALTU
+Enter new value for DIMALTU <2>: 4
+DIMALTU set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value must be a whole number from `1` to `6`. Otherwise Musa CAD says `Alternate units format: that value is out of range.` and asks again.
+- Feet and inches formats read the number as inches. Set [DIMALTF](/reference/system-variables/dimaltf/) so the value is in inches first.
+- [DIMALTD](/reference/system-variables/dimaltd/) sets the decimal places, or how fine the fraction is.
+- The main value has its own format, [DIMLUNIT](/reference/system-variables/dimlunit/).
+
+## Compared with AutoCAD
+
+The numbers `1` to `5` mean the same as in AutoCAD.
+
+## Related
+
+- [DIMALT](/reference/system-variables/dimalt/): alternate units on or off.
+- [DIMLUNIT](/reference/system-variables/dimlunit/): the format of the main value.

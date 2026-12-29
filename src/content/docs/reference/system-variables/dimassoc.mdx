@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMASSOC"
-description: "The DIMASSOC system variable in Musa CAD: Whether the dimensions drawn follow the objects they measure. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMASSOC system variable in Musa CAD sets whether new dimensions follow the objects they measure, or are drawn as separate lines and text."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMASSOC"
-tableOfContents: false
 ---
+
+DIMASSOC decides what a new dimension is tied to. With the default, a dimension drawn on the points of an object follows that object: stretch the object and the dimension measures the new length. Set it to 0 to draw dimensions as plain lines and text instead.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` | New dimensions are drawn exploded: separate lines, arrowheads and text, as if you had run [EXPLODE](/reference/commands/explode/) on each. |
+| `1` | New dimensions are single objects but do not follow the objects they measure. |
+| `2` | New dimensions are single objects and follow the objects their points are on. This is the value Musa CAD starts with. |
+
+## Changing it
+
+Type `DIMASSOC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMASSOC
+Enter new value for DIMASSOC <2>: 1
+DIMASSOC set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+There is no confirmation message. The value you entered is shown as the default next time.
+
+## Good to know
+
+- DIMASSOC is not saved with the drawing, and not kept between sessions. Each time Musa CAD starts, it is `2` again.
+- It only affects dimensions you draw after changing it. A dimension that exists keeps how it was drawn.
+- At `0`, the lines and text a dimension makes are new objects in the same undo step as the dimension, so one [U](/reference/commands/u/) removes them all.
+- A value other than `0`, `1` or `2` says `Requires an integer between 0 and 2.` and asks again.
+- To tie a dimension to an object later, or cut the tie, use [DIMREASSOCIATE](/reference/commands/dimreassociate/) and [DIMDISASSOCIATE](/reference/commands/dimdisassociate/).
+- A DXF file written by Musa CAD records `$DIMASSOC` as `2`.
+
+## Compared with AutoCAD
+
+The three values mean the same as in AutoCAD. In AutoCAD the value is saved with the drawing; here it is not, and it starts at 2 in each session.
+
+## Related
+
+- [DIMLINEAR](/reference/commands/dimlinear/): draw a dimension.
+- [DIMREASSOCIATE](/reference/commands/dimreassociate/) and [DIMDISASSOCIATE](/reference/commands/dimdisassociate/).

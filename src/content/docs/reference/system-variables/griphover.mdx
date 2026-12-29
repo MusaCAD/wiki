@@ -1,15 +1,42 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRIPHOVER"
-description: "The GRIPHOVER system variable in Musa CAD: The colour of a grip under the cursor, an AutoCAD colour number (1 to 255). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The GRIPHOVER system variable in Musa CAD sets the colour of a grip while the cursor is over it, as an AutoCAD colour number from 1 to 255. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "GRIPHOVER"
-tableOfContents: false
 ---
+
+GRIPHOVER sets the colour of a grip while the cursor is over it. You give it a colour number, the same 1 to 255 numbers as the AutoCAD colour index.
+
+## Values
+
+| Value | Colour |
+|---|---|
+| `1` to `255` | That colour number. |
+
+The prompt starts at `11`. Until you give a value, a grip under the cursor is drawn in the same colour as a picked grip ([GRIPHOT](/reference/system-variables/griphot/)), and the prompt shows `11` only as the number to start from. Once you type a number, hovered grips use that colour.
+
+## Changing it
+
+```musacad
+Command: GRIPHOVER
+Enter new value for GRIPHOVER <11>: 3
+```
+
+Select an object. Move the cursor over a grip. It turns green, colour number 3.
+
+## Good to know
+
+- The new value works at once.
+- GRIPHOVER is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `1` to `255` says `Value out of range for GRIPHOVER.` and asks again. A value that is not a whole number says `Requires an integer value.`
+
+## Related
+
+- [GRIPHOT](/reference/system-variables/griphot/): the colour of a picked grip.
+- [GRIPCOLOR](/reference/system-variables/gripcolor/): the colour of grips that are not picked.

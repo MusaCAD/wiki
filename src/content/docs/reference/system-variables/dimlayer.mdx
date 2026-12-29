@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMLAYER"
-description: "The DIMLAYER system variable in Musa CAD: The layer new dimensions go on; . for the current layer. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMLAYER system variable in Musa CAD sets the layer that new dimensions are drawn on, whatever the current layer is. Type a layer name, or a period to use the current layer."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMLAYER"
-tableOfContents: false
 ---
+
+DIMLAYER sets the layer for new dimensions. Set it to a layer such as `Dims` and every dimension you draw lands there, while the rest of your drawing stays on the current layer. You do not need to change layers back and forth.
+
+## Values
+
+| You type | Effect |
+|---|---|
+| A layer name | New dimensions go on that layer. The name is not case sensitive, and the layer must already exist. |
+| `.` | New dimensions go on the current layer. This is the setting a new drawing starts with, and the prompt shows it as `<use current>`. |
+
+## Changing it
+
+Type `DIMLAYER` and press <kbd>Enter</kbd>. This sets up a layer first with [-LAYER](/reference/commands/dash-layer/):
+
+```musacad
+Command: -LAYER
+Enter an option [?/Make/Set/New/Rename/ON/OFF/Color/Ltype/LWeight/TRansparency/MATerial/Plot/Freeze/Thaw/LOck/Unlock/stAte/Description/rEconcile/Xref]: M
+Enter name for new layer (becomes the current layer): Dims
+Layer "Dims" is now the current layer.
+Enter an option [?/Make/Set/New/Rename/ON/OFF/Color/Ltype/LWeight/TRansparency/MATerial/Plot/Freeze/Thaw/LOck/Unlock/stAte/Description/rEconcile/Xref]: S
+Enter layer name to make current or <select object>: 0
+Layer "0" is now the current layer.
+Enter an option [?/Make/Set/New/Rename/ON/OFF/Color/Ltype/LWeight/TRansparency/MATerial/Plot/Freeze/Thaw/LOck/Unlock/stAte/Description/rEconcile/Xref]: ↵
+Command: DIMLAYER
+Enter new value for DIMLAYER, or . for use current <use current>: Dims
+New dimensions go on layer "Dims".
+```
+
+Now every new dimension is on `Dims`, even though the current layer is `0`. To go back:
+
+```musacad
+Command: DIMLAYER
+Enter new value for DIMLAYER, or . for use current <use current>: .
+New dimensions go on the current layer.
+```
+
+## Good to know
+
+- Dimensions you have already drawn stay where they are. DIMLAYER only decides the layer of new ones.
+- A name that is not a layer says `Layer "Nope" not found.` with the name you typed, and the setting stays as it was.
+- Press <kbd>Enter</kbd> at the prompt to keep the setting.
+- DIMLAYER is not a dimension style setting. It is not saved in the drawing: when you open the drawing again, new dimensions go on the current layer until you set DIMLAYER again. Each open drawing has its own setting.
+
+## Compared with AutoCAD
+
+Typing a layer name or a period works as in AutoCAD.
+
+## Related
+
+- [DIMLINEAR](/reference/commands/dimlinear/) and [DIM](/reference/commands/dim/): draw dimensions.
+- [-LAYER](/reference/commands/dash-layer/): make a layer and set the current layer.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

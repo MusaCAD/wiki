@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMRND"
-description: "The DIMRND system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMRND system variable in Musa CAD sets the round-off of dimension text: every measured length is rounded to a multiple of this value. 0 means no rounding. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMRND"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMRND rounds the lengths in dimension text to a multiple of a step. With a step of `0.5`, a length of 37.3 is written as `37.50`. With `5` it is written as `35.00`.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `0` | No rounding. The Standard style has this, and a new drawing starts with it. |
+| More than `0` | Each length is rounded to the nearest multiple of this value. |
+
+<Figure id="sysvar-dimrnd" alt="Three dimensions of the same 37.3 unit length, one above the other, each labelled with its DIMRND value. With DIMRND 0 the text reads 37.30. With DIMRND 0.5 it reads 37.50. With DIMRND 5 it reads 35.00." caption="A length of 37.3 with DIMRND 0, 0.5 and 5." />
+
+## Changing it
+
+Type `DIMRND` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMRND
+Enter new value for DIMRND <0.0000>: 0.5
+DIMRND set in "Standard".
+```
+
+## Good to know
+
+- DIMRND sets one value of the **current dimension style**, and `DIMRND set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Round off:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- Rounding changes only the text. The points and the drawing are not changed.
+- The number of decimals still comes from [DIMDEC](/reference/system-variables/dimdec/), so a length rounded to a whole number is still written as `35.00` with two decimals.
+- A value below `0` says `Rounding of lengths (0 none): that value is out of range.` and asks again.
+
+## Compared with AutoCAD
+
+The value means the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMDEC](/reference/system-variables/dimdec/): the number of decimal places.
+- [DIMLFAC](/reference/system-variables/dimlfac/): the measurement scale factor.
+- [DIMALTRND](/reference/system-variables/dimaltrnd/): the rounding of alternate units.

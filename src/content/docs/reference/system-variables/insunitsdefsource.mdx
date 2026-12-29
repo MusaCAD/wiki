@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "INSUNITSDEFSOURCE"
-description: "The INSUNITSDEFSOURCE system variable in Musa CAD: The units a unitless drawing inserted or attached is taken to be in. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The INSUNITSDEFSOURCE system variable in Musa CAD sets the units a drawing with no units (INSUNITS 0) is taken to be in when you insert it into another drawing. The unit codes, how to change it, and how long it lasts."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "INSUNITSDEFSOURCE"
-tableOfContents: false
 ---
+
+INSUNITSDEFSOURCE is a fallback. When you insert a drawing file whose own units are not set ([INSUNITS](/reference/system-variables/insunits/) `0`, unitless), Musa CAD does not know what its numbers mean. It then takes them to be in the unit given here. The start value is `4`, millimeters.
+
+## Values
+
+A whole number from `0` to `24`. The codes 0 to 20 are the ones in the table on the [INSUNITS](/reference/system-variables/insunits/) page: `1` inches, `2` feet, `4` millimeters, `6` meters and so on.
+
+| Value | Effect |
+|---|---|
+| `0` | The unitless drawing stays unitless: it is not scaled. |
+| `1` to `20` | The drawing is taken to be in that unit, and scaled to the units of the drawing it goes into. |
+| `21` to `24` | Accepted, but Musa CAD has no size for them, so the drawing is not scaled. |
+
+A value that is not a whole number from 0 to 24 says `Requires an integer between 0 and 24.` and asks again.
+
+## Changing it
+
+Type `INSUNITSDEFSOURCE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: INSUNITSDEFSOURCE
+Enter new value for INSUNITSDEFSOURCE <4>: 1
+```
+
+## Example
+
+A drawing file has a line 100 long and no units. The drawing you insert it into is in millimeters (`INSUNITS 4`).
+
+- With INSUNITSDEFSOURCE `4`, the line comes in 100 long.
+- With INSUNITSDEFSOURCE `1`, the file is taken to be in inches, and the line comes in 2540 long.
+
+## Good to know
+
+- It matters only for a drawing that has no units. A drawing with units is scaled by those.
+- If the drawing you insert into is itself unitless, [INSUNITSDEFTARGET](/reference/system-variables/insunitsdeftarget/) says what it is taken to be in.
+- It is not saved with the drawing and is not kept between sessions. It starts at `4` each time Musa CAD starts, and a new drawing keeps the value you have set.
+
+## Compared with AutoCAD
+
+The codes are the same numbers as in AutoCAD. Musa CAD does not scale for the codes 21 to 24.
+
+## Related
+
+- [INSUNITS](/reference/system-variables/insunits/): the units of this drawing, and the full table of codes.
+- [INSUNITSDEFTARGET](/reference/system-variables/insunitsdeftarget/): the same for this drawing when it is unitless.
+- [INSERT](/reference/commands/insert/): insert a block or a drawing file.

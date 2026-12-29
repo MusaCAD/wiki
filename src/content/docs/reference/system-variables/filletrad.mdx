@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "FILLETRAD"
-description: "The FILLETRAD system variable in Musa CAD: The radius FILLET uses. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The FILLETRAD system variable in Musa CAD sets the radius FILLET uses to round a corner. 0 makes a sharp corner. The value, how to change it, and what it looks like."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "FILLETRAD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+FILLETRAD is the radius of the arc that [FILLET](/reference/commands/fillet/) draws at a corner. Set it once and every fillet after it uses it.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | No arc. FILLET trims or extends the two lines to a sharp corner. A session starts with this. |
+| More than `0` | The radius of the arc, in drawing units. |
+
+<Figure id="sysvar-filletrad" alt="Three right-angled corners in a row, each made of a horizontal and a vertical line, labelled FILLETRAD = 0, FILLETRAD = 8 and FILLETRAD = 16. The first corner is sharp. The second is rounded with a small arc. The third is rounded with a larger arc." caption="The same corner filleted with three radii." />
+
+## Changing it
+
+Type `FILLETRAD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: FILLETRAD
+Enter new value for FILLETRAD <0.0000>: 8
+```
+
+FILLET shows the radius on its first line:
+
+```musacad
+Command: F
+Current settings: Mode = TRIM, Radius = 8.0000
+```
+
+The **Radius** option of FILLET sets the same value.
+
+## Good to know
+
+- A negative value, or something that is not a number, says `Requires a value of 0 or more.` and asks again.
+- A radius that is too big for the lines is refused by FILLET itself. See the [FILLET](/reference/commands/fillet/) page for its messages.
+- Whether FILLET trims the lines is a different setting: [TRIMMODE](/reference/system-variables/trimmode/).
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+FILLETRAD works as in AutoCAD. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [TRIMMODE](/reference/system-variables/trimmode/): trim the lines or leave them.
+- [FILLET](/reference/commands/fillet/): round a corner.
+- [CHAMFERA](/reference/system-variables/chamfera/): the distance for a bevel instead of an arc.

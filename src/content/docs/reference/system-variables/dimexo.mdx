@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMEXO"
-description: "The DIMEXO system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMEXO system variable in Musa CAD sets the offset of the extension lines from the points being measured, the small gap between your object and the start of the extension line. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMEXO"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMEXO sets the gap between the point you measure and the start of the extension line. A small gap keeps the extension line from touching the object, so the two are easy to tell apart.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `0` | The extension lines start exactly on the measured points. |
+| More than `0` | The extension lines start this far from the points, in drawing units. The Standard style has `0.6`, and a new drawing starts with it. |
+
+<Figure id="sysvar-dimexo" alt="Three dimensions of the same 20 unit wide box, side by side. With DIMEXO 0 the extension lines touch the top of the box. With DIMEXO 0.6 there is a very small gap. With DIMEXO 3 there is a clear gap between the box and the start of the extension lines." caption="The same dimension with DIMEXO at 0, 0.6 and 3." />
+
+## Changing it
+
+Type `DIMEXO` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMEXO
+Enter new value for DIMEXO <0.6000>: 2
+DIMEXO set in "Standard".
+```
+
+## Good to know
+
+- DIMEXO sets one value of the **current dimension style**, and `DIMEXO set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Lines** > **Offset from origin:**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value below `0` says `Extension line offset: that value is out of range.` and asks again. Text that is not a number says `Enter a number.`
+- DIMEXO is a setting of the style. [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value: it says `DIMEXO is a style setting; a dimension cannot have its own.`
+
+## Compared with AutoCAD
+
+The value means the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMEXE](/reference/system-variables/dimexe/): how far the extension lines run past the dimension line.
+- [DIMSTYLE](/reference/commands/dimstyle/): the Dimension Style Manager.

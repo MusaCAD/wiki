@@ -1,15 +1,54 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "POLARDIST"
-description: "The POLARDIST system variable in Musa CAD: The PolarSnap distance. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The POLARDIST system variable in Musa CAD sets the PolarSnap distance: the step the cursor moves in along a polar tracking line. How to set it and when it works."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "POLARDIST"
-tableOfContents: false
 ---
+
+POLARDIST is the step length for **PolarSnap**. With PolarSnap, the cursor does not slide freely along a polar tracking line. It jumps in steps of this distance from the last point, so a line drawn along it has a length that is a whole number of steps, such as 5, 10, 15 and 20 for a step of `5`.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| More than `0` | The step, in drawing units. |
+| `0` | No step: the cursor slides freely along the line. This is the value a new session starts with. |
+
+## Changing it
+
+Type `POLARDIST` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: POLARDIST
+Enter new value for POLARDIST <0.0000>: 5
+Command: SNAPTYPE
+Enter new value for SNAPTYPE <0>: 1
+```
+
+For the steps to work, three things must be on:
+
+1. **Snap**, <kbd>F9</kbd>.
+2. **PolarSnap** as the snap type: [SNAPTYPE](/reference/system-variables/snaptype/) `1`.
+3. **Polar tracking**, <kbd>F10</kbd>.
+
+Then draw a `LINE`, pick the first point, and move the cursor near a polar angle. The tracking line shows, and the length goes up in steps of 5.
+
+## Good to know
+
+- The step starts at the first step. The cursor does not snap to a distance of 0 from the last point.
+- The **Polar distance** box on the **Snap and Grid** tab of [Drafting Settings](/reference/commands/osnap/) sets the same value.
+- A negative number, or something that is not a number, says `Requires a distance of zero or more.` and asks again.
+- POLARDIST is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `0`.
+
+## Related
+
+- [SNAPTYPE](/reference/system-variables/snaptype/): choose PolarSnap.
+- [POLARANG](/reference/system-variables/polarang/): the angles of the tracking lines.
+- [SNAP](/reference/commands/snap/): grid snap spacing.
+- [Precision and drafting aids](/user-manual/precision/)

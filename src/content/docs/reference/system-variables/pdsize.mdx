@@ -1,15 +1,48 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PDSIZE"
-description: "The PDSIZE system variable in Musa CAD: The size of point markers: in drawing units, or 0 or less for a size on screen. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PDSIZE system variable in Musa CAD sets how big point markers are drawn: a size in drawing units, or 0 for a size on the screen that stays the same at every zoom."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PDSIZE"
-tableOfContents: false
 ---
+
+PDSIZE sets how big the marker of a point object is drawn when [PDMODE](/reference/system-variables/pdmode/) gives points a shape, such as a cross.
+
+## Values
+
+| Value | Size |
+|---|---|
+| More than `0` | The width of the marker in drawing units. `3` draws a cross 3 units across, so it grows and shrinks as you zoom, like the rest of the drawing. |
+| `0` or less | A size on the screen, about 40 pixels, that stays the same at every zoom. This is the value a new drawing starts with. |
+
+## Changing it
+
+Type `PDSIZE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PDSIZE
+Enter new value for PDSIZE <0.0000>: 3
+```
+
+All the points in the drawing change at once. [PTYPE](/reference/commands/ptype/) sets the size and the shape together in one window.
+
+## Good to know
+
+- PDSIZE is saved with the drawing.
+- Something that is not a number says `Requires a size: drawing units, or 0 or less for a size on screen.` and asks again.
+- When a plot should show the points at a set size on paper, give PDSIZE a size in drawing units.
+- With PDMODE `0` (a dot) or `1` (nothing), the size makes no difference.
+
+## Compared with AutoCAD
+
+A size above 0 works as in AutoCAD. In AutoCAD, 0 is 5 percent of the drawing area's height, and a value below 0 is a percentage of the window. In Musa CAD, both give the same fixed size on the screen.
+
+## Related
+
+- [PDMODE](/reference/system-variables/pdmode/): the shape of the markers.
+- [POINT](/reference/commands/point/): place a point.

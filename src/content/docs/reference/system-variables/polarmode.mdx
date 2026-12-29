@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "POLARMODE"
-description: "The POLARMODE system variable in Musa CAD: Polar tracking: 1 relative angles, 2 object snap tracking along every polar angle, 4 additional angles. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The POLARMODE system variable in Musa CAD sets how polar tracking measures its angles and how object snap tracking uses them, as a bit number: relative angles, all polar angles, and extra angles. Every bit and an example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "POLARMODE"
-tableOfContents: false
 ---
+
+POLARMODE sets three details of polar tracking and object snap tracking. Each is a bit in one number, and the number is the sum of the bits that are on.
+
+## Values
+
+| Add | Setting | When the bit is set |
+|---|---|---|
+| `1` | Relative angles | Polar angles are measured from the last segment you drew, not from the X axis. |
+| `2` | Object snap tracking along every polar angle | Object snap tracking follows all the polar angles (the steps of [POLARANG](/reference/system-variables/polarang/) and the extra angles). When the bit is off, it follows only horizontal and vertical. |
+| `4` | Extra angles | The angles in [POLARADDANG](/reference/system-variables/polaraddang/) count too. |
+
+`0`, with no bits set, is the value a new session starts with: absolute angles, horizontal and vertical object snap tracking, no extra angles.
+
+### Adding the values
+
+| You want | Sum | POLARMODE |
+|---|---|---|
+| Absolute angles, nothing else | none | `0` |
+| Angles measured from the last segment | 1 | `1` |
+| Extra angles, and object snap tracking along every polar angle | 2 + 4 | `6` |
+| All three | 1 + 2 + 4 | `7` |
+
+## Changing it
+
+Type `POLARMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: POLARMODE
+Enter new value for POLARMODE <0>: 1
+```
+
+With relative angles on, draw one line, then start the next from its end. Polar tracking lines now run at the steps of POLARANG from the direction of that last line, and the tooltip says `Relative Polar`.
+
+## Good to know
+
+- POLARMODE does not turn polar tracking on. Press <kbd>F10</kbd>, or set bit `8` of [AUTOSNAP](/reference/system-variables/autosnap/).
+- The same three settings are in [Drafting Settings](/reference/commands/osnap/), on the **Polar Tracking** tab: **Absolute** and **Relative to last segment**, **Track orthogonally only** and **Track using all polar angle settings**, and **Additional angles**.
+- Values from 0 to 15 are accepted. Anything else, or a number with a fraction, says `Requires an integer between 0 and 15.` and asks again. Only the bits `1`, `2` and `4` are used, so the value you read back is never above `7`.
+- POLARMODE is not saved with the drawing, and it is not kept when you close Musa CAD.
+
+## Related
+
+- [POLARANG](/reference/system-variables/polarang/): the step.
+- [POLARADDANG](/reference/system-variables/polaraddang/): extra angles.
+- [AUTOSNAP](/reference/system-variables/autosnap/): turn polar and object snap tracking on or off.
+- [Precision and drafting aids](/user-manual/precision/)

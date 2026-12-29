@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRIPOBJLIMIT"
-description: "The GRIPOBJLIMIT system variable in Musa CAD: No grips when more objects than this are selected (0: grips however many). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The GRIPOBJLIMIT system variable in Musa CAD sets how many selected objects can have grips: with more selected than this, no grips are shown. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "GRIPOBJLIMIT"
-tableOfContents: false
 ---
+
+Showing grips on hundreds of objects clutters the screen and takes time. GRIPOBJLIMIT sets a number: when you have more objects selected than that, grips are not shown at all.
+
+## Values
+
+| Value | Grips |
+|---|---|
+| `0` | Always shown, however many objects are selected. |
+| `1` to `32767` | Shown only while the selection has this many objects or fewer. The default is `100`. |
+
+## Changing it
+
+To see grips on up to 5 objects only:
+
+```musacad
+Command: GRIPOBJLIMIT
+Enter new value for GRIPOBJLIMIT <100>: 5
+```
+
+Select three lines with a window: they show grips. Select ten: no grips appear, and you cannot grab any. The objects are still selected.
+
+## Good to know
+
+- The limit counts selected objects, not grips.
+- Too many selected is the usual reason a selection has no grips. [GRIPS](/reference/system-variables/grips/) `0` has the same look.
+- GRIPOBJLIMIT is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `0` to `32767` says `Value out of range for GRIPOBJLIMIT.` and asks again.
+
+## Related
+
+- [GRIPS](/reference/system-variables/grips/): show or hide grips.
+- [GRIPSIZE](/reference/system-variables/gripsize/): the size of a grip.

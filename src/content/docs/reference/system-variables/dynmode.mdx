@@ -1,15 +1,51 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DYNMODE"
-description: "The DYNMODE system variable in Musa CAD: Dynamic Input: 1 pointer input, 2 dimensional input, 3 both, 0 off (negative: off, F12 turns it back on). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DYNMODE system variable in Musa CAD turns Dynamic Input on or off and picks its parts: pointer input (coordinates), dimensional input (length and angle boxes), or both. Values, F12, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DYNMODE"
-tableOfContents: false
 ---
+
+DYNMODE controls [Dynamic Input](/user-manual/dynamic-input/): working at the cursor instead of at a command line at the bottom of the window. It says whether Dynamic Input is on, and which of its two parts show.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `3` | On, with both parts. This is the value a fresh install starts with. |
+| `1` | On, with **pointer input** only: the cursor's coordinates at a point prompt, and <kbd>Tab</kbd> to go on to Y. |
+| `2` | On, with **dimensional input** only: the length, angle and similar boxes beside what you are drawing. |
+| `0` | Off. The classic command line shows at the bottom of the window. |
+| `-1`, `-2`, `-3` | Off, but with part 1, 2 or both remembered. <kbd>F12</kbd> turns Dynamic Input back on with those parts. |
+
+Think of it as a sum: pointer input is `1`, dimensional input is `2`, and both is `1` + `2` = `3`. A minus sign means off.
+
+## Changing it
+
+Type `DYNMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DYNMODE
+Enter new value for DYNMODE <3>: 2
+```
+
+Now the length and angle boxes show while you draw, but the cursor's coordinates no longer show at a point prompt.
+
+## Good to know
+
+- <kbd>F12</kbd> and the **DYN** button on the status bar turn Dynamic Input on and off. The sign of DYNMODE follows them. When Dynamic Input is off, the value you read is negative, such as `-3`.
+- `0` turns Dynamic Input off and leaves the parts as they were.
+- The on/off choice and the parts are kept between sessions. A fresh install starts with Dynamic Input on.
+- A value from `-3` to `3` is accepted. A number outside it says `Value out of range for DYNMODE.` A number with a fraction, or not a number, says `Requires an integer value.`
+- The other settings are [DYNPROMPT](/reference/system-variables/dynprompt/), [DYNPIFORMAT](/reference/system-variables/dynpiformat/), [DYNPICOORDS](/reference/system-variables/dynpicoords/), [DYNDIGRIP](/reference/system-variables/dyndigrip/) and [DYNDIVIS](/reference/system-variables/dyndivis/).
+
+## Related
+
+- [Dynamic Input](/user-manual/dynamic-input/): how to work with it.
+- [DYNPROMPT](/reference/system-variables/dynprompt/): show the prompt text at the cursor or not.
+- [OSNAP](/reference/commands/osnap/): the Drafting Settings window has a **Dynamic Input** tab with the on/off box.

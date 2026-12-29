@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKSTYLE"
-description: "The PICKSTYLE system variable in Musa CAD: Whether picking a group member selects the whole group. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKSTYLE system variable in Musa CAD sets whether picking one member of a group selects the whole group. The values, the Ctrl+H shortcut, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKSTYLE"
-tableOfContents: false
 ---
+
+PICKSTYLE decides whether a click on one object of a group selects the whole group. With it on, a click on one line of a group picks all the lines in it. Turn it off to work on a single member.
+
+## Values
+
+PICKSTYLE is a sum of two parts.
+
+| Value | Meaning |
+|---|---|
+| `0` | Picking a member selects only that member. |
+| `1` | Picking a member selects the whole group. This is the value a new session starts with. |
+| `2` | Musa CAD accepts this part, but 0.12.0 does nothing with it. |
+| `3` | The same as `1` in 0.12.0. |
+
+## Changing it
+
+You can try it with a group of two lines. Draw three lines, then make a group of two of them with [-GROUP](/reference/commands/dash-group/):
+
+```musacad
+Command: PICKSTYLE
+Enter new value for PICKSTYLE <1>: 1
+PICKSTYLE = 1.
+```
+
+Now click one of the two grouped lines. Both are selected. Then set it to `0` and click again: only the line you clicked is selected.
+
+You can also switch group selection with <kbd>Ctrl</kbd>+<kbd>H</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>. Musa CAD prints `<Group on>` or `<Group off>`. The Group Selection On/Off button in the Groups panel of the ribbon does the same.
+
+## Good to know
+
+- The new value works at once, and Musa CAD says `PICKSTYLE = 0.` (or the value you gave).
+- A value that is not `0`, `1`, `2` or `3` says `Enter 0, 1, 2 or 3 (1 = groups, 2 = associative hatches, 3 = both).` and asks again.
+- A group that you made not selectable with the Selectable option of [-GROUP](/reference/commands/dash-group/) is not picked as a whole, whatever PICKSTYLE is.
+- PICKSTYLE is not saved in the drawing, and it is not kept between sessions. It starts at `1` each time you open Musa CAD.
+- A `Select objects:` prompt follows the same rule: a click on a member picks the group.
+
+## Related
+
+- [GROUP](/reference/commands/group/): make a group.
+- [GROUPEDIT](/reference/commands/groupedit/): add objects to a group or take them out.
+- [-GROUP](/reference/commands/dash-group/): group options from the command line.

@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMCLRD"
-description: "The DIMCLRD system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMCLRD system variable in Musa CAD sets the colour of the dimension line and the arrowheads in the current dimension style, as a colour number from 1 to 255 or ByLayer."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMCLRD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMCLRD sets the colour of the dimension line and the arrowheads. By default it follows the layer. Give it a colour number to make that part stand out, for example red text on a drawing.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `1` to `255` | That AutoCAD colour number. `1` is red, `3` green, `5` blue. |
+| `256` or `BYLAYER` | The colour of the layer the dimension is on. This is the value a new drawing starts with. |
+| `0` or `BYBLOCK` | Read as ByLayer. |
+
+<Figure id="sysvar-dimclrd" alt="Three horizontal dimensions of 50 units, one above the other. With DIMCLRD BYLAYER everything is black. With DIMCLRD 1 the dimension line and arrowheads are red, and with DIMCLRD 5 they are blue. The extension lines and the text stay black." caption="DIMCLRD at ByLayer, 1 (red) and 5 (blue)." />
+
+## Changing it
+
+Type `DIMCLRD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMCLRD
+Enter new value for DIMCLRD <BYLAYER>: 1
+DIMCLRD set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+You can also type a word: `BYLAYER` or `BYBLOCK`.
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- Arrowheads always take this colour: setting it sets the arrowhead colour too.
+- A number that is not whole, or above 256, or below 0, says `Dimension line and arrowhead colour (ACI, 256 BYLAYER): that value is out of range.` and asks again.
+- When the style holds a colour that is not one of the 255 numbers, which you can choose in the Dimension Style Manager with **Select Colour...**, the prompt shows `(true colour)`.
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give chosen dimensions their own colour, but not ByLayer.
+
+## Compared with AutoCAD
+
+The colour numbers are the same as in AutoCAD. In AutoCAD, `0` means ByBlock and `256` means ByLayer; here `0` and `BYBLOCK` read as ByLayer.
+
+## Related
+
+- [DIMCLRD](/reference/system-variables/dimclrd/), [DIMCLRE](/reference/system-variables/dimclre/), [DIMCLRT](/reference/system-variables/dimclrt/): the three dimension colours.
+- [DIMSTYLE](/reference/commands/dimstyle/): the colour lists in the style editor.

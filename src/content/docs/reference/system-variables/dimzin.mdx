@@ -1,15 +1,69 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMZIN"
-description: "The DIMZIN system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMZIN system variable in Musa CAD controls zero suppression in dimension text: leaving out leading zeros (0.50 as .50), trailing zeros (12.50 as 12.5) and zero feet or inches. Values, picture and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMZIN"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMZIN decides which zeros a dimension leaves out. With it set to `0`, a length of one half reads `0.50`. You can drop the zero before the point, the zeros after the last digit, or both.
+
+## Values
+
+Add the numbers of the choices you want.
+
+| Value | Effect |
+|---|---|
+| `0` | Nothing is left out. A new drawing starts with this. |
+| `4` | Leading zeros: `0.50` reads `.50`. |
+| `8` | Trailing zeros: `12.50` reads `12.5`, and `12.00` reads `12`. |
+| `12` | Both: `0.50` reads `.5`. |
+
+For feet and inches (the Engineering and Architectural unit formats, see [DIMLUNIT](/reference/system-variables/dimlunit/)), the values `0` to `3` choose which zero parts are written:
+
+| Value | Zero feet | Zero inches | Example |
+|---|---|---|---|
+| `0` | Left out | Left out | `6"` and `1'` |
+| `1` | Kept | Kept | `0'-6"` and `1'-0"` |
+| `2` | Kept | Left out | `0'-6"` and `1'` |
+| `3` | Left out | Kept | `6"` and `1'-0"` |
+
+Any whole number from `0` to `15` is accepted. The two groups add up: `12` is both decimal choices, and `5` is leading zeros left out with both zero feet and zero inches kept.
+
+<Figure id="sysvar-dimzin" alt="Four pairs of dimensions, labelled DIMZIN 0, 4, 8 and 12. Each pair measures 20 and 40 units with a scale factor that makes the text read 0.50 and 1.00. With DIMZIN 0 the text reads 0.50 and 1.00. With 4 it reads .50 and 1.00. With 8 it reads 0.5 and 1. With 12 it reads .5 and 1." caption="The same two dimensions with DIMZIN 0, 4, 8 and 12. A scale factor of 0.025 (DIMLFAC) makes them read 0.50 and 1.00." />
+
+## Changing it
+
+Type `DIMZIN` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMZIN
+Enter new value for DIMZIN <0>: 8
+DIMZIN set in "Standard".
+```
+
+## Good to know
+
+- DIMZIN sets one value of the **current dimension style**, and `DIMZIN set in "Standard".` tells you which style it went into. Every dimension that uses that style changes at once. The same setting is in the Dimension Style Manager, under **Primary Units** > **Zero suppression**, which has the tick boxes **Leading (0.50 reads .50)**, **Trailing (12.50 reads 12.5)**, **0 feet (0'-6" reads 6")** and **0 inches (1'-0" reads 1')**. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value is saved with the drawing, as part of the style. A new drawing starts with the value in the table above.
+- [U](/reference/commands/u/) does not take the change back. Type the old value again.
+- Press <kbd>Enter</kbd> at the prompt to keep the value as it is.
+- A value that is not a whole number from `0` to `15` says `Zero suppression: 4 leading, 8 trailing: that value is out of range.` and asks again.
+- DIMZIN is a setting of the style. [DIMOVERRIDE](/reference/commands/dimoverride/) cannot give a single dimension its own value.
+
+## Compared with AutoCAD
+
+The values mean the same as in AutoCAD. In AutoCAD, a dimension variable typed at the command line is kept as an override of the style. In Musa CAD it changes the style itself.
+
+## Related
+
+- [DIMDEC](/reference/system-variables/dimdec/): how many decimal places the text has.
+- [DIMLUNIT](/reference/system-variables/dimlunit/): the unit format.
+- [DIMDSEP](/reference/system-variables/dimdsep/): the decimal separator.

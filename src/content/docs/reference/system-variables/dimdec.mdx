@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMDEC"
-description: "The DIMDEC system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMDEC system variable in Musa CAD sets how many decimal places the measured value of a dimension shows, from 0 to 8, in the current dimension style."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMDEC"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMDEC sets the number of decimal places in the main value of a dimension. A part measured as 37.5678 reads `37.57` at 2 places and `38` at 0.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` to `8` | That many decimal places. `2` is the value a new drawing starts with. |
+
+<Figure id="sysvar-dimdec" alt="Four horizontal dimensions of 37.5678 units, one above the other. With DIMDEC 0 the text reads 38, with DIMDEC 2 it reads 37.57, with DIMDEC 4 it reads 37.5678 and with DIMDEC 6 it reads 37.567800." caption="The same length at DIMDEC 0, 2, 4 and 6." />
+
+## Changing it
+
+Type `DIMDEC` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMDEC
+Enter new value for DIMDEC <2>: 3
+DIMDEC set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value must be a whole number from `0` to `8`. Otherwise Musa CAD says `Decimal places: that value is out of range.` and asks again.
+- Zeros at the end are kept, as in `37.567800`, unless [DIMZIN](/reference/system-variables/dimzin/) removes them.
+- Angular dimensions follow it only while [DIMADEC](/reference/system-variables/dimadec/) is `-1`. The second value of alternate units has [DIMALTD](/reference/system-variables/dimaltd/).
+- To round lengths to a multiple of a number instead, such as 0.5, use [DIMRND](/reference/system-variables/dimrnd/).
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give chosen dimensions their own precision.
+
+## Compared with AutoCAD
+
+The setting works as in AutoCAD. A typed value changes the style itself here; AutoCAD keeps it as an override.
+
+## Related
+
+- [DIMZIN](/reference/system-variables/dimzin/): leave out leading or trailing zeros.
+- [DIMLUNIT](/reference/system-variables/dimlunit/): the unit format.
+- [DIMDSEP](/reference/system-variables/dimdsep/): the decimal separator.

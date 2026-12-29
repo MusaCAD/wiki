@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "POLARADDANG"
-description: "The POLARADDANG system variable in Musa CAD: Additional polar tracking angles, separated by semicolons. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The POLARADDANG system variable in Musa CAD holds up to ten extra polar tracking angles, such as 12;75, that polar tracking locks onto on top of the POLARANG steps. Format, limits, and how to turn them on."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "POLARADDANG"
-tableOfContents: false
 ---
+
+POLARADDANG holds extra angles for polar tracking, for the times when a few odd angles matter and a whole new step would be too many. For example, with a step of `90` you can add `30;75` to get tracking at those two angles as well.
+
+## Values
+
+A list of angles in degrees, separated by semicolons.
+
+| Value | Meaning |
+|---|---|
+| `""` (empty) | No extra angles. This is the value a new session starts with. |
+| `30` | One extra angle. |
+| `12;75` | Two extra angles. |
+| `.` | At the prompt, type a single dot to clear the list. |
+
+You can have up to 10 angles.
+
+## Changing it
+
+The angles only count while bit `4` of [POLARMODE](/reference/system-variables/polarmode/) is set, so set both:
+
+```musacad
+Command: POLARADDANG
+Enter new value for POLARADDANG, or . for none <"">: 12;75
+Command: POLARMODE
+Enter new value for POLARMODE <0>: 4
+```
+
+Now polar tracking, once it is on, locks onto the `POLARANG` steps and also onto 12 and 75 degrees. Turn polar tracking on with <kbd>F10</kbd>.
+
+## Good to know
+
+- Typing the list does not set bit `4`. Set it with POLARMODE, or tick **Additional angles** on the **Polar Tracking** tab of [Drafting Settings](/reference/commands/osnap/).
+- Angles are measured from the X axis, or from the last segment when POLARMODE has bit `1` set.
+- A list that has something other than numbers in it says `Requires angles separated by semicolons, or . for none.` and asks again. More than ten says `No more than 10 additional angles.`
+- POLARADDANG is not saved with the drawing, and it is not kept when you close Musa CAD.
+
+## Related
+
+- [POLARANG](/reference/system-variables/polarang/): the regular step.
+- [POLARMODE](/reference/system-variables/polarmode/): switches the extra angles on.
+- [AUTOSNAP](/reference/system-variables/autosnap/): turn polar tracking on or off.

@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "ARRAYASSOCIATIVITY"
-description: "The ARRAYASSOCIATIVITY system variable in Musa CAD: Whether ARRAY makes one associative array (1) or separate copies (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The ARRAYASSOCIATIVITY system variable in Musa CAD decides whether ARRAY makes one associative array object you can edit later (1) or separate copies (0)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "ARRAYASSOCIATIVITY"
-tableOfContents: false
 ---
+
+ARRAYASSOCIATIVITY decides what the array commands make. With `1`, the copies are one array object that you can change later by its count and spacing. With `0`, they are ordinary separate objects.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | **Associative.** One array object, edited with [ARRAYEDIT](/reference/commands/arrayedit/). A session starts with this. |
+| `0` | **Not associative.** Separate copies, as if you had copied them one by one. |
+
+## Changing it
+
+Type `ARRAYASSOCIATIVITY` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: ARRAYASSOCIATIVITY
+Enter new value for ARRAYASSOCIATIVITY <1>: 0
+```
+
+[ARRAYRECT](/reference/commands/arrayrect/), [ARRAYPOLAR](/reference/commands/arraypolar/) and [ARRAYPATH](/reference/commands/arraypath/) show it when they start, and end with a message that tells the two apart:
+
+```musacad
+Command: ARRAYRECT
+Type = Rectangular  Associative = No
+...
+Array created: 11 copies.
+```
+
+With `1` the same array says `Type = Rectangular  Associative = Yes` and ends with `Array created: 4 columns, 3 rows.`
+
+## Good to know
+
+- The **ASsociative** option inside the array commands asks `Create associative array [Yes/No] <Yes>:` and changes this same setting.
+- An array you have made does not change when you change the variable.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+ARRAYASSOCIATIVITY `1` and `0` mean the same as in AutoCAD, and it starts at `1`.
+
+## Related
+
+- [ARRAY](/reference/commands/array/): the array commands together.
+- [ARRAYEDIT](/reference/commands/arrayedit/): change an associative array.

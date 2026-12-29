@@ -1,15 +1,46 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKFIRST"
-description: "The PICKFIRST system variable in Musa CAD: 1: objects selected before a command are what it works on; 0: every command asks Select objects. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKFIRST system variable in Musa CAD sets whether you can select objects first and then start a command, or only select inside a command. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKFIRST"
-tableOfContents: false
 ---
+
+PICKFIRST lets you select objects before you start a command. You click a line, then type `MOVE`: the command goes straight on to ask for the base point, because the object is already chosen.
+
+## Values
+
+| Value | Clicking with no command running |
+|---|---|
+| `0` | Selects nothing. Every command asks `Select objects:`. |
+| `1` | Selects the object or box you click. A command that needs objects uses them. This is the value a fresh install starts with. |
+
+## Changing it
+
+To see the difference, set it to `0`:
+
+```musacad
+Command: PICKFIRST
+Enter new value for PICKFIRST <1>: 0
+```
+
+Now click a line with no command running. It is not selected. Type `MOVE` and press <kbd>Enter</kbd>: Musa CAD asks `Select objects:`, and you click the line there.
+
+## Good to know
+
+- The new value works at once.
+- At a `Select objects:` prompt you can always click, whatever PICKFIRST is.
+- Commands that take a selection first, such as [MOVE](/reference/commands/move/) and [STRETCH](/reference/commands/stretch/), ask for objects only when nothing is selected.
+- [PICKADD](/reference/system-variables/pickadd/), [PICKAUTO](/reference/system-variables/pickauto/) and [PICKDRAG](/reference/system-variables/pickdrag/) change how the clicks work when PICKFIRST is `1`.
+- PICKFIRST is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value other than `0` or `1` says `Value out of range for PICKFIRST.` and asks again.
+
+## Related
+
+- [PICKADD](/reference/system-variables/pickadd/): add to the selection or start a new one.
+- [SELECT](/reference/commands/select/): select objects with keyword options.

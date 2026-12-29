@@ -1,15 +1,44 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "GRIPS"
-description: "The GRIPS system variable in Musa CAD: Grips on the selected objects: 1 shown, 0 none. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The GRIPS system variable in Musa CAD shows or hides grips, the small squares on selected objects that you drag to stretch or move them. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "GRIPS"
-tableOfContents: false
 ---
+
+Grips are the small squares that appear on a selected object, at its ends, middle and other key points. Drag one to stretch or move that part of the object. GRIPS turns them on and off.
+
+## Values
+
+| Value | Grips |
+|---|---|
+| `0` | Not shown, and you cannot grab them. |
+| `1` | Shown on the selected objects. This is the value a fresh install starts with. |
+| `2` | Musa CAD accepts it and treats it as `1`. |
+
+## Changing it
+
+```musacad
+Command: GRIPS
+Enter new value for GRIPS <1>: 0
+```
+
+Click a line. It is selected, but there are no squares on it. Set GRIPS back to `1` and they come back.
+
+## Good to know
+
+- With GRIPS at `0` the objects are still selected, so commands still use them.
+- If a large selection shows no grips, the cause is probably [GRIPOBJLIMIT](/reference/system-variables/gripobjlimit/).
+- The size and colours of the grips are set by [GRIPSIZE](/reference/system-variables/gripsize/), [GRIPCOLOR](/reference/system-variables/gripcolor/), [GRIPHOT](/reference/system-variables/griphot/) and [GRIPHOVER](/reference/system-variables/griphover/).
+- GRIPS is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value outside `0` to `2` says `Value out of range for GRIPS.` and asks again.
+
+## Related
+
+- [GRIPOBJLIMIT](/reference/system-variables/gripobjlimit/): no grips on very large selections.
+- [GRIPSIZE](/reference/system-variables/gripsize/): the size of a grip.

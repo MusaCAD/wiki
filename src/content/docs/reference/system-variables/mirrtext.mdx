@@ -1,15 +1,52 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "MIRRTEXT"
-description: "The MIRRTEXT system variable in Musa CAD: Whether MIRROR reflects text (1) or keeps it readable (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The MIRRTEXT system variable in Musa CAD decides whether MIRROR keeps text readable (0) or turns it with the mirror line (1)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "MIRRTEXT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+MIRRTEXT decides what [MIRROR](/reference/commands/mirror/) does to text. By default the text is moved to its mirrored place but still reads the normal way. That is nearly always what you want on a drawing.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | The text keeps reading the right way. Only its place is mirrored. A session starts with this. |
+| `1` | The text is turned along with the mirror, as described below. |
+
+With `1`, Musa CAD turns the text with the mirror line. Across a vertical mirror line, text that read left to right comes out upside down and running the other way. The shapes of the letters are not flipped into a mirror image.
+
+<Figure id="sysvar-mirrtext" alt="Two rows. In each row the words Musa CAD are on the left, a vertical mirror line is in the middle, and the mirrored copy is on the right in blue. Top row, MIRRTEXT = 0: the copy reads normally, left to right. Bottom row, MIRRTEXT = 1: the copy is turned round and reads upside down." caption="The same text mirrored across a vertical line with MIRRTEXT 0 and 1." />
+
+## Changing it
+
+Type `MIRRTEXT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: MIRRTEXT
+Enter new value for MIRRTEXT <0>: 1
+```
+
+Then use MIRROR as usual. The setting is used when you mirror, so text mirrored earlier does not change.
+
+## Good to know
+
+- It only affects text. Lines, circles and other objects are mirrored the same either way.
+- Something that is not `0` or `1` says `Requires 0 or 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+MIRRTEXT `0` works as in AutoCAD. With `1`, AutoCAD makes a true mirror image of the letters. In Musa CAD 0.12.0 the text is turned with the mirror line, but the letters are not flipped. AutoCAD saves MIRRTEXT with the drawing. Musa CAD does not.
+
+## Related
+
+- [MIRROR](/reference/commands/mirror/): mirror objects.

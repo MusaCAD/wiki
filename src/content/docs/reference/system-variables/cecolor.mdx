@@ -1,15 +1,64 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CECOLOR"
-description: "The CECOLOR system variable in Musa CAD: The colour new objects take: BYLAYER, BYBLOCK, a colour number or name. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CECOLOR system variable in Musa CAD sets the colour new objects take as you draw them: BYLAYER, BYBLOCK, a colour name, an index number from 1 to 255, or a true colour. The values, how to change it, and what it does not change."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CECOLOR"
-tableOfContents: false
 ---
+
+CECOLOR is the colour that every new object gets. With the start value, `BYLAYER`, a new object is drawn in the colour of its layer. Set a colour when you want what you draw next to stand out from its layer, for example red for a first sketch.
+
+## Values
+
+| You type | The new objects are |
+|---|---|
+| `BYLAYER` | In the colour of their layer. This is the value a new drawing starts with. |
+| `BYBLOCK` | In the colour of the block reference they end up in. |
+| `RED`, `YELLOW`, `GREEN`, `CYAN`, `BLUE`, `MAGENTA` or `WHITE` | In that colour. These are index colours 1 to 7. |
+| A number from `1` to `255` | In that index colour. `5` is blue, `7` is white. |
+| `T` or `TRUECOLOR` | In a colour you give as red, green and blue. Musa CAD then asks `Red, Green, Blue:`. Answer with three numbers from 0 to 255, such as `10,20,30`. |
+
+The names are not case sensitive, and you may put the answer in quotes, as the prompt does.
+
+## Changing it
+
+Type `CECOLOR` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CECOLOR
+Enter new value for CECOLOR <"BYLAYER">: red
+```
+
+For a true colour:
+
+```musacad
+Command: CECOLOR
+Enter new value for CECOLOR <"BYLAYER">: T
+Red, Green, Blue: 10,20,30
+```
+
+Press <kbd>Enter</kbd> alone to keep the value in brackets.
+
+## Good to know
+
+- CECOLOR only changes objects you draw after it. Objects that are already in the drawing keep their colour. To recolour them, use [CHPROP](/reference/commands/chprop/) or the Properties palette.
+- The prompt shows the colour, not the number you typed. The index numbers 1 and 10 are both pure red, so both show as `"RED"`. A colour that has no name shows as `"r,g,b"`, such as `"10,20,30"`.
+- A wrong answer says `Enter a colour number from 1 to 255, a colour name, BYLAYER or Truecolor.` and asks again. For a true colour that is not three numbers from 0 to 255 it says `Enter red, green and blue, 0 to 255 each.` and asks again.
+- Colour books are not in Musa CAD. `CO` says `Color books are not available; use a colour number or Truecolor.`
+- CECOLOR is not saved with the drawing and is not kept between sessions. A new drawing starts at `BYLAYER` again.
+- [COLOR](/reference/commands/color/) opens a window to pick the colour. `-COLOR` asks for the same thing on the command line, with the prompt `Enter default object color [Truecolor/COlorbook] <BYLAYER>:`.
+
+## Compared with AutoCAD
+
+The names, the index numbers and the `BYLAYER` and `BYBLOCK` values work as in AutoCAD. Color books are not supported.
+
+## Related
+
+- [COLOR](/reference/commands/color/): the Select Color window.
+- [CELTYPE](/reference/system-variables/celtype/) and [CELWEIGHT](/reference/system-variables/celweight/): the linetype and lineweight new objects take.
+- [CETRANSPARENCY](/reference/system-variables/cetransparency/): the transparency new objects take.

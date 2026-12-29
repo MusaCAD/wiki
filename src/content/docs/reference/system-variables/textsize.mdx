@@ -1,15 +1,49 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TEXTSIZE"
-description: "The TEXTSIZE system variable in Musa CAD: The height TEXT offers for new text. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TEXTSIZE system variable in Musa CAD is the text height that the TEXT command offers for new text. It follows the last height you used. The values, how to change it, and which commands it affects."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TEXTSIZE"
-tableOfContents: false
 ---
+
+TEXTSIZE is the height TEXT offers for the next single-line text. The start value is `2.5`. Set it when you want the next texts to be a different size, so you can press <kbd>Enter</kbd> at the height prompt instead of typing the height each time.
+
+## Values
+
+Any number above `0`, in drawing units. A value that is not above 0 says `Requires a positive value.` and asks again.
+
+## Changing it
+
+Type `TEXTSIZE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TEXTSIZE
+Enter new value for TEXTSIZE <2.5000>: 6
+Command: TEXT
+Current text style: "Standard"  Text height: 6.0000  Annotative: No  Justify: Left
+Specify start point of text or [Justify/Style]: (click a point)
+Specify height <6.0000>: ↵
+```
+
+## Good to know
+
+- Each time you type a height at the TEXT prompt, that height becomes TEXTSIZE. It is also changed by the text height box on the ribbon.
+- A text style with a fixed height does not ask for a height, so TEXTSIZE does not matter for it.
+- For a style that is annotative, TEXT asks for the height on paper and TEXTSIZE holds that paper height.
+- TEXTSIZE does not change text that is already in the drawing, and it is not the height of paragraph text. [MTEXT](/reference/commands/mtext/) keeps its own height.
+- It is not saved with the drawing and is not kept between sessions. A new drawing keeps the value you have set while Musa CAD runs, and each start begins at `2.5`.
+
+## Compared with AutoCAD
+
+As in AutoCAD, it is the height offered for new text when the text style does not fix a height.
+
+## Related
+
+- [TEXT](/reference/commands/text/): place single-line text.
+- [STYLE](/reference/commands/style/): text styles, including a fixed height.
+- [TEXTEDITMODE](/reference/system-variables/texteditmode/): how TEXTEDIT repeats.

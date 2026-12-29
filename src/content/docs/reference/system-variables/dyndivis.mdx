@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DYNDIVIS"
-description: "The DYNDIVIS system variable in Musa CAD: How many of a grip's fields show: 0 the length change, 1 it and the resulting length, 2 all DYNDIGRIP asks for. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DYNDIVIS system variable in Musa CAD sets how many values Dynamic Input shows while you stretch a grip: 0 the first only, 1 the first two, 2 all that DYNDIGRIP asks for. Values and an example."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DYNDIVIS"
-tableOfContents: false
 ---
+
+[DYNDIGRIP](/reference/system-variables/dyndigrip/) says which values can show beside an object while you stretch one of its grips. DYNDIVIS says how many of them show, so the screen does not fill with boxes.
+
+## Values
+
+| Value | Boxes shown |
+|---|---|
+| `0` | One: the first of the chosen boxes. |
+| `1` | Two: the first two. This is the value a fresh install starts with. |
+| `2` | All the boxes DYNDIGRIP asks for. |
+
+The boxes are counted in a fixed order: `Length change`, `Length`, `Angle`, `Angle change` (and for a radius grip, `Radius change`, `Radius`). Only the ones DYNDIGRIP has switched on count.
+
+### An example
+
+With the starting DYNDIGRIP of `31`:
+
+| DYNDIVIS | Boxes while you stretch the end of a line |
+|---|---|
+| `0` | `Length change` |
+| `1` | `Length change` and `Length` |
+| `2` | `Length change`, `Length`, `Angle` and `Angle change` |
+
+## Changing it
+
+Type `DYNDIVIS` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DYNDIVIS
+Enter new value for DYNDIVIS <1>: 2
+```
+
+## Good to know
+
+- The boxes show when one grip of one object is stretched, with Dynamic Input on and its dimensional part on ([DYNMODE](/reference/system-variables/dynmode/) `2` or `3`).
+- A value that is not a whole number from 0 to 2 says `Requires an integer between 0 and 2.` and asks again.
+- DYNDIVIS is kept between sessions, together with your other settings. It is not saved in the drawing.
+
+## Related
+
+- [DYNDIGRIP](/reference/system-variables/dyndigrip/): which boxes can show.
+- [DYNMODE](/reference/system-variables/dynmode/): the parts of Dynamic Input.
+- [Dynamic Input](/user-manual/dynamic-input/)

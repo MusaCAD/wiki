@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CELTSCALE"
-description: "The CELTSCALE system variable in Musa CAD: The linetype scale new objects are created with. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CELTSCALE system variable in Musa CAD sets the linetype scale that new objects are created with, so their dashes and gaps come out longer or shorter. The values, how it combines with LTSCALE, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CELTSCALE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CELTSCALE is the linetype scale that new objects get as they are drawn. A dashed line made with CELTSCALE `2` has dashes and gaps twice as long as one made with `1`. Use it when one object needs a different dash size from the rest of the drawing, such as a long line whose dashes look too small.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| Any number above `0` | The scale of the objects you draw next. `0.5` makes the dashes half as long, `2` twice as long. |
+| `1` | The dashes keep the size the linetype gives them. This is the value a new drawing starts with. |
+
+A number that is not above 0 is refused with `Value must be positive.`. Something that is not a number says `Requires a numeric value.`. Both ask again.
+
+<Figure id="sysvar-celtscale" alt="Three dashed lines of the same length, one above the other, each with a label above it. The top line, labelled CELTSCALE 0.5, has short dashes and many of them. The middle line, labelled CELTSCALE 1 (the start value), has dashes about twice as long. The bottom line, labelled CELTSCALE 2, has the longest dashes, about four times the length of the top line's, and only three of them." caption="The same Dashed linetype, drawn with CELTSCALE 0.5, 1 and 2." />
+
+## Changing it
+
+Type `CELTSCALE` and press <kbd>Enter</kbd>. The linetype itself comes from [CELTYPE](/reference/system-variables/celtype/), so set that first. This draws a dashed line with long dashes:
+
+```musacad
+Command: CELTYPE
+Enter new value for CELTYPE <"BYLAYER">: dashed
+Command: CELTSCALE
+Enter new value for CELTSCALE <1.0000>: 2
+Command: LINE
+```
+
+## Good to know
+
+- The scale you set is kept by each new object, so a line drawn with `2` stays that way when you change CELTSCALE later. The object's own value shows in `LIST` as `Linetype scale`, and in the Properties palette as **Linetype scale**.
+- The dashes you see are the global scale times the object's scale. With [LTSCALE](/reference/commands/ltscale/) `2` and CELTSCALE `0.5`, the dashes are the same as with both at `1`.
+- Lines, circles, arcs and polylines (rectangles included) are drawn with it. CELTSCALE changes nothing for continuous lines.
+- Objects that are already in the drawing are not changed. Change their **Linetype scale** in the Properties palette, or copy it from another object with [MATCHPROP](/reference/commands/matchprop/).
+- CELTSCALE is not saved with the drawing and is not kept between sessions. A new drawing starts at `1` again. The scale of each object is saved in the drawing.
+
+## Compared with AutoCAD
+
+The dashes are LTSCALE times CELTSCALE, as in AutoCAD. In Musa CAD the setting itself is not saved with the drawing, only each object's own scale.
+
+## Related
+
+- [LTSCALE](/reference/commands/ltscale/): the scale for the whole drawing.
+- [CELTYPE](/reference/system-variables/celtype/): the linetype new objects take.
+- [PSLTSCALE](/reference/system-variables/psltscale/) and [MSLTSCALE](/reference/system-variables/msltscale/): how the scales follow viewports and the annotation scale.

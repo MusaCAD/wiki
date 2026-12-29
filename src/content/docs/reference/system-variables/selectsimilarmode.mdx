@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SELECTSIMILARMODE"
-description: "The SELECTSIMILARMODE system variable in Musa CAD: Which properties SELECTSIMILAR compares: a bit sum (1 colour, 2 layer, 4 linetype, 8 linetype scale, 16 lineweight, 64 style, 128 name). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SELECTSIMILARMODE system variable in Musa CAD sets which properties SELECTSIMILAR compares: colour, layer, linetype, lineweight, style and block. Values and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SELECTSIMILARMODE"
-tableOfContents: false
 ---
+
+[SELECTSIMILAR](/reference/commands/selectsimilar/) selects every object that is like the ones you have selected. SELECTSIMILARMODE tells it what "like" means: which properties must be the same.
+
+## Values
+
+It is a sum of the numbers below. Add the ones you want.
+
+| Value | Must be the same |
+|---|---|
+| `1` | Colour. |
+| `2` | Layer. |
+| `4` | Linetype. |
+| `8` | Linetype scale of the object. |
+| `16` | Lineweight. |
+| `32` | Accepted, but 0.12.0 does not use it. |
+| `64` | Style, for text, dimensions, leaders, multileaders, tables and multilines. |
+| `128` | Name, for block references: the same block. |
+
+The objects must always be of the same kind: a line is only matched with lines. With `0`, any object of the same kind matches.
+
+The value a new session starts with is `130`, which is `2` plus `128`: the same layer, and for blocks the same block.
+
+## Changing it
+
+Say you have a red line on layer `Walls`, a green line on layer `Walls`, and a red line on layer `0`. You want every line of the same colour as the first one, whatever the layer:
+
+```musacad
+Command: SELECTSIMILARMODE
+Enter new value for SELECTSIMILARMODE <130>: 1
+Command: SELECTSIMILAR
+Select objects: (click the red line on Walls)
+1 found.
+Select objects: ↵
+1 found, 2 total.
+```
+
+Now the red line on layer `0` is selected too. With `2` instead, the green line on `Walls` is picked up and the red line on `0` is not. With `3`, colour and layer both must match, so nothing else is added: `0 found, 1 total.`
+
+## Good to know
+
+- If something is already selected when you start SELECTSIMILAR, it uses that and does not ask.
+- SELECTSIMILARMODE is not kept: it goes back to `130` each time you open Musa CAD, and it is not saved in the drawing.
+- A value that is not a whole number from `0` to `255` says `Enter a bit sum from 0 to 255 (1 colour, 2 layer, 4 linetype, 8 linetype scale, 16 lineweight, 32 plot style, 64 object style, 128 name).` and asks again.
+
+## Related
+
+- [SELECTSIMILAR](/reference/commands/selectsimilar/): select objects like the selected ones.
+- [QSELECT](/reference/commands/qselect/): select by type and property in a window.

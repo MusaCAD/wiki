@@ -1,15 +1,59 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CHAMFERD"
-description: "The CHAMFERD system variable in Musa CAD: CHAMFER's angle from the first line, by the Angle method. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CHAMFERD system variable in Musa CAD sets the chamfer angle used by CHAMFER's Angle method: the angle of the bevel measured from the first line."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CHAMFERD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CHAMFERD is the angle of [CHAMFER](/reference/commands/chamfer/)'s Angle method. It is the angle the bevel makes with the first line you pick. The length along that line is [CHAMFERC](/reference/system-variables/chamferc/).
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` or more | The angle from the first line, in degrees. A session starts with `0`. |
+
+CHAMFERD is only used when [CHAMMODE](/reference/system-variables/chammode/) is `1`. Choosing **Angle** in CHAMFER sets that for you.
+
+<Figure id="sysvar-chamferd" alt="On the left, before: a horizontal line and a vertical line meeting at a right-angled corner, labelled 1st line and 2nd line. On the right, after: a blue bevel cuts the corner. It starts 20 units back from the corner on the horizontal line, labelled C = 20, and leaves the line at a steep angle of 60 degrees." caption="CHAMFERC = 20 and CHAMFERD = 60. A bigger angle makes a steeper bevel." />
+
+## Changing it
+
+Type `CHAMFERD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CHAMFERD
+Enter new value for CHAMFERD <0>: 60
+```
+
+The angle is shown in the angle units of the drawing, to the precision set there. With the usual settings, `45.5` is shown as `46`. The Angle method of CHAMFER shows it on its first line:
+
+```musacad
+Command: CHA
+(TRIM mode) Current chamfer Length = 20.0000, Angle = 60
+```
+
+## Good to know
+
+- A negative value, or something that is not a number, says `Requires a value of 0 or more.` and asks again.
+- A turn of more than 360 is brought back into a full turn: `450` reads as `90`.
+- Setting CHAMFERD does not switch the method. Set [CHAMMODE](/reference/system-variables/chammode/) to `1` too, or use the **Angle** option of CHAMFER.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+CHAMFERD is the angle of the Angle method, as in AutoCAD. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [CHAMFERC](/reference/system-variables/chamferc/): the length.
+- [CHAMMODE](/reference/system-variables/chammode/): distances, or length and angle.
+- [CHAMFER](/reference/commands/chamfer/): bevel a corner.

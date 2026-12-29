@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TRANSPARENCYDISPLAY"
-description: "The TRANSPARENCYDISPLAY system variable in Musa CAD: Layer transparency on screen: 1 shown, 0 every object opaque (TPY on the status bar). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TRANSPARENCYDISPLAY system variable in Musa CAD turns the display of transparency on the screen on or off, the same as the TPY button on the status bar. 1 shows transparent objects see-through, 0 draws every object solid."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TRANSPARENCYDISPLAY"
-tableOfContents: false
 ---
+
+TRANSPARENCYDISPLAY decides whether transparent objects look see-through on the screen. With `1`, a layer or object with a transparency of 50 percent lets what is behind it show through. With `0`, everything is drawn solid. Turn it off when you want to see every object solid while you work.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` | Transparency shows on the screen. This is the value Musa CAD starts with. |
+| `0` | Every object is drawn solid on the screen. |
+
+Any other whole number says `Value out of range for TRANSPARENCYDISPLAY.` Something that is not a whole number says `Requires an integer value.`
+
+## Changing it
+
+Type `TRANSPARENCYDISPLAY` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TRANSPARENCYDISPLAY
+Enter new value for TRANSPARENCYDISPLAY <1>: 0
+```
+
+You can also click **TPY** on the status bar. Both change the same setting.
+
+## Good to know
+
+- It changes only how the screen looks. The transparency of the objects and layers stays as it is.
+- It applies to the transparency an object has itself and to the transparency of its layer.
+- Plots are always solid, whatever this value is.
+- It is not saved with the drawing and is not kept between sessions. Musa CAD starts with it `1`, and a new drawing keeps the value you have set.
+- Transparency is set with [CETRANSPARENCY](/reference/system-variables/cetransparency/) for new objects, and in the Properties palette and the Layer Properties Manager for existing ones.
+
+## Related
+
+- [CETRANSPARENCY](/reference/system-variables/cetransparency/): the transparency new objects take.
+- [LWDISPLAY](/reference/system-variables/lwdisplay/): the same switch for lineweights.

@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TRIMMODE"
-description: "The TRIMMODE system variable in Musa CAD: Whether FILLET and CHAMFER trim the objects to the corner (1) or leave them as they are (0). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TRIMMODE system variable in Musa CAD decides whether FILLET and CHAMFER cut the two objects back to the new corner (1) or leave them as they are (0)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TRIMMODE"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+TRIMMODE decides what [FILLET](/reference/commands/fillet/) and [CHAMFER](/reference/commands/chamfer/) do to the two objects they join. With trim on, the objects are cut or extended to meet the new arc or bevel. With trim off, they stay as drawn and the arc or bevel is only added.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `1` | **Trim.** The objects are trimmed or extended to the corner. A session starts with this. |
+| `0` | **No trim.** The objects are left alone, and the arc or bevel is added. |
+
+<Figure id="sysvar-trimmode" alt="Two pairs of crossing lines, each with a bevel of 10 units across the corner. On the left, TRIMMODE = 1: the lines are cut back, so only a clean corner with a bevel remains. On the right, TRIMMODE = 0: the two lines still cross and stick out, with the bevel added between them." caption="CHAMFER with 10 and 10 on the same crossing, with TRIMMODE 1 and 0." />
+
+## Changing it
+
+Type `TRIMMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TRIMMODE
+Enter new value for TRIMMODE <1>: 0
+```
+
+FILLET and CHAMFER show the mode on their first line:
+
+```musacad
+Command: CHA
+(NOTRIM mode) Current chamfer Dist1 = 10.0000, Dist2 = 10.0000
+```
+
+FILLET writes `Mode = TRIM` or `Mode = NOTRIM` in the same way.
+
+## Good to know
+
+- FILLET and CHAMFER share TRIMMODE. The **Trim** option of either one changes it for both.
+- It does not affect the [TRIM](/reference/commands/trim/) command. TRIM has its own mode: [TRIMEXTENDMODE](/reference/system-variables/trimextendmode/).
+- With No trim and a radius or both distances of `0`, there is nothing to add, and the command says so.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+TRIMMODE `1` and `0` mean the same as in AutoCAD, and both commands share it there too.
+
+## Related
+
+- [FILLETRAD](/reference/system-variables/filletrad/): the fillet radius.
+- [FILLET](/reference/commands/fillet/) and [CHAMFER](/reference/commands/chamfer/): the commands it affects.

@@ -1,15 +1,58 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PELLIPSE"
-description: "The PELLIPSE system variable in Musa CAD: 1 makes ELLIPSE draw a polyline of arcs, 0 a true ellipse. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PELLIPSE system variable in Musa CAD decides whether ELLIPSE draws a true ellipse (0) or a polyline made of arcs that follows the ellipse (1)."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PELLIPSE"
-tableOfContents: false
 ---
+
+PELLIPSE decides what the [ELLIPSE](/reference/commands/ellipse/) command makes. By default it makes a true ellipse object. With `1` it makes a polyline of arcs instead, which you can edit with the polyline commands.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| `0` | A true ellipse. A session starts with this. |
+| `1` | A polyline of arcs that follows the ellipse closely. |
+
+## Changing it
+
+Type `PELLIPSE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: PELLIPSE
+Enter new value for PELLIPSE <0>: 1
+```
+
+Then draw as usual:
+
+```musacad
+Command: EL
+Specify axis endpoint of ellipse or [Arc/Center]: 0,0
+Specify other endpoint of axis: @80,0
+Specify distance to other axis or [Rotation]: 20
+```
+
+The result is a closed polyline, not an ellipse object.
+
+## Good to know
+
+- A full ellipse becomes a closed polyline of 32 arcs. An elliptical arc becomes an open polyline of arcs.
+- The polyline is very close to the ellipse but not exactly the same curve. A true ellipse is exact.
+- Ellipses you already have do not change. PELLIPSE only affects ellipses you draw after setting it.
+- Something that is not `0` or `1` says `Requires 0 or 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+PELLIPSE `0` and `1` mean the same as in AutoCAD. AutoCAD saves it with the drawing. Musa CAD does not.
+
+## Related
+
+- [ELLIPSE](/reference/commands/ellipse/): draw an ellipse.
+- [PEDIT](/reference/commands/pedit/): edit a polyline.

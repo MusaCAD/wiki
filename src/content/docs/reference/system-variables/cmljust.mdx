@@ -1,15 +1,60 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "CMLJUST"
-description: "The CMLJUST system variable in Musa CAD: MLINE's justification: 0 Top, 1 Zero, 2 Bottom. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The CMLJUST system variable in Musa CAD sets the justification of new multilines: whether the points you click on MLINE are the top line, the middle or the bottom line."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "CMLJUST"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+CMLJUST decides where the path you click falls on a multiline drawn with [MLINE](/reference/commands/mline/): on its top line, on its middle, or on its bottom line.
+
+## Values
+
+| Value | Justification |
+|---|---|
+| `0` | **Top.** The points you click are on the top line. A new drawing starts with this. |
+| `1` | **Zero.** The points are in the middle, with the lines on both sides. |
+| `2` | **Bottom.** The points are on the bottom line. |
+
+"Top" and "bottom" are as you look along the path from the first point to the last. Drawn from left to right, the other lines of a Top multiline are below the path.
+
+<Figure id="sysvar-cmljust" alt="Three horizontal double lines one under another, labelled CMLJUST = 0 (Top), 1 (Zero) and 2 (Bottom). A blue line marks the points that were clicked. With Top the blue line is the upper line of the pair. With Zero it runs midway between the two lines. With Bottom it is the lower line." caption="The same path drawn with each value. The blue line marks the points you click." />
+
+## Changing it
+
+Type `CMLJUST` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: CMLJUST
+Enter new value for CMLJUST <0>: 1
+```
+
+MLINE shows it on its first line, and its **Justification** option sets the same value:
+
+```musacad
+Command: ML
+Current settings: Justification = Zero, Scale = 20.00, Style = STANDARD
+```
+
+## Good to know
+
+- It is saved with the drawing. A new drawing starts with `0`, and a drawing you open has its own value.
+- A multiline already drawn keeps the justification it was drawn with.
+- Any value other than 0, 1 or 2 says `Requires an integer between 0 and 2.` and asks again.
+
+## Compared with AutoCAD
+
+The values are the same as in AutoCAD: `0` Top, `1` Zero, `2` Bottom. As in AutoCAD, the setting is kept in the drawing.
+
+## Related
+
+- [CMLSCALE](/reference/system-variables/cmlscale/): the width of the multiline.
+- [MLINE](/reference/commands/mline/): draw a multiline.
+- [MLSTYLE](/reference/commands/mlstyle/): the multiline style.

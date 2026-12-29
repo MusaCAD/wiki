@@ -1,15 +1,47 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "PICKBOX"
-description: "The PICKBOX system variable in Musa CAD: The pick aperture in pixels (0 to 50). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The PICKBOX system variable in Musa CAD sets how close in pixels a click must be to an object to pick it. The values, the starting value, and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "PICKBOX"
-tableOfContents: false
 ---
+
+PICKBOX sets how near to an object you must click to pick it. It is a distance in screen pixels, measured from the cursor. A bigger number makes thin lines easier to hit. A smaller one helps when objects are packed close together.
+
+## Values
+
+| Value | Distance |
+|---|---|
+| `0` to `50` | The pick distance in pixels. The default is `10`. |
+
+Because it counts pixels, the distance on the screen stays the same when you zoom. In drawing units it gets smaller as you zoom in.
+
+## Changing it
+
+If you keep missing thin lines, make the distance larger:
+
+```musacad
+Command: PICKBOX
+Enter new value for PICKBOX <10>: 15
+```
+
+Now a click up to 15 pixels from a line picks it.
+
+## Good to know
+
+- The new value works at once.
+- It is the same distance for picking objects, for grabbing grips, and for the objects you click at a `Select objects:` prompt.
+- When several objects are within the distance, the click picks one of them. [SELECTIONCYCLING](/reference/system-variables/selectioncycling/) can offer you the list.
+- PICKBOX is kept between sessions. Musa CAD saves it when you close the program, and it is not saved in the drawing.
+- A value above `50` or below `0` says `Value out of range for PICKBOX.` and asks again. A value that is not a whole number says `Requires an integer value.`
+- The size of the grips is a different setting: [GRIPSIZE](/reference/system-variables/gripsize/).
+
+## Related
+
+- [GRIPSIZE](/reference/system-variables/gripsize/): the size of a grip.
+- [SELECTIONCYCLING](/reference/system-variables/selectioncycling/): choose between overlapping objects.

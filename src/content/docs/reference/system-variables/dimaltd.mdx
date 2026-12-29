@@ -1,15 +1,53 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMALTD"
-description: "The DIMALTD system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMALTD system variable in Musa CAD sets how many decimal places the alternate units value of a dimension shows when DIMALT is on."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMALTD"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMALTD sets the number of decimal places in the second value that [DIMALT](/reference/system-variables/dimalt/) writes in square brackets. It does nothing while alternate units are off.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` to `8` | That many decimal places. `2` is the value a new drawing starts with. |
+
+<Figure id="sysvar-dimaltd" alt="Three horizontal dimensions of 100 units with alternate units on and a multiplier of 0.03937. With DIMALTD 0 the text reads 100.00 followed by 4 in square brackets. With DIMALTD 1 it reads 3.9 in brackets, and with DIMALTD 3 it reads 3.937." caption="The bracketed value with DIMALTD at 0, 1 and 3." />
+
+## Changing it
+
+Type `DIMALTD` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMALTD
+Enter new value for DIMALTD <2>: 3
+DIMALTD set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- The value must be a whole number from `0` to `8`. Otherwise Musa CAD says `Alternate units decimal places: that value is out of range.` and asks again.
+- The format of the second value is [DIMALTU](/reference/system-variables/dimaltu/).
+- The main value has its own setting, [DIMDEC](/reference/system-variables/dimdec/).
+
+## Compared with AutoCAD
+
+The setting works as in AutoCAD.
+
+## Related
+
+- [DIMALT](/reference/system-variables/dimalt/): alternate units on or off.
+- [DIMALTF](/reference/system-variables/dimaltf/): the multiplier.
+- [DIMDEC](/reference/system-variables/dimdec/): places in the main value.

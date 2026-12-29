@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "POLARANG"
-description: "The POLARANG system variable in Musa CAD: The polar tracking increment angle, in degrees. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The POLARANG system variable in Musa CAD sets the polar tracking increment angle in degrees: the step between the angles the cursor locks onto while you draw. Values, how to change it, and related settings."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "POLARANG"
-tableOfContents: false
 ---
+
+POLARANG is the step, in degrees, between the angles that polar tracking locks onto. With the starting value of `90`, the cursor locks onto straight right, up, left and down. Set it to `45` and it also locks onto the diagonals. Use a smaller step when you draw at many angles, such as `30` for isometric work or `15` for roof pitches.
+
+Polar tracking works from the last point you gave. When the cursor comes close to a tracking angle, a tracking line and a tooltip such as `Polar: 20.0000 < 45°` show, and the point snaps onto the line.
+
+## Values
+
+| Value | Meaning |
+|---|---|
+| More than `0`, up to `360` | The step in degrees. `90` is the value a new session starts with. |
+
+The status bar menu next to **POLAR** lists `90`, `45`, `30`, `22.5`, `18`, `15`, `10` and `5`. Other values work when you type them. A step that does not divide 360 evenly, such as `50`, gives angles at 0, 50, 100 and so on, counted from the starting direction.
+
+## Changing it
+
+Type `POLARANG` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: POLARANG
+Enter new value for POLARANG <90>: 45
+```
+
+You can also pick an increment from the menu on the **POLAR** button, which turns polar tracking on as well, or type one in the **Polar Tracking** tab of [Drafting Settings](/reference/commands/osnap/).
+
+## Good to know
+
+- Setting POLARANG does not turn polar tracking on. Press <kbd>F10</kbd> or click **POLAR** on the status bar, or set bit `8` of [AUTOSNAP](/reference/system-variables/autosnap/).
+- A value of 0 or less, more than 360, or anything that is not a number says `Requires an angle greater than 0, up to 360.` and asks again.
+- Angles come from the X axis, or from the last segment when [POLARMODE](/reference/system-variables/polarmode/) has bit `1` set. Extra angles are added with [POLARADDANG](/reference/system-variables/polaraddang/).
+- POLARANG is not saved with the drawing, and it is not kept when you close Musa CAD. Each new session starts with `90`.
+
+## Related
+
+- [POLARADDANG](/reference/system-variables/polaraddang/): extra angles on top of the step.
+- [POLARMODE](/reference/system-variables/polarmode/): absolute or relative angles.
+- [AUTOSNAP](/reference/system-variables/autosnap/): turn polar tracking on or off.
+- [ORTHO](/reference/commands/ortho/): hold the cursor to horizontal and vertical.
+- [Precision and drafting aids](/user-manual/precision/)

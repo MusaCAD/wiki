@@ -1,15 +1,55 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "TRIMEXTENDMODE"
-description: "The TRIMEXTENDMODE system variable in Musa CAD: TRIM and EXTEND's mode: 1 Quick (every object an edge), 0 Standard (edges chosen first). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The TRIMEXTENDMODE system variable in Musa CAD sets the mode of TRIM and EXTEND: Quick, where every object is an edge, or Standard, where you choose the edges first."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "TRIMEXTENDMODE"
-tableOfContents: false
 ---
+
+TRIMEXTENDMODE sets the mode that [TRIM](/reference/commands/trim/) and [EXTEND](/reference/commands/extend/) start in. In Quick mode you only click what to cut or lengthen. In Standard mode you first choose the edges to work against.
+
+## Values
+
+| Value | Mode |
+|---|---|
+| `1` | **Quick.** Every object in the drawing is an edge. You only click the object to trim or extend. A session starts with this. |
+| `0` | **Standard.** You choose the cutting or boundary edges first, then click the objects. |
+
+## Changing it
+
+Type `TRIMEXTENDMODE` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: TRIMEXTENDMODE
+Enter new value for TRIMEXTENDMODE <1>: 0
+```
+
+TRIM and EXTEND show the mode on their first line:
+
+```musacad
+Command: TR
+Current settings: Projection=UCS, Edge=None, Mode=Standard
+Select cutting edges ...
+```
+
+## Good to know
+
+- TRIM and EXTEND share it. The **mOde** option of either one changes it for both.
+- [EDGEMODE](/reference/system-variables/edgemode/) works in Standard mode only.
+- Something that is not `0` or `1` says `Requires an integer between 0 and 1.` and asks again.
+- It is kept for as long as Musa CAD stays open, and it is the same in every open drawing. It is not saved with the drawing, and Musa CAD does not remember it the next time it starts.
+
+## Compared with AutoCAD
+
+The values mean the same as in AutoCAD: `1` is Quick and `0` is Standard.
+
+## Related
+
+- [EDGEMODE](/reference/system-variables/edgemode/): edges that count along their extension.
+- [TRIM](/reference/commands/trim/) and [EXTEND](/reference/commands/extend/): the commands it affects.
+- [TRIMMODE](/reference/system-variables/trimmode/): trimming in FILLET and CHAMFER, a different setting.

@@ -1,15 +1,57 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "DIMATFIT"
-description: "The DIMATFIT system variable in Musa CAD: Set a dimension variable of the current dimension style. What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The DIMATFIT system variable in Musa CAD decides where dimension text goes when it is tight between the extension lines: automatic, always inside or always outside."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "DIMATFIT"
-tableOfContents: false
 ---
+
+import Figure from '../../../../components/Figure.astro';
+
+DIMATFIT controls where the text of a linear or aligned dimension goes when the two extension lines are close together. On a small feature, text between the lines would be crowded. You can let Musa CAD choose, or force the text in or out.
+
+## Values
+
+| Value | Result |
+|---|---|
+| `0` | Automatic. The text stays between the extension lines when it fits, and moves outside when it does not. This is the value a new drawing starts with. |
+| `1` | The text always stays between the extension lines, even when it does not fit. |
+| `2` | The text is always placed outside, beside the second extension line. |
+
+<Figure id="sysvar-dimatfit" alt="Two rows of three dimensions. The top row is narrow, 8 units wide; the bottom row is 40 units wide. With DIMATFIT 0 the narrow dimension has its text 8.00 to the right of the extension lines and the wide one has it between them. With DIMATFIT 1 both have the text between the extension lines, and in the narrow one it fills the gap. With DIMATFIT 2 both have the text outside to the right." caption="A narrow and a wide dimension at DIMATFIT 0, 1 and 2." />
+
+## Changing it
+
+Type `DIMATFIT` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: DIMATFIT
+Enter new value for DIMATFIT <0>: 2
+DIMATFIT set in "Standard".
+```
+
+Press <kbd>Enter</kbd> with no value to leave it as it is. The number in the angle brackets is the value now in the current style. Only the current style is changed. To work on another style, make it current first with [-DIMSTYLE](/reference/commands/dash-dimstyle/) (`Restore`), or use the Dimension Style Manager ([DIMSTYLE](/reference/commands/dimstyle/)).
+
+## Good to know
+
+- It is one value of the current dimension style, so it is saved with the drawing, in the style. Typing it changes the style itself, and every dimension that uses the style changes with it. See [DIMSTYLE](/reference/commands/dimstyle/).
+- Only `0`, `1` and `2` are allowed. Otherwise Musa CAD says `Text fit: 0 automatic, 1 inside, 2 outside: that value is out of range.` and asks again.
+- Text and arrowheads are decided separately. The arrowheads stay between the extension lines while two of them fit, whatever DIMATFIT says. When they do not fit, they move outside.
+- The text height is [DIMTXT](/reference/system-variables/dimtxt/), and it decides how much room the text needs.
+- A text you move by hand is placed as [DIMTMOVE](/reference/system-variables/dimtmove/) says.
+- [DIMOVERRIDE](/reference/commands/dimoverride/) can give chosen dimensions their own value.
+
+## Compared with AutoCAD
+
+AutoCAD also accepts `3`; Musa CAD does not. Here the three values decide the text, and they are the three **Fit options** on the **Fit** tab of the style editor.
+
+## Related
+
+- [DIMTMOVE](/reference/system-variables/dimtmove/): where moved text goes.
+- [DIMTXT](/reference/system-variables/dimtxt/): the text height.
+- [DIMLINEAR](/reference/commands/dimlinear/): draw a dimension.

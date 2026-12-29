@@ -1,15 +1,50 @@
 ---
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
-# Made by scripts/generate-reference.mjs from src/data/wiki-data.json; it is rewritten at every
-# sync. To write this page, set tier to assisted (or human), set status, and write below.
 title: "SAVETIME"
-description: "The SAVETIME system variable in Musa CAD: The minutes between automatic saves of the drawings with unsaved changes (0 to 600; 0: off). What it controls, the value it starts with, and how to change it."
-tier: generated
+description: "The SAVETIME system variable in Musa CAD sets the minutes between automatic saves of drawings with unsaved changes, from 1 to 600, or 0 to turn them off. Recovery copies are offered after a crash. How it works and how to change it."
+tier: assisted
 appliesTo: 0.12.0
-lastVerified: 2026-12-27
-status: stub
+lastVerified: 2026-12-29
+status: complete
 kind: sysvar
 sysvar: "SAVETIME"
-tableOfContents: false
 ---
+
+SAVETIME is the number of minutes between automatic saves. Every so often Musa CAD saves a copy of each drawing that has unsaved changes. If Musa CAD closes in a crash or the power goes, the copies are offered the next time you start it, so you lose at most a few minutes of work.
+
+## Values
+
+| Value | Effect |
+|---|---|
+| `1` to `600` | Minutes between automatic saves. |
+| `0` | Automatic saves are off. |
+
+The start value is `10`. Another whole number says `Value out of range for SAVETIME.` Something that is not a whole number says `Requires an integer value.`
+
+## Changing it
+
+Type `SAVETIME` and press <kbd>Enter</kbd>:
+
+```musacad
+Command: SAVETIME
+Enter new value for SAVETIME <10>: 5
+```
+
+You can also set **Minutes between saves** under **Automatic Save** in the [OPTIONS](/reference/commands/options/) window. There `0` shows as **Off**.
+
+## Good to know
+
+- Your own drawing file is not touched. The copies are kept in a recovery folder of Musa CAD. They are removed when you quit Musa CAD normally.
+- After a crash, **Drawing Recovery** lists the drawings and offers **Recover**, **Discard** or **Ask Again Later**. Each recovered drawing opens in a new tab, and your own file stays as it is.
+- SAVETIME is kept between sessions, in your Musa CAD settings. It is not saved in a drawing.
+- If Musa CAD cannot write to its recovery folder, it says `Automatic save is off: cannot write to ` and the folder when it starts.
+
+## Compared with AutoCAD
+
+The idea and the start value of 10 minutes are the same as in AutoCAD.
+
+## Related
+
+- [OPTIONS](/reference/commands/options/): the Automatic Save setting in the window.
+- [QSAVE](/reference/commands/qsave/): save the drawing now.
