@@ -4,8 +4,8 @@
 title: "COPY"
 description: "The COPY (CO) command in Musa CAD places copies of selected objects and leaves the originals where they are. How to place one or many copies, type a distance, undo a copy, and lay copies out in a row with Array."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "COPY"
@@ -83,6 +83,7 @@ If objects are already selected when you start COPY, it uses them and goes strai
 - Each copy is its own undo step, both with **Undo** inside COPY and with [U](/reference/commands/u/) afterwards. After an **Array**, each copy in the row is a step of its own too, so **Undo** takes them back one at a time.
 - <kbd>Esc</kbd> ends COPY. The copies you already placed stay.
 - A copy is drawn on top of other objects, like a newly drawn one.
+- Copying an array (see [ARRAY](/reference/commands/array/)) makes another array, still one object. Both share one source, so editing the source of one changes the other too.
 - Objects on layers that are off, frozen or locked cannot be selected.
 
 ## Compared with AutoCAD

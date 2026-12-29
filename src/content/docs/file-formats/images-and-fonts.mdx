@@ -4,8 +4,8 @@
 title: Images and fonts
 description: Attaching pictures to a Musa CAD drawing, embedded or kept beside it, and the 8 MB limit. Which fonts Musa CAD can draw, and what happens to AutoCAD SHX fonts and TrueType fonts that are not installed.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: reference
 sidebar:
@@ -39,7 +39,7 @@ Musa CAD embeds the image anyway in two cases, and says so: when the drawing has
 | `IMAGECLIP` | Shows only part of the image, inside a rectangle or a polygon |
 | `IMAGEFRAME` | Shows or hides the frame around images |
 
-Drag an image's corner grips to resize it. Images are included when you plot, behind the line work.
+Drag an image's corner grips to resize it. Images are included when you plot, behind the line work. They are also in the pictures you save with [PNGOUT](/reference/commands/pngout/), [JPGOUT](/reference/commands/jpgout/) and [SVGOUT](/reference/commands/svgout/).
 
 In a DXF file, an embedded image is saved as a separate file beside the DXF, because DXF can only link to images.
 
@@ -63,6 +63,8 @@ When a drawing asks for a TrueType font that is not installed, Musa CAD uses a l
 | Courier New | Liberation Mono, then DejaVu Sans Mono |
 
 Any other missing font is drawn with the single-stroke font.
+
+A text style in a DXF file can name a font file, such as `roboto.ttf`. When a font of that name is installed, Musa CAD uses it. The diameter sign (`%%c`) in a font that has none, such as Arial, is drawn as `Ø`.
 
 In both cases the drawing keeps the name of the font it asked for. The Properties palette shows that name, and saving the drawing writes it back unchanged. If you install the font later, the text uses it.
 

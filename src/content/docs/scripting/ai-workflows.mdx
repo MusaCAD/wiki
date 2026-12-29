@@ -4,8 +4,8 @@
 title: AI workflows
 description: How an AI agent can produce complete, checked drawing sets with Musa CAD, shown through the open-source fabrication pipeline that turns FreeCAD 3D models into vendor-ready A4 drawings. And how to set up your own.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -49,7 +49,7 @@ The pipeline writes drawings with a Python module that knows Musa CAD's file for
 
 ## Set up your own
 
-You do not need the whole pipeline to start. An agent needs four things.
+You do not need the whole pipeline to start. An agent needs a few things.
 
 <Steps>
 
@@ -59,7 +59,9 @@ You do not need the whole pipeline to start. An agent needs four things.
 
 3. **A way to see the result.** The agent prints the drawing with `musacad --plot`, turns the PDF into an image (for example with `pdftoppm -png`), and looks at it. Many problems are only obvious when you see the sheet.
 
-4. **The facts about Musa CAD.** Point the agent at this wiki. Every page is plain text that AI tools can read, and two files collect it all: [`/llms.txt`](/llms.txt) lists every page, and [`/llms-full.txt`](/llms-full.txt) has the text of every page in one file. The command data is also available as [JSON](/data/commands.json).
+4. **A way to run commands.** Not everything has to be written as records. An agent can write a script file of the same commands you would type, and run it with `musacad --script script.scr drawing.musa` with no window. A line that fails stops the script and is named, so the agent knows where to look. See [SCRIPT](/reference/commands/script/).
+
+5. **The facts about Musa CAD.** Point the agent at this wiki. Every page is plain text that AI tools can read, and two files collect it all: [`/llms.txt`](/llms.txt) lists every page, and [`/llms-full.txt`](/llms-full.txt) has the text of every page in one file. The command data is also available as [JSON](/data/commands.json).
 
 </Steps>
 
@@ -67,4 +69,6 @@ Keep a person in the loop for decisions that matter, as the pipeline does. The a
 
 ## What an agent cannot do (yet)
 
-An agent cannot drive the Musa CAD window itself. There is no remote control or plug-in interface for the running program. All automation works with files and the `musacad` command, which is what makes it reliable and easy to test.
+An agent cannot drive the Musa CAD window itself. There is no remote control or plug-in interface for the running program. All automation works with files, script files, the `musacad` command and the library, which is what makes it reliable and easy to test.
+
+If the agent writes its code in Python or another language that can call C, it can also use the Musa CAD library instead of writing records by hand. It reads, makes and changes `.musa` and DXF drawings with no window and no Qt. See [Scripting and automation](/scripting/).

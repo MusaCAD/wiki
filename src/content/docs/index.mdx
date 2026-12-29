@@ -4,8 +4,8 @@
 title: Musa CAD Wiki
 description: The official guide to Musa CAD, the free 2D CAD program that works like AutoCAD. Install it, draw your first part, look up any command, and automate your drawings.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: landing
 tableOfContents: false
@@ -31,8 +31,8 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
 ## Current downloads
 
-- [Windows installer](/get-started/install-windows/) and [Linux packages](/get-started/install-linux/): **0.11.0**.
-- [Mac app](/get-started/install-macos/): **0.11.0**, for Apple silicon and macOS 12 or later.
+- [Windows installer](/get-started/install-windows/) and [Linux packages](/get-started/install-linux/): **0.12.0**.
+- [Mac app](/get-started/install-macos/): **0.12.0**, for Apple silicon and macOS 12 or later.
 - [Updating an existing installation](/get-started/updating/): check your version, update your package and keep drawings compatible.
 
 ## What makes Musa CAD different
@@ -42,10 +42,10 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
     With Dynamic Input, the command, the prompt and the exact length or angle all appear next to your cursor. You type the number there and keep your eyes on the drawing. It is on from the first start. [How Dynamic Input works](/user-manual/dynamic-input/)
   </Card>
   <Card title="Automate whole drawings">
-    A Musa CAD drawing is a plain text file that any program can write, and the `musacad` command checks and prints drawings without opening a window. Scripts and AI agents can produce finished drawing sets. [Scripting and automation](/scripting/)
+    A Musa CAD drawing is a plain text file that any program can write, and the `musacad` command checks, prints and runs script files without opening a window. A C library and a Python module read, make and check drawings. Scripts and AI agents can produce finished drawing sets. [Scripting and automation](/scripting/)
   </Card>
   <Card title="Open the files you already have">
-    Musa CAD reads and writes DXF directly. It opens and saves DWG through the free ODA File Converter, which it downloads for you in one click.
+    Musa CAD opens and saves DXF directly, in any AutoCAD version from R12 to 2018. It opens and saves DWG through the free ODA File Converter, which it downloads for you in one click.
   </Card>
   <Card title="Free, open source, no account">
     It runs on Windows, Linux and macOS on Apple silicon. There is no licence key, no sign-in and no subscription.
@@ -54,7 +54,7 @@ import { CardGrid, Card, LinkCard } from '@astrojs/starlight/components';
 
 ## News
 
-New releases and longer write-ups are on the [blog](/blog/). The latest release is [Musa CAD 0.11.0](/blog/musa-cad-0-11-0/), with automatic save and crash recovery, multiline text justified inside its box, text lineweights on screen and the common object snaps on from the start.
+New releases and longer write-ups are on the [blog](/blog/). The latest release is [Musa CAD 0.12.0](/blog/musa-cad-0-12-0/), with parametric constraints, dynamic blocks, associative arrays, regions, your own coordinate systems, measurements in Properties, picture export, script files and Spanish.
 
 ## How to read this wiki
 
@@ -63,7 +63,7 @@ Every page tells you how far to trust it, just under its title:
 - **Complete** means the page covers its topic.
 - **Partial** means it covers part of it, and says what is missing.
 - **Not written yet** means the page only shows what Musa CAD itself reports, such as a command's name, shortcut and first prompt.
-- **Checked against Musa CAD 0.11.0** is the release the page was last tested with. If a newer release comes out and the page has not been checked again, a note at the top says so.
+- **Checked against Musa CAD 0.12.0** is the release the page was last tested with. If a newer release comes out and the page has not been checked again, a note at the top says so.
 
 The command lists and the pictures of drawings are made by Musa CAD itself whenever the wiki is built, so they always match the release it was built for.
 

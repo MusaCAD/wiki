@@ -4,8 +4,8 @@
 title: Organising a drawing
 description: Keeping a Musa CAD drawing tidy and easy to change. Layers and their settings, colours, linetypes and lineweights, blocks and attributes, external references, groups, and cleaning up unused items.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -45,7 +45,7 @@ The layer tools work by picking objects instead of typing layer names: LAYISO sh
 
 Each object has a colour, a linetype and a lineweight. Leave them as **ByLayer** and they follow the layer, which is the easiest drawing to change later. Set them on an object only when it must differ from its layer.
 
-- **Linetypes:** Continuous, Dashed, Center and Hidden are always there. Load more from a `.lin` file in the Linetype Manager. How long the dashes are is set by the linetype scale (`LTSCALE`), and by each object's own scale (`CELTSCALE` for new objects).
+- **Linetypes:** Continuous, Dashed, Center and Hidden are always there. Load more from a `.lin` file in the Linetype Manager. Linetypes with shapes, such as `FENCELINE1`, `FENCELINE2`, `TRACKS`, `BATTING` and `ZIGZAG`, are drawn as in AutoCAD. How long the dashes are is set by the linetype scale (`LTSCALE`), and by each object's own scale (`CELTSCALE` for new objects).
 - **Lineweights** are line thicknesses, in millimetres. They plot when the Plot window's **Plot object lineweights** is ticked. The **LWT** button on the status bar shows them on screen too.
 
 <CommandList label="Colour, linetype and lineweight commands" names={['COLOR', 'LINETYPE', 'LTSCALE', 'LWEIGHT']} />
@@ -62,6 +62,10 @@ A block can hold lines, circles, arcs, polylines, text, multiline text, attribut
 
 To change a block, open it in the Block Editor with `BE`, or edit it in place with REFEDIT. WBLOCK writes a block, or a whole drawing, to its own `.musa` file for use in other drawings. In the Block Editor, BTESTBLOCK opens a temporary copy of what you are editing so you can try it, and BCLOSETEST throws the test edits away and brings the editor back as it was.
 
+### Dynamic blocks
+
+In the Block Editor, [BPARAMETER](/reference/commands/bparameter/) adds a distance, point, angle, flip or visibility parameter, and [BACTION](/reference/commands/baction/) says what it does: move, stretch, scale, array, rotate or flip. [BVSTATE](/reference/commands/bvstate/), [BVHIDE](/reference/commands/bvhide/) and [BVSHOW](/reference/commands/bvshow/) set up visibility states. Each reference then has grips and rows in Properties for its own values, so one block can serve for every size. [RESETBLOCK](/reference/commands/resetblock/) puts a reference back to the block's own values.
+
 <CommandList label="Block commands" names={['BLOCK', 'INSERT', 'BEDIT', 'REFEDIT', 'WBLOCK', 'BASE', 'BLOCKREPLACE', 'EXPLODE', 'BURST', 'NCOPY', 'XLIST']} />
 
 ### Attributes
@@ -74,9 +78,13 @@ To change a block, open it in the Block Editor with `BE`, or edit it in place wi
 
 An **external reference** (xref) shows another drawing inside yours, without copying it. When the other drawing changes, yours shows the change the next time it opens, or when you reload it. Use xrefs for a site plan under several building drawings, or a shared title block.
 
-Type `XR` for XREF, choose **Attach**, and pick a `.musa` or `.dxf` file. Keep referenced files together with the drawing, so the references still work when you move the project.
+Type `XR` for XREF, choose **Attach**, and pick a `.musa` or `.dxf` file. Keep referenced files together with the drawing, so the references still work when you move the project. The path can be kept in full, relative, or as the file name only.
 
-<CommandList label="Reference commands" names={['XREF', 'IMAGEATTACH']} />
+Other options: **Overlay** attaches a drawing that is not passed on when yours is attached elsewhere, **Unload** keeps a reference without reading it, **Bind** makes it part of your drawing, and **Path** points it at another file. [XCLIP](/reference/commands/xclip/) shows only part of a reference or block, inside a rectangle, a polygon or a polyline. [ETRANSMIT](/reference/commands/etransmit/) packs a drawing with its references and images in one ZIP file or folder, to send it to someone. [COMPARE](/reference/commands/compare/) shows what changed between two versions of a drawing.
+
+When you open a drawing that another Musa CAD has open, Musa CAD says who has it and offers to open it read-only.
+
+<CommandList label="Reference commands" names={['XREF', 'XCLIP', 'ETRANSMIT', 'COMPARE', 'IMAGEATTACH']} />
 
 ## Groups
 

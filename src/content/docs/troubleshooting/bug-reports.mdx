@@ -4,8 +4,8 @@
 title: How to report a bug
 description: What to do when Musa CAD crashes or misbehaves. The crash report it saves, Save Bug Report in the application menu, where the reports are kept on each system, and what a good issue includes.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -39,7 +39,7 @@ The drawing itself is **not in the report**, only its file name. The command lin
 
 ## When it misbehaves without crashing
 
-Choose **Save Bug Report…** from the application menu (the Musa CAD logo at the top left). It writes the same kind of report while Musa CAD is still running: the version, your system and the last lines of the command line. Read it, then attach it to your issue.
+Choose **Save Bug Report…** from the **File** menu (the Musa CAD logo with the word File, at the top left). It writes the same kind of report while Musa CAD is still running: the version, your system and the last lines of the command line. Read it, then attach it to your issue.
 
 ## Where the reports are kept
 
@@ -55,7 +55,8 @@ Each report is a text file named `musacad-report-` followed by the date. Older r
 
 - **What you did,** step by step, starting from a new or attached drawing.
 - **What happened,** and **what you expected** instead. Quote any message exactly.
-- **Your version and system:** the Musa CAD version, your operating system, and whether you installed from Flathub, the AppImage, a Flatpak file or the Windows installer.
+- **Your version and system:** the Musa CAD version, your operating system, and whether you installed from Flathub, the AppImage, a Flatpak file or the Windows installer. **About Musa CAD…** in the File menu shows these build details, with a **Copy** button to paste them into your issue.
+- **The script,** if the problem comes from a `.scr` file. Musa CAD stops at the line that fails and names it. Say which line it was.
 - **The drawing,** if you can share it. A small drawing that shows the same problem is even better.
 
 If Musa CAD does something differently from AutoCAD, describe what AutoCAD does in your own words.

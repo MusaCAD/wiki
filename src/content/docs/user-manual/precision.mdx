@@ -4,8 +4,8 @@
 title: Precision and drafting aids
 description: How to place every point exactly in Musa CAD. Typed coordinates, object snaps and their keywords, FROM and midpoint input, ortho, polar and object snap tracking, grid and snap, and measuring what you drew.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -32,6 +32,8 @@ Whenever a command asks for a point, you can type it instead of clicking:
 | `#40,25` | at X 40, Y 25 from the origin, even where Dynamic Input would read it as relative. |
 
 Lengths can also be typed as fractions or in feet and inches, such as `12 3/8` or `1'-6"`. A foot counts as twelve drawing units.
+
+If you have set your own coordinate system with [UCS](/reference/commands/ucs/), typed points, ORTHO, SNAP and the grid follow it, and `0,0` is the origin of that system.
 
 After a typed point, Musa CAD repeats the point it understood on the next line, for example `= 100, 60  (relative @100, 0)`. If you typed something it cannot read, it says why and asks again.
 
@@ -100,6 +102,8 @@ The Drafting Settings window (`DS` or `OS`) has a tab for each aid: snap and gri
 <CommandList label="Drafting aid commands" names={['OSNAP', 'ORTHO', 'GRID', 'SNAP', 'LIMITS', 'UNITS']} />
 
 ## Measure what you drew
+
+Select an object and the Properties palette shows its measurements too, such as the length of a line or the area of a hatch or region. See [Modifying](/user-manual/modifying/#change-properties).
 
 <CommandList label="Measuring commands" names={['DIST', 'ID', 'AREA', 'MEASUREGEOM', 'LIST', 'MASSPROP', 'CAL', 'QUICKCALC']} />
 

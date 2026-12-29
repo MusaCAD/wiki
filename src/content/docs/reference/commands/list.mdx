@@ -4,8 +4,8 @@
 title: "LIST"
 description: "The LIST (LI) command in Musa CAD prints the facts about the objects you select: kind, layer, space, handle, colour, linetype, lineweight, geometry, and area and perimeter. How to read each part of the report."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "LIST"
@@ -62,6 +62,8 @@ The geometry lines for common objects:
 | Text | `height`, and the words in quotes |
 | Dimension | `measures`, the value measured from the points it is attached to, and any `text override` |
 | Table | the number of rows and columns |
+| Associative array | the kind reads `ARRAY (RECTANGULAR)`, `ARRAY (POLAR)` or `ARRAY (PATH)`, with no geometry lines. Its rows, items and spacing are in the [PROPERTIES](/reference/commands/properties/) palette. |
+| Region | no geometry lines; `Area:` and `Perimeter:` follow the properties. The area is worked out less any holes. |
 
 Lengths and angles use the drawing's units. By default, lengths show four decimals and angles show whole degrees. Change this with [UNITS](/reference/commands/units/).
 

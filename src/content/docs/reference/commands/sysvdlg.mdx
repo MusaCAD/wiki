@@ -4,8 +4,8 @@
 title: SYSVDLG
 description: Find and change system variables in a searchable window.
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "SYSVDLG"
@@ -16,14 +16,14 @@ SYSVDLG opens the **System Variables** window. It lists the variables known to M
 ## Find a setting
 
 1. Type `SYSVDLG` and press Enter.
-2. Type part of a variable name in the filter. The match ignores letter case.
+2. Type part of a variable name in the box at the top, which says `Show the variables whose name has...`. The match ignores letter case.
 3. Read its current value in the table.
 
 For example, filter for `DYN` to find the Dynamic Input settings.
 
 ## Change a value
 
-Double-click the value, type a replacement and finish editing the cell. The same validation as the command-line variable applies. A refused value produces a message, and the table refreshes to the actual value.
+Double-click the value, type a replacement and finish editing the cell. The same validation as the command-line variable applies. A refused value shows its message under the table, and the table refreshes to the actual value. After a value is taken, the message says `NAME set.`
 
 Changes apply as you edit; **Close** closes the window rather than applying or discarding a batch. Make a note of the old value if you may want to restore it.
 

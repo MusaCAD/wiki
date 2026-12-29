@@ -4,8 +4,8 @@
 title: ARCTEXT
 description: How to use ARCTEXT in Musa CAD. Place grouped text characters along an arc.
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "ARCTEXT"
@@ -32,7 +32,18 @@ ARCTEXT places lettering along an existing arc. It creates separate TEXT charact
 | Left / Right / Center | Positions the lettering at its normal character spacing. |
 | Offset | Distance from the arc to the text baseline. Must be zero or positive. |
 
-For a simple example, place `MUSA CAD` on an arc with height `2.5`, Outward, Center and offset `1`.
+For a simple example, place `MUSA CAD` on an arc with height `2.5`, Outward, Center and offset `1`. Musa CAD says how many letters it placed. Spaces are not counted:
+
+```musacad
+Command: ARCTEXT
+Select an arc: (pick the arc)
+Enter text: MUSA CAD
+Specify text height <2.5000>: 2.5
+Specify position [Outward/Inward] <Outward>: ↵
+Specify alignment [Fit/Left/Right/Center] <Fit>: C
+Specify offset from arc <0>: 1
+Text placed along the arc: 7 characters, grouped.
+```
 
 ## Good to know
 

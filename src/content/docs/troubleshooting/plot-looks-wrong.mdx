@@ -4,8 +4,8 @@
 title: A plot or PDF looks wrong
 description: The plotted page is empty or shows the wrong area, every line has the same thickness, colours should be black, dashed lines look solid, or the drawing is the wrong size. The Plot window setting behind each one.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: troubleshooting
 symptom:
@@ -31,6 +31,8 @@ Tick **Plot object lineweights** in the Plot window. Then make sure your layers 
 ## Colours come out in colour, but should be black
 
 Set **Plot style (CTB)** to **Monochrome (all black)**. **Grayscale** turns colours into shades of grey. From the command line, add `--monochrome` to `musacad --plot`.
+
+If colours plot in a different colour, or a line is thicker or fainter than you expect, a plot style table may be chosen. A table (`.ctb` file) says for each colour how it plots. Check the **Plot style (CTB)** list in the Plot window. **None** plots every colour as it is. **Edit...** opens [STYLESMANAGER](/reference/commands/stylesmanager/), where you can see what the table does. From the command line, `--plot-style` chooses a table.
 
 ## Dashed lines look solid, or the dashes are huge
 

@@ -4,8 +4,8 @@
 title: "BLOCK"
 description: "The BLOCK (B) command in Musa CAD turns selected objects into a named block that you can insert again and again. How to name it, choose its base point, which objects it can hold, and what replaces the originals."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "BLOCK"
@@ -54,6 +54,7 @@ Points, ellipses, splines, dimensions, leaders, multileaders, tables, images, co
 - Block names are matched without regard to case: `HOUSE` and `house` refer to the same block.
 - The block takes the drawing's units. When it is inserted into a drawing in other units, it is scaled to match.
 - `-BLOCK` is the same command.
+- A block can be made dynamic afterwards, so that each copy can set its own width, angle or visible parts. Open it with [BEDIT](/reference/commands/bedit/) and add [BPARAMETER](/reference/commands/bparameter/) and [BACTION](/reference/commands/baction/).
 
 ## Compared with AutoCAD
 

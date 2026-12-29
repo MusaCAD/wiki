@@ -4,8 +4,8 @@
 title: "ROTATE"
 description: "The ROTATE (RO) command in Musa CAD turns selected objects around a base point. How to type or pick an angle, keep the original with Copy, and turn objects to match a direction with Reference."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "ROTATE"
@@ -74,10 +74,11 @@ If objects are already selected when you start ROTATE, it uses them and goes str
 
 ## Good to know
 
-- A number you type is always taken as degrees, in the direction ANGDIR gives. For **Reference**, the reference and new angles you type are directions measured from ANGBASE. Anything that is neither a number nor a point is refused with `Requires valid numeric angle or second point.`
+- A number you type is always taken as degrees, in the direction ANGDIR gives. For **Reference**, the reference and new angles you type are directions measured from ANGBASE, and from the X axis of the current [UCS](/reference/commands/ucs/) if you set one. Anything that is neither a number nor a point is refused with `Requires valid numeric angle or second point.`
 - The angle is not remembered. The default is always 0.
 - When it is done, Musa CAD says `Rotated.`, or `Rotated a copy.` with **Copy**. The turned objects stay selected.
 - Associative dimensions and hatches that are attached to the turned objects go with them, even if you did not select them.
+- Objects with [geometric constraints](/reference/commands/geomconstraint/) keep them. The objects they are tied to follow in the same undo step. If the constraints cannot be kept, Musa CAD says `The constraints could not be kept in this edit.` and the tied objects stay where they were.
 - A copy made with **Copy** is drawn on top of the other objects.
 - One ROTATE is one undo step. <kbd>Esc</kbd> cancels, and nothing turns.
 - Objects on layers that are off, frozen or locked cannot be selected.

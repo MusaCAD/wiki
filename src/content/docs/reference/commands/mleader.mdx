@@ -4,8 +4,8 @@
 title: "MLEADER"
 description: "The MLEADER (MLD) command in Musa CAD draws a multileader: an arrowhead, a leader line, a short landing and a note. How to place it starting from the arrowhead, the landing or the text, and change its options."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "MLEADER"
@@ -95,6 +95,7 @@ Multileader placed.
 - A multileader keeps following the multileader style it was drawn with. Modify that style, and its arrowhead, text height, landing and leader type change too.
 - **Maxpoints** takes a whole number from 2 to 99, or 0 for no limit. Anything else is refused with `Requires a whole number from 2 to 99, or 0 for no limit.`
 - With a block, [EXPLODE](/reference/commands/explode/) turns the multileader into block references. Use [MLEADERCOLLECT](/reference/commands/mleadercollect/) to gather several of them into one.
+- A multileader can be **Annotative**: turn it on in [PROPERTIES](/reference/commands/properties/), and it keeps one size on paper at every annotation scale. See [Annotation](/user-manual/annotation/).
 - The whole multileader is one object and one undo step. <kbd>Esc</kbd> cancels without drawing anything.
 
 ## Compared with AutoCAD

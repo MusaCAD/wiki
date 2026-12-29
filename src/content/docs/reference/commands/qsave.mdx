@@ -4,8 +4,8 @@
 title: "QSAVE"
 description: "The QSAVE command in Musa CAD saves the drawing under its own file name, the same as Ctrl+S. What happens the first time, which file format it writes, and the messages you may see."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "QSAVE"
@@ -33,7 +33,8 @@ Saved 128 entities.
 ## Good to know
 
 - QSAVE always writes Musa CAD's own format, a `.musa` file. To make a DXF file, use [EXPORT](/reference/commands/export/). For DWG, use [DWGOUT](/reference/commands/dwgout/).
-- A drawing you brought in from a DXF file has no `.musa` name yet, so the first QSAVE asks for one. The DXF file itself is not changed.
+- A drawing you opened from a DXF or DWG file has no `.musa` name yet, so the first QSAVE asks for one. The window starts in the folder of the original, with the same name and `.musa`. The DXF or DWG file itself is not changed.
+- If you opened a drawing read-only because another Musa CAD had it open, QSAVE asks for another name in a **Save Drawing As (it is open read-only)** window. The original is left alone.
 - If the file was changed by another program or person since you opened or last saved it, Musa CAD asks first: **Save As…** under another name, **Overwrite** it, or **Cancel**.
 - A save that fails, for example on a full disk, leaves the previous file as it was, and the drawing stays marked as changed.
 - Apart from QSAVE, Musa CAD also keeps a copy of each drawing with unsaved changes every [SAVETIME](/reference/system-variables/savetime/) minutes (10 by default). After a crash, **Drawing Recovery** offers those copies at the next start. Your own file changes only when you save it.

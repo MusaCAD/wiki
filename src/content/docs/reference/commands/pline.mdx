@@ -4,8 +4,8 @@
 title: "PLINE"
 description: "The PLINE (PL) command in Musa CAD draws a polyline: straight and curved segments joined into one object. How to switch to arcs, give exact lengths, set widths, close the shape and undo a segment."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "PLINE"
@@ -91,6 +91,7 @@ The ending width stays in force for the segments after it, and for the next poly
 
 ## Good to know
 
+- With a [UCS](/reference/commands/ucs/) set, typed points and the angles typed for an arc's direction are in that system.
 - <kbd>Esc</kbd> throws away the polyline you are drawing. Press <kbd>Enter</kbd> to keep it.
 - The finished polyline is one object and one undo step: [U](/reference/commands/u/) after PLINE removes all of it. To take back one segment while drawing, use **Undo**.
 - An arc that cannot be made, such as one whose end point lies straight ahead on its starting direction, is refused with `*Invalid*`.

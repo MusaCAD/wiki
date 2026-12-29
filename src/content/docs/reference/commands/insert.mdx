@@ -4,8 +4,8 @@
 title: "INSERT"
 description: "The INSERT (I) command in Musa CAD places a copy of a block, or of another drawing, at a point you choose, at any scale and angle. How to set the scale, the rotation, a corner, and attribute values."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "INSERT"
@@ -33,6 +33,8 @@ Inserted "HOUSE".
 
 While you give the scale, the block grows and shrinks with the cursor; while you give the angle, it turns with the cursor. You can click instead of typing at either step. The angle is in degrees, counter-clockwise from the X axis.
 
+When you work in a coordinate system of your own (see [UCS](/reference/commands/ucs/)), the points you type and the angle you give are counted from its X axis, and the block is turned along it before you give another angle.
+
 After the first insert, the name prompt offers the last block you inserted, such as `Enter block name or [?] <HOUSE>:`, so <kbd>Enter</kbd> inserts it again.
 
 ## Options
@@ -58,6 +60,10 @@ If the drawing already has a block with that name, Musa CAD asks `Block "HOUSE" 
 
 On the ribbon, **From Drawing...** in the **Insert** menu does the same as typing `~`.
 
+## Dynamic blocks
+
+A dynamic block, one made with [BPARAMETER](/reference/commands/bparameter/) in the Block Editor, is inserted like any other. Each copy keeps its own values. Select a copy to see the grips of its parameters: drag a point, a distance or an angle, click the flip arrows, or pick a visibility state from the list. The same values are in Properties under **Custom**. [RESETBLOCK](/reference/commands/resetblock/) puts a copy back to the block's own values.
+
 ## Attributes
 
 If the block has attributes, made with [ATTDEF](/reference/commands/attdef/), Musa CAD asks for each value after the angle. Each question is the attribute's prompt, with its default value in brackets.
@@ -77,6 +83,7 @@ Press <kbd>Enter</kbd> to keep the default. Attributes set as Constant or Preset
 - With no name and no earlier insert, Musa CAD says `A block name is required.`
 - A scale of 0 is refused with `Enter a non-zero scale factor.` A corner level with the insertion point, or straight above or below it, is refused with `The corner is in line with the insertion point: a scale of 0.`
 - A block made in other units is scaled to the drawing's units as it goes in. A block in millimetres placed in a drawing in inches comes in at 1/25.4. See [INSUNITS](/reference/system-variables/insunits/).
+- A block with **Annotative** on in Properties keeps one size on paper, at every annotation scale. See [CANNOSCALE](/reference/system-variables/cannoscale/).
 - The inserted block is one object. To edit its pieces in place, use [REFEDIT](/reference/commands/refedit/); to break it back into separate objects, use [EXPLODE](/reference/commands/explode/).
 - `-INSERT` is the same command.
 

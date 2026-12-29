@@ -4,8 +4,8 @@
 title: BTESTBLOCK
 description: Test a temporary block reference from the current Block Editor contents, including unsaved changes, then return to the editor.
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: BTESTBLOCK
@@ -13,8 +13,28 @@ command: BTESTBLOCK
 
 Run BTESTBLOCK from the [Block Editor](/reference/commands/bedit/), or choose **Test Block** on its ribbon. It opens a temporary reference using the editor's current contents, including unsaved changes.
 
-Use the test to check a static block before saving it. Edits made in the test are temporary. Running BTESTBLOCK again starts a fresh test from the editor's contents.
+Use the test to check a block before saving it. Edits made in the test are temporary. Running BTESTBLOCK again starts a fresh test from the editor's contents.
+
+```musacad
+Command: BTESTBLOCK
+Test Block: "BOX". BCLOSETEST returns to the Block Editor.
+```
+
+The block is shown alone, as one reference, and it is left selected.
 
 Choose **Close Test Block** on the contextual ribbon, or run [BCLOSETEST](/reference/commands/bclosetest/), to return to the editor. Its unsaved geometry, selection and undo history are kept. Close the test before saving or switching drawings.
 
-Test Block supports static blocks. Dynamic-block parameters, actions and AutoCAD dynamic-block interchange are not supported.
+## Testing a dynamic block
+
+The test uses the parameters, actions and visibility states you have set up in the editor with [BPARAMETER](/reference/commands/bparameter/), [BACTION](/reference/commands/baction/) and [BVSTATE](/reference/commands/bvstate/), saved or not. Drag the grips of the test reference, click its flip arrows, or pick a visibility state, and watch the block follow. The values are also in Properties, under **Custom**.
+
+## When it says no
+
+| Message | When |
+|---|---|
+| `The Block Editor is not open (BEDIT first).` | You are not in the Block Editor. |
+| `Add objects to the block before testing it.` | The editor holds no objects. |
+| `The block contains objects it cannot store. Remove or convert them before testing.` | The editor holds something a block cannot hold, such as a point or a dimension. See [BLOCK](/reference/commands/block/). |
+| `Close the block test (BCLOSETEST) before editing or saving the definition.` | You tried to save with [BSAVE](/reference/commands/bsave/) while a test is open. |
+
+A DXF file keeps the shape that each reference of a dynamic block has, but not its parameters.

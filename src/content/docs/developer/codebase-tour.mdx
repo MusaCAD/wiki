@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Pranay Kiran
 title: A tour of the code
-description: How the Musa CAD source is organised. The five CMake targets, the three threads and how they talk, the folders, and where to look first for each kind of change.
+description: How the Musa CAD source is organised. The CMake targets, the three threads and how they talk, the folders, and where to look first for each kind of change.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: developer
 sidebar:
@@ -13,7 +13,7 @@ sidebar:
   order: 3
 ---
 
-## The five targets
+## The targets
 
 | Target | Kind | What it holds |
 |---|---|---|
@@ -21,9 +21,11 @@ sidebar:
 | `musacad_render` | static library | The GPU layer (an OpenGL 4.1 Core back end behind a back-end-neutral interface), the camera, the grid and the renderer that draws snapshots. |
 | `musacad_command` | static library | The command table, every command as a small state machine, coordinate parsing, the command processor. |
 | `musacad_ui` | static library | The Qt window: ribbon, drawing area, command line, Dynamic Input, status bar, dialogs, plotting. |
-| `musacad_app` | program | `main()`: the command line (`--check`, `--plot`), then the window. |
+| `musacad_cli` | static library | The command-line parser for `musacad_app`. It uses no Qt, so `main()` can read the options before any Qt object exists, and the tests can link it without the window. |
+| `musacad_app` | program | `main()`: the command line (`--check`, `--plot`, `--convert`, `--script`), then the window. |
+| `musacad_library` | shared library | The C library (`include/musacad.h`) over `musacad_core`, with no Qt. It is built only with `-DMUSACAD_BUILD_LIBRARY=ON`. |
 
-`musacad_core` is the headless heart. It never touches Qt, which is why `musacad --check` runs on a machine with no display at all.
+`musacad_core` is the headless heart. It never touches Qt, which is why `musacad --check` runs on a machine with no display at all, and why the C library can ship without Qt. On Windows the installer also builds a small launcher, `musacad.exe`, that waits for `musacad_app.exe` so scripts see its exit code.
 
 ## The three threads
 
@@ -33,7 +35,7 @@ Musa CAD runs three long-lived threads that never share data they can both chang
 2. **The geometry thread** owns the drawing. It applies those messages, runs the geometry kernel, and builds a snapshot of what to draw.
 3. **The render thread** owns the GPU and draws the newest snapshot.
 
-Messages go from the interface to the geometry thread through a queue. Snapshots go from the geometry thread to the renderer through a lock-free triple buffer, so drawing never waits for geometry and geometry never waits for drawing. This is why panning and zooming stay smooth while a big edit runs. The [architecture page](/developer/architecture/#threading-model) has the details.
+On macOS the render thread's work happens on the interface thread, because Cocoa wants OpenGL drawing there. The geometry thread stays separate. Messages go from the interface to the geometry thread through a queue. Snapshots go from the geometry thread to the renderer through a lock-free triple buffer, so drawing never waits for geometry and geometry never waits for drawing. This is why panning and zooming stay smooth while a big edit runs. The [architecture page](/developer/architecture/#threading-model) has the details.
 
 ## The folders
 
@@ -45,12 +47,16 @@ src/command/    the command table (command_registry.cpp), every command (command
                 coordinate parsing, the command processor
 src/ui/         the main window, the ribbon (ribbon_layout.cpp), the drawing area,
                 Dynamic Input, dialogs, plotting, the DWG converter, the update check
-src/app/        main(), the command line (cli.cpp), --plot
+src/app/        main(), the command line (cli.cpp), --plot (plot_cli.cpp)
+src/capi/       the C library (musacad.cpp); the header is include/musacad.h
+bindings/python/  the Python module for the library (musacad.py)
 include/musacad/  the headers, in the same layout as src/
 shaders/        GLSL, built into the program
-tests/          unit tests (Catch2), the end-to-end command-line test, benchmarks
+translations/   the interface languages (.ts files), see translations/README.md
+tests/          unit tests (Catch2), the end-to-end command-line test, the library tests (tests/capi/)
 docs/           ARCHITECTURE.md, COMMANDS.md, ROADMAP.md, release notes and more
 packaging/      AppImage, Flatpak and Flathub, the Windows installer, macOS
+scripts/        release.sh and release_version.py
 tools/          screenshot tooling, plot checking, asset provenance
 ```
 
@@ -63,7 +69,10 @@ tools/          screenshot tooling, plot checking, asset provenance
 | Change how something is drawn on screen | `src/core/scene_snapshot.cpp` (what is drawn) and `src/render/` (how) |
 | Change what is saved in a `.musa` file | `src/core/io/native_format.cpp` and `include/musacad/core/io/document.hpp`. Every change raises the format version; see [the .musa format](/file-formats/musa-format/). |
 | Change DXF import or export | `src/core/io/dxf.cpp` |
-| Change plotting | `src/ui/plot.cpp` (shared by PLOT and `--plot`) |
+| Change plotting | `src/ui/plot.cpp` (shared by PLOT and `--plot`). Picture and SVG export is in `src/ui/image_export.cpp` and `export_picture.cpp`. |
+| Change how script files (`.scr`) run | `src/command/script.cpp` (the reader) and `script_commands.cpp` (SCRIPT and its file prompt). Running, `RESUME` and `RSCRIPT` are in `src/ui/main_window.cpp`. |
+| Add a function to the C library | `include/musacad.h` and `src/capi/musacad.cpp`, then `bindings/python/musacad.py`. See [the library guide](https://github.com/MusaCAD/MusaCAD/blob/v0.12.0/docs/C-API.md). |
+| Translate the interface | `translations/` (a `.ts` file per language). Texts in the windows use `Text::tr()`. |
 | Change the command line options | `src/app/cli.cpp` |
 
 ## Next

@@ -4,8 +4,8 @@
 title: Customising
 description: Making Musa CAD work your way. Keyboard shortcuts of your own, command aliases including your AutoCAD acad.pgp, workspaces, tool palettes, and automating drawings with scripts.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -39,11 +39,11 @@ In the Quick Access Toolbar, **More Commands...** lets you search for commands a
 
 The **Tool Palettes** (<kbd>Ctrl</kbd>+<kbd>3</kbd>) put commands, hatch patterns and the drawing's blocks a click away. You can make palettes of your own for the commands you use most: right-click a palette tab and choose **New Palette**, then use **Add Commands** to search for commands. Drag tools and tabs to put them in order.
 
-<CommandList label="Customising commands" names={['CUI', 'ALIASEDIT', 'REINIT', 'WORKSPACE', 'WSSAVE', 'TOOLPALETTES', 'NAVBAR', 'UCSICON']} />
+<CommandList label="Customising commands" names={['CUI', 'ALIASEDIT', 'REINIT', 'WORKSPACE', 'WSSAVE', 'TOOLPALETTES', 'NAVBAR', 'UCSICON', 'SCRIPT']} />
 
 ## Automate
 
-Musa CAD has no built-in macro language yet. Instead, programs outside Musa CAD can write drawings as `.musa` files, and the `musacad` command checks and plots them without opening a window. That is enough to generate a whole drawing set from a spreadsheet or a model, and to plot hundreds of drawings in one go.
+To repeat a series of commands, put them in a `.scr` file and run it with [SCRIPT](/reference/commands/script/). Programs outside Musa CAD can also write drawings as `.musa` files, and the `musacad` command checks, plots and runs scripts on them without opening a window. A C library and a Python module read, make and check drawings too. That is enough to generate a whole drawing set from a spreadsheet or a model, and to plot hundreds of drawings in one go.
 
 See [Scripting and automation](/scripting/) for how, with working examples.
 

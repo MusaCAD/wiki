@@ -4,8 +4,8 @@
 title: "EXPLODE"
 description: "The EXPLODE (X) command in Musa CAD breaks a polyline, block, dimension, hatch, table or other compound object into the simple objects it is made of. What each kind becomes, and what is lost on the way."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "EXPLODE"
@@ -38,6 +38,9 @@ The message tells you how many objects were exploded and how many parts they bec
 | Multiline text | One single-line text for each line. |
 | Table | Lines for the grid and text for the cells. A line break in a cell stays a line break. |
 | Multiline | Lines and arcs. |
+| Associative array | Separate objects, one for each item, as if you had made plain copies. See [ARRAY](/reference/commands/array/). |
+| Region | Closed polylines: one for the outline and one for each hole. See [REGION](/reference/commands/region/). |
+| Centre mark and centre line | Plain lines. They stop following the circle, arc or lines they were made for. See [CENTERMARK](/reference/commands/centermark/). |
 
 Lines, circles, arcs, ellipses, splines, points, single-line text and other simple objects are already as simple as they get, so EXPLODE leaves them alone.
 

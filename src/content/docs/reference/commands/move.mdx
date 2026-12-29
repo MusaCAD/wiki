@@ -4,8 +4,8 @@
 title: "MOVE"
 description: "The MOVE (M) command in Musa CAD moves selected objects by a distance and direction. How to select objects, pick a base point and a second point, or type an exact displacement."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "MOVE"
@@ -59,6 +59,7 @@ If objects are already selected when you start MOVE, it uses them and goes strai
 
 - MOVE remembers the last distance it moved by and offers it as the default at **Displacement**, such as `<60.0000, 0.0000, 0.0000>`. It starts at zero each time you open Musa CAD.
 - The moved objects stay selected afterwards.
+- Objects with [geometric constraints](/reference/commands/geomconstraint/) keep them. The objects they are tied to move or turn as far as they need to, in the same undo step.
 - Associative dimensions and hatches that are attached to the moved objects go with them, even if you did not select them.
 - Objects on layers that are off, frozen or locked cannot be selected.
 - One MOVE is one undo step. <kbd>Esc</kbd> before the second point cancels, and nothing moves.

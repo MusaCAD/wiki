@@ -4,8 +4,8 @@
 title: "TEXTEDIT"
 description: "The TEXTEDIT (ED, DDEDIT) command in Musa CAD replaces the words of text you already placed: single-line text, MTEXT, leader labels and table cells. How to edit one or many, undo an edit, and edit by double-click."
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: "TEXTEDIT"
@@ -47,7 +47,7 @@ When no command is running, double-click a text. An editor opens with the curren
 
 - For single-line text, a small window called **Edit Text** has one line. Press <kbd>Enter</kbd> or click **OK** to save.
 - For a table cell, the **Edit Table Cell** window has a larger box where <kbd>Enter</kbd> starts a new line. Click **OK** to save.
-- For paragraph text and leader labels, the floating text editor opens, the same one [MTEXT](/reference/commands/mtext/) uses. It formats selected characters and has a **Justify** list. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save.
+- For paragraph text and leader labels, the floating text editor opens, the same one [MTEXT](/reference/commands/mtext/) uses. It formats selected characters, and has **Stack** for fractions and tolerances, **Field...** for fields, **Paragraph** for alignment, bullets, numbers, indents and columns, and a justification list. Fractions, tolerances and fields show in place as you edit. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to save.
 
 Click **Cancel**, or press <kbd>Esc</kbd>, to leave the text as it was. Each change is one undo step.
 

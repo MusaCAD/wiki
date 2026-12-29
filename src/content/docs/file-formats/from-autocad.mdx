@@ -4,8 +4,8 @@
 title: Moving projects from AutoCAD
 description: A step-by-step guide to bringing AutoCAD drawings, blocks, external references, fonts, plot settings and command aliases into Musa CAD, and checking that everything came across.
 tier: human
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: guide
 sidebar:
@@ -25,7 +25,7 @@ This page is about your files. For how the commands and the screen compare, see 
 
 2. **Keep the folder together.** Copy the whole project folder, not single drawings. External references and images are found relative to the drawing, so they must stay in the same place next to it.
 
-3. **Open the drawing.** Choose **Import ▸ DXF…** or **Import ▸ DWG…** from the application menu. The drawing opens in a new tab.
+3. **Open the drawing.** Choose **Open…** from the **File** menu and pick the DXF or DWG files. You can pick several at once, or drop them on the window. Each drawing opens in a new tab.
 
 4. **Read the import message.** It ends with what was skipped, if anything:
 
@@ -35,7 +35,7 @@ This page is about your files. For how the commands and the screen compare, see 
 
    [DXF files](/file-formats/dxf/#what-is-skipped) explains each kind of object that can be skipped.
 
-5. **Save it as `.musa`.** Choose **Save As** and keep this as your working copy from now on. A `.musa` file keeps everything Musa CAD can do, which DXF and DWG cannot.
+5. **Save it as `.musa`.** Choose **Save** or **Save As**. Musa CAD offers a `.musa` file beside the original, which stays as it is. Keep this as your working copy from now on. A `.musa` file keeps everything Musa CAD can do, which DXF and DWG cannot.
 
 6. **Check it.** Zoom to extents (`ZOOM`, then `E`), look through the layers and layouts, and plot a page to compare with the original.
 
@@ -54,14 +54,21 @@ This page is about your files. For how the commands and the screen compare, see 
 | Multileaders | Text and block content are imported; check the result against the original. |
 | Tables | ACAD_TABLE is skipped on import. Going the other way, Musa CAD tables are written to DXF as lines and text. |
 | SHX fonts | Drawn with Musa CAD's own single-stroke font. See [Images and fonts](/file-formats/images-and-fonts/). |
-| Plot style tables (CTB and STB files) | Not read. Musa CAD plots in colour, monochrome or greyscale, chosen in the Plot window. |
+| Plot style tables (CTB files) | `STYLESMANAGER` imports and edits `.ctb` files. Choose one in the Plot window. STB files are not read. See [STYLESMANAGER](/reference/commands/stylesmanager/). |
+| Regions | `REGION`, `UNION`, `SUBTRACT` and `INTERSECT` make and combine them. See [REGION](/reference/commands/region/). |
 | 3D objects | Skipped. Musa CAD is 2D only. |
 
 ## Bring your habits across
 
 - **Command aliases.** Type `ALIASEDIT` and click **Load...** to add the aliases from your `acad.pgp`. Musa CAD keeps them in its own file, so your AutoCAD file is not changed.
 - **Keyboard shortcuts.** Type `CUI` to set the keys you are used to.
+- **Scripts.** `SCRIPT` runs your `.scr` files. See [SCRIPT](/reference/commands/script/).
 - **Templates.** Open your template DWG or DXF, save it as `.musa`, and start new drawings from a copy of it.
+
+## Send a drawing back
+
+- `ETRANSMIT` packs a drawing with its external references, images and data link files into one ZIP file or folder. See [ETRANSMIT](/reference/commands/etransmit/).
+- **Export ▸ DXF…** lets you choose the AutoCAD version, from R12 to 2018. See [DXF files](/file-formats/dxf/).
 
 ## Check text and dimensions in bulk
 

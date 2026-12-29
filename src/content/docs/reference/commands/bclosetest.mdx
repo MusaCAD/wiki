@@ -4,8 +4,8 @@
 title: BCLOSETEST
 description: Close a temporary block test, discard its edits and return to the Block Editor with its geometry, selection and undo history preserved.
 tier: assisted
-appliesTo: 0.11.0
-lastVerified: 2026-12-25
+appliesTo: 0.12.0
+lastVerified: 2026-12-29
 status: complete
 kind: command
 command: BCLOSETEST
@@ -14,3 +14,12 @@ command: BCLOSETEST
 BCLOSETEST closes the temporary [Test Block](/reference/commands/btestblock/) session and returns to the Block Editor. You can also choose **Close Test Block** on the test ribbon.
 
 Changes made during the test are discarded. The editor keeps the geometry, selection and undo history it had before the test. Save the block from the editor when you are ready.
+
+```musacad
+Command: BCLOSETEST
+Block test closed. Test changes discarded; the Block Editor is unchanged.
+```
+
+If no test is open, Musa CAD says `No block test is open (BTESTBLOCK first).`
+
+The test of a dynamic block is closed in the same way. Anything you dragged, flipped or changed on the test reference is dropped with it, and the parameters and actions you set up in the editor stay as they were.
