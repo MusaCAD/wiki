@@ -22,6 +22,16 @@ const SECTIONS: [string, string][] = [
   ['blog', 'Blog'],
 ];
 
+// What Musa CAD does not have, each with a command that would come with it. The build stops when
+// the program has that command, so a feature that arrives cannot stay on this list.
+const NOT_YET: [string, string][] = [
+  ['3D modelling', 'EXTRUDE'],
+  ['AutoLISP, VBA, .NET or plug-ins inside the program', 'APPLOAD'],
+  ['sheet sets', 'SHEETSET'],
+  ['named plot styles (STB)', 'CONVERTPSTYLES'],
+  ['a list of scales for each annotative object (they share one annotation scale)', 'OBJECTSCALE'],
+];
+
 export const GET: APIRoute = async ({ site }) => {
   const root = new URL(import.meta.env.BASE_URL, site).href.replace(/\/$/, '');
   const docs = (await getCollection('docs')).filter((e) => e.data.kind !== 'command' && e.data.kind !== 'sysvar' && e.id !== '404');
@@ -30,6 +40,10 @@ export const GET: APIRoute = async ({ site }) => {
   for (const c of data.commands as { dimvar?: boolean; opening?: { prompt?: string } }[]) {
     if (c.dimvar || /^Enter new value for /.test(c.opening?.prompt ?? '')) counts.sysvars++;
     else counts.commands++;
+  }
+  const names = new Set((data.commands as { name: string }[]).map((c) => c.name));
+  for (const [what, command] of NOT_YET) {
+    if (names.has(command)) throw new Error(`llms.txt says "${what}" is not supported, but the program has ${command}`);
   }
   const lines: string[] = [
     '# Musa CAD Wiki',
@@ -42,8 +56,14 @@ export const GET: APIRoute = async ({ site }) => {
     '- It needs a graphics driver with OpenGL 4.1. It is free, needs no account and has no licence key.',
     '- Dynamic Input is on by default: commands, prompts, options and exact lengths are typed at the cursor. F12 switches to a classic command line.',
     '- It is built to be automated: drawings are plain-text .musa files any program can write; `musacad --check` validates a drawing (text overlaps, text outside the border, missing glyphs, exit code 4) and `musacad --plot` prints to PDF with no display. AI agents can produce complete drawing sets this way (see the fabrication pipeline).',
-    '- Files: .musa (native), DXF (read/write, built in), DWG (read/write through the free ODA File Converter, downloaded from DWG Setup), PDF output.',
-    '- Not supported: 3D modelling; AutoLISP, VBA, .NET or plug-ins inside the program; parametric constraints; sheet sets; dynamic blocks; annotative objects; SHX font files (substituted).',
+    '- Files: .musa (native), DXF (read/write, built in), DWG (read/write through the free ODA File Converter, downloaded from DWG Setup), PDF, PNG, JPEG and SVG output.',
+    '- Drawing and editing: lines, polylines with widths, arcs, circles, ellipses, splines, hatches, gradients and regions; move, copy, rotate, scale, stretch, trim, extend, fillet, chamfer, offset, join and associative arrays; grips, object snaps, polar and object snap tracking, and coordinate systems of your own (UCS).',
+    '- Dynamic blocks: yes, since 0.12.0. The Block Editor adds distance, point, angle, flip and visibility parameters with move, stretch, scale, array, rotate and flip actions (BPARAMETER, BACTION, BVSTATE). Each block reference has its own grips and values. They are kept in .musa files; a DXF or DWG file gets each reference as it looks, without its parameters.',
+    '- Parametric constraints: yes, since 0.12.0. Geometric constraints (GEOMCONSTRAINT, AUTOCONSTRAIN) and dimensional constraints with named parameters and expressions (DIMCONSTRAINT, PARAMETERS).',
+    '- Annotative objects: yes, since 0.12.0. Text, dimensions, leaders, tolerances, hatches and blocks keep one size on paper in every viewport (CANNOSCALE).',
+    '- Blocks can have attributes, be edited in place (REFEDIT) and be counted and listed (DATAEXTRACTION). External references can be attached, overlaid, clipped, bound and unloaded.',
+    '- Scripts: AutoCAD-style .scr files (SCRIPT, or `musacad --script` with no window), a C library and a Python module.',
+    `- Not in ${ENGINE.version}: ${NOT_YET.map(([what]) => what).join('; ')}. SHX font files are substituted.`,
     `- The wiki documents ${counts.commands} commands and ${counts.sysvars} system variables, generated from the program itself.`,
     `- Main website: ${SITE_HOME}. Source: ${ENGINE.repo}. Command data as JSON: ${root}/data/commands.json`,
     '',
